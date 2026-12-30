@@ -17,10 +17,7 @@ const FIRST_FACE = 1000;
 const FIRST_BODY = 750;
 const FACE_STEP = 10;
 
-// Razas numeradas como en el server. Enano y gnomo son bajos; orco, abisario, goblin, tauros, licántropo y no muerto
-// tienen otra silueta, así que la ropa se les adapta (components/game/rendering/armorWarp.ts).
-const SMALL_RACES = [4, 5];
-const RESHAPED_RACES = [6, 8, 9, 10, 11, 12];
+// Razas numeradas como en el server. La ropa se adapta a cada una (lib/raceFit.ts).
 
 function lookOf(raceId: number, female: boolean): RaceLook {
     const place = (raceId - 1) * 2 + (female ? 1 : 0);
@@ -48,5 +45,3 @@ const nakedBodiesOf = (races: number[]) =>
     races.flatMap((race) => [lookOf(race, false).bodyId, lookOf(race, true).bodyId]);
 
 export const NEW_NAKED_BODY_IDS = nakedBodiesOf(Array.from({ length: RACE_COUNT }, (_, index) => index + 1));
-export const NEW_SMALL_BODY_IDS = nakedBodiesOf(SMALL_RACES);
-export const NEW_RESHAPED_BODY_IDS = nakedBodiesOf(RESHAPED_RACES);

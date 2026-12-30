@@ -126,7 +126,7 @@ import { destroyWeatherFx, updateWeatherFx } from "../rendering/weatherFx";
 import { updateEquipmentAuras } from "../rendering/equipmentAuras";
 import { updateBreathing } from "../rendering/breathing";
 import { updateWaterReflections } from "../rendering/waterReflections";
-import { getLayoutBodyData } from "../rendering/armorWarp";
+import { getLayoutBodyData } from "../rendering/raceOutfit";
 
 const TREE_FADE_ALPHA = 0.25;
 const WATER_ANIMATION_SPEED_MULTIPLIER = 10;

@@ -110,7 +110,7 @@ function toClientObject(source: SourceObject): ClientObject {
     addOptionalNumber(clientObject, "disfraz", source.disfraz);
     // Props fijos del mapa (árboles, puertas, carteles...): el botón de agarrar de mobile no aparece sobre ellos.
     addOptionalNumber(clientObject, "agarrable", source.agarrable);
-    // Cuerpo de las armaduras: el cliente lo usa para adaptarlas a la silueta de cada raza (armorWarp.ts).
+    // Cuerpo de las armaduras: el cliente lo usa para adaptarlas a la silueta de cada raza (lib/raceFit.ts).
     if (source.objType === 3 && !source.subtipo && !source.disfraz) {
         addOptionalNumber(clientObject, "anim", source.anim);
     }

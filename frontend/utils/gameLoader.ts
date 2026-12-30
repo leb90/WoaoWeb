@@ -585,8 +585,8 @@ export async function loadGraphicsDB(): Promise<GraphicsDB> {
     try {
         const optimizedGraphicsDb =
             await fetchJsonWithFallback<CompactGraphicsDB>(
-                "/init/graficos_optimized.json?v=3.54",
-                "/init/graficos_optimized.json?v=3.54",
+                "/init/graficos_optimized.json?v=3.55",
+                "/init/graficos_optimized.json?v=3.55",
                 "optimized graphics database",
                 { preferLocal: PREFER_LOCAL_GRAPHICS },
             );
@@ -901,8 +901,8 @@ export async function loadNPCsDB(): Promise<NPCsDB> {
 export async function loadBodiesDB(): Promise<BodiesDB> {
     try {
         return await fetchJsonWithFallback<BodiesDB>(
-            "/init/bodies.json?v=3.35",
-            "/init/bodies.json?v=3.35",
+            "/init/bodies.json?v=3.36",
+            "/init/bodies.json?v=3.36",
             "Bodies database",
             { preferLocal: PREFER_LOCAL_BODIES },
         );
@@ -946,8 +946,8 @@ export async function loadShieldsDB(): Promise<ShieldsDB> {
 
 export async function loadHelmetsDB(): Promise<HelmetsDB> {
     return await fetchJsonWithFallback<HelmetsDB>(
-        "/init/cascos.json?v=3.15",
-        "/init/cascos.json?v=3.15",
+        "/init/cascos.json?v=3.16",
+        "/init/cascos.json?v=3.16",
         "Helmets database",
     );
 }

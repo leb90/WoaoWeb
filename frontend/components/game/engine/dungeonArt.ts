@@ -2,6 +2,7 @@ import { Assets, type Container, Rectangle, Sprite, Texture } from "pixi.js";
 import type { DungeonBossPayload } from "../../../lib/aowProtocol";
 import { syncDisplayObjectToEntityFXRow } from "../rendering/rowLayerContainers";
 import { DUNGEON_ART_SHEETS, type DungeonArtKey } from "./dungeonArtSheets";
+import { handleLavaEffect } from "./dungeonAsh";
 import type { Character, Engine } from "./Engine";
 
 // Los dibujos de los jefes y los efectos de las mazmorras que no son ni mapa ni criatura (public/sprites/mazmorras). Lo usan
@@ -225,9 +226,12 @@ export const POSE = {
     tragonEscupe: 742,
 } as const;
 
-// El Cíclope rojo hace lo mismo que el de la gruta, con sus dibujos.
-const RED_CYCLOPS = 723;
-const RED_POSES: Record<string, number> = { ciclopeAturdido: POSE.ciclopeRojoAturdido, ciclopeCarga: POSE.ciclopeRojoCarga, ciclopeBomba: POSE.ciclopeRojoBomba };
+// Los que hacen lo mismo que otro con sus dibujos: el Cíclope rojo (como el de la gruta) y el Golem de la Bola de la
+// Montaña de Ceniza (como el Machacador).
+const OWN_POSES: Record<number, Record<string, number>> = {
+    723: { ciclopeAturdido: POSE.ciclopeRojoAturdido, ciclopeCarga: POSE.ciclopeRojoCarga, ciclopeBomba: POSE.ciclopeRojoBomba },
+    803: { machacadorTambalea: 804, machacadorLevanta: 811, machacadorTira: 812 },
+};
 
 // Las marcas que flotan sobre algunas criaturas: el orden en que hay que vencerlas o el palo que comparten.
 type Mark = { key: DungeonArtKey; until: number; sprite: Sprite | null };
@@ -270,6 +274,7 @@ export function handleDungeonPose(engine: Engine, payload: DungeonBossPayload) {
         const at = { x: engine.tileToWorldX(payload.x ?? 0, map) + TILE / 2, y: engine.tileToWorldY(payload.y ?? 0, map) + TILE };
         return playArt(engine, "CL-17_parte", at, { anchorY: 0.94, depth: at.y });
     }
+    if (key === "lavaBurbuja" || key === "lavaErupcion") return handleLavaEffect(engine, payload);
     if (key.startsWith("marca:")) return void marks.set(payload.id, { key: MARKS[key.slice(6)] ?? "GB-26_I", until: engine.timestamp() + Math.max(1, payload.ms ?? 2_000), sprite: marks.get(payload.id)?.sprite ?? null });
     const scattered = SCATTERED[key];
     if (scattered || key === "aparece" || key === "revive") {
@@ -281,7 +286,7 @@ export function handleDungeonPose(engine: Engine, payload: DungeonBossPayload) {
     const entity = engine.personajes[payload.id];
     if (!entity) return;
     const base = poses.get(payload.id)?.base ?? entity.idBody;
-    const body = (base === RED_CYCLOPS && RED_POSES[key]) || POSE[key as keyof typeof POSE];
+    const body = OWN_POSES[base]?.[key] || POSE[key as keyof typeof POSE];
     if (body) pose(engine, payload.id, body, Math.max(1, payload.ms ?? 400));
 }
 

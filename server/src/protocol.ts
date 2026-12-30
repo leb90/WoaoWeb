@@ -2024,6 +2024,7 @@ function processUserMovement(ws: RuntimeClient, heading: number, moveId: number,
 
     // Mazmorras: mientras carga, corre o salta (dungeonMotion.ts) el movimiento lo maneja el server.
     if (require("./dungeonMotion").isMoving(user)) {
+        require("./dungeonAsh").steer(user, heading);
         return;
     }
 
@@ -2456,6 +2457,8 @@ function changeHeading(ws: RuntimeClient) {
         }
 
         user.heading = heading;
+        // Montaña de Ceniza: las flechas del que guía una roca la mueven a ella.
+        require("./dungeonAsh").steer(user, heading);
 
         game.loopArea(ws, function (this: unknown, target: RuntimeCharacter | RuntimeNpc) {
             if (!target.isNpc && target.id != clientId && canRenderCharacter(target.id, user)) {

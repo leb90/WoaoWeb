@@ -767,8 +767,9 @@ export function onNpcClick(ws: RuntimeClient, npc: { id: EntityId; historia?: st
     const esSuPaso = paso.lugar === lugarId && enCopia !== esDelMundo(paso);
     if (esSuPaso && paso.tipo === "hablar" && paso.con === clave) {
         mostrar(sesion, { tipo: "dialogo", dialogo: paso.dialogo }, () => {
-            estado.activa = true;
-            estado.seguida ??= true;
+            const ahora = estadoDe(sesion.clave);
+            ahora.activa = true;
+            ahora.seguida ??= true;
             completarPaso(sesion);
             return [];
         });
@@ -780,8 +781,10 @@ export function onNpcClick(ws: RuntimeClient, npc: { id: EntityId; historia?: st
         const visto = estado.hechos.includes(`viaje:${paso.id}`);
         const charla = ganada ? (visto ? (paso.entrega ?? { lineas: [] }) : { lineas: [...paso.dialogo.lineas, ...(paso.entrega?.lineas ?? [])] }) : visto ? paso.otraVez : paso.dialogo;
         const alResponder = (opcion: string): Evento[] => {
-            if (!visto) estado.hechos.push(`viaje:${paso.id}`);
-            estado.activa = true;
+            // Se busca de nuevo: si se reconectó con la charla abierta, el estado de antes ya no es el que se guarda.
+            const ahora = estadoDe(sesion.clave);
+            if (!visto) ahora.hechos.push(`viaje:${paso.id}`);
+            ahora.activa = true;
             guardar(sesion.clave);
             if (ganada) entregarAncla(sesion, paso);
             else if (opcion === "llevame") irALaPuerta(sesion, paso);
@@ -797,7 +800,7 @@ export function onNpcClick(ws: RuntimeClient, npc: { id: EntityId; historia?: st
         const lugarDelNpc = { ...npc.pos };
         mostrar(sesion, { tipo: "dialogo", dialogo: sospechoso.dialogo }, (opcion) => {
             if (opcion !== "acusar") return [{ tipo: "dialogo", dialogo: sospechoso.perdonado }];
-            estado.hechos.push(`${paso.id}:${clave}`);
+            estadoDe(sesion.clave).hechos.push(`${paso.id}:${clave}`);
             guardar(sesion.clave);
             if (falso) alCerrarDialogo(sesion, () => desenmascarar(sesion, paso, lugarDelNpc));
             return [{ tipo: "dialogo", dialogo: sospechoso.acusado }];
@@ -810,7 +813,7 @@ export function onNpcClick(ws: RuntimeClient, npc: { id: EntityId; historia?: st
             return true;
         }
         mostrar(sesion, { tipo: "dialogo", dialogo: paso.quienes[clave] }, () => {
-            estado.hechos.push(`${paso.id}:${clave}`);
+            estadoDe(sesion.clave).hechos.push(`${paso.id}:${clave}`);
             sumar(sesion);
             return [];
         });

@@ -32,7 +32,7 @@ export const completada = (def: Pick<DungeonDef, "trofeo">, progreso: Progreso):
 export const nivelDeEntrada = (def: Pick<DungeonDef, "nivelEntrada" | "nivelMinimo">): number => Number(def.nivelEntrada ?? def.nivelMinimo ?? 1);
 
 // El nombre adentro de una frase: "completar la Gruta del Abisal", "entrar al Santuario de las Máscaras".
-const ARTICULOS: Record<string, string> = { Gruta: "la", Madriguera: "la", Caverna: "la", Fosas: "las", Santuario: "el", Torre: "la" };
+const ARTICULOS: Record<string, string> = { Gruta: "la", Madriguera: "la", Caverna: "la", Fosas: "las", Santuario: "el", Torre: "la", Montaña: "la" };
 export function enFrase(nombre: string, preposicion = ""): string {
     const articulo = ARTICULOS[nombre.split(" ")[0]];
     const conArticulo = articulo ? `${articulo} ${nombre}` : nombre.replace(/^La /, "la ");

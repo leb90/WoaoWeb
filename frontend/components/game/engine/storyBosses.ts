@@ -1,5 +1,6 @@
-import { Container, Graphics } from "pixi.js";
+import { Container, Graphics, type Sprite } from "pixi.js";
 import { syncDisplayObjectToEntityFXRow } from "../rendering/rowLayerContainers";
+import { artFrame, artSprite, playArt, scatterArt, showFrame } from "./dungeonArt";
 import type { Character, Engine } from "./Engine";
 
 // Lo que se ve de las peleas de la Historia y de la Gruta del Abisal (server/src/storyArena.ts y storyBosses.ts): las
@@ -57,13 +58,19 @@ const COLOR: Record<string, number> = {
     rebote: 0x9feaff,
     pluma: 0x6f4a8f,
     cura: 0x7dff9a,
+    lava: 0xff7a1c,
 };
 const colorDe = (estilo: string | undefined) => COLOR[estilo ?? "golpe"] ?? COLOR.golpe;
 
 type Efecto = { paso: (now: number) => boolean; nodo?: Container; peligro?: boolean };
 const efectos = new Set<Efecto>();
 const ocultos = new Map<number, { desde: number; hasta: number; inicio: number; ms: number }>();
-const vuelos = new Map<number, { alto: number; lift: number; sombra: Graphics }>();
+type Vuelo = { alto: number; lift: number; sombra: Graphics; arco?: { inicio: number; ms: number; alto: number } };
+const vuelos = new Map<number, Vuelo>();
+// La Caldera sin coraza es más chica.
+const escalas = new Map<number, number>();
+// El cuello de la Cabeza de la Tortuga: va de la pared (su baldosa) a la cabeza.
+const cuellos = new Map<number, { x: number; y: number; anillos: Sprite[] }>();
 const lazos = new Map<string, { a: number; b: number; estilo: string; nodo: Graphics }>();
 let sombra: { id: number; nodo: Graphics } | null = null;
 let piso: Container | null = null;
@@ -193,11 +200,12 @@ function caida(engine: Engine, forma: Forma, estilo: string, queda: number) {
     if (estilo === "rodada") return;
     const area = areaDe(forma);
     if (estilo === "fuego") return llamas(engine, forma, Math.min(90, Math.max(8, Math.round(area * 0.9))), queda || 420);
+    if (estilo === "lava") return llamas(engine, forma, Math.min(40, Math.max(5, Math.round(area))), queda || 420, 0xe04a08, 0xffd070);
     const color = colorDe(estilo);
     for (const p of puntosEn(engine, forma, Math.min(26, Math.max(6, Math.round(area * 1.1))))) chispa(engine, p, color, estilo);
 }
 
-function llamas(engine: Engine, forma: Forma, cantidad: number, ms: number) {
+function llamas(engine: Engine, forma: Forma, cantidad: number, ms: number, afuera = 0x6a1fd0, adentro = 0xe9a6ff) {
     const inicio = engine.timestamp();
     // Una hoja por fila, para que las llamas queden atrás o adelante de los personajes como corresponde.
     const filas = new Map<number, Array<Punto & { fase: number; alto: number }>>();
@@ -217,8 +225,8 @@ function llamas(engine: Engine, forma: Forma, cantidad: number, ms: number) {
                 for (const p of lista) {
                     const alto = p.alto * fuerza * (0.75 + 0.25 * Math.sin(now / 60 + p.fase));
                     const mece = Math.sin(now / 90 + p.fase) * 3;
-                    g.moveTo(p.x - 7, p.y).quadraticCurveTo(p.x - 6, p.y - alto * 0.6, p.x + mece, p.y - alto).quadraticCurveTo(p.x + 6, p.y - alto * 0.6, p.x + 7, p.y).closePath().fill({ color: 0x6a1fd0, alpha: 0.55 });
-                    g.moveTo(p.x - 4, p.y).quadraticCurveTo(p.x - 3, p.y - alto * 0.4, p.x + mece * 0.6, p.y - alto * 0.65).quadraticCurveTo(p.x + 3, p.y - alto * 0.4, p.x + 4, p.y).closePath().fill({ color: 0xe9a6ff, alpha: 0.7 });
+                    g.moveTo(p.x - 7, p.y).quadraticCurveTo(p.x - 6, p.y - alto * 0.6, p.x + mece, p.y - alto).quadraticCurveTo(p.x + 6, p.y - alto * 0.6, p.x + 7, p.y).closePath().fill({ color: afuera, alpha: 0.55 });
+                    g.moveTo(p.x - 4, p.y).quadraticCurveTo(p.x - 3, p.y - alto * 0.4, p.x + mece * 0.6, p.y - alto * 0.65).quadraticCurveTo(p.x + 3, p.y - alto * 0.4, p.x + 4, p.y).closePath().fill({ color: adentro, alpha: 0.7 });
                 }
                 syncDisplayObjectToEntityFXRow(engine, (fila + 1) * TILE - 1, g);
                 return true;
@@ -307,6 +315,28 @@ function tiro(engine: Engine, payload: StoryBossPayload) {
     const ms = Math.max(1, payload.ms ?? 400);
     const inicio = engine.timestamp();
     const color = colorDe(payload.estilo);
+    // Las gotas de lava tienen su dibujo.
+    if (payload.estilo === "lava") {
+        const gota = artSprite("RT-23_bola");
+        let brasa = inicio;
+        agregar(
+            (now) => {
+                const t = (now - inicio) / ms;
+                if (t >= 1) return false;
+                showFrame(gota, artFrame("RT-23_bola", now - inicio));
+                gota.position.set(de.x + (a.x - de.x) * t, de.y + (a.y - de.y) * t - 10);
+                if (now > brasa) {
+                    brasa = now + 60;
+                    chispa(engine, { x: gota.x, y: gota.y + 4 }, color, "luz", 0.3);
+                }
+                syncDisplayObjectToEntityFXRow(engine, gota.y + TILE + 10, gota);
+                return true;
+            },
+            gota,
+            true,
+        );
+        return;
+    }
     const g = new Graphics();
     if (payload.estilo === "pluma") {
         g.poly([-12, 0, 4, -4, 12, 0, 4, 4]).fill({ color: 0x3b2450 }).poly([-8, 0, 4, -2, 10, 0]).fill({ color: 0xb48ad8 });
@@ -383,6 +413,10 @@ function carga(engine: Engine, payload: StoryBossPayload) {
 // --- Estados de las criaturas ---
 
 // Estrellitas girando: es el momento de pegarle.
+export function dizzy(engine: Engine, id: number, ms: number) {
+    mareo(engine, id, ms);
+}
+
 function mareo(engine: Engine, id: number, ms: number) {
     const inicio = engine.timestamp();
     const g = new Graphics();
@@ -510,11 +544,44 @@ function olvidar(engine: Engine) {
     vuelos.clear();
     for (const lazo of lazos.values()) lazo.nodo.destroy();
     lazos.clear();
+    for (const id of cuellos.keys()) sacarCuello(id);
+    escalas.clear();
     ocultos.clear();
     sombra?.nodo.destroy();
     sombra = null;
     darVuelta(engine, 0);
     anunciar({ que: "jefe", fin: true });
+}
+
+// --- La Montaña de Ceniza ---
+
+function sacarCuello(id: number) {
+    for (const anillo of cuellos.get(id)?.anillos ?? []) anillo.destroy();
+    cuellos.delete(id);
+}
+
+const PASO_DEL_CUELLO = 13;
+function dibujarCuello(engine: Engine, id: number, cuello: { x: number; y: number; anillos: Sprite[] }) {
+    const cabeza = engine.remoteEntities.get(id);
+    if (!cabeza) return;
+    const pared = engine.tileToWorldY(cuello.y) - 14;
+    const largo = Math.max(0, cabeza.y - pared);
+    const cuantos = Math.floor(largo / PASO_DEL_CUELLO);
+    while (cuello.anillos.length > cuantos) cuello.anillos.pop()?.destroy();
+    while (cuello.anillos.length < cuantos) cuello.anillos.push(artSprite("RT-20_cuello"));
+    cuello.anillos.forEach((anillo, i) => {
+        if (anillo.destroyed) anillo = cuello.anillos[i] = artSprite("RT-20_cuello");
+        showFrame(anillo, artFrame("RT-20_cuello", 0));
+        anillo.position.set(cabeza.x + TILE / 2, pared + i * PASO_DEL_CUELLO);
+        syncDisplayObjectToEntityFXRow(engine, Math.min(anillo.y + TILE / 2, cabeza.y - 1), anillo);
+    });
+}
+
+function salpicon(engine: Engine, payload: StoryBossPayload) {
+    if (payload.x === undefined || payload.y === undefined) return;
+    const c = centroDe(engine, { x: payload.x, y: payload.y });
+    playArt(engine, "RT-23_salpicon", { x: c.x, y: c.y + 12 }, { anchorY: 0.85, scale: 1.3, depth: c.y + TILE });
+    for (let i = 0; i < 8; i++) chispa(engine, { x: c.x + (Math.random() - 0.5) * 36, y: c.y }, COLOR.lava, "luz", 1);
 }
 
 // Solo en desarrollo: las pruebas automáticas escuchan los avisos para esquivarlos.
@@ -567,6 +634,29 @@ export function handleStoryBoss(engine: Engine, payload: StoryBossPayload) {
             vuelos.set(id, vuelo);
             return;
         }
+        // Un salto: sube y baja justo en ese tiempo.
+        case "arco": {
+            const vuelo: Vuelo = vuelos.get(id) ?? { alto: 0, lift: 0, sombra: new Graphics() };
+            vuelo.alto = 0;
+            vuelo.arco = { inicio: engine.timestamp(), ms: Math.max(1, payload.ms ?? 600), alto: Number(payload.alto ?? 30) };
+            vuelos.set(id, vuelo);
+            return;
+        }
+        case "escala":
+            escalas.set(id, Number(payload.escala ?? 1));
+            return;
+        case "cuello":
+            sacarCuello(id);
+            if (!payload.fin) cuellos.set(id, { x: Number(payload.x), y: Number(payload.y), anillos: [] });
+            return;
+        case "salpicon":
+            return salpicon(engine, payload);
+        case "pedazos":
+            if (payload.x !== undefined && payload.y !== undefined) {
+                const c = centroDe(engine, { x: payload.x, y: payload.y });
+                scatterArt(engine, "RT-09_pedazos", { x: c.x, y: c.y - 24 }, 22, 0.16, c.y + TILE * 2);
+            }
+            return;
         case "lazo": {
             const clave = `${payload.a}:${payload.b}`;
             lazos.get(clave)?.nodo.destroy();
@@ -632,7 +722,11 @@ export function updateStoryBosses(engine: Engine, now: number) {
             }
             continue;
         }
-        vuelo.lift += (vuelo.alto - vuelo.lift) * 0.12;
+        if (vuelo.arco) {
+            const t = (now - vuelo.arco.inicio) / vuelo.arco.ms;
+            vuelo.lift = t >= 1 ? 0 : Math.sin(Math.PI * t) * vuelo.arco.alto;
+            if (t >= 1) vuelo.arco = undefined;
+        } else vuelo.lift += (vuelo.alto - vuelo.lift) * 0.12;
         container.pivot.y = vuelo.lift + (vuelo.alto ? Math.sin(now / 190) * Math.min(4, vuelo.alto / 6) : 0);
         const capa = capaDelPiso(engine);
         if (capa && vuelo.sombra.parent !== capa) capa.addChild(vuelo.sombra);
@@ -640,6 +734,22 @@ export function updateStoryBosses(engine: Engine, now: number) {
         const k = 1 - Math.min(0.45, vuelo.lift / 110);
         vuelo.sombra.clear();
         if (container.visible && vuelo.lift > 1) vuelo.sombra.ellipse(container.x + TILE / 2, container.y + TILE - 6, ancho * k, ancho * 0.36 * k).fill({ color: 0x000000, alpha: 0.38 * container.alpha });
+    }
+    for (const [id, escala] of escalas) {
+        const container = engine.remoteEntities.get(id);
+        if (!container) {
+            if (!engine.personajes[id]) escalas.delete(id);
+            continue;
+        }
+        // Se achica sobre sus pies.
+        container.scale.set(escala);
+        const lift = vuelos.get(id)?.lift ?? 0;
+        container.pivot.set((TILE / 2) * (1 - 1 / escala), TILE * (1 - 1 / escala) + lift / escala);
+        if (escala === 1) escalas.delete(id);
+    }
+    for (const [id, cuello] of cuellos) {
+        if (engine.personajes[id]) dibujarCuello(engine, id, cuello);
+        else sacarCuello(id);
     }
     for (const lazo of lazos.values()) {
         const a = centroDelNpc(engine, lazo.a);

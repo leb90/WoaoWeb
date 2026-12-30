@@ -381,7 +381,7 @@ function tickConveyors(state: ShrineMap, players: Player[], now: number) {
 }
 
 // Una bola de fuego en línea recta hasta la pared: quema al primero que encuentra en el camino.
-function fireLine(mapId: number, from: Pos, dir: Pos, tileMs: number, damage: number, message: string, color?: string, onReflect?: (user: Player) => void) {
+export function fireLine(mapId: number, from: Pos, dir: Pos, tileMs: number, damage: number, message: string, color?: string, onReflect?: (user: Player) => void) {
     const path: Pos[] = [];
     for (let step = 1; step <= 14; step++) {
         const tile = { x: from.x + dir.x * step, y: from.y + dir.y * step };
@@ -719,4 +719,5 @@ module.exports = {
     damageFor,
     onNpcDied,
     forgetMap,
+    fireLine,
 };

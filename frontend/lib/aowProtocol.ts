@@ -622,7 +622,7 @@ export type DungeonDarkRoom = { x1: number; y1: number; x2: number; y2: number; 
 // los mismos datos llegan el Polvo de Fuego, el Gancho y la Pulsera (server/src/dungeonTools.ts).
 export type DungeonMotionPayload = {
     id: number;
-    tipo: "carga" | "carrera" | "salto" | "empujon" | "fuego" | "gancho" | "levanta" | "tira" | "suelta" | "bomba" | "escudo" | "rebote" | "polvo";
+    tipo: "carga" | "carrera" | "salto" | "empujon" | "fuego" | "gancho" | "levanta" | "tira" | "suelta" | "bomba" | "escudo" | "rebote" | "polvo" | "roca" | "rocaFin" | "mareado";
     heading?: number;
     ms: number;
     path?: Array<{ x: number; y: number }>;
@@ -703,7 +703,9 @@ export type DungeonBossPayload = {
     fin?: boolean;
     // Gruta del Genio (server/src/dungeonGrotto.ts): la botella del Genio (dónde está, si salta, si el Genio está
     // adentro, si está aturdida, tiembla, la llevan o se rompió), el humo y las bolas de fuego.
-    tipo?: "botella" | "humo" | "fuego" | "oculto" | "baldosa" | "rayo" | "bola" | "rostro" | "pozo" | "glotona" | "salto" | "hueso" | "pez" | "mascara" | "osario" | "arana" | "anguila" | "torre" | "flautista" | "aguila" | "historia" | "pose" | "sello";
+    tipo?: "botella" | "humo" | "fuego" | "oculto" | "baldosa" | "rayo" | "bola" | "rostro" | "pozo" | "glotona" | "salto" | "hueso" | "pez" | "mascara" | "osario" | "arana" | "anguila" | "torre" | "flautista" | "aguila" | "historia" | "pose" | "sello" | "roca";
+    // La roca de la Montaña de Ceniza (server/src/dungeonAsh.ts) se deshace sin ruido: nadie llegó a moverla.
+    callada?: boolean;
     // Sello de un jefe en grupo (server/src/dungeonGroup.ts): cuántos le pegaron y cuántos hacen falta.
     van?: number;
     total?: number;

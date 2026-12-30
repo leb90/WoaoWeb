@@ -1,8 +1,8 @@
 # Montaña de Ceniza
 
-Fecha: 2026-10-26. Estado: **diseño aprobado** (nombres, cuerpos, gráficos y construcción por etapas). Leandro pidió que el Gancho y el Brazalete del Titán se hagan como en el original, para que queden listos para las mazmorras que los dan, y un sprite nuevo para la Cabeza de la Tortuga. El sistema (instancias, grupo, ítems de mazmorra, mecánicas) está en [../MAZMORRAS.md](../MAZMORRAS.md); el patrón de la serie, en [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md).
+Fecha: 2026-10-26. Estado: **construida** (2026-12-30); lo que cambió al armarla con el mapa del pedido está en la [sección 12](#12-qué-cambió-al-construirla). El diseño se aprobó el 26/10 (nombres, cuerpos, gráficos y construcción por etapas). Leandro pidió que el Gancho y el Brazalete del Titán se hagan como en el original, para que queden listos para las mazmorras que los dan, y un sprite nuevo para la Cabeza de la Tortuga. El sistema (instancias, grupo, ítems de mazmorra, mecánicas) está en [../MAZMORRAS.md](../MAZMORRAS.md); el patrón de la serie, en [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md).
 
-**Lugar en la serie: a definir.** Leandro pasa las mazmorras sin orden y el orden se decide al final, según qué ítem pide cada una. Usa la **Pluma de Viento** (Madriguera del Ciempiés) y, como en el original, el **Gancho** y el **Brazalete del Titán**, que en Link's Awakening dan otras mazmorras. Esos dos se hacen ahora y quedan listos para cuando se diseñen sus mazmorras; mientras tanto, un GM los da con `/mazmorra item` para probar, como se hizo con la Pluma en la Caverna. Las bombas y el arco los tiene todo el mundo desde la primera mazmorra (sección 6.3). En el original es la octava, la última antes del final.
+**Lugar en la serie: octava**, después de la Torre de la Tormenta y antes de la pelea final de la historia. Cuando se escribió este diseño estaba sin definir: Leandro pasa las mazmorras sin orden y el orden se decide al final, según qué ítem pide cada una. Usa la **Pluma de Viento** (Madriguera del Ciempiés) y, como en el original, el **Gancho** y el **Brazalete del Titán**, que en Link's Awakening dan otras mazmorras. Esos dos se hacen ahora y quedan listos para cuando se diseñen sus mazmorras; mientras tanto, un GM los da con `/mazmorra item` para probar, como se hizo con la Pluma en la Caverna. Las bombas y el arco los tiene todo el mundo desde la primera mazmorra (sección 6.3). En el original es la octava, la última antes del final.
 
 Adaptación de la **Roca Tortuga** (*Turtle Rock*), el nivel 8 de *Link's Awakening*, que da la **Vara de Fuego**. Acá el ítem es el **Polvo de Fuego**. No se copia baldosa por baldosa; se respeta la estructura jugable:
 - **Es la más grande y laberíntica de la serie:** 45 salas, 6 pasajes y un tramo afuera.
@@ -408,6 +408,22 @@ Aprobado por Leandro (2026-10-26):
 | Trofeo | Corazón de Magma |
 | Gráficos | Roca volcánica, paredes de roca oscura y lava |
 | Orden en la serie | A definir cuando estén todas; esta pide la pluma, el gancho y el brazalete |
+
+## 12. Qué cambió al construirla
+
+Al armar los mapas se volvió a mirar el mapa del pedido sala por sala. Donde este diseño decía otra cosa, se siguió el mapa:
+
+1. **Letras de las escaleras:** se corrigieron para que cada una quede en la sala donde está dibujada.
+2. **(5,5) y (5,6)** no se comunican entre sí. A (5,6) se entra por el pasillo desde (6,6).
+3. **(4,1) y (1,2)** son salas partidas en dos mitades que no se tocan.
+4. **Sala del Polvo:** de la escalera se pasa por los bloques y un salto de una sola mano al Gigante Púgil; al norte, detrás de tres bloques de color, está el Polvo de Fuego.
+5. **(1,3)** baja a (1,4) por una cornisa, con un salto de una sola mano.
+6. **(2,4)** también está partida en dos, con corazones voladores que curan.
+7. **(3,1), el Umbral,** lleva a la Guarida del mapa 542.
+8. **Salas oscuras:** cada una tiene una antorcha prendida y una apagada.
+9. **(1,5):** la roca hace falta para pasar, y los bloques solo se corren hacia el este.
+
+La puerta del mundo está en el desierto, al sudeste de la Pirámide (mapa 21). La prueba automática `dungeonSerie.test.ts` controla que se llegue caminando.
 
 ## Fuentes
 - El mapa del pedido (VinnyVideo, 2008), con la leyenda de llaves, warps y objetos.

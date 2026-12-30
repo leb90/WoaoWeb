@@ -89,6 +89,14 @@ export const DUNGEON_ART_SHEETS = {
     "fachada_rostro": [224, 232, 2, 1, 0],
     "fachada_torre": [224, 312, 2, 1, 0],
     "fachada_fuente": [208, 248, 2, 1, 0],
+    "fachada_montana": [256, 304, 2, 1, 0],
+    "RT-09_pedazos": [16, 16, 6, 1, 0],
+    "RT-20_cuello": [80, 80, 1, 1, 0],
+    "RT-23_bola": [24, 24, 4, 1, 70],
+    "RT-23_salpicon": [64, 48, 4, 1, 80],
+    "RT-25_burbuja": [32, 32, 3, 1, 120],
+    "RT-25_erupcion": [48, 76, 4, 1, 90],
+    "RT-26": [32, 48, 4, 4, 80],
 } as const satisfies Record<string, readonly [number, number, number, number, number]>;
 
 export type DungeonArtKey = keyof typeof DUNGEON_ART_SHEETS;

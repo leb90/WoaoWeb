@@ -231,6 +231,8 @@ export function fire(sessionId: EntityId) {
             // Las babosas, las momias, las hélices y los vire (plantillas con "debilFuego") se queman el doble.
             const npc = vars.npcs?.[line.npcId];
             const weak = Boolean(vars.datNpc?.[Number(npc?.templateNpcIndex ?? 0)]?.debilFuego);
+            // Las momias de la Montaña de Ceniza quedan en los huesos.
+            if (npc && require("./dungeonAsh").burnWrapped(npc)) return;
             damageNpc(user, line.npcId, toolDamage(user, 20, 3) * (weak ? 2 : 1), "fuego");
         }
     }, distance * FIRE_STEP_MS);
@@ -504,6 +506,8 @@ export function arrow(sessionId: EntityId) {
         setTimeout(() => damageNpc(user, npcId, toolDamage(user, 15, 2.5), "flecha"), distance * ARROW_STEP_MS);
     } else if (line.target === "interruptor") {
         setTimeout(() => getDungeons().hitSwitch(mapId, to.x, to.y), distance * ARROW_STEP_MS);
+    } else if (line.target === "ojo") {
+        setTimeout(() => require("./dungeonAsh").closeEye(mapId, to.x, to.y), distance * ARROW_STEP_MS);
     }
 }
 

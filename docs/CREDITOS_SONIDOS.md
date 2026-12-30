@@ -102,8 +102,13 @@ Cada mazmorra tiene tres temas que suenan uno detrás del otro y uno de combate,
 | `torre/2.mp3` | Torre de la Tormenta, tema 2 | "Ascending the Vale", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600064 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
 | `torre/3.mp3` | Torre de la Tormenta, tema 3 | "The Sky of our Ancestors", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700056 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
 | `torre/combate.mp3` | Torre de la Tormenta, combate | "Crossing the Chasm", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700026 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `montana/1.mp3` | Montaña de Ceniza, tema 1 | "Tower of Lava" (primera parte), https://opengameart.org/content/tower-of-lava | Mega Pixel Music Lab | CC-BY 4.0 |
+| `montana/2.mp3` | Montaña de Ceniza, tema 2 | "Tower of Lava" (parte "Magma Factory"), https://opengameart.org/content/tower-of-lava | Mega Pixel Music Lab | CC-BY 4.0 |
+| `montana/3.mp3` | Montaña de Ceniza, tema 3 | "Tower of Lava" (parte "Shrine to the Smoldering Volcano"), https://opengameart.org/content/tower-of-lava | Mega Pixel Music Lab | CC-BY 4.0 |
+| `montana/combate.mp3` | Montaña de Ceniza, combate | "Lava Dungeon Battle", https://opengameart.org/content/lava-dungeon-battle | Sorth | CC0 |
 
 Atribución que piden las licencias CC-BY:
+- "Tower of Lava", de Mega Pixel Music Lab, CC-BY 4.0 (http://creativecommons.org/licenses/by/4.0/), separado en tres partes, nivelado y recodificado a MP3.
 - "RPG Exploration - (The Black Temple)", de Hitctrl, CC-BY 3.0, convertido y nivelado.
 - "8bit Dungeon Level", "Video Dungeon Crawl" y "Five Armies", de Kevin MacLeod (incompetech.com), con licencia Creative Commons: By Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/), convertidos y nivelados.
 - "Dubious Dungeon", de Bogart VGM, CC-BY 4.0, convertido y nivelado.
@@ -118,7 +123,7 @@ Las peleas de las salas de cada mazmorra, las del mundo, las de los jefes de mun
 | Archivo | Uso | Original | Autor | Licencia |
 |---|---|---|---|---|
 | `sala-agua.mp3` | Salas de la Gruta del Abisal y las Fosas de la Anguila | "Movement Proposition", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100778 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `sala-cueva.mp3` | Salas de la Madriguera del Ciempiés, la Caverna de los Cerrojos y la cripta | "Chase Pulse", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100383 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `sala-cueva.mp3` | Salas de la Madriguera del Ciempiés, la Caverna de los Cerrojos, la Montaña de Ceniza y la cripta | "Chase Pulse", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100383 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
 | `sala-ruinas.mp3` | Salas de la Gruta del Genio y el Santuario de las Máscaras | "Exotic Battle", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100451 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
 | `sala-torre.mp3` | Salas de la Torre de la Tormenta y de Xin | "Prelude and Action", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100887 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
 | `mundo-1.mp3` | Peleas en el mundo | "Unholy Knight", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700052 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |

@@ -411,15 +411,18 @@ export function claimsTiles(mapId: number, room: number): boolean {
 
 export function invulnerableReason(npc: any, source?: string): string | null {
     const id = String(npc?.id ?? "");
-    if (smashers.has(id)) return "Al Machacador no le entran golpes: levantá su bola de hierro con el Brazalete y tirásela.";
+    if (smashers.has(id)) return `Al ${nameOf(npc, "Machacador")} no le entran golpes: levantá su bola de hierro con el Brazalete y tirásela.`;
     if (snakes.has(id)) {
         return source === "bomba"
-            ? "La explosión no le hace nada: la Serpiente Glotona se tiene que tragar la bomba."
-            : "Los golpes no le hacen nada a la Serpiente Glotona: poné bombas donde las pueda comer.";
+            ? `La explosión no le hace nada: la ${nameOf(npc, "Serpiente Glotona")} se tiene que tragar la bomba.`
+            : `Los golpes no le hacen nada a la ${nameOf(npc, "Serpiente Glotona")}: poné bombas donde las pueda comer.`;
     }
     if (facades.has(id)) return source === "bomba" ? null : "Es de piedra: los golpes no le hacen nada.";
     return null;
 }
+
+// En la Montaña de Ceniza vuelven con otro nombre (el Golem de la Bola, las Serpientes Gemelas).
+const nameOf = (npc: { nameCharacter?: string } | undefined, name: string) => npc?.nameCharacter || name;
 
 // --- El Machacador ---
 
@@ -448,7 +451,7 @@ function stepToward(boss: Smasher, npc: any, players: Player[], to: Pos, now: nu
         const next = { x: npc.pos.x + dir.x, y: npc.pos.y + dir.y };
         const victim = players.find((user) => user.pos.x === next.x && user.pos.y === next.y);
         if (victim) {
-            touch(npc, boss.touchedAt, victim, dir, "El Machacador te llevó por delante:", now);
+            touch(npc, boss.touchedAt, victim, dir, `El ${nameOf(npc, "Machacador")} te llevó por delante:`, now);
             return false;
         }
         if (!canStand(boss.mapId, boss.room, next, boss.npcId)) continue;
@@ -511,7 +514,7 @@ function bossThrow(boss: Smasher, npc: any, players: Player[], now: number) {
                 sound(boss.mapId, victim.pos, tools.TOOL_SOUNDS.bloqueo);
                 tell(victim, "¡El Campo de Protección frenó la bola!");
             } else if (victim) {
-                hurt(victim, BALL_DAMAGE, "Te pegó la bola de hierro del Machacador:");
+                hurt(victim, BALL_DAMAGE, `Te pegó la bola de hierro del ${nameOf(npc, "Machacador")}:`);
                 if (!victim.dead) getMotion().push(victim, travel, 1);
             }
         }
@@ -616,7 +619,7 @@ export function throwBall(user: Player, heading: number, dir: Pos) {
             sound(boss.mapId, npc.pos, tools.TOOL_SOUNDS.romper);
             strike(npc, hitFor(npc, SMASHER_HITS), String(user.id), boss.room);
             if (!smashers.has(boss.npcId)) return;
-            tellRoom(boss.mapId, boss.room, `¡Bolazo! El Machacador se tambalea (${boss.hits} de ${SMASHER_HITS}).`);
+            tellRoom(boss.mapId, boss.room, `¡Bolazo! El ${nameOf(npc, "Machacador")} se tambalea (${boss.hits} de ${SMASHER_HITS}).`);
             // Retrocede una baldosa y queda un momento atontado.
             const back = { x: npc.pos.x + dir.x, y: npc.pos.y + dir.y };
             if (canStand(boss.mapId, boss.room, back, boss.npcId)) moveNpc(npc, boss.mapId, back);
@@ -668,7 +671,7 @@ function eat(snake: Snake, npc: any, bomb: any, now: number) {
     snake.feederId = bomb.ownerId;
     sound(snake.mapId, npc.pos, getTools().TOOL_SOUNDS.levantar);
     snakePacket(snake, npc, "come");
-    tellRoom(snake.mapId, snake.room, `¡La Serpiente Glotona se tragó la bomba! (${snake.eaten} de ${BOMBS_TO_KILL})`);
+    tellRoom(snake.mapId, snake.room, `¡La ${nameOf(vars.npcs?.[snake.npcId], "Serpiente Glotona")} se tragó la bomba! (${snake.eaten} de ${BOMBS_TO_KILL})`);
 }
 
 function digest(snake: Snake, npc: any, now: number) {
@@ -723,7 +726,7 @@ function tickSnake(snake: Snake, npc: any, players: Player[], now: number) {
     const next = { x: npc.pos.x + snake.dir.x, y: npc.pos.y + snake.dir.y };
     const victim = players.find((user) => user.pos.x === next.x && user.pos.y === next.y);
     if (victim) {
-        touch(npc, snake.touchedAt, victim, snake.dir, "Te mordió una Serpiente Glotona:", now);
+        touch(npc, snake.touchedAt, victim, snake.dir, `Te mordió una ${nameOf(npc, "Serpiente Glotona")}:`, now);
         return turn(snake, npc, players);
     }
     if (!canStand(snake.mapId, snake.room, next, snake.npcId)) return turn(snake, npc, players);

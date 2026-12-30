@@ -18,7 +18,7 @@ type InsideState = NonNullable<DungeonStatePayload["enMazmorra"]>;
 type Slot = "uno" | "dos";
 
 // Los ítems de la serie (docs/mazmorras/00-PATRON_LINKS_AWAKENING.md), uno por mazmorra, en orden de juego. Los que
-// todavía no existen se ven como un hueco con la mazmorra que lo va a dar.
+// todavía no se tienen se ven como un hueco con la mazmorra que los da.
 const SERIES_ITEMS: Array<{ id: string; nombre: string; icon: string; uso: string; mazmorra: string }> = [
     { id: "patas_de_rana", nombre: "Patas de rana", icon: "patas_de_rana", uso: "Nadar por el agua profunda (siempre activas)", mazmorra: "Gruta del Abisal" },
     { id: "pluma", nombre: "Pluma de Viento", icon: "pluma", uso: "Saltar pozos y obstáculos chicos", mazmorra: "Madriguera del Ciempiés" },
@@ -39,6 +39,7 @@ const SERIES_TROPHIES: Array<{ id: string; nombre: string; icon?: string }> = [
     { id: "colmillo_de_la_anguila", nombre: "Colmillo de la Anguila" },
     { id: "mascara_de_piedra", nombre: "Máscara de Piedra" },
     { id: "garra_del_aguila", nombre: "Garra del Águila" },
+    { id: "corazon_de_magma", nombre: "Corazón de Magma" },
     { id: "agua_de_la_fuente", nombre: "Agua de la Fuente", icon: "trofeo_fuente" },
 ];
 
@@ -382,7 +383,7 @@ function BackpackModal({
                             <DungeonIcon name="caracola" has={caracolas.length > 0} className="h-8 w-8" />
                             <span className="text-stone-200">Caracolas secretas: {caracolas.length}</span>
                         </div>
-                        <div className="grid grid-cols-4 gap-2">
+                        <div className="grid grid-cols-3 gap-2">
                             {SERIES_TROPHIES.map((trophy, index) => {
                                 const has = trofeos.has(trophy.id);
                                 return (
@@ -391,7 +392,7 @@ function BackpackModal({
                                         data-testid={`dungeon-backpack-trophy-${trophy.id}`}
                                         data-owned={has ? "1" : "0"}
                                         title={has ? trophy.nombre : `${index + 1}: todavía no`}
-                                        className={`flex aspect-square flex-col items-center justify-center rounded-lg border text-[9px] ${
+                                        className={`flex h-20 flex-col items-center justify-center rounded-lg border text-[9px] ${
                                             has ? "border-amber-300/45 bg-[#2a1b12]" : "border-[#2c2018] bg-[#0d0907] opacity-40"
                                         }`}
                                     >

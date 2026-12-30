@@ -1313,7 +1313,8 @@ El orden, la puerta y los niveles están en `server/jsons/dungeons.json` (`orden
 | 5 | Fosas de la Anguila | 63 | 24 | 28 |
 | 6 | Santuario de las Máscaras | 16 | 28 | 32 |
 | 7 | Torre de la Tormenta | 17 | 31 | 36 |
-| 8 | La Fuente Seca | 34 | 36 | 40 |
+| 8 | Montaña de Ceniza | 21 | 35 | 38 |
+| 9 | La Fuente Seca | 34 | 38 | 40 |
 
 La última además pide haber llegado al final de la Historia.
 
@@ -1339,3 +1340,30 @@ Al recorrer, al pelear en una sala y con el jefe suenan temas distintos (`musica
 - `/mazmorra completar <id>`: da por completada la serie hasta esa.
 - `/mazmorra vencer`: da por vencido al jefe de la mazmorra en la que estás.
 - `/historia vida <0-1>`: pone la vida del jefe de la Historia.
+
+## 27. Montaña de Ceniza
+
+La octava, la más larga: 45 salas y dos cuevas (mapa 540), siete pasajes (541) y la Guarida (542). El diseño está en [mazmorras/04-ROCA_DE_LA_TORTUGA.md](mazmorras/04-ROCA_DE_LA_TORTUGA.md); los planos, en `server/mazmorras/montana/`. Pide la Pluma de Viento, el Brazalete del Titán y el Gancho; da el **Polvo de Fuego**, sin el que no se puede terminar.
+
+### Lo propio (`server/src/dungeonAsh.ts`)
+- **Roca que rueda:** un clic al lado la empuja; después se la guía con las teclas de caminar, sin moverse del lugar. Por donde pasa tapa los pozos y la lava, y no vuelve a pasar por lo que ya tapó. Si se traba, vuelve a su lugar. En dos salas hay que tapar todo para que aparezca el cofre; en las otras dos hace de puente.
+- **Lava honda:** se salta. Al que cae le saca 10 % y lo devuelve a tierra firme.
+- **Estatua-ojo:** se cierra con una flecha y suelta un cofre.
+- **Botón escondido:** en dos salas las puertas no se abren matando a las criaturas, sino con el botón que está debajo de una vasija.
+- **Bloques del este:** solo se corren hacia el este.
+- **Corazones voladores**, que curan al tocarlos, y **burbujas** que saltan de la lava en los pasajes.
+- **Escalera con cerradura:** la que está encerrada por un bloque con cerradura gasta la llave de los dos lados.
+
+### Los jefes (`server/src/dungeonAshBosses.ts`)
+| Jefe | Cómo se vence |
+|---|---|
+| Cabeza de la Tortuga | En la entrada. Muerde estirando el cuello: hay que pegarle cuando queda afuera. Al que se le pone detrás lo cornea |
+| Tortuga Espinosa | Rueda por el anillo y rebota. Se le pega cuando queda panza arriba |
+| Gigante Púgil | De frente bloquea todo. Se marea al errar la embestida. Su gancho manda al jugador a la entrada, y él conserva la vida que le quedaba |
+| Golem de la Bola | Solo lo lastima su propia bola: se levanta con el Brazalete y se le tira |
+| Serpientes Gemelas | Se tragan las bombas: tres cada una |
+| Ogro del Rodillo y Cíclope | Vuelven, con más vida |
+| Caldera Viva | El Polvo de Fuego la apaga y la vuelve carbón: ahí se le pega. Desde la mitad de la vida se le rompe la coraza y el Polvo la lastima |
+
+### Para probarla
+`/mazmorra probar montana [grupo]`. Las pruebas automáticas están en `server/src/dungeonAsh.test.ts`: que las rocas se puedan tapar de una pasada y que ningún orden de gastar las llaves deje encerrado al jugador.

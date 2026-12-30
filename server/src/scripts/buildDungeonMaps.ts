@@ -36,6 +36,12 @@
 //   A  antorcha encendida      I  bloque de hielo (lo derrite el Polvo)      H  estatua (se engancha con el Gancho)
 //   U  vasija    V  vasija sobre una placa    ;  piedra suelta (se levantan y se tiran con el Brazalete del Titán)
 //   ]  piedra pesada (solo con el Brazalete del Titán II)
+//   ◎  roca rodante que hace camino: rueda por los pozos y los tapa (dungeonAsh.ts)
+//   ◍  roca rodante con premio: tapando todos los pozos de la sala sin repetir, aparecen sus cofres
+//   ▸  bloque que solo se empuja hacia el este      ¤  estatua con un ojo: una flecha se lo cierra y resuelve la sala
+//   ♥  corazón: cura al pisarlo, una vez por corrida      °  lava con burbujas que saltan y queman alrededor
+//   Con "ceniza" en leyenda.json: "lavaHonda" (caminar a la lava quema y te devuelve al borde) y "encierroConBoton" (las
+//   salas con ! y una placa se abren con la placa, no al vaciarlas).
 // Mecánicas compartidas (Montaña de Ceniza y Gruta del Genio):
 //   0  cofre del pico de piedra      /  estatua búho: habla (texto en "buhos" de leyenda.json) si el grupo tiene el pico
 //   (  bloque azul (arranca levantado)      )  bloque naranja (arranca bajado)      |  cristal: al golpearlo se
@@ -176,6 +182,12 @@ export const DUNGEON_OBJECTS = {
     pilarArenaRoto: { id: 1955, name: "Pilar de arena roto", grh: 45841 },
     espejoRoto: { id: 1956, name: "Espejo roto", grh: 45819 },
     escombros: { id: 1957, name: "Escombros", grh: 45813 },
+    // Montaña de Ceniza (dungeonAsh.ts).
+    pozoTapado: { id: 2235, name: "Pozo tapado", grh: 55923 },
+    corazon: { id: 2238, name: "Corazón", grh: 55938 },
+    estatuaOjo: { id: 2239, name: "Estatua del ojo", grh: 55939 },
+    estatuaOjoCerrada: { id: 2240, name: "Estatua del ojo cerrado", grh: 55940 },
+    roca: { id: 2241, name: "Roca redonda", grh: 55806 },
 } as const;
 const CONVEYOR_DIR: Record<string, string> = { "↑": "norte", "↓": "sur", "→": "este", "←": "oeste" };
 const CHEST_CONTENT: Record<string, string> = {
@@ -318,6 +330,8 @@ type Legend = {
     // Cofres (por letra) que no aparecen al vaciar su sala sino cuando lo dice el módulo del jefe (el del Gancho, al vencer
     // al cuarto Capitán Osario).
     cofresTrasJefe?: string[];
+    // Montaña de Ceniza (dungeonAsh.ts): ver los símbolos.
+    ceniza?: { lavaHonda?: boolean; encierroConBoton?: boolean };
 };
 
 const dungeonId = process.argv[2];
@@ -768,6 +782,10 @@ function arrivalNextTo(target: { mapId: number; x: number; y: number }) {
             return { map: target.mapId, x: target.x + dx, y: target.y + dy };
         }
     }
+    // Una escalera encerrada por un bloque con cerradura: se llega a la baldosa del bloque, que ya se abrió para usarla.
+    for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) {
+        if (charAt(plan, target.x + dx, target.y + dy) === "&") return { map: target.mapId, x: target.x + dx, y: target.y + dy };
+    }
     throw new Error(`La escalera de ${target.mapId} (${target.x},${target.y}) no tiene piso al lado.`);
 }
 
@@ -864,6 +882,17 @@ for (const plan of plans) {
         }
     }
 }
+// Salas con una roca con premio o una estatua con ojo (sus cofres aparecen al resolverlas).
+const ashRooms = new Set<string>();
+for (const plan of plans) {
+    const { roomOf } = roomsByMap.get(plan.mapId)!;
+    for (let y = 1; y <= SIZE; y++) {
+        for (let x = 1; x <= SIZE; x++) {
+            const c = charAt(plan, x, y);
+            if ((c === "◍" || c === "¤") && roomOf.has(`${x},${y}`)) ashRooms.add(`${plan.mapId}:${roomOf.get(`${x},${y}`)}`);
+        }
+    }
+}
 // Hacia dónde escupe un lanzallamas: hacia la sala, del lado contrario a la pared que tiene pegada (si no, hacia donde
 // hay más piso libre en línea).
 function shooterDir(plan: Plan, x: number, y: number): string {
@@ -895,7 +924,7 @@ for (const plan of plans) {
             const room = rooms.find((r) => r.id === roomId);
             const roomKey = `${plan.mapId}:${roomId}`;
             // Los cofres que esperan al jefe ("cofresTrasJefe") se esconden aunque su sala no se cierre: los revela su muerte.
-            if (room?.cierra || plateRooms.has(roomKey) || torchRooms.has(roomKey) || orderRooms.has(roomKey) || flyingTileRooms.has(roomKey) || joinRooms.has(roomKey) || (legend.cofresTrasJefe ?? []).includes(charAt(plan, x, y))) {
+            if (room?.cierra || plateRooms.has(roomKey) || torchRooms.has(roomKey) || orderRooms.has(roomKey) || flyingTileRooms.has(roomKey) || joinRooms.has(roomKey) || ashRooms.has(roomKey) || (legend.cofresTrasJefe ?? []).includes(charAt(plan, x, y))) {
                 hiddenChests.add(`${plan.mapId}:${x},${y}`);
             }
         }
@@ -1026,6 +1055,7 @@ function buildMechanics(plan: Plan) {
     const owlTexts = legend.buhos?.[String(plan.mapId)] ?? [];
     const noteTexts = legend.notas?.[String(plan.mapId)] ?? [];
     let notes = 0;
+    const usesAsh = Boolean(legend.ceniza) || plan.grid.some((row) => /[◎◍▸¤♥°]/.test(row));
     const data = {
         rooms: rooms.map(({ id, x1, y1, x2, y2, cierra }) => ({ id, x1, y1, x2, y2, cierra })),
         roomOf: Object.fromEntries(roomOf),
@@ -1085,6 +1115,20 @@ function buildMechanics(plan: Plan) {
             // La sala del cofre del jefe: el Águila vencida abre sus puertas = y revela sus cofres "trasJefe".
             salaTrofeo: null as number | null,
         },
+        // Montaña de Ceniza (dungeonAsh.ts): solo si el plano o la leyenda la usan.
+        ...(usesAsh
+            ? {
+                  ceniza: {
+                      lavaHonda: Boolean(legend.ceniza?.lavaHonda),
+                      rocas: [] as Array<{ x: number; y: number; premio: boolean; sala: number }>,
+                      ojos: [] as Array<{ x: number; y: number; sala: number }>,
+                      corazones: [] as string[],
+                      burbujas: [] as Array<{ x: number; y: number; sala: number }>,
+                      bloquesEste: [] as string[],
+                      salasBoton: legend.ceniza?.encierroConBoton ? rooms.filter((room) => room.cierra && plateRooms.has(`${plan.mapId}:${room.id}`)).map((room) => room.id) : [],
+                  },
+              }
+            : {}),
     };
     if (plan.meta.caida) {
         const caida = markers.caidas.get(Number(plan.meta.caida));
@@ -1115,11 +1159,11 @@ function buildMechanics(plan: Plan) {
             if (c === "W") data.crackedWalls.push(key);
             if (c === "Z") data.crushers.push(key);
             if (c === "O" && !legend.pozosCubiertos?.includes(plan.mapId)) data.pits.push(key);
-            if (c === "^") data.lava.push(key);
+            if (c === "^" || c === "°" || isLavaCreature(c)) data.lava.push(key);
             if (c === "%") data.lavaPeriodica.push(key);
             if (c === "_" || c === "V" || c === "-") data.plates.push(key);
             if (c === "-") data.weightPlates.push(key);
-            if (c === "B" || c === "■") data.blocks.push(key);
+            if (c === "B" || c === "■" || c === "▸") data.blocks.push(key);
             if (c === "⚓") data.fauces.anclas.push(key);
             if (c === "▾") data.fauces.pisoFlojo.push(key);
             if (c === "◇") data.fauces.cristalesGolpe.push(key);
@@ -1130,6 +1174,13 @@ function buildMechanics(plan: Plan) {
                 data.liftables.push({ x, y, tipo: c === ";" ? "piedra" : c === "]" ? "pesada" : c === "♜" ? "estatua" : "vasija", placa: c === "V" });
             }
             const sala = roomOf.get(key) ?? 0;
+            if (data.ceniza) {
+                if (c === "◎" || c === "◍") data.ceniza.rocas.push({ x, y, premio: c === "◍", sala });
+                if (c === "¤") data.ceniza.ojos.push({ x, y, sala });
+                if (c === "♥") data.ceniza.corazones.push(key);
+                if (c === "°") data.ceniza.burbujas.push({ x, y, sala });
+                if (c === "▸") data.ceniza.bloquesEste.push(key);
+            }
             if (c === "♞") data.santuario.cabezas.push({ x, y, sala });
             if (c === "▦" || c === "▩") data.santuario.baldosas.push({ x, y, pozo: c === "▩", sala });
             if (c in CONVEYOR_DIR) data.santuario.cintas.push({ x, y, dir: CONVEYOR_DIR[c] });
@@ -1211,6 +1262,23 @@ function isWaterCreature(c: string): boolean {
     return Boolean(id && (templateFlag(id, "tierraInvalida") || templateFlag(id, "pulga")));
 }
 
+// Una criatura que nace en la lava (la Caldera Viva).
+function isLavaCreature(c: string): boolean {
+    if (!/[a-z]/.test(c)) return false;
+    const entry = legend.criaturas?.[c];
+    const id = typeof entry === "number" ? entry : entry?.npc;
+    return Boolean(id && templateFlag(id, "enLava"));
+}
+const isLava = (c: string) => c === "^" || c === "%" || c === "°" || isLavaCreature(c);
+function lavaTile(plan: Plan, x: number, y: number): Tile {
+    const edge = legend.graficos?.lavaOrilla ? edgePiece(plan, x, y, isLava) : -1;
+    return {
+        graphics: legend.graficos?.lava ? block4(legend.graficos.lava, x, y) : LAVA_GRHS[(x * 7 + y * 3) % LAVA_GRHS.length],
+        ...(edge >= 0 && edge < EDGE_MASKS.length - 1 ? { graphics2: legend.graficos!.lavaOrilla! + edge } : {}),
+        trigger: NO_NPC_TRIGGER,
+    };
+}
+
 // Los decorados y los adornos del piso, encima de lo que arma el plano.
 const decorAt = new Map<string, { grh: number; bloquea?: boolean; plano?: boolean }>();
 for (const [mapId, list] of Object.entries(legend.decorados ?? {})) for (const entry of list) decorAt.set(`${mapId}:${entry.x},${entry.y}`, entry);
@@ -1273,14 +1341,7 @@ function buildPlanTile(plan: Plan, x: number, y: number): Tile {
         const pit = PITS ? PITS + edgePiece(plan, x, y, (n) => n === "O") : VOID_GRH;
         return { graphics: legend.pozosCubiertos?.includes(plan.mapId) ? block4(FLOOR_GRH, x, y) : pit, trigger: NO_NPC_TRIGGER };
     }
-    if (c === "^" || c === "%") {
-        const edge = legend.graficos?.lavaOrilla ? edgePiece(plan, x, y, (n) => n === "^" || n === "%") : -1;
-        return {
-            graphics: legend.graficos?.lava ? block4(legend.graficos.lava, x, y) : LAVA_GRHS[(x * 7 + y * 3) % LAVA_GRHS.length],
-            ...(edge >= 0 && edge < EDGE_MASKS.length - 1 ? { graphics2: legend.graficos!.lavaOrilla! + edge } : {}),
-            trigger: NO_NPC_TRIGGER,
-        };
-    }
+    if (c === "^" || c === "%" || c === "°") return lavaTile(plan, x, y);
     const tile: Tile = { graphics: block4(FLOOR_GRH, x, y) };
     if (c === "S") tile.object = PORTAL_OBJ;
     if (isBarrier(c)) {
@@ -1317,7 +1378,7 @@ function buildPlanTile(plan: Plan, x: number, y: number): Tile {
         tile.trigger = NO_NPC_TRIGGER;
     }
     if (c === ",") tile.trigger = NO_NPC_TRIGGER;
-    if (c === "B" || c === "■") {
+    if (c === "B" || c === "■" || c === "▸") {
         tile.object = DUNGEON_OBJECTS.bloque.id;
         tile.blocked = true;
     }
@@ -1357,6 +1418,9 @@ function buildPlanTile(plan: Plan, x: number, y: number): Tile {
         "♞": DUNGEON_OBJECTS.cabezaAcostada.id,
         "♨": DUNGEON_OBJECTS.lanzallamas.id,
         "◉": DUNGEON_OBJECTS.ojoDePiedra.id,
+        "◎": DUNGEON_OBJECTS.roca.id,
+        "◍": DUNGEON_OBJECTS.roca.id,
+        "¤": DUNGEON_OBJECTS.estatuaOjo.id,
     };
     if (c in tortoiseObject) {
         tile.object = tortoiseObject[c];
@@ -1384,6 +1448,7 @@ function buildPlanTile(plan: Plan, x: number, y: number): Tile {
         tile.object = DUNGEON_OBJECTS.remolino.id;
         tile.trigger = NO_NPC_TRIGGER;
     }
+    if (c === "♥") tile.object = DUNGEON_OBJECTS.corazon.id;
     // Baldosas voladoras y cintas: se pisan.
     if (c === "▦" || c === "▩") tile.object = DUNGEON_OBJECTS.baldosaVoladora.id;
     const conveyor: Record<string, number> = {
@@ -1408,6 +1473,7 @@ function buildPlanTile(plan: Plan, x: number, y: number): Tile {
         // Las criaturas de agua nacen en el agua profunda; las pulgas, en el agua baja.
         if (templateFlag(tile.npc, "tierraInvalida")) Object.assign(tile, waterTile(plan, x, y));
         if (templateFlag(tile.npc, "pulga")) Object.assign(tile, shallowTile(x, y));
+        if (templateFlag(tile.npc, "enLava")) Object.assign(tile, lavaTile(plan, x, y));
     }
     return tile;
 }
@@ -1512,7 +1578,7 @@ function minimapColor(plan: Plan, tile: Tile, x: number, y: number) {
     if (c === "~" || c === "∿" || isUnderwaterStair(plan, x, y)) return MINIMAP_COLORS.water;
     if (c === "≈") return MINIMAP_COLORS.shallow;
     if (c === " " || c === "O") return MINIMAP_COLORS.void;
-    if (c === "^" || c === "%") return MINIMAP_COLORS.lava;
+    if (isLava(c)) return MINIMAP_COLORS.lava;
     // Los cofres ocultos no se delatan en el minimapa.
     if (c in CHEST_CONTENT) return hiddenChests.has(`${plan.mapId}:${x},${y}`) ? MINIMAP_COLORS.floor : MINIMAP_COLORS.chest;
     if (isBarrier(c)) return MINIMAP_COLORS.door;

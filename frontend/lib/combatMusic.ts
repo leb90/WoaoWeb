@@ -6,8 +6,8 @@ const DIR = "/music/combate";
 export const WORLD_FIGHT_TRACKS = [`${DIR}/mundo-1.mp3`, `${DIR}/mundo-2.mp3`];
 export const WORLD_BOSS_TRACK = `${DIR}/jefe-de-mundo.mp3`;
 
-// Los jefes de la Historia, por el nombre de su barra de vida (server/src/storyBosses.ts). Los de la Gruta usan el tema de
-// jefe de la mazmorra.
+// Los jefes de la Historia, por el nombre de su barra de vida (server/src/storyBosses.ts). Los de la Gruta y la Montaña de
+// Ceniza (null) usan el tema de jefe de su mazmorra.
 const STORY_BOSS_TRACKS: Record<string, string | null> = {
     Nairod: `${DIR}/nairod.mp3`,
     "Tu reflejo": `${DIR}/nairod.mp3`,
@@ -15,6 +15,9 @@ const STORY_BOSS_TRACKS: Record<string, string | null> = {
     "El Dragón del Reverso": `${DIR}/dragon.mp3`,
     "Tortuga Espinosa": null,
     "El Abisal": null,
+    "Cabeza de la Tortuga": null,
+    "Gigante Púgil": null,
+    "Caldera Viva": null,
 };
 export const storyBossTrack = (name: string): string | null => (name in STORY_BOSS_TRACKS ? STORY_BOSS_TRACKS[name] : `${DIR}/historia.mp3`);
 

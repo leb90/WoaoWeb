@@ -1,0 +1,777 @@
+{
+    "criaturas": {
+        "s": 9894,
+        "b": 9895,
+        "z": 9896,
+        "v": 9897,
+        "u": 9898,
+        "h": 9899,
+        "m": 9900,
+        "e": 9901,
+        "i": 9902,
+        "c": 9780,
+        "q": 9779,
+        "o": 9903,
+        "y": 9904,
+        "l": 9905,
+        "d": 9906,
+        "t": 9907,
+        "g": 9908,
+        "k": 9909,
+        "x": 9739,
+        "j": 9910
+    },
+    "plantillas": {
+        "9894": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 504,
+            "name": "Serpiente de brasa",
+            "idBody": 798,
+            "hp": 300,
+            "maxHp": 300,
+            "minHit": 16,
+            "maxHit": 26,
+            "exp": 360,
+            "gold": 14,
+            "def": 8,
+            "poderAtaque": 66,
+            "poderEvasion": 42,
+            "desc": "Una serpiente que se calienta al borde de la lava."
+        },
+        "9895": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 503,
+            "name": "Babosa de ceniza",
+            "idBody": 799,
+            "hp": 260,
+            "maxHp": 260,
+            "minHit": 14,
+            "maxHit": 24,
+            "exp": 320,
+            "gold": 12,
+            "def": 5,
+            "poderAtaque": 62,
+            "poderEvasion": 28,
+            "desc": "Una babosa negra que se arrastra entre las cenizas. No le gusta el fuego.",
+            "debilFuego": true
+        },
+        "9896": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 503,
+            "name": "Babosa escondida",
+            "idBody": 799,
+            "hp": 260,
+            "maxHp": 260,
+            "minHit": 14,
+            "maxHit": 24,
+            "exp": 320,
+            "gold": 12,
+            "def": 5,
+            "poderAtaque": 62,
+            "poderEvasion": 28,
+            "desc": "No se ve hasta que te acercás.",
+            "debilFuego": true,
+            "escondido": true
+        },
+        "9897": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 500,
+            "name": "Diablillo de ceniza",
+            "idBody": 800,
+            "hp": 340,
+            "maxHp": 340,
+            "minHit": 16,
+            "maxHit": 26,
+            "exp": 420,
+            "gold": 18,
+            "def": 7,
+            "poderAtaque": 66,
+            "poderEvasion": 46,
+            "desc": "Vuela, tira bolas de fuego y, al morir, se parte en dos murciélagos.",
+            "debilFuego": true,
+            "escupeFuego": true,
+            "divide": {
+                "npc": 9898,
+                "cantidad": 2
+            }
+        },
+        "9898": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 566,
+            "name": "Murciélago de ceniza",
+            "idBody": 676,
+            "hp": 110,
+            "maxHp": 110,
+            "minHit": 10,
+            "maxHit": 16,
+            "exp": 120,
+            "gold": 5,
+            "def": 4,
+            "poderAtaque": 60,
+            "poderEvasion": 52,
+            "desc": "La mitad de un diablillo, y con hambre."
+        },
+        "9899": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 75,
+            "name": "Cuervo de ceniza",
+            "idBody": 716,
+            "aguaValida": 0,
+            "movement": 3,
+            "hp": 280,
+            "maxHp": 280,
+            "minHit": 14,
+            "maxHit": 24,
+            "exp": 360,
+            "gold": 14,
+            "def": 6,
+            "poderAtaque": 64,
+            "poderEvasion": 40,
+            "desc": "Mientras vuela no lo alcanzás: pegale cuando se posa a descansar.",
+            "debilFuego": true,
+            "vuela": true
+        },
+        "9900": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 608,
+            "name": "Momia chamuscada",
+            "idBody": 715,
+            "hp": 400,
+            "maxHp": 400,
+            "minHit": 18,
+            "maxHit": 30,
+            "exp": 460,
+            "gold": 18,
+            "def": 11,
+            "poderAtaque": 68,
+            "poderEvasion": 26,
+            "desc": "Una momia lenta y dura. Si la quemás con el Polvo de Fuego, solo quedan los huesos.",
+            "debilFuego": true,
+            "quemadaEn": 9901
+        },
+        "9901": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 503,
+            "name": "Esqueleto calcinado",
+            "idBody": 586,
+            "hp": 300,
+            "maxHp": 300,
+            "minHit": 16,
+            "maxHit": 26,
+            "exp": 360,
+            "gold": 16,
+            "def": 9,
+            "poderAtaque": 66,
+            "poderEvasion": 42,
+            "desc": "Un esqueleto con espada, negro de hollín."
+        },
+        "9902": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 531,
+            "name": "Imitador",
+            "idBody": 651,
+            "hp": 500,
+            "maxHp": 500,
+            "minHit": 20,
+            "maxHit": 32,
+            "exp": 600,
+            "gold": 28,
+            "def": 11,
+            "poderAtaque": 74,
+            "poderEvasion": 46,
+            "desc": "Copia cada paso tuyo, al revés. De frente se cubre: pegale de costado o por la espalda.",
+            "imitador": true
+        },
+        "9903": {
+            "base": 9742,
+            "name": "Ogro del Rodillo",
+            "hp": 4000,
+            "maxHp": 4000,
+            "minHit": 36,
+            "maxHit": 60,
+            "exp": 6200,
+            "gold": 320,
+            "def": 14,
+            "poderAtaque": 92,
+            "poderEvasion": 30,
+            "desc": "El de la Madriguera, que volvió por la revancha: empuja un rodillo de púas de punta a punta. Saltalo."
+        },
+        "9904": {
+            "base": 9774,
+            "name": "Cíclope",
+            "hp": 4400,
+            "maxHp": 4400,
+            "minHit": 40,
+            "maxHit": 62,
+            "exp": 6200,
+            "gold": 320,
+            "def": 16,
+            "poderAtaque": 92,
+            "poderEvasion": 30,
+            "desc": "El de la Gruta, que volvió por la revancha. Embiste y tira bombas."
+        },
+        "9905": {
+            "base": 9784,
+            "name": "Golem de la Bola",
+            "idBody": 803,
+            "hp": 3600,
+            "maxHp": 3600,
+            "minHit": 34,
+            "maxHit": 58,
+            "exp": 6800,
+            "gold": 340,
+            "def": 16,
+            "poderAtaque": 92,
+            "poderEvasion": 30,
+            "desc": "Un golem de roca con una bola de hierro. Solo lo lastima su propia bola: levantala con el Brazalete y tirásela.",
+            "golem": true
+        },
+        "9906": {
+            "base": 9785,
+            "name": "Serpiente Gemela",
+            "hp": 1600,
+            "maxHp": 1600,
+            "minHit": 24,
+            "maxHit": 44,
+            "exp": 3200,
+            "gold": 160,
+            "def": 13,
+            "poderAtaque": 86,
+            "poderEvasion": 30,
+            "desc": "Se traga las bombas que le pongan cerca. Los golpes no le hacen nada."
+        },
+        "9907": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 9884,
+            "name": "Tortuga Espinosa",
+            "hp": 3800,
+            "maxHp": 3800,
+            "exp": 6200,
+            "gold": 320,
+            "movement": 3,
+            "desc": "Da vueltas al anillo de lava y embiste. Hacela chocar.",
+            "historiaJefe": "tortugaAnillo",
+            "minijefe": true
+        },
+        "9908": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 505,
+            "name": "Gigante Púgil",
+            "idBody": 805,
+            "hp": 5200,
+            "maxHp": 5200,
+            "minHit": 1,
+            "maxHit": 1,
+            "exp": 8000,
+            "gold": 400,
+            "def": 14,
+            "poderAtaque": 95,
+            "poderEvasion": 30,
+            "movement": 3,
+            "desc": "Bloquea todo lo que le llega de frente. Pegale de costado o por la espalda, y ojo con el gancho.",
+            "historiaJefe": "pugil",
+            "minijefe": true
+        },
+        "9909": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 505,
+            "name": "Cabeza de la Tortuga",
+            "idBody": 801,
+            "hp": 3600,
+            "maxHp": 3600,
+            "minHit": 1,
+            "maxHit": 1,
+            "exp": 5600,
+            "gold": 300,
+            "def": 14,
+            "poderAtaque": 90,
+            "poderEvasion": 25,
+            "movement": 3,
+            "desc": "La puerta de la montaña. Y muerde.",
+            "historiaJefe": "cabeza",
+            "minijefe": true
+        },
+        "9910": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 505,
+            "name": "Caldera Viva",
+            "idBody": 807,
+            "hp": 7000,
+            "maxHp": 7000,
+            "minHit": 1,
+            "maxHit": 1,
+            "exp": 18000,
+            "gold": 800,
+            "def": 12,
+            "poderAtaque": 105,
+            "poderEvasion": 30,
+            "movement": 3,
+            "desc": "El fuego de la montaña, con cara. En llamas no le entra nada: apagala en el aire con el Polvo de Fuego.",
+            "historiaJefe": "caldera",
+            "jefe": true,
+            "enLava": true
+        }
+    },
+    "graficos": {
+        "piso": 54893,
+        "paredes": {
+            "arriba": {
+                "grh": 54909,
+                "ancho": 11,
+                "alto": 3
+            },
+            "abajo": {
+                "grh": 54942,
+                "ancho": 11,
+                "alto": 3
+            },
+            "izquierda": {
+                "grh": 54975,
+                "ancho": 3,
+                "alto": 10
+            },
+            "derecha": {
+                "grh": 55005,
+                "ancho": 3,
+                "alto": 10
+            },
+            "no": {
+                "grh": 55035,
+                "ancho": 6,
+                "alto": 6
+            },
+            "ne": {
+                "grh": 55071,
+                "ancho": 6,
+                "alto": 6
+            },
+            "so": {
+                "grh": 55107,
+                "ancho": 6,
+                "alto": 6
+            },
+            "se": {
+                "grh": 55143,
+                "ancho": 6,
+                "alto": 6
+            }
+        },
+        "pozo": 55179,
+        "muro": 55227,
+        "lava": 55339,
+        "lavaOrilla": 55547
+    },
+    "ceniza": {
+        "lavaHonda": true,
+        "encierroConBoton": true
+    },
+    "escalerasExtra": [
+        "①",
+        "②",
+        "③",
+        "④",
+        "⑤",
+        "⑥",
+        "⑦"
+    ],
+    "portales": [
+        "⑦"
+    ],
+    "siempreVisibles": [
+        "2",
+        "6",
+        "7",
+        "④",
+        "⑤",
+        "⑥"
+    ],
+    "buhos": {
+        "540": [
+            "A los que tienen la llave, atacalos desde arriba.",
+            "Empujá la roca redonda y guiala: donde pasa, tapa los pozos. Donde ya pasó, no vuelve."
+        ],
+        "542": [
+            "Apagala en el aire con el Polvo de Fuego y pegale mientras es carbón."
+        ]
+    },
+    "oro": 50,
+    "oroGrande": 200,
+    "trampa": [
+        9895
+    ],
+    "piel": {
+        "objetos": {
+            "portal": {
+                "id": 1923,
+                "name": "Portal",
+                "grh": 44415
+            },
+            "portalAtajo": {
+                "id": 1924,
+                "name": "Portal",
+                "grh": 44424
+            },
+            "cofreJefe": {
+                "id": 1925,
+                "name": "Cofre del jefe",
+                "grh": 44302
+            },
+            "cofreJefeAbierto": {
+                "id": 1926,
+                "name": "Cofre del jefe abierto",
+                "grh": 44305
+            },
+            "puerta_abierta": {
+                "id": 2197,
+                "name": "Puerta de la montaña",
+                "grh": 55594
+            },
+            "puerta_cerrada": {
+                "id": 2198,
+                "name": "Puerta de la montaña",
+                "grh": 55595
+            },
+            "puerta_llave": {
+                "id": 2199,
+                "name": "Puerta de la montaña",
+                "grh": 55596
+            },
+            "puerta_jefe": {
+                "id": 2200,
+                "name": "Puerta de la montaña",
+                "grh": 55597
+            },
+            "puerta_reja": {
+                "id": 2201,
+                "name": "Puerta de la montaña",
+                "grh": 55598
+            },
+            "puerta_unica": {
+                "id": 2202,
+                "name": "Puerta de la montaña",
+                "grh": 55599
+            },
+            "lateral_abierta_izquierda": {
+                "id": 2203,
+                "name": "Puerta de la montaña",
+                "grh": 55600
+            },
+            "lateral_abierta_derecha": {
+                "id": 2204,
+                "name": "Puerta de la montaña",
+                "grh": 55601
+            },
+            "lateral_cerrada_izquierda": {
+                "id": 2205,
+                "name": "Puerta de la montaña",
+                "grh": 55602
+            },
+            "lateral_cerrada_derecha": {
+                "id": 2206,
+                "name": "Puerta de la montaña",
+                "grh": 55603
+            },
+            "lateral_llave_izquierda": {
+                "id": 2207,
+                "name": "Puerta de la montaña",
+                "grh": 55604
+            },
+            "lateral_llave_derecha": {
+                "id": 2208,
+                "name": "Puerta de la montaña",
+                "grh": 55605
+            },
+            "lateral_jefe_izquierda": {
+                "id": 2209,
+                "name": "Puerta de la montaña",
+                "grh": 55606
+            },
+            "lateral_jefe_derecha": {
+                "id": 2210,
+                "name": "Puerta de la montaña",
+                "grh": 55607
+            },
+            "lateral_reja_izquierda": {
+                "id": 2211,
+                "name": "Puerta de la montaña",
+                "grh": 55608
+            },
+            "lateral_reja_derecha": {
+                "id": 2212,
+                "name": "Puerta de la montaña",
+                "grh": 55609
+            },
+            "lateral_unica_izquierda": {
+                "id": 2213,
+                "name": "Puerta de la montaña",
+                "grh": 55610
+            },
+            "lateral_unica_derecha": {
+                "id": 2214,
+                "name": "Puerta de la montaña",
+                "grh": 55611
+            },
+            "escaleraBaja": {
+                "id": 2215,
+                "name": "Escalera de la montaña",
+                "grh": 55612
+            },
+            "escaleraSube": {
+                "id": 2216,
+                "name": "Escalera de la montaña",
+                "grh": 55613
+            },
+            "fina_fina_abierta": {
+                "id": 2217,
+                "name": "Puerta de la montaña",
+                "grh": 55614
+            },
+            "fina_fina_cerrada": {
+                "id": 2218,
+                "name": "Puerta de la montaña",
+                "grh": 55615
+            },
+            "fina_fina_llave": {
+                "id": 2219,
+                "name": "Puerta de la montaña",
+                "grh": 55616
+            },
+            "fina_fina_jefe": {
+                "id": 2220,
+                "name": "Puerta de la montaña",
+                "grh": 55617
+            },
+            "fina_fina_reja": {
+                "id": 2221,
+                "name": "Puerta de la montaña",
+                "grh": 55618
+            },
+            "fina_fina_unica": {
+                "id": 2222,
+                "name": "Puerta de la montaña",
+                "grh": 55619
+            },
+            "fina_fina_unica_sur": {
+                "id": 2223,
+                "name": "Puerta de la montaña",
+                "grh": 55620
+            },
+            "fina_porton_abierta": {
+                "id": 2224,
+                "name": "Puerta de la montaña",
+                "grh": 55621
+            },
+            "fina_porton_cerrada": {
+                "id": 2225,
+                "name": "Puerta de la montaña",
+                "grh": 55622
+            },
+            "fina_porton_llave": {
+                "id": 2226,
+                "name": "Puerta de la montaña",
+                "grh": 55623
+            },
+            "fina_porton_jefe": {
+                "id": 2227,
+                "name": "Puerta de la montaña",
+                "grh": 55624
+            },
+            "fina_porton_reja": {
+                "id": 2228,
+                "name": "Puerta de la montaña",
+                "grh": 55625
+            },
+            "fina_porton_unica_este": {
+                "id": 2229,
+                "name": "Puerta de la montaña",
+                "grh": 55626
+            },
+            "fina_porton_unica_oeste": {
+                "id": 2230,
+                "name": "Puerta de la montaña",
+                "grh": 55627
+            },
+            "fina_muro_rajado": {
+                "id": 2231,
+                "name": "Pared rajada",
+                "grh": 55628
+            },
+            "fina_muro_rajado_vertical": {
+                "id": 2232,
+                "name": "Pared rajada",
+                "grh": 55629
+            },
+            "fina_muro_volado": {
+                "id": 2233,
+                "name": "Pared rajada",
+                "grh": 55630
+            },
+            "fina_muro_volado_vertical": {
+                "id": 2234,
+                "name": "Pared rajada",
+                "grh": 55631
+            },
+            "bloqueCerradura": {
+                "id": 2102,
+                "name": "Bloque con cerradura",
+                "grh": 44307
+            },
+            "braseroApagado": {
+                "id": 2236,
+                "name": "Brasero apagado",
+                "grh": 55924
+            },
+            "braseroEncendido": {
+                "id": 2237,
+                "name": "Brasero encendido",
+                "grh": 55931
+            }
+        },
+        "portal": "portal",
+        "portalAtajo": "portalAtajo",
+        "cofreJefe": {
+            "cerrado": "cofreJefe",
+            "abierto": "cofreJefeAbierto"
+        },
+        "puertas": {
+            "abierta": "puerta_abierta",
+            "sala": "puerta_cerrada",
+            "llave": "puerta_llave",
+            "jefe": "puerta_jefe",
+            "placa": "puerta_reja",
+            "tiempo": "puerta_reja",
+            "golpe": "puerta_reja",
+            "unica": "puerta_unica",
+            "bomba": "puerta_reja"
+        },
+        "puertasLaterales": {
+            "abierta": {
+                "izquierda": "lateral_abierta_izquierda",
+                "derecha": "lateral_abierta_derecha"
+            },
+            "cerrada": {
+                "izquierda": "lateral_cerrada_izquierda",
+                "derecha": "lateral_cerrada_derecha"
+            },
+            "porTipo": {
+                "llave": {
+                    "izquierda": "lateral_llave_izquierda",
+                    "derecha": "lateral_llave_derecha"
+                },
+                "jefe": {
+                    "izquierda": "lateral_jefe_izquierda",
+                    "derecha": "lateral_jefe_derecha"
+                },
+                "placa": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "tiempo": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "golpe": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "unica": {
+                    "izquierda": "lateral_unica_izquierda",
+                    "derecha": "lateral_unica_derecha"
+                },
+                "bomba": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                }
+            }
+        },
+        "escaleras": {
+            "baja": "escaleraBaja",
+            "sube": "escaleraSube"
+        },
+        "finas": {
+            "frente": {
+                "abierta": "fina_fina_abierta",
+                "sala": "fina_fina_cerrada",
+                "llave": "fina_fina_llave",
+                "jefe": "fina_fina_jefe",
+                "placa": "fina_fina_reja",
+                "tiempo": "fina_fina_reja",
+                "golpe": "fina_fina_reja",
+                "norte": "fina_fina_unica",
+                "sur": "fina_fina_unica_sur",
+                "bomba": "fina_muro_rajado",
+                "rota": "fina_muro_volado"
+            },
+            "costado": {
+                "abierta": "fina_porton_abierta",
+                "sala": "fina_porton_cerrada",
+                "llave": "fina_porton_llave",
+                "jefe": "fina_porton_jefe",
+                "placa": "fina_porton_reja",
+                "tiempo": "fina_porton_reja",
+                "golpe": "fina_porton_reja",
+                "este": "fina_porton_unica_este",
+                "oeste": "fina_porton_unica_oeste",
+                "bomba": "fina_muro_rajado_vertical",
+                "rota": "fina_muro_volado_vertical"
+            }
+        },
+        "bloque": "bloqueCerradura",
+        "reemplazos": {
+            "antorchaApagada": "braseroApagado",
+            "antorchaEncendida": "braseroEncendido"
+        }
+    },
+    "adornos": {
+        "grh": [
+            55915,
+            55916,
+            55917,
+            55918,
+            55919,
+            55920,
+            55921,
+            55922
+        ],
+        "cada": 24
+    }
+}

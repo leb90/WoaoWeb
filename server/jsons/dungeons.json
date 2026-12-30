@@ -472,6 +472,81 @@
         }
     },
     {
+        "id": "montana",
+        "nombre": "Montaña de Ceniza",
+        "descripcion": "Un volcán que nunca se apaga, con cara de pocos amigos. Adentro hay lagunas de lava, rocas que ruedan y viejos conocidos con ganas de revancha. Dicen que guarda un polvo que prende fuego lo que toca.",
+        "orden": 8,
+        "nivelEntrada": 35,
+        "sube": 38,
+        "puerta": {
+            "map": 21,
+            "x": 74,
+            "y": 58,
+            "donde": "el desierto, al sudeste de la Pirámide"
+        },
+        "nivelMinimo": 35,
+        "maxJugadores": 5,
+        "mapas": [
+            540,
+            541,
+            542
+        ],
+        "entrada": {
+            "map": 540,
+            "x": 43,
+            "y": 91
+        },
+        "salidas": [
+            {
+                "map": 540,
+                "x": 41,
+                "y": 93
+            },
+            {
+                "map": 542,
+                "x": 53,
+                "y": 13
+            }
+        ],
+        "regreso": {
+            "map": 21,
+            "x": 74,
+            "y": 60
+        },
+        "requiere": [
+            {
+                "id": "pluma",
+                "nombre": "la Pluma de Viento"
+            },
+            {
+                "id": "pulsera",
+                "nombre": "el Brazalete del Titán"
+            },
+            {
+                "id": "gancho",
+                "nombre": "el Gancho"
+            }
+        ],
+        "itemMazmorra": {
+            "id": "polvo_de_fuego",
+            "nombre": "el Polvo de Fuego"
+        },
+        "trofeo": {
+            "id": "corazon_de_magma",
+            "nombre": "el Corazón de Magma"
+        },
+        "oroJefe": 1000,
+        "musica": {
+            "pistas": [
+                "/music/mazmorras/montana/1.mp3",
+                "/music/mazmorras/montana/2.mp3",
+                "/music/mazmorras/montana/3.mp3"
+            ],
+            "pelea": "/music/combate/sala-cueva.mp3",
+            "combate": "/music/mazmorras/montana/combate.mp3"
+        }
+    },
+    {
         "id": "gruta",
         "nombre": "Gruta del Abisal",
         "descripcion": "Una gruta inundada. Lo que vive en el fondo sube solo a morder. Dicen que alguien dejó unas Patas de rana para poder volver.",

@@ -131,6 +131,7 @@ export const ANCLAS: Record<string, string> = {
     fauces: "Ancla de la Marea",
     rostro: "Ancla del Rostro",
     torre: "Ancla de la Tormenta",
+    montana: "Ancla del Fuego",
 };
 
 const NOMBRES: Record<string, string> = {
@@ -338,8 +339,8 @@ export const LUGARES: Lugar[] = [
         prestamo: PRESTADOS,
         // Es también la última mazmorra de la serie: desde Nix se entra solo o en grupo.
         descripcion: "Al otro lado de la fuente de Nix no hay agua. Alguien espera ahí, y cambia de forma. Te prestan las herramientas que te falten.",
-        orden: 8,
-        nivelEntrada: 36,
+        orden: 9,
+        nivelEntrada: 38,
         sube: 40,
         nivelMinimo: 15,
         maxJugadores: 5,
@@ -422,7 +423,7 @@ export const PASOS: Paso[] = [
             lineas: [
                 d("dorian", "Impresionante. Perdón, no me presenté: Dorian, bibliotecario de Nix. Vine siguiendo un libro y encontré una guerra."),
                 d("dorian", "Detrás de cada espejo hay otra Argentum. Igual a esta, pero podrida. La llaman el Reverso. Y los que viven ahí quieren salir."),
-                d("dorian", "Lo que separa los dos mundos son siete Anclas, escondidas hace siglos en siete mazmorras. Alguien las está buscando."),
+                d("dorian", "Lo que separa los dos mundos son ocho Anclas, escondidas hace siglos en ocho mazmorras. Alguien las está buscando."),
                 d("dorian", "En las paredes de Nix aparece un nombre escrito con la mano izquierda: Nairod. No sé quién es. Me da frío leerlo."),
                 d("dorian", "Si encontrás las Anclas antes que él, yo sé cómo guardarlas. Hay una biblioteca que no tiene ni un solo espejo."),
                 d("dorian", "La primera está cerca, bajo el agua. Cuando quieras, te abro el camino."),
@@ -548,7 +549,7 @@ export const PASOS: Paso[] = [
             viajar("h_ullathorpe"),
             habla(
                 d("dorian", "¿Un encapuchado? Entonces ya nos encontró. Es él: Nairod. Quiere asustarte para que sueltes las Anclas."),
-                d("dorian", "Nos vamos a Banderbill. Hay tres Anclas más de ese lado, y la ciudad entera tapó los espejos."),
+                d("dorian", "Nos vamos a Banderbill. Las cinco Anclas que faltan están de ese lado, y la ciudad entera tapó los espejos."),
             ),
         ],
     },
@@ -689,7 +690,7 @@ export const PASOS: Paso[] = [
             premio(0, 1500),
             viajar("h_banderbill"),
             habla(
-                d("dorian", "Cinco. Cinco de siete."),
+                d("dorian", "Cinco. Cinco de ocho."),
                 d("ines", "Escuchame a mí, no al de los libros. La Duquesa salió de la catedral. Está sola en el Salón de los Espejos. Es ahora."),
             ),
         ],
@@ -742,7 +743,7 @@ export const PASOS: Paso[] = [
                 d("zahir", "Mirá la arena. Sube. Desde que alguien anda juntando Anclas, el desierto no sabe para dónde caer."),
                 d("vos", "Las estamos juntando para protegerlas."),
                 d("zahir", "Un clavo guardado en un cajón no sostiene nada."),
-                d("zahir", "Pero no soy quién para decirte. Las dos que faltan están cerca, y bajo la arena hay un Faraón que hace siglos que no duerme. Tu amigo de los libros ya llegó."),
+                d("zahir", "Pero no soy quién para decirte. Las tres que faltan están en este desierto, y bajo la arena hay un Faraón que hace siglos que no duerme. Tu amigo de los libros ya llegó."),
             ],
         },
     },
@@ -764,7 +765,7 @@ export const PASOS: Paso[] = [
             ],
         },
         otraVez: { lineas: [d("dorian", "La cara no se va a cansar de mirarte. De nuevo.")] },
-        entrega: { lineas: [d("dorian", "Seis. Falta una. ¿Escuchaste? Una.")] },
+        entrega: { lineas: [d("dorian", "Seis. Faltan dos. ¿Escuchaste? Dos.")] },
         al_terminar: [premio(0, 2000), viajar("h_desierto")],
     },
     {
@@ -780,16 +781,37 @@ export const PASOS: Paso[] = [
         marca: { personaje: "dorian" },
         dialogo: {
             lineas: [
-                d("dorian", "La última. La última. Perdón, me tiemblan las manos."),
+                d("dorian", "La séptima. La séptima. Perdón, me tiemblan las manos."),
                 d("dorian", "En lo alto de la torre hay viento. Afirmate con el Campo de Protección o te barre."),
             ],
         },
-        otraVez: { lineas: [d("dorian", "Falta una sola. Una sola. Subí de nuevo.")] },
+        otraVez: { lineas: [d("dorian", "Faltan dos. Nada más que dos. Subí de nuevo.")] },
+        entrega: { lineas: [d("dorian", "Siete. Queda una. No dormí, ¿sabés? Hace días que no duermo.")] },
+        al_terminar: [premio(0, 2500), viajar("h_desierto")],
+    },
+    {
+        id: "ii_ceniza",
+        acto: 2,
+        lugar: "h_desierto",
+        tipo: "mazmorra",
+        mazmorra: "montana",
+        ancla: "montana",
+        con: "dorian",
+        objetivo: "Preguntale a Dorian por la Montaña de Ceniza",
+        adentro: "Encontrá el Polvo de Fuego, vencé a la Caldera Viva y sacá el Ancla de su cofre",
+        marca: { personaje: "dorian" },
+        dialogo: {
+            lineas: [
+                d("dorian", "La última. Está donde la arena se vuelve ceniza. La montaña respira. No es una forma de decir."),
+                d("dorian", "La que vive en la lava arde siempre. Pero adentro hay un polvo que prende y apaga lo que toca. Buscalo primero."),
+            ],
+        },
+        otraVez: { lineas: [d("dorian", "Falta una sola. Una sola. Volvé a entrar.")] },
         al_terminar: [
-            premio(0, 2500),
+            premio(0, 2800),
             viajar("h_desierto"),
             habla(
-                d("dorian", "Siete. Vamos a Nix. Ya."),
+                d("dorian", "Ocho. Vamos a Nix. Ya."),
                 d("zahir", "Antes de irse: la tumba del Faraón se abrió sola. Está saliendo arena negra. Si llega al pozo, acá se muere todo el mundo."),
                 d("dorian", "No hay tiempo para…"),
                 d("vos", "Hay tiempo."),
@@ -821,7 +843,7 @@ export const PASOS: Paso[] = [
         arena: { map: 594, x: 50, y: 40 },
         objetivo: "Vencé al Faraón de Arena Negra",
         marca: { punto: { map: 594, x: 50, y: 40 } },
-        al_terminar: [premio(37, 3000)],
+        al_terminar: [premio(38, 3000)],
     },
     {
         id: "ii_grieta",

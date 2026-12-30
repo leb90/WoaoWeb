@@ -58,14 +58,14 @@ export default function StoryMissionDetail({ state, way, player, musicVolume = 0
                 </div>
             )}
             {state.empezada || over ? null : (
-                <p className="mt-4 max-w-[60ch] text-sm leading-6 text-stone-300">Tres actos, siete mazmorras y alguien que tiene tu cara. La seguís hablando con quien tenga el signo violeta arriba, en el mismo mundo que todos. Las peleas son aparte, solo para vos, y ahí no perdés los objetos al morir.</p>
+                <p className="mt-4 max-w-[60ch] text-sm leading-6 text-stone-300">Tres actos, ocho mazmorras y alguien que tiene tu cara. La seguís hablando con quien tenga el signo violeta arriba, en el mismo mundo que todos. Las peleas son aparte, solo para vos, y ahí no perdés los objetos al morir.</p>
             )}
 
             {state.empezada ? (
                 <section className="mt-5">
                     <h4 className="flex items-center gap-2 text-sm font-semibold text-stone-200">
                         <Anchor aria-hidden="true" className="h-4 w-4 text-violet-300" />
-                        {state.anclasEntregadas ? "Las siete Anclas las tiene Nairod" : `Anclas: ${owned} de ${state.anclas.length}`}
+                        {state.anclasEntregadas ? "Las ocho Anclas las tiene Nairod" : `Anclas: ${owned} de ${state.anclas.length}`}
                     </h4>
                     <ul className="mt-2 grid gap-x-4 gap-y-1.5 text-sm sm:grid-cols-2">
                         {state.anclas.map((ancla) => (

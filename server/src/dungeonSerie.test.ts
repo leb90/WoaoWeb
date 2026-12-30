@@ -28,9 +28,9 @@ function sePisa(map: number, x: number, y: number): boolean {
 
 const ganadas = (cuantas: number) => ({ trofeos: serie.serie().slice(0, cuantas).map((def) => def.trofeo!.id) });
 
-test("son ocho, en orden, cada una con su puerta en un mapa distinto y todas con trofeo", () => {
+test("son ocho mazmorras y la Fuente Seca, en orden, cada una con su puerta en un mapa distinto y todas con trofeo", () => {
     const todas = serie.serie();
-    assert.deepEqual(todas.map((def) => def.orden), [1, 2, 3, 4, 5, 6, 7, 8]);
+    assert.deepEqual(todas.map((def) => def.orden), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
     assert.ok(todas.every((def) => def.trofeo && def.puerta));
     assert.equal(new Set(todas.map((def) => def.puerta!.map)).size, todas.length);
     assert.equal(new Set(todas.map((def) => def.trofeo!.id)).size, todas.length);
@@ -44,6 +44,16 @@ test("la puerta y la baldosa de abajo se pisan, y la fachada no tapa una salida 
         const salidas = Object.keys(readJson(`server/mapas_source/mapa_${map}/specials.json`).exits ?? {}).map((clave) => clave.split(",").map(Number));
         assert.ok(!salidas.some(([sx, sy]) => sx >= x1 && sx <= x2 && sy >= y1 && sy <= y2), `${nombre}: tapa una salida`);
     }
+});
+
+test("a todas las entradas se llega desde Ullathorpe cruzando mapas", () => {
+    const vistos = new Set([1]);
+    for (const mapa of vistos) {
+        for (const salida of Object.values(readJson(`server/mapas_source/mapa_${mapa}/specials.json`).exits ?? {}) as Array<{ map: number }>) {
+            if (fs.existsSync(path.join(root, `server/mapas_source/mapa_${salida.map}/specials.json`))) vistos.add(salida.map);
+        }
+    }
+    for (const { nombre, puerta } of serie.serie()) assert.ok(vistos.has(puerta!.map), `${nombre}: no hay camino hasta el mapa ${puerta!.map}`);
 });
 
 test("sin completar la anterior no se abre la siguiente, y lo ganado queda abierto", () => {

@@ -74,7 +74,7 @@ export type Pelea = {
     // Un golpe cuerpo a cuerpo a una criatura de la pelea; true si ya quedó resuelto.
     alGolpear?: (a: Arena, npc: any, quien: Jugador) => boolean;
     // Por qué no le entra (además de vida.protegida).
-    protegido?: (a: Arena, npc: any, fuente?: string) => string | null;
+    protegido?: (a: Arena, npc: any, fuente?: string, quien?: Jugador) => string | null;
     alPrenderAntorcha?: (a: Arena, en: Pos) => void;
 };
 
@@ -104,9 +104,10 @@ export const enPiso = (a: Arena) => a.vida.actual <= a.vida.piso;
 
 // --- Quién está ---
 
+// Los que se desconectaron siguen un rato en la lista (`cerrado`): no cuentan.
 export function jugadores(a: Arena): Jugador[] {
     const dungeons = getDungeons();
-    return (Object.values(vars.personajes ?? {}) as Jugador[]).filter((user) => user && !user.dead && Number(user.map) === a.mapId && dungeons.roomAt(a.mapId, user.pos.x, user.pos.y) === a.sala);
+    return (Object.values(vars.personajes ?? {}) as Jugador[]).filter((user) => user && !user.dead && !(user as { cerrado?: unknown }).cerrado && Number(user.map) === a.mapId && dungeons.roomAt(a.mapId, user.pos.x, user.pos.y) === a.sala);
 }
 
 export function cercano(a: Arena, desde: Pos): Jugador | null {
@@ -166,7 +167,8 @@ export const pantalla = (a: Arena, efecto: "vuelta" | "oscuro" | "destello" | "n
 function mandarBarra(a: Arena, now: number) {
     const datos = { nombre: a.nombre, vida: Math.round(fraccion(a) * 1000) / 1000, etapas: a.etapas, protegido: Boolean(a.vida.protegida) };
     const texto = JSON.stringify(datos);
-    if (texto === a.barra || now < a.barraEn) return;
+    // Aunque no cambie, se repite cada tanto: el que entra con la pelea empezada también la ve.
+    if (now < a.barraEn || (texto === a.barra && now < a.barraEn + 1_400)) return;
     a.barra = texto;
     a.barraEn = now + 120;
     paquete(a, "jefe", datos);

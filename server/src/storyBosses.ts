@@ -1,5 +1,6 @@
 // Los jefes de la Historia ("El Reverso", storyContent.ts) y los dos de la Gruta del Abisal, escritos como guiones sobre
-// el motor de storyArena.ts. En la plantilla se marcan con `historiaJefe`.
+// el motor de storyArena.ts. En la plantilla se marcan con `historiaJefe`. Los de la Montaña de Ceniza están en
+// dungeonAshBosses.ts y se manejan desde acá.
 // - La Tortuga Espinosa rueda en línea recta: hay que hacerla chocar; dada vuelta, se la golpea.
 // - El Abisal ronda bajo el agua y muerde en la orilla: si falla queda varado un momento.
 // - El Sepulturero Doble son dos con una sola vida: cuando se separan se curan, y golpear a cualquiera los corta.
@@ -54,6 +55,7 @@ import {
     tirar,
     vidaNueva,
 } from "./storyArena";
+import { PELEAS_DE_CENIZA } from "./dungeonAshBosses";
 import { NPC } from "./storyContent";
 
 export {};
@@ -1141,6 +1143,7 @@ const uno = (papelNpc: keyof typeof NPC, dy: number) => (a: Arena) => {
 };
 
 const peleas: Record<string, Pelea & { etapas?: number[] }> = {
+    ...PELEAS_DE_CENIZA,
     tortuga: { nombre: "Tortuga Espinosa", armar: volverACasa, guion: guionTortuga },
     abisal: { nombre: "El Abisal", etapas: [0.6, 0.3], armar: volverACasa, guion: guionAbisal },
     sepulturero: {
@@ -1284,12 +1287,16 @@ function arenaNueva(mapId: number, jefe: string, en: Pos, fase: number): Arena |
     return arena;
 }
 
-// Los jefes que pone el plano de una mazmorra (Tortuga y Abisal). Los de la Historia se ponen con preparar().
+// Los jefes que pone el plano de una mazmorra: quedan en su lugar cuando la pelea se corta. Los de la Historia se ponen
+// con preparar().
+const DEL_PLANO = new Set(["tortuga", "abisal", ...Object.keys(PELEAS_DE_CENIZA)]);
+
+
 export function register(npc: any): boolean {
     const jefe = vars.datNpc?.[Number(npc.templateNpcIndex ?? 0)]?.historiaJefe as string | undefined;
     if (!jefe) return false;
     npc.customMotion = true;
-    if (jefe !== "tortuga" && jefe !== "abisal") return true;
+    if (!DEL_PLANO.has(jefe)) return true;
     const arena = arenaNueva(Number(npc.map), jefe, npc.pos, 0);
     if (!arena) return true;
     arena.npcs.set("jefe", String(npc.id));
@@ -1344,11 +1351,11 @@ function cortarPelea(arena: Arena) {
     arena.hilos.clear();
     limpiarPiso(arena);
     paquete(arena, "jefe", { fin: true });
-    const { casa, orillas: costas } = arena.datos;
+    const { casa, orillas: costas, conservaVida } = arena.datos;
     peleas[arena.jefe].limpiar?.(arena);
-    arena.datos = { casa, orillas: costas };
+    arena.datos = { casa, orillas: costas, conservaVida };
     arena.barra = "";
-    if (arena.jefe !== "tortuga" && arena.jefe !== "abisal") quitarTodo(arena);
+    if (!DEL_PLANO.has(arena.jefe)) quitarTodo(arena);
     peleas[arena.jefe].armar(arena);
 }
 
@@ -1383,7 +1390,7 @@ export function onNpcStruck(npc: any, attacker: RuntimeCharacter): boolean {
     return peleas[arena.jefe].alGolpear?.(arena, npc, attacker as Jugador) ?? false;
 }
 
-export function invulnerableReason(npc: any, source?: string): string | null {
+export function invulnerableReason(npc: any, source?: string, attacker?: RuntimeCharacter): string | null {
     const arena = arenaDelNpc(npc);
     if (!arena) return null;
     const papel = papelDe(arena, npc);
@@ -1395,7 +1402,7 @@ export function invulnerableReason(npc: any, source?: string): string | null {
         peleas[arena.jefe].alGolpear?.(arena, npc, npc);
         return "Era una copia.";
     }
-    return peleas[arena.jefe].protegido?.(arena, npc, source) ?? arena.vida.protegida;
+    return peleas[arena.jefe].protegido?.(arena, npc, source, attacker as Jugador | undefined) ?? arena.vida.protegida;
 }
 
 export function onTorchLit(mapId: number, at: Pos) {

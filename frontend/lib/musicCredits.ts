@@ -78,12 +78,16 @@ export const DUNGEON_MUSIC_CREDITS: MusicCredit[] = [
     { uso: "Torre de la Tormenta, tema 2", titulo: "Ascending the Vale", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0", enlace: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600064" },
     { uso: "Torre de la Tormenta, tema 3", titulo: "The Sky of our Ancestors", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0", enlace: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700056" },
     { uso: "Torre de la Tormenta, combate", titulo: "Crossing the Chasm", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0", enlace: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700026" },
+    { uso: "Montaña de Ceniza, tema 1", titulo: "Tower of Lava", autor: "Mega Pixel Music Lab", licencia: "CC BY 4.0", enlace: "https://opengameart.org/content/tower-of-lava" },
+    { uso: "Montaña de Ceniza, tema 2", titulo: "Tower of Lava (Magma Factory)", autor: "Mega Pixel Music Lab", licencia: "CC BY 4.0", enlace: "https://opengameart.org/content/tower-of-lava" },
+    { uso: "Montaña de Ceniza, tema 3", titulo: "Tower of Lava (Shrine to the Smoldering Volcano)", autor: "Mega Pixel Music Lab", licencia: "CC BY 4.0", enlace: "https://opengameart.org/content/tower-of-lava" },
+    { uso: "Montaña de Ceniza, combate", titulo: "Lava Dungeon Battle", autor: "Sorth", licencia: "CC0", enlace: "https://opengameart.org/content/lava-dungeon-battle" },
 ];
 
 // Las peleas: salas de las mazmorras, mundo, jefes de mundo e Historia (lib/combatMusic.ts).
 export const COMBAT_MUSIC_CREDITS: MusicCredit[] = [
     { uso: "Salas de la Gruta del Abisal y las Fosas de la Anguila", titulo: "Movement Proposition", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0", enlace: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100778" },
-    { uso: "Salas de la Madriguera del Ciempiés, la Caverna de los Cerrojos y la cripta", titulo: "Chase Pulse", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0", enlace: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100383" },
+    { uso: "Salas de la Madriguera del Ciempiés, la Caverna de los Cerrojos, la Montaña de Ceniza y la cripta", titulo: "Chase Pulse", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0", enlace: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100383" },
     { uso: "Salas de la Gruta del Genio y el Santuario de las Máscaras", titulo: "Exotic Battle", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0", enlace: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100451" },
     { uso: "Salas de la Torre de la Tormenta y de Xin", titulo: "Prelude and Action", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0", enlace: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100887" },
     { uso: "Peleas en el mundo", titulo: "Unholy Knight", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0", enlace: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700052" },

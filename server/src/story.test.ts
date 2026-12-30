@@ -88,7 +88,7 @@ test("con quien hay que hablar está en el lugar durante ese paso, y a donde hay
     }
 });
 
-test("las siete Anclas salen de siete mazmorras distintas", () => {
+test("las ocho Anclas salen de ocho mazmorras distintas", () => {
     const conAncla = PASOS.flatMap((paso) => (paso.tipo === "mazmorra" ? [paso] : []));
     assert.deepEqual(conAncla.map((paso) => paso.ancla).sort(), Object.keys(ANCLAS).sort());
     for (const paso of conAncla) assert.ok(dungeons.some((def) => def.id === paso.mazmorra), `${paso.id}: no existe la mazmorra ${paso.mazmorra}`);

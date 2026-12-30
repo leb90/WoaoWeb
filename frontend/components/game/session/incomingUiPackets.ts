@@ -1,5 +1,6 @@
 import { handleDungeonBoss } from "../engine/dungeonBoss";
 import { handleDungeonPose } from "../engine/dungeonArt";
+import { handleRollingRock } from "../engine/dungeonAsh";
 import { handleDungeonSeal } from "../engine/dungeonSeal";
 import { handleStoryBoss, type StoryBossPayload } from "../engine/storyBosses";
 import { rememberEnvironment } from "../rendering/weatherFx";
@@ -323,6 +324,7 @@ export async function handleIncomingUiPacket({
                 const tipo = packet.payload.tipo;
                 if (tipo === "pose") handleDungeonPose(engine, packet.payload);
                 else if (tipo === "sello") handleDungeonSeal(engine, packet.payload);
+                else if (tipo === "roca") handleRollingRock(engine, packet.payload);
                 else if (tipo === "historia") handleStoryBoss(engine, packet.payload as unknown as StoryBossPayload);
                 else if (tipo === "oculto" || tipo === "baldosa" || tipo === "rayo") handleShrineEffect(engine, packet.payload);
                 else if (tipo === "bola" || tipo === "rostro" || tipo === "pozo" || tipo === "glotona") handleShrineBoss(engine, packet.payload);

@@ -64,7 +64,7 @@ const UMBRALES_JEFE = [0.75, 0.5, 0.25];
 const UMBRALES_MINIJEFE = [0.5];
 // El Ojo Vigía se parte en dos a la mitad; los Ojos Menores, las Serpientes Glotonas y el Flautista tienen su propia manera
 // de caer en grupo.
-const PROPIOS: Record<number, number[]> = { 9732: [0.75], 9733: [], 9785: [], 9833: [] };
+const PROPIOS: Record<number, number[]> = { 9732: [0.75], 9733: [], 9785: [], 9833: [], 9906: [] };
 
 const vivosEn = (mapId: number): RuntimeCharacter[] =>
     (Object.values(vars.personajes ?? {}) as Array<(RuntimeCharacter & { dead?: unknown; connected?: boolean }) | undefined>).filter((user): user is RuntimeCharacter => Boolean(user && Number(user.map) === mapId && !user.dead && user.connected !== false));

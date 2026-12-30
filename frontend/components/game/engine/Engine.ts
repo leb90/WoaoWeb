@@ -55,6 +55,7 @@ import { updateDungeonShrineBosses } from "./dungeonShrineBosses";
 import { updateDungeonMaw } from "./dungeonMaw";
 import { updateDungeonMawBosses } from "./dungeonMawBosses";
 import { updateDungeonTower } from "./dungeonTower";
+import { updateDungeonAsh } from "./dungeonAsh";
 import { updateDungeonDarkness } from "./dungeonDarkness";
 import { updateDungeonTools } from "./dungeonTools";
 import { updateStory } from "./story";
@@ -574,6 +575,7 @@ const DECORATIONS: Decoration[] = [
     updateDungeonMaw,
     updateDungeonMawBosses,
     updateDungeonTower,
+    updateDungeonAsh,
     updateDungeonTools,
     updateStoryBosses,
     updateDungeonSeal,
@@ -644,6 +646,8 @@ export class Engine {
     dungeonSwim = false;
     // La Carrera o el salto del propio personaje (engine/dungeonMotion.ts): mientras dura no se camina ni se ataca.
     dungeonMotionUntil = 0;
+    // Está guiando la roca de la Montaña de Ceniza: las flechas la mueven a ella (engine/dungeonAsh.ts).
+    dungeonSteering = false;
     dungeonParticles: DungeonParticle[] = [];
     // El Polvo de Fuego, el Gancho y la Pulsera (engine/dungeonTools.ts): efectos en curso y lo que lleva cada uno.
     dungeonToolEffects: Array<(now: number) => boolean> = [];
@@ -1135,6 +1139,7 @@ export class Engine {
     // Al terminar la Carrera o el salto, sigue caminando si quedó una tecla apretada.
     resumeMovementInput(): void {
         this.dungeonMotionUntil = 0;
+        this.dungeonSteering = false;
         if (this.hasQueuedMovementInput()) {
             this.scheduleMovementCheck(0);
         }
@@ -2146,11 +2151,22 @@ export class Engine {
         }
     }
 
+    // La flecha apretada va al server como un giro: él decide si la roca puede ir para ese lado.
+    private steerRock(direccion: number, now: number): void {
+        const waitMs = 110 - (now - this.timeWalk);
+        if (waitMs <= 0) {
+            this.timeWalk = now;
+            this.sendHeadingPacket?.(direccion);
+        }
+        this.scheduleMovementCheck(waitMs > 0 ? waitMs : 110);
+    }
+
     // Move to (like engine.js moveTo)
     moveTo(userId: number, direccion: number): void {
         const currentTime = this.timestamp();
 
         if (this.dungeonMotionUntil > currentTime) {
+            if (this.dungeonSteering) this.steerRock(direccion, currentTime);
             return;
         }
 

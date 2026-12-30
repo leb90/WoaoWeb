@@ -2,7 +2,7 @@
 
 Hoy las mazmorras mezclan gráficos de Argentum Online, paquetes libres de otros estilos (LPC, Kenney, 0x72) y cosas que el cliente dibuja con formas (la Anguila, el Campo de Protección, los rayos). Estos documentos listan **todo** lo que se ve en cada mazmorra (baldosas, puertas, botones, cofres, criaturas, jefes y efectos) con el gráfico actual de ejemplo, qué hace y qué hay que entregar para rehacerlo de forma profesional y coherente. Cada uno termina con el prompt completo para que Claude Opus 5.5 lo haga.
 
-> **Estado al 29/12/2026:** está dibujado todo lo de la lista y las mazmorras 1 a 7 ya usan el arte nuevo en el juego. La Montaña de Ceniza tiene sus dibujos, pero todavía no está construida. Las imágenes y los números de estos documentos son de antes del cambio: sirven para saber qué es cada pieza, no cómo se ve hoy.
+> **Estado al 30/12/2026:** está dibujado todo lo de la lista y las ocho mazmorras usan el arte nuevo en el juego. Las imágenes y los números de estos documentos son de antes del cambio: sirven para saber qué es cada pieza, no cómo se ve hoy.
 
 ## Los documentos
 
@@ -16,7 +16,7 @@ Hoy las mazmorras mezclan gráficos de Argentum Online, paquetes libres de otros
 | 5 | [Fosas de la Anguila](05-FAUCES_DEL_BAGRE.md) | Gancho | hecha | 5 | 18 | 13 | 3 | 5 | **32** |
 | 6 | [Santuario de las Máscaras](06-SANTUARIO_DEL_ROSTRO.md) | Brazalete del Titán nivel 2 | hecha | 4 | 22 | 8 | 3 | 5 | **25** |
 | 7 | [Torre de la Tormenta](07-TORRE_DEL_AGUILA.md) | Campo de Protección | hecha | 4 | 25 | 15 | 3 | 6 | **34** |
-| 8 | [Montaña de Ceniza](08-ROCA_DE_LA_TORTUGA.md) | Polvo de Fuego | diseñada | 4 | 22 | 8 | 4 | 4 | **27** |
+| 8 | [Montaña de Ceniza](08-ROCA_DE_LA_TORTUGA.md) | Polvo de Fuego | hecha | 4 | 22 | 8 | 4 | 4 | **27** |
 
 **Cómo se leen:**
 - **Cada fila es una pieza:** tiene un código (por ejemplo `TA-12` o `CO-03`), la imagen actual, qué hace en el juego, los estados o animaciones que necesita, la medida de hoy y la que se pide.

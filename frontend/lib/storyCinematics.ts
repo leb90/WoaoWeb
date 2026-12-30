@@ -32,7 +32,7 @@ export const STORY_CINEMATICS: Record<string, StoryCinematic> = {
         portada: "/cinematicas/pared.webp",
         musica: "/cinematicas/pared.mp3",
         textos: [
-            { desde: 1, hasta: 6, quien: "Dorian", texto: "Siete clavos. Siete. No sabés lo que me costó que alguien me creyera." },
+            { desde: 1, hasta: 6, quien: "Dorian", texto: "Ocho clavos. Ocho. No sabés lo que me costó que alguien me creyera." },
             { desde: 7.5, hasta: 12, texto: "Dorian apoyó la última Ancla. Y sonrió un segundo antes de tiempo." },
             { desde: 13.5, hasta: 18.5, texto: "En el agua, su nombre se leía al revés: NAIROD." },
             { desde: 20, hasta: 25, quien: "Nairod", texto: "Las Anclas no guardaban nada. Sostenían la pared." },

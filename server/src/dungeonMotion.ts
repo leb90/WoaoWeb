@@ -27,7 +27,7 @@ const JUMP_GAP = 1;
 const LONG_JUMP_GAP = 2;
 const PUSH_STEP_MS = 70;
 
-type Motion = { tipo: "carga" | "carrera" | "salto" | "empujon" | "gancho" | "tragado"; until: number };
+type Motion = { tipo: "carga" | "carrera" | "salto" | "empujon" | "gancho" | "tragado" | "roca" | "mareado"; until: number };
 type MotionUser = RuntimeCharacter & {
     dungeonMotion?: Motion | null;
     // Lo que lleva sobre la cabeza con el Brazalete del Titán (dungeonTools.ts).
@@ -105,6 +105,8 @@ export function getMotionBlockReason(user: RuntimeCharacter | undefined): string
     if (motion.tipo === "salto") return "No podés atacar en el aire.";
     if (motion.tipo === "tragado") return "¡Te tragó un Tragón!";
     if (motion.tipo === "gancho") return "No podés atacar colgado del gancho.";
+    if (motion.tipo === "roca") return "Estás guiando la roca.";
+    if (motion.tipo === "mareado") return "Estás mareado.";
     return motion.tipo === "empujon" ? "No podés atacar mientras te empujan." : "No podés atacar mientras corrés.";
 }
 
@@ -303,6 +305,19 @@ function hitNpc(ws: RuntimeClient, user: RuntimeCharacter, npcId: EntityId, head
     }
 }
 
+// Un golpe que marea: no camina ni ataca hasta que se le pasa.
+export function daze(user: RuntimeCharacter, ms: number) {
+    const mover = user as MotionUser;
+    if (mover.dead || !vars.clients?.[user.id]) return;
+    const until = Date.now() + ms;
+    mover.dungeonMotion = { tipo: "mareado", until };
+    broadcast(user, { id: Number(user.id), tipo: "mareado", heading: Number(mover.heading ?? vars.direcciones.down), ms });
+    setTimeout(() => {
+        const dazed = vars.personajes?.[user.id] as MotionUser | undefined;
+        if (dazed?.dungeonMotion?.tipo === "mareado" && dazed.dungeonMotion.until <= until) dazed.dungeonMotion = null;
+    }, ms);
+}
+
 // --- Empujón ---
 
 // Un golpe que empuja (escarabajos, chispas, cuchillas, el rodillo y el Ciempiés): corre al personaje hasta `tiles`
@@ -393,6 +408,7 @@ module.exports = {
     getMotionBlockReason,
     canAct,
     push,
+    daze,
     findLanding,
     planDash,
     startDash,

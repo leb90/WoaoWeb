@@ -163,6 +163,8 @@ test("las mecánicas de cada mapa están bien armadas y la mazmorra se puede res
                 );
                 const tileRooms = new Set((mech.santuario?.baldosas ?? []).map((tile: { sala: number }) => tile.sala));
                 const joinRooms = new Set(mech.fauces?.salasJuntar ?? []);
+                // Montaña de Ceniza: la roca que tapa todos los pozos y la estatua-ojo que se cierra con una flecha.
+                const ashRooms = new Set([...(mech.ceniza?.rocas ?? []).filter((rock: { premio: boolean }) => rock.premio), ...(mech.ceniza?.ojos ?? [])].map((thing: { sala: number }) => thing.sala));
                 const hides =
                     closingRooms.has(chest.sala) ||
                     plateRooms.has(chest.sala) ||
@@ -170,8 +172,9 @@ test("las mecánicas de cada mapa están bien armadas y la mazmorra se puede res
                     orderRooms.has(chest.sala) ||
                     tileRooms.has(chest.sala) ||
                     joinRooms.has(chest.sala) ||
+                    ashRooms.has(chest.sala) ||
                     Boolean(chest.trasJefe);
-                assert.equal(chest.oculto, hides, `${at}: oculto solo en salas que se cierran, con placas, con antorchas apagadas, de matar en orden, con baldosas voladoras, con bloques que se juntan o si espera al jefe`);
+                assert.equal(chest.oculto, hides, `${at}: oculto solo en salas que se cierran, con placas, con antorchas apagadas, de matar en orden, con baldosas voladoras, con bloques que se juntan, con una roca que rueda, con una estatua-ojo o si espera al jefe`);
                 const chestObject = chest.contenido === "trofeo" ? DUNGEON_OBJECT_IDS.cofreJefe : DUNGEON_OBJECT_IDS.cofre;
                 assert.equal(objects[`${chest.x},${chest.y}`]?.objIndex, chest.oculto ? undefined : chestObject, `${at}: objeto`);
                 if (chest.contenido === "llave") counts.llaves++;

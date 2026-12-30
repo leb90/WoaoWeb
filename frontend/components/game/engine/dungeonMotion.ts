@@ -4,6 +4,7 @@ import { syncDisplayObjectToEntityFXRow } from "../rendering/rowLayerContainers"
 import { isDungeonToolMotion, playDungeonTool } from "./dungeonTools";
 import { art, artSprite, playArt, showFrame } from "./dungeonArt";
 import type { Character, Engine } from "./Engine";
+import { dizzy } from "./storyBosses";
 
 // Mazmorras: la Carrera de las Botas del Vendaval y el salto de la Pluma (server/src/dungeonMotion.ts). El server manda
 // el movimiento entero y acá se anima como en Zelda:
@@ -220,6 +221,27 @@ export function playDungeonMotion(engine: Engine, payload: DungeonMotionPayload)
         path.forEach((tile, index) => window.setTimeout(() => stepPush(engine, entity.id, tile, payload.ms), index * payload.ms));
         window.setTimeout(() => bump(engine, entity.id), total);
         if (isSelf) window.setTimeout(() => engine.resumeMovementInput(), total + 140);
+        return;
+    }
+
+    // Guía una roca de la Montaña de Ceniza: no camina, pero las flechas siguen andando.
+    if (payload.tipo === "roca") {
+        if (!isSelf) return;
+        engine.dungeonMotionUntil = now + 600_000;
+        engine.dungeonSteering = true;
+        engine.scheduleMovementCheck(0);
+        return;
+    }
+    if (payload.tipo === "rocaFin") {
+        if (isSelf) engine.resumeMovementInput();
+        return;
+    }
+    if (payload.tipo === "mareado") {
+        dizzy(engine, entity.id, payload.ms);
+        bump(engine, entity.id);
+        if (!isSelf) return;
+        engine.dungeonMotionUntil = now + payload.ms;
+        window.setTimeout(() => engine.resumeMovementInput(), payload.ms + 20);
         return;
     }
 

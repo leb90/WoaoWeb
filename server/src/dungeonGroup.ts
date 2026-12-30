@@ -17,7 +17,7 @@ const ELITE = { vida: 1.8, dano: 1.25, exp: 2 };
 // --- Élites ---
 
 // Las que no se vencen a golpes comunes (se empujan, reviven de a pares, copian el paso) quedan como están.
-const ESPECIALES = ["jefe", "minijefe", "retrocede", "orejudo", "fantasma", "pareja", "divide", "orden", "marca", "flota", "historiaJefe", "rodillo", "imitador", "chispa", "cuchilla"];
+const ESPECIALES = ["jefe", "minijefe", "retrocede", "orejudo", "fantasma", "pareja", "divide", "orden", "marca", "historiaJefe", "rodillo", "imitador", "chispa", "cuchilla"];
 
 export function puedeSerElite(npc: any): boolean {
     const plantilla = vars.datNpc?.[Number(npc?.templateNpcIndex ?? 0)] ?? {};
@@ -62,9 +62,8 @@ const sellos = new WeakMap<object, Sello>();
 
 const UMBRALES_JEFE = [0.75, 0.5, 0.25];
 const UMBRALES_MINIJEFE = [0.5];
-// El Ojo Vigía se parte en dos a la mitad; los Ojos Menores, las Serpientes Glotonas y el Flautista tienen su propia manera
-// de caer en grupo.
-const PROPIOS: Record<number, number[]> = { 9732: [0.75], 9733: [], 9785: [], 9833: [], 9906: [] };
+// Los Ojos Menores, las serpientes que tragan bombas y el Flautista tienen su propia manera de caer en grupo.
+const PROPIOS: Record<number, number[]> = { 9731: [], 9733: [], 9785: [], 9833: [], 9906: [], 9911: [], 9912: [] };
 
 const vivosEn = (mapId: number): RuntimeCharacter[] =>
     (Object.values(vars.personajes ?? {}) as Array<(RuntimeCharacter & { dead?: unknown; connected?: boolean }) | undefined>).filter((user): user is RuntimeCharacter => Boolean(user && Number(user.map) === mapId && !user.dead && user.connected !== false));

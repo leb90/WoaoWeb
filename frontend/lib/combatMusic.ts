@@ -15,6 +15,7 @@ const STORY_BOSS_TRACKS: Record<string, string | null> = {
     "El Dragón del Reverso": `${DIR}/dragon.mp3`,
     "Tortuga Espinosa": null,
     "El Abisal": null,
+    "Ojo Vigía": null,
     "Cabeza de la Tortuga": null,
     "Gigante Púgil": null,
     "Caldera Viva": null,

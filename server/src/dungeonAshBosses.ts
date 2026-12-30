@@ -3,7 +3,6 @@
 //
 // - La Cabeza de la Tortuga sale de la pared, sigue de costado al que tiene enfrente y estira el cuello para morder.
 //   Al que se le pone al costado o detrás, lo cornea.
-// - La Tortuga Espinosa da vueltas al anillo de lava; al final de la rodada se estrella y queda patas para arriba.
 // - El Gigante Púgil se cubre de frente. Tira cinco golpes cortos y uno especial al azar: una embestida que marea, o un
 //   gancho que manda a la entrada de la mazmorra (lo que se le sacó de vida, no lo recupera).
 // - La Caldera Viva sale de la laguna por uno de ocho lugares y salta. En llamas no le entra nada: el Polvo de Fuego la
@@ -46,9 +45,6 @@ const getMotion = () => require("./dungeonMotion");
 
 const SONIDO = { fuego: 222, romper: 224, explosion: 226, bloqueo: 230 } as const;
 const CUERPO = {
-    tortuga: 596,
-    rueda: 628,
-    aturdida: 629,
     cabeza: 801,
     cabezaTiembla: 802,
     cabezaEstira: 810,
@@ -198,95 +194,6 @@ function* derrumbe(a: Arena): Guion {
     }
 }
 
-// --- La Tortuga Espinosa del anillo de lava ---
-
-// Hasta dónde rueda en línea recta: pasa por encima de una baldosa de lava si del otro lado hay piso.
-function rodada(a: Arena, npc: any, desde: Pos, dir: Pos): Pos {
-    const dungeons = getDungeons();
-    const piso = (p: Pos) => deLaSala(a, p) && !dungeons.isHazard(a.mapId, p.x, p.y);
-    const deOtra = (p: Pos) => {
-        const id = vars.mapData[a.mapId]?.[p.y]?.[p.x]?.id;
-        return Boolean(id && String(id) !== String(npc.id) && vars.npcs?.[id]);
-    };
-    let fin = { ...desde };
-    for (let i = 0; i < 14; i++) {
-        const sigue = sumar(fin, dir);
-        if (piso(sigue) && !deOtra(sigue)) {
-            fin = sigue;
-            continue;
-        }
-        const otra = sumar(fin, dir, 2);
-        if (deLaSala(a, sigue) && dungeons.isHazard(a.mapId, sigue.x, sigue.y) && piso(otra) && !deOtra(otra)) fin = otra;
-        else break;
-    }
-    return fin;
-}
-
-function* guionAnillo(a: Arena): Guion {
-    const npc = npcDe(a, "jefe");
-    const CAPARAZON = "El caparazón aguanta todo: esperá a que se estrelle.";
-    a.vida.protegida = CAPARAZON;
-    cambiarCuerpo(a, npc, CUERPO.tortuga);
-    yield 1_000;
-    avisoTexto(a, "La Tortuga da vueltas al anillo. Saltala, y pegale cuando quede patas para arriba.");
-    for (;;) {
-        const furia = fraccion(a) < 0.5;
-        const tramos = furia ? 5 : 3;
-        let ultima: Pos | null = null;
-        for (let i = 0; i < tramos; i++) {
-            const blanco = cercano(a, npc.pos);
-            if (!blanco) {
-                yield 400;
-                break;
-            }
-            // De los lados para los que puede rodar, el que la deja más cerca del jugador (sin desandar lo andado).
-            const opciones = LADOS.map((dir) => ({ dir, fin: rodada(a, npc, npc.pos, dir) }))
-                .filter((opcion) => lejos(opcion.fin, npc.pos) >= 2)
-                .map((opcion) => {
-                    const alineado = opcion.dir.x ? blanco.pos.y === npc.pos.y && Math.sign(blanco.pos.x - npc.pos.x) === opcion.dir.x : blanco.pos.x === npc.pos.x && Math.sign(blanco.pos.y - npc.pos.y) === opcion.dir.y;
-                    const vuelve = ultima && opcion.dir.x === -ultima.x && opcion.dir.y === -ultima.y;
-                    return { ...opcion, puntos: distancia(opcion.fin, blanco.pos) - (alineado ? 30 : 0) + (vuelve ? 9 : 0) + azar(0, 2) };
-                })
-                .sort((p, q) => p.puntos - q.puntos);
-            const plan = opciones[0];
-            if (!plan) {
-                yield 300;
-                break;
-            }
-            ultima = plan.dir;
-            mirar(a, npc, plan.fin);
-            const aviso = i === 0 ? (furia ? 620 : 820) : furia ? 300 : 430;
-            avisar(a, { tipo: "linea", x1: npc.pos.x, y1: npc.pos.y, x2: plan.fin.x, y2: plan.fin.y, ancho: 1.4 }, aviso, { dano: 0, texto: "", estilo: "rodada" });
-            yield aviso;
-            if (npc.idBody !== CUERPO.rueda) cambiarCuerpo(a, npc, CUERPO.rueda);
-            const tocados = new Set<string>();
-            while (npc.pos.x !== plan.fin.x || npc.pos.y !== plan.fin.y) {
-                const sigue = sumar(npc.pos, plan.dir);
-                const pisado = jugadorEn(a, sigue);
-                if (pisado && !tocados.has(String(pisado.id))) {
-                    tocados.add(String(pisado.id));
-                    pegar(pisado, { dano: 0.15, texto: "La Tortuga te pasó por encima.", salta: true }, npc.pos);
-                    // Lo corre a un costado, si ahí hay piso.
-                    const costado = (plan.dir.x ? [{ x: 0, y: 1 }, { x: 0, y: -1 }] : [{ x: 1, y: 0 }, { x: -1, y: 0 }]).find((lado) => libre(a, sigue.x + lado.x, sigue.y + lado.y));
-                    if (costado) getMotion().push(pisado, costado, 1);
-                }
-                mover(a, npc, sigue);
-                yield furia ? 72 : 88;
-            }
-            temblor(a, 220, 4);
-            sonido(a, npc.pos, SONIDO.explosion);
-        }
-        cambiarCuerpo(a, npc, CUERPO.aturdida);
-        a.vida.protegida = null;
-        avisoTexto(a, "¡La Tortuga quedó patas para arriba!");
-        paquete(a, "mareo", { ids: [Number(npc.id)], ms: furia ? 3_200 : 4_000 });
-        yield furia ? 3_200 : 4_000;
-        a.vida.protegida = CAPARAZON;
-        cambiarCuerpo(a, npc, CUERPO.tortuga);
-        yield 450;
-    }
-}
-
 // --- El Gigante Púgil ---
 
 const CUBIERTO = "El Púgil se cubre: pegale de costado o por la espalda.";
@@ -429,7 +336,7 @@ function laguna(a: Arena): { tiles: Pos[]; bocas: Pos[] } {
 const enLaguna = (a: Arena, p: Pos) => laguna(a).tiles.some((tile) => tile.x === p.x && tile.y === p.y);
 
 // Salta en arco de donde está a otra baldosa: la criatura va pasando por el camino, así se le puede apuntar en el aire.
-function* saltar(a: Arena, npc: any, hasta: Pos, ms: number, alto: number, cortar: () => boolean = () => false): Guion {
+export function* saltar(a: Arena, npc: any, hasta: Pos, ms: number, alto: number, cortar: () => boolean = () => false): Guion {
     const desde = { ...npc.pos };
     const pasos = Math.max(1, Math.abs(hasta.x - desde.x), Math.abs(hasta.y - desde.y));
     paquete(a, "arco", { id: Number(npc.id), ms, alto });
@@ -597,7 +504,7 @@ function* carbon(a: Arena, npc: any): Guion {
 
 // --- La tabla (la suma storyBosses.ts a la suya) ---
 
-function volverACasa(a: Arena) {
+export function volverACasa(a: Arena) {
     const npc = npcDe(a, "jefe");
     if (!npc) return;
     if (!a.datos.conservaVida) a.vida.actual = a.vida.max;
@@ -625,7 +532,6 @@ export const PELEAS_DE_CENIZA: Record<string, Pelea & { etapas?: number[] }> = {
         },
         guion: guionCabeza,
     },
-    tortugaAnillo: { nombre: "Tortuga Espinosa", armar: cuerpoDe(CUERPO.tortuga), guion: guionAnillo },
     pugil: {
         nombre: "Gigante Púgil",
         armar: cuerpoDe(CUERPO.pugilGuardia),

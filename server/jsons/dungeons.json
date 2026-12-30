@@ -50,14 +50,14 @@
         "id": "caverna",
         "nombre": "Caverna de los Cerrojos",
         "descripcion": "Una caverna de mil cerraduras, guardada por un ojo que flota en la oscuridad. Hace falta la Pluma de Viento.",
-        "orden": 4,
-        "nivelEntrada": 20,
-        "sube": 25,
+        "orden": 3,
+        "nivelEntrada": 15,
+        "sube": 20,
         "puerta": {
-            "map": 56,
-            "x": 31,
-            "y": 79,
-            "donde": "el bosque al sur de Banderbill"
+            "map": 8,
+            "x": 79,
+            "y": 50,
+            "donde": "la costa al oeste de Ullathorpe"
         },
         "nivelMinimo": 20,
         "maxJugadores": 5,
@@ -84,9 +84,9 @@
             }
         ],
         "regreso": {
-            "map": 56,
-            "x": 31,
-            "y": 81
+            "map": 8,
+            "x": 79,
+            "y": 52
         },
         "requiere": [
             {
@@ -102,7 +102,7 @@
             "id": "iris_del_ojo",
             "nombre": "el Iris del Ojo"
         },
-        "oroJefe": 1000,
+        "oroJefe": 650,
         "musica": {
             "pistas": [
                 "/music/mazmorras/caverna/1.mp3",
@@ -117,9 +117,9 @@
         "id": "cueva",
         "nombre": "Madriguera del Ciempiés",
         "descripcion": "Una cueva de túneles y pozos. Al fondo, algo enorme da vueltas sin parar. Dicen que guarda una pluma que te deja saltar.",
-        "orden": 2,
-        "nivelEntrada": 10,
-        "sube": 15,
+        "orden": 1,
+        "nivelEntrada": 5,
+        "sube": 10,
         "puerta": {
             "map": 2,
             "x": 51,
@@ -163,7 +163,7 @@
             "id": "aguijon_del_ciempies",
             "nombre": "el Aguijón del Ciempiés"
         },
-        "oroJefe": 600,
+        "oroJefe": 300,
         "musica": {
             "pistas": [
                 "/music/mazmorras/cueva/1.mp3",
@@ -178,9 +178,9 @@
         "id": "botella",
         "nombre": "Gruta del Genio",
         "descripcion": "Una gruta húmeda y oscura, llena de vasijas y antorchas apagadas. Al fondo, una botella salta sola. Dicen que guarda un brazalete que da fuerza para levantar lo que sea.",
-        "orden": 3,
-        "nivelEntrada": 15,
-        "sube": 20,
+        "orden": 2,
+        "nivelEntrada": 10,
+        "sube": 15,
         "puerta": {
             "map": 53,
             "x": 65,
@@ -230,7 +230,7 @@
             "id": "lampara_del_genio",
             "nombre": "la Lámpara del Genio"
         },
-        "oroJefe": 700,
+        "oroJefe": 500,
         "musica": {
             "pistas": [
                 "/music/mazmorras/botella/1.mp3",
@@ -549,17 +549,17 @@
     {
         "id": "gruta",
         "nombre": "Gruta del Abisal",
-        "descripcion": "Una gruta inundada. Lo que vive en el fondo sube solo a morder. Dicen que alguien dejó unas Patas de rana para poder volver.",
-        "orden": 1,
-        "nivelEntrada": 5,
-        "sube": 10,
+        "descripcion": "Una gruta inundada. Lo que vive en el fondo embiste contra las paredes y hace caer el techo. Dicen que alguien dejó unas Patas de rana para poder volver.",
+        "orden": 4,
+        "nivelEntrada": 20,
+        "sube": 25,
         "puerta": {
-            "map": 8,
-            "x": 79,
-            "y": 50,
-            "donde": "la costa al oeste de Ullathorpe"
+            "map": 61,
+            "x": 31,
+            "y": 81,
+            "donde": "la costa del puerto de Banderbill"
         },
-        "nivelMinimo": 8,
+        "nivelMinimo": 20,
         "maxJugadores": 5,
         "mapas": [
             510,
@@ -583,9 +583,9 @@
             }
         ],
         "regreso": {
-            "map": 8,
-            "x": 79,
-            "y": 52
+            "map": 61,
+            "x": 31,
+            "y": 83
         },
         "itemMazmorra": {
             "id": "patas_de_rana",
@@ -595,7 +595,7 @@
             "id": "escama_del_abisal",
             "nombre": "la Escama del Abisal"
         },
-        "oroJefe": 300,
+        "oroJefe": 750,
         "musica": {
             "pistas": [
                 "/music/mazmorras/prueba/1.mp3",

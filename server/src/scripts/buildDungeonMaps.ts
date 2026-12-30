@@ -25,7 +25,7 @@
 // Caverna de los Cerrojos (la Carrera y el salto, dungeonMotion.ts):
 //   *  bloque de cristal (lo rompe la Carrera)      :  piso que se desmorona (se cruza corriendo o saltando)
 //   P  runa con tiempo (abre las puertas Q por unos segundos)      Q  reja que abre la runa con tiempo
-//   W  pared rajada (tiembla con la Carrera; en la arena del jefe, lo baja)      Z  aplastador
+//   W  pared rajada (tiembla con la Carrera)      Z  aplastador
 //   < > { }  puerta de un solo sentido hacia el oeste, el este, el norte y el sur
 // Madriguera del Ciempiés:
 //   &  bloque con cerradura (se abre con una llave chica y desaparece)
@@ -78,7 +78,7 @@
 // Las puertas van en pasos de una baldosa: en una pared horizontal se ven como un arco de piedra; en una vertical,
 // como un cristal que tapa el paso.
 // leyenda.json puede traer "plantillas": criaturas propias de la mazmorra, armadas sobre una de AO ("base") con sus
-// cambios (nombre, cuerpo, vida y las marcas de dungeons.ts: despierta, pareja, revivirMs, flota, divide; de
+// cambios (nombre, cuerpo, vida y las marcas de dungeons.ts: despierta, pareja, revivirMs, divide; de
 // dungeonHazards.ts: chispa, cuchilla, rodillo, empuja; de dungeonBoss.ts: ciempies). También "graficos" (piso y pared
 // propios, bloques de 4 × 4), "portales" (escaleras que se ven como portal, por número) y "siempreVisibles" (escaleras
 // que no se esconden aunque lleguen a una sala que se cierra).
@@ -297,8 +297,12 @@ type Legend = {
     // con tramos y esquinas que rodean cada sala por los cuatro lados (ver themedWallGrh).
     // Opcionales: "agua", "aguaBaja" y "lava" (bloques de 4 × 4, animados) y "pozo", "aguaOrilla" y "lavaOrilla", las 47
     // piezas de borde (ver edgePiece). El agua y su orilla van en los números de waterTiles.ts.
+    // Con "aguaBajaOrilla" y "aguaHondaOrilla" el agua baja tiene dibujo propio (no es un reflejo sobre la profunda), con su
+    // orilla contra el piso y el escalón donde se hace honda.
     // "muro" son las 47 piezas de un muro bajo (transparentes donde se ve el piso): lo usan las paredes finas (ver isThin).
-    graficos?: { piso?: number; pared?: number; paredes?: WallSet; muro?: number; pozo?: number; agua?: number; aguaOrilla?: number; aguaBaja?: number; lava?: number; lavaOrilla?: number; cielo?: number; cieloBorde?: number };
+    graficos?: { piso?: number; pared?: number; paredes?: WallSet; muro?: number; pozo?: number; agua?: number; aguaOrilla?: number; aguaBaja?: number; aguaBajaOrilla?: number; aguaHondaOrilla?: number; lava?: number; lavaOrilla?: number; cielo?: number; cieloBorde?: number };
+    // Bloques de piedra que se dibujan bajos aunque sean gruesos, por mapa: [x1, y1, x2, y2] (la plataforma de la Tortuga).
+    bloquesBajos?: Record<string, Array<[number, number, number, number]>>;
     // Mapas al aire libre: los pozos son cielo ("cielo", animado, con su borde de 47 piezas), también donde solo hay pared
     // lejos de un piso.
     terrazas?: number[];
@@ -508,9 +512,15 @@ function thickWalls(plan: Plan): Set<string> {
     thickCache.set(plan.mapId, thick);
     return thick;
 }
-const isLowWall = (plan: Plan, x: number, y: number) => MURO !== undefined && isWall(charAt(plan, x, y)) && !thickWalls(plan).has(`${x},${y}`);
+// Los bloques de piedra del medio de una sala ("bloquesBajos") también van bajos: se ven como una plataforma.
+const inLowBlock = (plan: Plan, x: number, y: number) =>
+    (legend.bloquesBajos?.[String(plan.mapId)] ?? []).some(([x1, y1, x2, y2]) => x >= x1 && x <= x2 && y >= y1 && y <= y2);
+const isLowWall = (plan: Plan, x: number, y: number) =>
+    MURO !== undefined && isWall(charAt(plan, x, y)) && (inLowBlock(plan, x, y) || !thickWalls(plan).has(`${x},${y}`));
 const isSolid = (plan: Plan, x: number, y: number) =>
-    MURO === undefined ? isWall(charAt(plan, x, y)) || isDoorway(plan, x, y) : (isWall(charAt(plan, x, y)) || isDoorway(plan, x, y)) && thickWalls(plan).has(`${x},${y}`);
+    MURO === undefined
+        ? isWall(charAt(plan, x, y)) || isDoorway(plan, x, y)
+        : (isWall(charAt(plan, x, y)) || isDoorway(plan, x, y)) && thickWalls(plan).has(`${x},${y}`) && !inLowBlock(plan, x, y);
 const isRoomFloor = (plan: Plan, x: number, y: number) => (isOpen(charAt(plan, x, y)) || isLowWall(plan, x, y)) && !isSolid(plan, x, y);
 // La pieza del muro bajo: sigue contra otro muro, contra la pared alta y contra una puerta metida en él.
 function lowWallGrh(plan: Plan, x: number, y: number): number {
@@ -1222,14 +1232,23 @@ const PITS = legend.graficos?.pozo;
 // Agua profunda con la orilla del tema en la capa 2 (waterTiles.ts la sigue tomando como agua).
 function waterTile(plan: Plan, x: number, y: number): Tile {
     const water = legend.graficos?.agua ?? WATER_GRH;
-    const shore = legend.graficos?.aguaOrilla;
-    const edge = shore ? edgePiece(plan, x, y, (n, nx, ny) => ["~", "∿", "≈"].includes(n) || isWaterCreature(n) || isUnderwaterStair(plan, nx, ny)) : -1;
+    const step = legend.graficos?.aguaHondaOrilla;
+    const isDeep = (n: string, nx: number, ny: number) => ["~", "∿"].includes(n) || isDeepWaterCreature(n) || isUnderwaterStair(plan, nx, ny);
+    const isWater = (n: string, nx: number, ny: number) => n === "≈" || isWaterCreature(n) || isDeep(n, nx, ny);
+    const nextToShallow = [-1, 0, 1].some((dy) =>
+        [-1, 0, 1].some((dx) => isWater(charAt(plan, x + dx, y + dy), x + dx, y + dy) && !isDeep(charAt(plan, x + dx, y + dy), x + dx, y + dy)),
+    );
+    const shore = step && nextToShallow ? step : legend.graficos?.aguaOrilla;
+    const edge = shore ? edgePiece(plan, x, y, shore === step ? isDeep : isWater) : -1;
     return { graphics: block4(water, x, y), ...(shore && edge < EDGE_MASKS.length - 1 ? { graphics2: shore + edge } : {}) };
 }
-const shallowTile = (x: number, y: number): Tile => ({
-    graphics: block4(legend.graficos?.agua ?? WATER_GRH, x, y),
-    graphics2: block4(legend.graficos?.aguaBaja ?? SHALLOW_WATER_GRH, x, y),
-});
+function shallowTile(plan: Plan, x: number, y: number): Tile {
+    const shallow = legend.graficos?.aguaBaja ?? SHALLOW_WATER_GRH;
+    const shore = legend.graficos?.aguaBajaOrilla;
+    if (!shore) return { graphics: block4(legend.graficos?.agua ?? WATER_GRH, x, y), graphics2: block4(shallow, x, y) };
+    const edge = edgePiece(plan, x, y, (n, nx, ny) => ["~", "∿", "≈"].includes(n) || isWaterCreature(n) || isUnderwaterStair(plan, nx, ny));
+    return { graphics: block4(shallow, x, y), ...(edge < EDGE_MASKS.length - 1 ? { graphics2: shore + edge } : {}) };
+}
 // El cielo de una terraza: los pozos y todo lo que queda a más de tres baldosas de un piso (lo que ya no es pared).
 function skyTile(plan: Plan, x: number, y: number): Tile | undefined {
     const sky = legend.graficos?.cielo;
@@ -1253,6 +1272,12 @@ function skyTile(plan: Plan, x: number, y: number): Tile | undefined {
         ...(border && edge < EDGE_MASKS.length - 1 ? { graphics2: border + edge } : {}),
         ...(charAt(plan, x, y) === "O" ? { trigger: NO_NPC_TRIGGER } : { blocked: true }),
     };
+}
+// Una criatura que nace en el agua profunda.
+function isDeepWaterCreature(c: string): boolean {
+    if (!/[a-z]/.test(c)) return false;
+    const entry = legend.criaturas?.[c];
+    return Boolean(entry && templateFlag(typeof entry === "number" ? entry : entry.npc, "tierraInvalida"));
 }
 // Una criatura que nace en el agua (profunda o baja).
 function isWaterCreature(c: string): boolean {
@@ -1335,8 +1360,8 @@ function buildPlanTile(plan: Plan, x: number, y: number): Tile {
         const exit = isStair(c) ? stairExit(plan, c, x, y) : undefined;
         return { ...waterTile(plan, x, y), ...(exit ? { exit } : {}) };
     }
-    // El agua baja es agua con un reflejo encima (capa 2): así el juego no la toma como agua y se camina.
-    if (c === "≈") return shallowTile(x, y);
+    // El agua baja no cuenta como agua para el juego (se camina): es otro dibujo o un reflejo encima de la profunda (capa 2).
+    if (c === "≈") return shallowTile(plan, x, y);
     if (c === "O") {
         const pit = PITS ? PITS + edgePiece(plan, x, y, (n) => n === "O") : VOID_GRH;
         return { graphics: legend.pozosCubiertos?.includes(plan.mapId) ? block4(FLOOR_GRH, x, y) : pit, trigger: NO_NPC_TRIGGER };
@@ -1472,7 +1497,7 @@ function buildPlanTile(plan: Plan, x: number, y: number): Tile {
         tile.npc = typeof entry === "number" ? entry : entry.npc;
         // Las criaturas de agua nacen en el agua profunda; las pulgas, en el agua baja.
         if (templateFlag(tile.npc, "tierraInvalida")) Object.assign(tile, waterTile(plan, x, y));
-        if (templateFlag(tile.npc, "pulga")) Object.assign(tile, shallowTile(x, y));
+        if (templateFlag(tile.npc, "pulga")) Object.assign(tile, shallowTile(plan, x, y));
         if (templateFlag(tile.npc, "enLava")) Object.assign(tile, lavaTile(plan, x, y));
     }
     return tile;

@@ -81,7 +81,7 @@ const templates = new Map<number, Template>([
     jefe("reflejo", "Tu reflejo", 21, { hp: 2600, maxHp: 2600, desc: "Sos vos." }),
     jefe("coloso", "Coloso de Xin", 614, { hp: 4200, maxHp: 4200, desc: "Una ciudad con brazos." }),
     jefe("dragon", "Nairod, el Dragón del Reverso", 615, { hp: 4500, maxHp: 4500, desc: "Lo que queda de alguien que nunca se vio." }),
-    jefe("abisal", "Abisal", 598, { hp: 900, maxHp: 900, aguaValida: 1, tierraInvalida: 1, exp: 1200, gold: 90, desc: "El fondo de la Gruta. Sube solo a morder." }),
+    jefe("abisal", "Abisal", 827, { hp: 2800, maxHp: 2800, aguaValida: 1, tierraInvalida: 1, exp: 15000, gold: 550, desc: "El dueño del fondo. Es todo dientes, menos el farol." }),
     criatura("espejo", "Espejo de pie", { idBody: 634, movement: 1, hp: 240, maxHp: 240, exp: 0, gold: 0, poderEvasion: 0, def: 0, historiaJefe: "espejo", desc: "Te mira alguien que no sos vos." }),
 ]);
 

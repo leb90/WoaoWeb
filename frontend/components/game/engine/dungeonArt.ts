@@ -199,7 +199,6 @@ export const POSE = {
     ciclopeCarga: 659,
     ciclopeBomba: 662,
     genioFuego: 661,
-    ojoCae: 671,
     saltarinSalta: 693,
     esquivoSalta: 694,
     mocoAparece: 695,
@@ -224,14 +223,24 @@ export const POSE = {
     aguilaPicada: 734,
     tragonLleno: 738,
     tragonEscupe: 742,
+    abisalDuele: 830,
+    ojitoSalta: 826,
 } as const;
 
-// Los que hacen lo mismo que otro con sus dibujos: el Cíclope rojo (como el de la gruta) y el Golem de la Bola de la
-// Montaña de Ceniza (como el Machacador).
+// Los que hacen lo mismo que otro con sus dibujos: el Cíclope rojo (como el de la gruta), el Golem de la Bola de la
+// Montaña de Ceniza (como el Machacador) y las Serpientes Gemelas (como la Glotona).
 const OWN_POSES: Record<number, Record<string, number>> = {
     723: { ciclopeAturdido: POSE.ciclopeRojoAturdido, ciclopeCarga: POSE.ciclopeRojoCarga, ciclopeBomba: POSE.ciclopeRojoBomba },
     803: { machacadorTambalea: 804, machacadorLevanta: 811, machacadorTira: 812 },
+    667: { glotonaTraga: 819, glotonaInflada: 820 },
+    668: { glotonaTraga: 817, glotonaInflada: 818 },
 };
+
+// La pose de esta criatura, con sus propios dibujos si los tiene.
+export function poseOf(engine: Engine, id: number, key: keyof typeof POSE, ms: number) {
+    const base = poses.get(id)?.base ?? engine.personajes[id]?.idBody ?? 0;
+    pose(engine, id, OWN_POSES[base]?.[key] ?? POSE[key], ms);
+}
 
 // Las marcas que flotan sobre algunas criaturas: el orden en que hay que vencerlas o el palo que comparten.
 type Mark = { key: DungeonArtKey; until: number; sprite: Sprite | null };

@@ -247,7 +247,7 @@ Las de las mazmorras anteriores ya están hechas: llaves, salas que se cierran, 
 
 - **Entrada:** la Caverna pide la pluma. Cuando esta mazmorra esté abierta para todos, la Caverna puede dejar de estar en desarrollo, porque la pluma ya se consigue jugando.
 - **El salto** no cambia: es el mismo que ya usa la Caverna. Lo nuevo es que lo entrega un cofre.
-- **El orden de la serie** queda: Gruta del Abisal (1), Madriguera del Ciempiés (2), la de la pulsera (3, a definir) y Caverna de los Cerrojos (4).
+- **El orden de la serie** es el del original: esta es la primera (ver [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md)).
 
 ## 10. Para confirmar
 

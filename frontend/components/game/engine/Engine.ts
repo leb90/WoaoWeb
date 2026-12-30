@@ -1037,7 +1037,7 @@ export class Engine {
 
     // Las orillas de esas aguas van en la capa 2 y la baldosa sigue siendo agua.
     private isShoreGraphic(layer2: number): boolean {
-        return layer2 >= 43969 && layer2 <= 44297;
+        return (layer2 >= 43969 && layer2 <= 44297) || (layer2 >= 56919 && layer2 <= 56965);
     }
 
     /**
@@ -1117,7 +1117,8 @@ export class Engine {
     isWaterSurfaceTile(tX: number, tY: number): boolean {
         if (!this.mapData) return false;
         const layer1 = this.getWalkTileData(tX, tY)?.graphics?.["1"];
-        return Boolean(layer1 && this.isWaterGraphic(layer1));
+        // El agua baja de la Gruta del Abisal se camina, pero también refleja.
+        return Boolean(layer1 && (this.isWaterGraphic(layer1) || (layer1 >= 56454 && layer1 <= 56469)));
     }
 
     // Get timestamp (like engine.js timestamp)
@@ -1641,6 +1642,8 @@ export class Engine {
         if (!this.inDungeon || !character || character.navegando) {
             return 1;
         }
+        // Los que viven en el agua (El Abisal) se dibujan enteros.
+        if ((this.bodiesDB?.[String(character.idBody)] as { nada?: number } | undefined)?.nada) return 1;
         return this.isWaterTile(character.pos.x, character.pos.y) ? 0.55 : 1;
     }
 

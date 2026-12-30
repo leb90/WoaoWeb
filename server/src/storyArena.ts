@@ -62,6 +62,7 @@ export type Arena = {
     barra: string;
     barraEn: number;
     vacioDesde: number;
+    esperaEn: number;
 };
 
 export type Pelea = {
@@ -76,6 +77,20 @@ export type Pelea = {
     // Por qué no le entra (además de vida.protegida).
     protegido?: (a: Arena, npc: any, fuente?: string, quien?: Jugador) => string | null;
     alPrenderAntorcha?: (a: Arena, en: Pos) => void;
+    // Con alguien en el mapa y la pelea sin empezar, una vez por segundo: cómo se lo ve mientras espera.
+    enEspera?: (a: Arena) => void;
+    // Cuántos golpes aguanta como mínimo, por fuerte que sea el que pega (los jefes que pone el plano).
+    golpes?: number;
+    // Le entró un golpe (y sigue en pie).
+    alLastimar?: (a: Arena, npc: any) => void;
+    // Se murió una criatura de la pelea; true si con esa termina.
+    alMorir?: (a: Arena, papel: string) => boolean | void;
+    // La Carrera (dungeonMotion.ts): alguien se estrelló contra una pared de la sala; chocó contra una criatura de la
+    // pelea (devuelve por qué rebota, o null si es un choque como cualquiera); si se la puede cruzar corriendo, y cuando la cruza.
+    alChocar?: (a: Arena, quien: Jugador, en: Pos) => void;
+    alEmbestir?: (a: Arena, npc: any, quien: Jugador) => string | null;
+    dejaPasar?: (a: Arena, npc: any, en: Pos, dir: Pos) => boolean;
+    alCruzar?: (a: Arena, quien: Jugador) => void;
 };
 
 const getDungeons = () => require("./dungeons");
@@ -178,7 +193,7 @@ function mandarBarra(a: Arena, now: number) {
 
 // Un golpe nunca saca más que `tope`, así un personaje muy fuerte igual ve las etapas; y la vida no baja del piso de la
 // etapa, así ninguna se saltea. Las criaturas ligadas a la arena comparten la misma vida.
-export function ligar(a: Arena, npc: any) {
+export function ligar(a: Arena, npc: any, alLastimar?: () => void) {
     npc.maxHp = a.vida.max;
     Object.defineProperty(npc, "hp", {
         configurable: true,
@@ -193,6 +208,7 @@ export function ligar(a: Arena, npc: any) {
             if (a.vida.protegida || !a.corriendo) return;
             const bajada = Math.max(a.vida.piso, Math.round(a.vida.actual - Math.min(a.vida.actual - nuevo, a.vida.tope)));
             a.vida.actual = getGroup().limitar(a, a.vida.actual, bajada, a.vida.max);
+            if (a.vida.actual > 0) alLastimar?.();
         },
     });
 }

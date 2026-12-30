@@ -7,7 +7,8 @@
         "d": 9893,
         "e": 9730,
         "g": 9731,
-        "o": 9732
+        "o": 9732,
+        "h": 9911
     },
     "plantillas": {
         "9730": {
@@ -41,11 +42,10 @@
             "exp": 1600,
             "gold": 120,
             "drop": [],
-            "desc": "Nunca se la ve sola.",
-            "pareja": "serpientes",
-            "revivirMs": 15000,
+            "desc": "Se traga las bombas que le pongan cerca. Los golpes no le hacen nada.",
             "minijefe": true,
-            "idBody": 667
+            "idBody": 667,
+            "glotona": true
         },
         "9732": {
             "base": 537,
@@ -57,14 +57,10 @@
             "exp": 6000,
             "gold": 400,
             "drop": [],
-            "desc": "Un ojo enorme que flota en la oscuridad de la caverna.",
-            "flota": true,
-            "divide": {
-                "npc": 9733,
-                "cantidad": 2
-            },
+            "desc": "Un ojo enorme que cuelga del techo de la caverna.",
             "jefe": true,
-            "idBody": 669
+            "idBody": 669,
+            "historiaJefe": "ojo"
         },
         "9733": {
             "base": 537,
@@ -73,12 +69,10 @@
             "maxHp": 1000,
             "minHit": 20,
             "maxHit": 55,
-            "exp": 1500,
-            "gold": 100,
+            "exp": 3000,
+            "gold": 200,
             "drop": [],
             "desc": "La mitad de un ojo, y furioso.",
-            "pareja": "ojos",
-            "revivirMs": 10000,
             "jefe": true,
             "idBody": 737
         },
@@ -101,11 +95,29 @@
             "base": 567,
             "name": "Duende Mágico",
             "idBody": 666
+        },
+        "9911": {
+            "base": 504,
+            "name": "Serpiente Gemela",
+            "hp": 900,
+            "maxHp": 900,
+            "minHit": 18,
+            "maxHit": 40,
+            "def": 8,
+            "poderAtaque": 70,
+            "poderEvasion": 40,
+            "exp": 1600,
+            "gold": 120,
+            "drop": [],
+            "desc": "Se traga las bombas que le pongan cerca. Los golpes no le hacen nada.",
+            "minijefe": true,
+            "idBody": 667,
+            "glotona": true
         }
     },
     "losas": {
         "520": [
-            "El ojo no baja por las buenas. Despertalo con el estruendo de una carrera contra sus paredes."
+            "El ojo cuelga donde no llegás. Sacudile el techo con una carrera contra la pared; en el piso estiralo a golpes, y cuando esté finito, pasale por el medio."
         ]
     },
     "oro": 50,

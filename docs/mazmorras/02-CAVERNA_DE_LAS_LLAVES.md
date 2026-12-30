@@ -2,7 +2,7 @@
 
 Fecha: 2026-10-26. Estado: **hecha, en desarrollo** hasta que exista la mazmorra de la pluma (cómo quedó: [../MAZMORRAS.md](../MAZMORRAS.md), sección 8). El sistema (instancias, grupo, ítems de mazmorra, mecánicas) está en [../MAZMORRAS.md](../MAZMORRAS.md); la mazmorra 1, en [01-GRUTA_DEL_ABISAL.md](01-GRUTA_DEL_ABISAL.md).
 
-**Lugar en la serie:** es la cuarta, después de la mazmorra de la pluma, como en el original (ver [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md)). Adentro hace falta saltar con la pluma. Hasta que exista la mazmorra que la da, la Caverna queda en desarrollo: entra un GM, y la pluma se da a mano para probar.
+**Lugar en la serie:** es la tercera, después de la Gruta del Genio, como en el original (ver [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md)). Adentro hace falta saltar con la pluma. Hasta que exista la mazmorra que la da, la Caverna queda en desarrollo: entra un GM, y la pluma se da a mano para probar.
 
 Adaptación de la **Cueva de las Llaves** (*Key Cavern*) de *Link's Awakening*. No se copia baldosa por baldosa: se respeta la estructura jugable, que es esta:
 - muchas llaves chicas, que obligan a recorrer todo;
@@ -99,7 +99,7 @@ Celda = (columna, fila); la fila 0 es la de arriba. Los números de sector son l
    - **L2** (Sala A → Gran sala): **brújula**. La Llave del jefe se ve pero no se alcanza.
    - Al norte, el Mapa (**mapa**) y la rama superior: Estatuas, Nido, Llave alta (**K3**), Pilares y Noreste (oro).
 2. **Minijefe y botas:**
-   - **L3** (Mapa → Serpientes): la sala se cierra. Las **Serpientes Gemelas** pelean de a dos: si una queda sola, se enfurece y la otra revive a los 15 s, así que hay que bajarlas juntas.
+   - **L3** (Mapa → Serpientes): la sala se cierra. Las **Serpientes Gemelas** se tragan lo que encuentran: solo caen tragando tres bombas cada una.
    - Al este, el altar con las **Botas del Vendaval**. La salida está tapada por cristales: el primer uso de la Carrera es para salir.
 3. **Con las botas** (en cualquier orden):
    - Llave del jefe: se aprieta la placa y, corriendo, se cruza el puente que se desmorona antes de que se cierre la reja: **llave del jefe**.
@@ -153,12 +153,13 @@ Además hay atajos de un solo sentido: Oeste → Pasillo largo → Entrada, Sala
 Son capturas del juego, con las criaturas de AO de las que toman el cuerpo; las plantillas con nombre, vida y fases propias se hacen al armar la mazmorra.
 
 - **Minijefe: Serpientes Gemelas**, en la sala de las Serpientes (520).
-  - Son las serpientes del original, con el cuerpo de la Serpiente de AO.
-  - Pelean de a dos. Si una muere, la otra se enfurece (más rápida) y la muerta revive a los 15 s, salvo que la otra caiga antes. Para un grupo es coordinar el daño; jugando solo, bajarlas parejas.
+  - Son las Dodongo Snakes del original: gordas, con la boca enorme. Los golpes no les hacen nada.
+  - Se tragan la bomba que les queda adelante de la boca y se hinchan. Con tres cada una, revientan.
   - La sala se cierra hasta vencerlas.
 - **Jefe: Ojo Vigía**, en la Cámara del Ojo (522), con el cuerpo del Beholder.
-  - **Fase 1:** flota en el centro, no se le puede pegar y tira rayos a distancia. La arena tiene 4 paredes resquebrajadas: el que se estrella contra una con la Carrera la hace temblar, y el ojo cae y queda aturdido 6 s. Ahí se le pega.
-  - **Fase 2 (al 50 %):** se parte en dos ojos más chicos y rápidos. Si uno muere y el otro sigue vivo 10 s después, el muerto vuelve. Igual que con las serpientes, hay que bajarlos juntos.
+  - Es el Slime Eye del original. Cuelga del techo y gotea mocos; el que se estrella contra una pared con la Carrera lo hace caer.
+  - En el piso los golpes no lo lastiman: lo estiran. Bien estirado, hay que pasarle por el medio con la Carrera, y se parte en dos.
+  - Los dos Ojos Menores saltan por la sala y de vez en cuando caen desde arriba. Al vencer a los dos se abre la sala.
   - Es la pista de la losa: "El ojo no baja por las buenas. Despertalo con el estruendo de una carrera contra sus paredes."
 
 ### Trampas
@@ -267,4 +268,4 @@ Las de la mazmorra 1 (llaves, salas que se cierran, pozos, placas, bloques, losa
 | Trofeo | Iris del Ojo |
 | Gráficos | Piso de tierra y paredes de roca de las cuevas de AO |
 | Pluma | Pluma de Viento, con el salto de la sección 7 |
-| Orden en la serie | Cuarta, después de la mazmorra de la pluma (ver [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md)) |
+| Orden en la serie | Tercera, como en el original (ver [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md)) |

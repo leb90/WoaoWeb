@@ -1,7 +1,7 @@
 import { Graphics, type Sprite, type Texture } from "pixi.js";
 import type { DungeonBossPayload } from "../../../lib/aowProtocol";
 import { syncDisplayObjectToEntityFXRow } from "../rendering/rowLayerContainers";
-import { art, artFrame, artProgress, artSprite, isPosing, playArt, pose, POSE, putOnFloor, showFrame } from "./dungeonArt";
+import { art, artFrame, artProgress, artSprite, isPosing, playArt, poseOf, putOnFloor, showFrame } from "./dungeonArt";
 import type { Engine } from "./Engine";
 
 // Los jefes del Santuario de las Máscaras (server/src/dungeonShrineBosses.ts):
@@ -287,9 +287,9 @@ function snakePacket(engine: Engine, payload: DungeonBossPayload) {
     const now = engine.timestamp();
     const estado = payload.estado ?? "";
     snakeFx.set(payload.id, { kind: estado, start: now });
-    if (estado === "come") pose(engine, payload.id, POSE.glotonaTraga, 700);
-    if (estado === "infla") pose(engine, payload.id, POSE.glotonaInflada, 800);
-    if (estado === "revienta") pose(engine, payload.id, POSE.glotonaInflada, 1_200);
+    if (estado === "come") poseOf(engine, payload.id, "glotonaTraga", 700);
+    if (estado === "infla") poseOf(engine, payload.id, "glotonaInflada", 800);
+    if (estado === "revienta") poseOf(engine, payload.id, "glotonaInflada", 1_200);
     if (estado === "eructa" || estado === "revienta") {
         const entity = engine.personajes[payload.id];
         const tile = entity ? { x: entity.pos.x, y: entity.pos.y } : { x: payload.x ?? 0, y: payload.y ?? 0 };

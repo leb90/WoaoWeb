@@ -3,7 +3,7 @@ import { syncDisplayObjectToEntityFXRow } from "../rendering/rowLayerContainers"
 import { artFrame, artSprite, playArt, scatterArt, showFrame } from "./dungeonArt";
 import type { Character, Engine } from "./Engine";
 
-// Lo que se ve de las peleas de la Historia y de la Gruta del Abisal (server/src/storyArena.ts y storyBosses.ts): las
+// Lo que se ve de las peleas de la Historia y de los jefes de mazmorra que usan el mismo motor (server/src/storyArena.ts): las
 // zonas que avisan en el piso antes de lastimar, las ondas, los tiros, el viento, los jefes que vuelan o se esconden y el
 // mundo dado vuelta. La barra de vida y los carteles los dibuja components/story/StoryBossHud.tsx (evento "woao:jefe").
 
@@ -65,7 +65,7 @@ const colorDe = (estilo: string | undefined) => COLOR[estilo ?? "golpe"] ?? COLO
 type Efecto = { paso: (now: number) => boolean; nodo?: Container; peligro?: boolean };
 const efectos = new Set<Efecto>();
 const ocultos = new Map<number, { desde: number; hasta: number; inicio: number; ms: number }>();
-type Vuelo = { alto: number; lift: number; sombra: Graphics; arco?: { inicio: number; ms: number; alto: number } };
+type Vuelo = { alto: number; lift: number; sombra: Graphics; arco?: { inicio: number; ms: number; alto: number }; caida?: { inicio: number; ms: number; alto: number } };
 const vuelos = new Map<number, Vuelo>();
 // La Caldera sin coraza es más chica.
 const escalas = new Map<number, number>();
@@ -337,6 +337,33 @@ function tiro(engine: Engine, payload: StoryBossPayload) {
         );
         return;
     }
+    // Las piedras que se sueltan del techo de la guarida del Abisal y los peces que la cruzan.
+    if (payload.estilo === "roca" || payload.estilo === "pez") {
+        const roca = payload.estilo === "roca";
+        const hoja = roca ? "GA-15_roca" : "GA-15_pececito";
+        const fila = roca || a.x > de.x ? 0 : 1;
+        const cosa = artSprite(hoja);
+        const fase = Math.random() * 6;
+        let burbuja = inicio;
+        agregar(
+            (now) => {
+                const t = (now - inicio) / ms;
+                if (t >= 1) return false;
+                const mece = Math.sin(now / 170 + fase) * 4;
+                showFrame(cosa, artFrame(hoja, now - inicio, fila));
+                cosa.position.set(de.x + (a.x - de.x) * t + (roca ? mece : 0), de.y + (a.y - de.y) * t + (roca ? 0 : mece));
+                if (roca && now > burbuja) {
+                    burbuja = now + 220;
+                    playArt(engine, "GA-16_burbujas", { x: cosa.x, y: cosa.y - 14 }, { vy: -0.02, alpha: 0.7, depth: cosa.y + TILE });
+                }
+                syncDisplayObjectToEntityFXRow(engine, cosa.y + TILE, cosa);
+                return true;
+            },
+            cosa,
+            true,
+        );
+        return;
+    }
     const g = new Graphics();
     if (payload.estilo === "pluma") {
         g.poly([-12, 0, 4, -4, 12, 0, 4, 4]).fill({ color: 0x3b2450 }).poly([-8, 0, 4, -2, 10, 0]).fill({ color: 0xb48ad8 });
@@ -362,32 +389,6 @@ function tiro(engine: Engine, payload: StoryBossPayload) {
         g,
         true,
     );
-}
-
-// Va por abajo del agua: una mancha oscura con la luz del señuelo adelante.
-function bajoAgua(engine: Engine, payload: StoryBossPayload) {
-    const hasta = payload.hasta as Punto | undefined;
-    const capa = capaDelPiso(engine);
-    if (!payload.desde || !hasta || !capa) return;
-    const de = centroDe(engine, payload.desde);
-    const a = centroDe(engine, hasta);
-    const ms = Math.max(1, payload.ms ?? 600);
-    const inicio = engine.timestamp();
-    const g = new Graphics();
-    capa.addChild(g);
-    agregar((now) => {
-        const t = (now - inicio) / ms;
-        if (t >= 1) return false;
-        const k = t * t * (3 - 2 * t);
-        const x = de.x + (a.x - de.x) * k;
-        const y = de.y + (a.y - de.y) * k;
-        const lado = Math.sign(a.x - de.x) || 1;
-        g.clear();
-        g.ellipse(x, y, 34, 17).fill({ color: 0x03121f, alpha: 0.5 });
-        g.circle(x + lado * 26, y - 6, 9).fill({ color: 0x6fe9ff, alpha: 0.25 }).circle(x + lado * 26, y - 6, 4).fill({ color: 0xd9fbff, alpha: 0.85 });
-        g.ellipse(x, y, 40 + 8 * Math.sin(now / 90), 20).stroke({ color: 0xbfeaff, width: 1.5, alpha: 0.35 });
-        return true;
-    }, g);
 }
 
 function carga(engine: Engine, payload: StoryBossPayload) {
@@ -601,8 +602,6 @@ export function handleStoryBoss(engine: Engine, payload: StoryBossPayload) {
             return limpiar();
         case "brillo":
             return brillo(engine, payload);
-        case "bajoAgua":
-            return bajoAgua(engine, payload);
         case "carga":
             return carga(engine, payload);
         case "viento":
@@ -631,6 +630,8 @@ export function handleStoryBoss(engine: Engine, payload: StoryBossPayload) {
         case "vuela": {
             const vuelo = vuelos.get(id) ?? { alto: 0, lift: 0, sombra: new Graphics() };
             vuelo.alto = Number(payload.alto ?? 0);
+            // Ya estaba arriba cuando lo vimos.
+            if (payload.ya && !vuelos.has(id)) vuelo.lift = vuelo.alto;
             vuelos.set(id, vuelo);
             return;
         }
@@ -640,6 +641,20 @@ export function handleStoryBoss(engine: Engine, payload: StoryBossPayload) {
             vuelo.alto = 0;
             vuelo.arco = { inicio: engine.timestamp(), ms: Math.max(1, payload.ms ?? 600), alto: Number(payload.alto ?? 30) };
             vuelos.set(id, vuelo);
+            return;
+        }
+        // Se viene abajo desde donde estaba, cada vez más rápido.
+        case "cae": {
+            const vuelo: Vuelo = vuelos.get(id) ?? { alto: 0, lift: 0, sombra: new Graphics() };
+            vuelo.alto = 0;
+            vuelo.arco = undefined;
+            vuelo.caida = { inicio: engine.timestamp(), ms: Math.max(1, payload.ms ?? 400), alto: Number(payload.alto ?? vuelo.lift) };
+            vuelos.set(id, vuelo);
+            return;
+        }
+        case "burbujas": {
+            const c = centroDe(engine, { x: Number(payload.x), y: Number(payload.y) });
+            for (let i = 0; i < 7; i++) playArt(engine, "GA-16_burbujas", { x: c.x + (Math.random() - 0.4) * 46, y: c.y + (Math.random() - 0.5) * 30 }, { delay: i * 110, ms: 1_100, vy: -0.055, fade: true, depth: c.y + TILE * 4 });
             return;
         }
         case "escala":
@@ -722,7 +737,11 @@ export function updateStoryBosses(engine: Engine, now: number) {
             }
             continue;
         }
-        if (vuelo.arco) {
+        if (vuelo.caida) {
+            const t = Math.min(1, (now - vuelo.caida.inicio) / vuelo.caida.ms);
+            vuelo.lift = vuelo.caida.alto * (1 - t * t);
+            if (t >= 1) vuelo.caida = undefined;
+        } else if (vuelo.arco) {
             const t = (now - vuelo.arco.inicio) / vuelo.arco.ms;
             vuelo.lift = t >= 1 ? 0 : Math.sin(Math.PI * t) * vuelo.arco.alto;
             if (t >= 1) vuelo.arco = undefined;

@@ -19,7 +19,8 @@
         "g": 9908,
         "k": 9909,
         "x": 9739,
-        "j": 9910
+        "j": 9910,
+        "w": 9912
     },
     "plantillas": {
         "9894": {
@@ -265,7 +266,8 @@
             "def": 13,
             "poderAtaque": 86,
             "poderEvasion": 30,
-            "desc": "Se traga las bombas que le pongan cerca. Los golpes no le hacen nada."
+            "desc": "Se traga las bombas que le pongan cerca. Los golpes no le hacen nada.",
+            "idBody": 668
         },
         "9907": {
             "drop": [],
@@ -279,7 +281,7 @@
             "exp": 6200,
             "gold": 320,
             "movement": 3,
-            "desc": "Da vueltas al anillo de lava y embiste. Hacela chocar.",
+            "desc": "Da vueltas al anillo de lava sin parar. Saltala, y pegale por atrás.",
             "historiaJefe": "tortugaAnillo",
             "minijefe": true
         },
@@ -349,6 +351,21 @@
             "historiaJefe": "caldera",
             "jefe": true,
             "enLava": true
+        },
+        "9912": {
+            "base": 9785,
+            "name": "Serpiente Gemela",
+            "hp": 1600,
+            "maxHp": 1600,
+            "minHit": 24,
+            "maxHit": 44,
+            "exp": 3200,
+            "gold": 160,
+            "def": 13,
+            "poderAtaque": 86,
+            "poderEvasion": 30,
+            "desc": "Se traga las bombas que le pongan cerca. Los golpes no le hacen nada.",
+            "idBody": 667
         }
     },
     "graficos": {

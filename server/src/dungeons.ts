@@ -145,8 +145,6 @@ const CRUSHER_UP_MS = 500;
 const CRUSHER_DAMAGE = 0.15;
 // Estatuas que despiertan: a esta distancia de un jugador.
 const WAKE_RADIUS = 2;
-// Jefe que flota (Ojo Vigía): cae aturdido este tiempo cuando alguien se estrella contra una pared rajada.
-const BOSS_STUN_MS = 6_000;
 
 export type DungeonDef = {
     id: string;
@@ -391,8 +389,6 @@ type DungeonRun = {
     lavaActive: boolean;
     // Criaturas en pareja: por grupo, las que siguen vivas (si muere una y la otra sigue viva, la revive).
     pairs: Map<string, Set<string>>;
-    // Jefe que flota hasta que lo bajan con la Carrera.
-    floatingBoss: { npcId: string; stunnedUntil: number; split: boolean } | null;
     // Las criaturas con una marca flotando arriba (el orden en que hay que vencerlas, el palo que comparten) y cuándo avisar.
     marked: Map<string, string>;
     marksAt: number;
@@ -1065,7 +1061,6 @@ function createRun(def: DungeonDef, group: boolean, users: RuntimeCharacter[], s
         hazardTimer: null,
         lavaActive: false,
         pairs: new Map(),
-        floatingBoss: null,
         marked: new Map(),
         marksAt: 0,
         hiddenExits: new Map(),
@@ -2609,7 +2604,6 @@ function tickRun(run: DungeonRun) {
         }
     }
     updateCrushers(run, now);
-    updateFloatingBoss(run, now);
     sendMarks(run, now);
     repeatLongPoses(run, now);
     pullTowardVortexes(run, now);
@@ -2887,7 +2881,7 @@ export function fallIfHazard(ws: RuntimeClient, user: RuntimeCharacter) {
 }
 
 // --- Caverna de los Cerrojos: el piso para la Carrera y el salto, cristales, piso que se desmorona, placas con
-// tiempo, aplastadores, puertas de un solo sentido, estatuas que despiertan, criaturas en pareja y el jefe que flota ---
+// tiempo, aplastadores, puertas de un solo sentido, estatuas que despiertan y criaturas en pareja ---
 
 export function characterHasDungeonItem(user: RuntimeCharacter | undefined, itemId: string): boolean {
     const key = characterKey(user);
@@ -2944,24 +2938,7 @@ export function breakCrystal(mapId: number, x: number, y: number) {
     playSoundAt(mapId, { x, y }, DUNGEON_SOUNDS.cristal);
 }
 
-// La Carrera se estrella contra una pared rajada: tiembla, y si en el mapa flota un jefe, se cae aturdido.
-export function onDashImpact(ws: RuntimeClient, user: RuntimeCharacter, x: number, y: number) {
-    const ctx = contextOf(Number(user.map));
-    if (!ctx) return;
-    playSoundAt(ctx.mapId, { x, y }, DUNGEON_SOUNDS.golpe);
-    const boss = ctx.run.floatingBoss;
-    const npc = boss ? vars.npcs?.[boss.npcId] : undefined;
-    if (!boss || !npc || npc.map !== ctx.mapId || boss.split) return;
-    boss.stunnedUntil = Date.now() + BOSS_STUN_MS;
-    npc.paralizado = true;
-    // Sin la hora, server.ts lo da por vencido y lo suelta en el acto.
-    npc.cooldownParalizado = Date.now();
-    posePacket(npc, "ojoCae", BOSS_STUN_MS);
-    tellRun(ctx.run, `¡${npc.nameCharacter} cayó con el temblor! Es el momento de pegarle.`, "#FFD24A");
-    void ws;
-}
-
-// El jefe que flota no recibe daño hasta que lo bajan. Una estatua dormida se despierta al primer golpe.
+// Una estatua dormida se despierta al primer golpe.
 // --- Lo que tocan el Polvo de Fuego, el Gancho y el Brazalete del Titán (dungeonTools.ts) ---
 
 export type ToolTarget =
@@ -3302,10 +3279,6 @@ export function getNpcInvulnerableReason(
     const frontal = attacker ? require("./dungeonHazards").frontalBlockReason(npc, attacker) : null;
     if (frontal) return frontal;
     if (npc.dormant) npc.dormant = false;
-    const boss = runOfMap(Number(npc.map))?.floatingBoss;
-    if (boss && boss.npcId === String(npc.id) && Date.now() >= boss.stunnedUntil) {
-        return `${npc.nameCharacter ?? "El jefe"} flota fuera de tu alcance: hacelo caer.`;
-    }
     // En grupo, el sello del jefe (al final: solo cuenta un golpe que hubiera entrado).
     return getGroup().golpe(require("./storyBosses").duenoDelSello(npc), attacker);
 }
@@ -3493,9 +3466,8 @@ function updateCrushers(run: DungeonRun, now: number) {
 
 // --- Criaturas especiales (las marca su plantilla en npcs.json) ---
 // despierta: quieta hasta que alguien se acerca. pareja: grupo; si muere una y otra sigue viva, la revive a los
-// revivirMs. flota: el jefe que flota hasta que lo bajan con la Carrera; al llegar a la mitad de la vida se divide
-// en `divide.cantidad` criaturas `divide.npc`. Una criatura con `divide` que no flota se parte al morir (el moco de la
-// Gruta del Genio, el Zol de Zelda).
+// revivirMs. Una criatura con `divide` se parte al morir en `divide.cantidad` criaturas `divide.npc` (el moco de la Gruta
+// del Genio).
 type SpecialTemplate = {
     // Jefe o minijefe: con uno vivo en la sala cerrada suena la música de combate.
     jefe?: boolean;
@@ -3503,7 +3475,6 @@ type SpecialTemplate = {
     despierta?: number;
     pareja?: string;
     revivirMs?: number;
-    flota?: boolean;
     divide?: { npc: number; cantidad: number };
     // Gruta del Genio: los fantasmas (los Boo) no se dejan tocar a oscuras; a los orejudos (los Pols Voice) solo
     // les entra algo tirado; el escarabajo que retrocede no recibe daño, se empuja; y los de "orden" se matan en orden.
@@ -3532,7 +3503,6 @@ function registerSpecialNpc(run: DungeonRun, npc: any) {
         run.pairs.set(template.pareja, group);
         npc.pairGroup = template.pareja;
     }
-    if (template.flota) run.floatingBoss = { npcId: String(npc.id), stunnedUntil: 0, split: false };
 }
 
 // Una criatura nueva cerca de (x, y), en la misma sala, con el escalado del grupo; la ven los que están cerca.
@@ -3640,40 +3610,6 @@ function sendMarks(run: DungeonRun, now: number) {
         if (npc) posePacket(npc, `marca:${marca}`, MARK_EVERY_MS * 2);
         else run.marked.delete(id);
     }
-}
-
-function updateFloatingBoss(run: DungeonRun, now: number) {
-    const boss = run.floatingBoss;
-    if (!boss || boss.split) return;
-    const npc = vars.npcs?.[boss.npcId];
-    if (!npc) {
-        run.floatingBoss = null;
-        return;
-    }
-    if (boss.stunnedUntil && now >= boss.stunnedUntil) {
-        boss.stunnedUntil = 0;
-        npc.paralizado = false;
-        npc.cooldownParalizado = 0;
-        tellRun(run, `${npc.nameCharacter} vuelve a flotar.`);
-    }
-    const template = templateOf(npc);
-    if (!template.divide || Number(npc.hp ?? 0) > Number(npc.maxHp ?? 0) / 2) return;
-    const ctx = contextOf(Number(npc.map));
-    if (!ctx) return;
-    boss.split = true;
-    despawnNpc(npc);
-    splitFloatingBoss(ctx, npc, template.divide);
-}
-
-// Se parte donde estaba. También al morir: un golpe enorme lo puede bajar de más de la mitad a cero de una.
-function splitFloatingBoss(ctx: MapContext, npc: any, divide: { npc: number; cantidad: number }) {
-    const at = { x: npc.pos.x, y: npc.pos.y };
-    const roomId = ctx.index.mech.roomOf[coordKey(at.x, at.y)];
-    posePacket(npc, "ojoParte", 0);
-    for (let i = 0; i < divide.cantidad; i++) spawnDungeonNpc(ctx, divide.npc, at, roomId);
-    ctx.run.floatingBoss = null;
-    playSoundAt(ctx.mapId, at, DUNGEON_SOUNDS.secreto);
-    tellRun(ctx.run, `¡${npc.nameCharacter} se partió en ${divide.cantidad}! Bajalos juntos: el que queda revive al otro.`, "#FF6B3D");
 }
 
 // Una criatura común que se parte al morir: las chicas salen donde cayó (cuentan para la sala que se cierra).
@@ -4062,14 +3998,8 @@ export function onNpcDied(npc: { id?: EntityId; map?: number; templateNpcIndex?:
     require("./dungeonAsh").onNpcDied(npc);
     require("./storyBosses").onNpcDied(npc);
     if (ctx.run.historia) require("./story").onNpcDied(npc);
-    const boss = ctx.run.floatingBoss;
-    if (boss?.npcId === String(npc.id)) {
-        ctx.run.floatingBoss = null;
-        const divide = templateOf(npc).divide;
-        if (divide && !boss.split) splitFloatingBoss(ctx, npc, divide);
-    } else if (templateOf(npc).divide && !templateOf(npc).flota) {
-        splitOnDeath(ctx, npc, templateOf(npc).divide!);
-    }
+    const { divide } = templateOf(npc);
+    if (divide) splitOnDeath(ctx, npc, divide);
     for (const [roomId, roomState] of ctx.state.rooms) {
         if (roomState.locked && roomCreatures(ctx, roomId, npc.id).length === 0) clearRoom(ctx, roomId);
     }
@@ -4150,7 +4080,6 @@ module.exports = {
     isSafeLanding,
     getDashObstacle,
     breakCrystal,
-    onDashImpact,
     getNpcInvulnerableReason,
     getNpcWaterDeniedReason,
     canPassOneWay,

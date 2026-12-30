@@ -30,21 +30,20 @@ Los nombres en castellano son traducciones nuestras; los del juego van entre par
 
 Cada ítem nuestro adapta uno del original, con nombre propio cuando hace falta (las Aletas son nuestras Patas de rana). Todos son ítems de mazmorra: quedan para siempre en el personaje y solo funcionan adentro.
 
-**El orden todavía no está definido.** Leandro pasa las mazmorras sin orden y el orden se decide cuando estén todas, según qué ítem pide cada una. La tabla muestra el orden provisorio y, en cada diseño, qué ítems de otras mazmorras usa.
+**El orden es el del original** (decidido por Leandro el 2026-12-30). Está en `server/jsons/dungeons.json` y lo controla `server/src/dungeonClassicBosses.test.ts`.
 
-| Orden (provisorio) | Mazmorra nuestra | Adapta | Ítem | Estado |
+| Orden | Mazmorra nuestra | Adapta | Ítem | Estado |
 |---|---|---|---|---|
-| 1 | Gruta del Abisal | 4 · Túnel del Pez Abisal | Patas de rana (nadar) | Diseñada ([01-GRUTA_DEL_ABISAL.md](01-GRUTA_DEL_ABISAL.md)); el motor y las mecánicas ya están |
-| 2 | Madriguera del Ciempiés | 1 · Madriguera del Ciempiés | Pluma de Viento (saltar) | Hecha, en desarrollo hasta probarla en producción ([03-CUEVA_DE_LA_COLA.md](03-CUEVA_DE_LA_COLA.md)) |
-| a definir | Gruta del Genio | 2 · Gruta del Genio | Brazalete del Titán (levantar) | Diseño para confirmar ([05-GRUTA_DE_LA_BOTELLA.md](05-GRUTA_DE_LA_BOTELLA.md)); el Brazalete ya está hecho. Pide la pluma |
-| 4 | Caverna de los Cerrojos | 3 · Cueva de las Llaves | Botas del Vendaval (correr) | Diseñada ([02-CAVERNA_DE_LAS_LLAVES.md](02-CAVERNA_DE_LAS_LLAVES.md)); pide la pluma |
-| a definir | Fosas de la Anguila | 5 · Fosas de la Anguila | Gancho (engancharse) | Hecha ([07-FAUCES_DEL_BAGRE.md](07-FAUCES_DEL_BAGRE.md)); pide las Patas, la pluma y el Brazalete |
-| a definir | Santuario de las Máscaras | 6 · Santuario de las Máscaras | Brazalete del Titán nivel 2 | Hecho ([06-SANTUARIO_DEL_ROSTRO.md](06-SANTUARIO_DEL_ROSTRO.md)); pide el Brazalete, la pluma, las botas y el Gancho |
-| a definir | Torre de la Tormenta | 7 · Torre de la Tormenta | Campo de Protección (frenar y rebotar) | Hecha ([08-TORRE_DEL_AGUILA.md](08-TORRE_DEL_AGUILA.md)); pide la pluma, el Brazalete y el Gancho |
-| a definir (después de la Cueva) | Montaña de Ceniza | 8 · Roca Tortuga | Polvo de Fuego (fuego) | Diseñada ([04-ROCA_DE_LA_TORTUGA.md](04-ROCA_DE_LA_TORTUGA.md)); pide la pluma, el gancho y la pulsera, que se hacen con ella |
+| 1 | Madriguera del Ciempiés | 1 · Madriguera del Ciempiés | Pluma de Viento (saltar) | Hecha ([03-CUEVA_DE_LA_COLA.md](03-CUEVA_DE_LA_COLA.md)) |
+| 2 | Gruta del Genio | 2 · Gruta del Genio | Brazalete del Titán (levantar) | Hecha ([05-GRUTA_DE_LA_BOTELLA.md](05-GRUTA_DE_LA_BOTELLA.md)); pide la pluma |
+| 3 | Caverna de los Cerrojos | 3 · Cueva de las Llaves | Botas del Vendaval (correr) | Hecha ([02-CAVERNA_DE_LAS_LLAVES.md](02-CAVERNA_DE_LAS_LLAVES.md)); pide la pluma |
+| 4 | Gruta del Abisal | 4 · Túnel del Pez Abisal | Patas de rana (nadar) | Hecha ([01-GRUTA_DEL_ABISAL.md](01-GRUTA_DEL_ABISAL.md)) |
+| 5 | Fosas de la Anguila | 5 · Fosas de la Anguila | Gancho (engancharse) | Hecha ([07-FAUCES_DEL_BAGRE.md](07-FAUCES_DEL_BAGRE.md)); pide las Patas, la pluma y el Brazalete |
+| 6 | Santuario de las Máscaras | 6 · Santuario de las Máscaras | Brazalete del Titán nivel 2 | Hecho ([06-SANTUARIO_DEL_ROSTRO.md](06-SANTUARIO_DEL_ROSTRO.md)); pide el Brazalete, la pluma, las botas y el Gancho |
+| 7 | Torre de la Tormenta | 7 · Torre de la Tormenta | Campo de Protección (frenar y rebotar) | Hecha ([08-TORRE_DEL_AGUILA.md](08-TORRE_DEL_AGUILA.md)); pide la pluma, el Brazalete y el Gancho |
+| 8 | Montaña de Ceniza | 8 · Roca Tortuga | Polvo de Fuego (fuego) | Hecha ([04-ROCA_DE_LA_TORTUGA.md](04-ROCA_DE_LA_TORTUGA.md)); pide la pluma, el gancho y la pulsera |
 
-- **Por qué la Gruta va primera:** ya estaba diseñada y con el motor hecho, y nadar no depende de los otros ítems. Del original en adelante se respeta el orden.
-- **Por qué la Caverna va después de la mazmorra de la pluma:** la pide adentro. Hasta que esa mazmorra exista, la Caverna queda en desarrollo: entra un GM, y la pluma se puede dar a mano para probar.
+- **Los jefes se vencen con el truco del original.** Los de la Gruta y la Caverna, que se habían diseñado de otra forma, están en `server/src/dungeonClassicBosses.ts` (y las Serpientes Gemelas, en `dungeonShrineBosses.ts`).
 - **Números de archivo y de mapas:** siguen el orden en que se diseña cada mazmorra, no el de juego. La Caverna es el archivo 02 y usa los mapas 520-522; la Madriguera del Ciempiés, el 03 y los mapas 530-532; la Montaña de Ceniza, el 04 y los mapas 540-542; la Gruta del Genio, el 05 y los mapas 550-552.
 - **Trofeos:** en vez de instrumentos, cada jefe da un coleccionable de la serie (la Escama del Abisal, el Iris del Ojo, el Aguijón del Ciempiés, …).
 

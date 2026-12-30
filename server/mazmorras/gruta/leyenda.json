@@ -1,261 +1,263 @@
 {
  "graficos": {
-  "piso": 43249,
+  "piso": 56056,
   "paredes": {
    "arriba": {
-    "grh": 42979,
+    "grh": 56072,
     "ancho": 11,
     "alto": 3
    },
    "abajo": {
-    "grh": 43012,
+    "grh": 56105,
     "ancho": 11,
     "alto": 3
    },
    "izquierda": {
-    "grh": 43045,
+    "grh": 56138,
     "ancho": 3,
     "alto": 10
    },
    "derecha": {
-    "grh": 43075,
+    "grh": 56168,
     "ancho": 3,
     "alto": 10
    },
    "no": {
-    "grh": 43105,
+    "grh": 56198,
     "ancho": 6,
     "alto": 6
    },
    "ne": {
-    "grh": 43141,
+    "grh": 56234,
     "ancho": 6,
     "alto": 6
    },
    "so": {
-    "grh": 43177,
+    "grh": 56270,
     "ancho": 6,
     "alto": 6
    },
    "se": {
-    "grh": 43213,
+    "grh": 56306,
     "ancho": 6,
     "alto": 6
    }
   },
   "pozo": 45490,
+  "muro": 56342,
   "agua": 43857,
-  "aguaOrilla": 43969
+  "aguaOrilla": 43969,
+  "aguaBaja": 56454,
+  "aguaBajaOrilla": 56680,
+  "aguaHondaOrilla": 56919
  },
  "piel": {
   "objetos": {
-   "puertaAbierta": {
-    "id": 1895,
-    "name": "Puerta de la gruta abierta",
-    "grh": 42876
-   },
-   "puertaSala": {
-    "id": 1896,
-    "name": "Puerta de la gruta",
-    "grh": 42877
-   },
-   "puertaLlave": {
-    "id": 1897,
-    "name": "Puerta de la gruta con cerradura",
-    "grh": 42878
-   },
-   "puertaJefe": {
-    "id": 1898,
-    "name": "Puerta del jefe de la gruta",
-    "grh": 42879
-   },
-   "puertaReja": {
-    "id": 1899,
-    "name": "Reja de la gruta",
-    "grh": 42880
-   },
-   "puertaUnica": {
-    "id": 1900,
-    "name": "Puerta de la gruta de un solo sentido",
-    "grh": 42881
-   },
-   "lateralAbiertaIzquierda": {
-    "id": 1901,
-    "name": "Puerta lateral de la gruta abierta",
-    "grh": 42882
-   },
-   "lateralAbiertaDerecha": {
-    "id": 1902,
-    "name": "Puerta lateral de la gruta abierta",
-    "grh": 42883
-   },
-   "lateralCerradaIzquierda": {
-    "id": 1903,
-    "name": "Puerta lateral de la gruta",
-    "grh": 42884
-   },
-   "lateralCerradaDerecha": {
-    "id": 1904,
-    "name": "Puerta lateral de la gruta",
-    "grh": 42885
-   },
-   "escaleraBaja": {
-    "id": 1905,
-    "name": "Escalera de la gruta",
-    "grh": 42886
-   },
-   "escaleraSube": {
-    "id": 1906,
-    "name": "Escalera de la gruta",
-    "grh": 42887
-   },
-   "bloque": {
-    "id": 1907,
-    "name": "Bloque de coral",
-    "grh": 42888
-   },
-   "placa": {
-    "id": 1908,
-    "name": "Botón de concha",
-    "grh": 42889
-   },
-   "placaApretada": {
-    "id": 1909,
-    "name": "Botón de concha apretado",
-    "grh": 42890
-   },
-   "losa": {
-    "id": 1910,
-    "name": "Losa de la gruta",
-    "grh": 42891
-   },
-   "cofre": {
-    "id": 1911,
-    "name": "Cofre de la gruta",
-    "grh": 42892
-   },
-   "cofreAbierto": {
-    "id": 1912,
-    "name": "Cofre de la gruta abierto",
-    "grh": 42893
-   },
-   "cofreJefe": {
-    "id": 1913,
-    "name": "Cofre del jefe de la gruta",
-    "grh": 42894
-   },
-   "cofreJefeAbierto": {
-    "id": 1914,
-    "name": "Cofre del jefe de la gruta abierto",
-    "grh": 42895
-   },
-   "antorchaApagada": {
-    "id": 1915,
-    "name": "Antorcha de la gruta apagada",
-    "grh": 42896
-   },
-   "antorchaEncendida": {
-    "id": 1916,
-    "name": "Antorcha de la gruta encendida",
-    "grh": 42978
-   },
    "portal": {
-    "id": 1917,
-    "name": "Portal de la gruta",
-    "grh": 42976
+    "id": 1923,
+    "name": "Portal",
+    "grh": 44415
    },
    "portalAtajo": {
-    "id": 1918,
-    "name": "Portal de la gruta",
-    "grh": 42977
+    "id": 1924,
+    "name": "Portal",
+    "grh": 44424
    },
-   "cofreAbriendose": {
-    "id": 1919,
-    "name": "Cofre de la gruta abierto",
-    "grh": 42972
+   "cofreJefe": {
+    "id": 1925,
+    "name": "Cofre del jefe",
+    "grh": 44302
    },
-   "cofreJefeAbriendose": {
-    "id": 1920,
-    "name": "Cofre del jefe de la gruta abierto",
-    "grh": 42973
+   "cofreJefeAbierto": {
+    "id": 1926,
+    "name": "Cofre del jefe abierto",
+    "grh": 44305
    },
-   "aplastadorBaja": {
-    "id": 1921,
-    "name": "Aplastador de la gruta",
-    "grh": 42974
+   "puerta_abierta": {
+    "id": 2242,
+    "name": "Puerta de la gruta",
+    "grh": 56470
    },
-   "aplastadorSube": {
-    "id": 1922,
-    "name": "Losa del aplastador de la gruta",
-    "grh": 42975
+   "puerta_cerrada": {
+    "id": 2243,
+    "name": "Puerta de la gruta",
+    "grh": 56471
    },
-   "escaleraNuevaBaja": {
+   "puerta_llave": {
+    "id": 2244,
+    "name": "Puerta de la gruta",
+    "grh": 56472
+   },
+   "puerta_jefe": {
+    "id": 2245,
+    "name": "Puerta de la gruta",
+    "grh": 56473
+   },
+   "puerta_reja": {
+    "id": 2246,
+    "name": "Puerta de la gruta",
+    "grh": 56474
+   },
+   "puerta_unica": {
+    "id": 2247,
+    "name": "Puerta de la gruta",
+    "grh": 56475
+   },
+   "lateral_abierta_izquierda": {
+    "id": 2248,
+    "name": "Puerta de la gruta",
+    "grh": 56476
+   },
+   "lateral_abierta_derecha": {
+    "id": 2249,
+    "name": "Puerta de la gruta",
+    "grh": 56477
+   },
+   "lateral_cerrada_izquierda": {
+    "id": 2250,
+    "name": "Puerta de la gruta",
+    "grh": 56478
+   },
+   "lateral_cerrada_derecha": {
+    "id": 2251,
+    "name": "Puerta de la gruta",
+    "grh": 56479
+   },
+   "lateral_llave_izquierda": {
+    "id": 2252,
+    "name": "Puerta de la gruta",
+    "grh": 56480
+   },
+   "lateral_llave_derecha": {
+    "id": 2253,
+    "name": "Puerta de la gruta",
+    "grh": 56481
+   },
+   "lateral_jefe_izquierda": {
+    "id": 2254,
+    "name": "Puerta de la gruta",
+    "grh": 56482
+   },
+   "lateral_jefe_derecha": {
+    "id": 2255,
+    "name": "Puerta de la gruta",
+    "grh": 56483
+   },
+   "lateral_reja_izquierda": {
+    "id": 2256,
+    "name": "Puerta de la gruta",
+    "grh": 56484
+   },
+   "lateral_reja_derecha": {
+    "id": 2257,
+    "name": "Puerta de la gruta",
+    "grh": 56485
+   },
+   "lateral_unica_izquierda": {
+    "id": 2258,
+    "name": "Puerta de la gruta",
+    "grh": 56486
+   },
+   "lateral_unica_derecha": {
+    "id": 2259,
+    "name": "Puerta de la gruta",
+    "grh": 56487
+   },
+   "escaleraBaja": {
     "id": 1951,
     "name": "Escalera de la gruta",
     "grh": 45794
    },
-   "escaleraNuevaSube": {
+   "escaleraSube": {
     "id": 1952,
     "name": "Escalera de la gruta",
     "grh": 45795
    }
   },
-  "reemplazos": {
-   "cofre": "cofre",
-   "cofreAbierto": "cofreAbriendose",
-   "bloque": "bloque",
-   "placa": "placa",
-   "placaApretada": "placaApretada",
-   "losa": "losa",
-   "antorchaApagada": "antorchaApagada",
-   "antorchaEncendida": "antorchaEncendida",
-   "aplastador": "aplastadorBaja",
-   "losaAplastador": "aplastadorSube"
-  },
   "portal": "portal",
-  "escaleras": {
-   "baja": "escaleraNuevaBaja",
-   "sube": "escaleraNuevaSube"
-  },
+  "portalAtajo": "portalAtajo",
   "cofreJefe": {
    "cerrado": "cofreJefe",
-   "abierto": "cofreJefeAbriendose"
+   "abierto": "cofreJefeAbierto"
   },
   "puertas": {
-   "bomba": "puertaReja",
-   "abierta": "puertaAbierta",
-   "sala": "puertaSala",
-   "llave": "puertaLlave",
-   "jefe": "puertaJefe",
-   "placa": "puertaReja",
-   "tiempo": "puertaReja",
-   "golpe": "puertaReja",
-   "unica": "puertaUnica"
+   "abierta": "puerta_abierta",
+   "sala": "puerta_cerrada",
+   "llave": "puerta_llave",
+   "jefe": "puerta_jefe",
+   "placa": "puerta_reja",
+   "tiempo": "puerta_reja",
+   "golpe": "puerta_reja",
+   "unica": "puerta_unica",
+   "bomba": "puerta_reja"
   },
   "puertasLaterales": {
    "abierta": {
-    "izquierda": "lateralAbiertaIzquierda",
-    "derecha": "lateralAbiertaDerecha"
+    "izquierda": "lateral_abierta_izquierda",
+    "derecha": "lateral_abierta_derecha"
    },
    "cerrada": {
-    "izquierda": "lateralCerradaIzquierda",
-    "derecha": "lateralCerradaDerecha"
+    "izquierda": "lateral_cerrada_izquierda",
+    "derecha": "lateral_cerrada_derecha"
+   },
+   "porTipo": {
+    "llave": {
+     "izquierda": "lateral_llave_izquierda",
+     "derecha": "lateral_llave_derecha"
+    },
+    "jefe": {
+     "izquierda": "lateral_jefe_izquierda",
+     "derecha": "lateral_jefe_derecha"
+    },
+    "placa": {
+     "izquierda": "lateral_reja_izquierda",
+     "derecha": "lateral_reja_derecha"
+    },
+    "tiempo": {
+     "izquierda": "lateral_reja_izquierda",
+     "derecha": "lateral_reja_derecha"
+    },
+    "golpe": {
+     "izquierda": "lateral_reja_izquierda",
+     "derecha": "lateral_reja_derecha"
+    },
+    "unica": {
+     "izquierda": "lateral_unica_izquierda",
+     "derecha": "lateral_unica_derecha"
+    },
+    "bomba": {
+     "izquierda": "lateral_reja_izquierda",
+     "derecha": "lateral_reja_derecha"
+    }
    }
   },
-  "portalAtajo": "portalAtajo"
+  "escaleras": {
+   "baja": "escaleraBaja",
+   "sube": "escaleraSube"
+  }
  },
  "adornos": {
   "grh": [
-   45847,
-   45848,
-   45849,
-   45850,
-   45851,
-   45852,
-   45853,
-   45854
+   56966,
+   56967,
+   56968,
+   56969,
+   56970,
+   56971,
+   56972,
+   56973
   ],
-  "cada": 16
+  "cada": 24
+ },
+ "bloquesBajos": {
+  "510": [
+   [
+    45,
+    31,
+    55,
+    35
+   ]
+  ]
  },
  "siempreVisibles": [
   "1"
@@ -267,7 +269,7 @@
  "oroGrande": 300,
  "losas": {
   "510": [
-   "La que guarda el agua duerme en su caparazón. Solo cuando choca, despierta mareada.",
+   "La que guarda el agua da vueltas y no mira para atrás. Saltá cuando venga, y pegale cuando se va.",
    "El que mira el fondo, ve al fondo mirarlo.",
    "Dos conchas, dos pesos: una piedra y tu pie.",
    "Con las patas de otro se nada mejor que con las propias.",
@@ -292,14 +294,14 @@
    "hostile": 1,
    "name": "Esqueleto de la gruta",
    "idBody": 586,
-   "hp": 110,
-   "maxHp": 110,
-   "minHit": 8,
-   "maxHit": 13,
-   "exp": 90,
-   "gold": 6,
+   "hp": 260,
+   "maxHp": 260,
+   "minHit": 14,
+   "maxHit": 24,
+   "exp": 320,
+   "gold": 18,
    "def": 2,
-   "poderAtaque": 45,
+   "poderAtaque": 60,
    "poderEvasion": 20
   },
   "9881": {
@@ -310,14 +312,14 @@
    "hostile": 1,
    "name": "Murciélago de la gruta",
    "idBody": 590,
-   "hp": 60,
-   "maxHp": 60,
-   "minHit": 5,
-   "maxHit": 9,
-   "exp": 60,
-   "gold": 4,
+   "hp": 100,
+   "maxHp": 100,
+   "minHit": 7,
+   "maxHit": 13,
+   "exp": 140,
+   "gold": 6,
    "def": 0,
-   "poderAtaque": 45,
+   "poderAtaque": 50,
    "poderEvasion": 30
   },
   "9882": {
@@ -327,14 +329,15 @@
    "attackable": 1,
    "hostile": 1,
    "name": "Pulga de agua",
-   "idBody": 592,
-   "hp": 70,
-   "maxHp": 70,
-   "minHit": 6,
-   "maxHit": 10,
-   "exp": 70,
-   "gold": 4,
-   "pulga": true
+   "idBody": 832,
+   "hp": 130,
+   "maxHp": 130,
+   "minHit": 8,
+   "maxHit": 14,
+   "exp": 190,
+   "gold": 8,
+   "pulga": true,
+   "poderAtaque": 60
   },
   "9883": {
    "base": 9844,
@@ -343,13 +346,14 @@
    "attackable": 1,
    "hostile": 1,
    "name": "Calamar",
-   "idBody": 594,
-   "hp": 90,
-   "maxHp": 90,
-   "minHit": 7,
-   "maxHit": 12,
-   "exp": 80,
-   "gold": 5
+   "idBody": 834,
+   "hp": 150,
+   "maxHp": 150,
+   "minHit": 10,
+   "maxHit": 16,
+   "exp": 210,
+   "gold": 8,
+   "poderAtaque": 60
   },
   "9884": {
    "base": 9837,
@@ -358,17 +362,19 @@
    "attackable": 1,
    "hostile": 1,
    "name": "Tortuga Espinosa",
-   "idBody": 596,
-   "hp": 600,
-   "maxHp": 600,
+   "idBody": 836,
+   "hp": 2600,
+   "maxHp": 2600,
    "minHit": 1,
    "maxHit": 1,
-   "exp": 900,
-   "gold": 60,
+   "exp": 5200,
+   "gold": 250,
    "def": 0,
    "poderEvasion": 0,
    "movement": 1,
-   "historiaJefe": "tortuga"
+   "historiaJefe": "tortuga",
+   "minijefe": true,
+   "desc": "Da vueltas a la sala sin parar. El caparazón rebota todo: por atrás es otra cosa."
   },
   "9885": {
    "base": 9836,
@@ -378,43 +384,15 @@
    "hostile": 1,
    "name": "Ahogado",
    "idBody": 588,
-   "hp": 150,
-   "maxHp": 150,
-   "minHit": 10,
-   "maxHit": 16,
-   "exp": 110,
-   "gold": 8,
+   "hp": 320,
+   "maxHp": 320,
+   "minHit": 18,
+   "maxHit": 30,
+   "exp": 400,
+   "gold": 20,
    "def": 2,
-   "poderAtaque": 50,
+   "poderAtaque": 60,
    "poderEvasion": 10
   }
- },
- "decorados": {
-  "511": [
-   {
-    "x": 45,
-    "y": 46,
-    "grh": 45812,
-    "bloquea": true
-   },
-   {
-    "x": 55,
-    "y": 46,
-    "grh": 45812,
-    "bloquea": true
-   },
-   {
-    "x": 44,
-    "y": 53,
-    "grh": 45812,
-    "bloquea": true
-   },
-   {
-    "x": 56,
-    "y": 53,
-    "grh": 45812,
-    "bloquea": true
-   }
-  ]
  }
 }

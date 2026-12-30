@@ -1,8 +1,6 @@
-// Los jefes de la Historia ("El Reverso", storyContent.ts) y los dos de la Gruta del Abisal, escritos como guiones sobre
-// el motor de storyArena.ts. En la plantilla se marcan con `historiaJefe`. Los de la Montaña de Ceniza están en
-// dungeonAshBosses.ts y se manejan desde acá.
-// - La Tortuga Espinosa rueda en línea recta: hay que hacerla chocar; dada vuelta, se la golpea.
-// - El Abisal ronda bajo el agua y muerde en la orilla: si falla queda varado un momento.
+// Los jefes de la Historia ("El Reverso", storyContent.ts), escritos como guiones sobre el motor de storyArena.ts. En la
+// plantilla se marcan con `historiaJefe`. Los de las mazmorras que usan el mismo motor están en dungeonClassicBosses.ts y
+// dungeonAshBosses.ts, y se manejan desde acá.
 // - El Sepulturero Doble son dos con una sola vida: cuando se separan se curan, y golpear a cualquiera los corta.
 // - La Duquesa de Vidrio se esconde en sus espejos; rotos los seis, se parte en esquirlas y solo una tiene sombra.
 // - El Faraón de Arena Negra se entierra y levanta tormentas: hay que ponerse atrás de un pilar, y los pilares se gastan.
@@ -56,6 +54,7 @@ import {
     vidaNueva,
 } from "./storyArena";
 import { PELEAS_DE_CENIZA } from "./dungeonAshBosses";
+import { PELEAS_CLASICAS } from "./dungeonClassicBosses";
 import { NPC } from "./storyContent";
 
 export {};
@@ -64,7 +63,6 @@ const vars = require("./vars");
 
 const getDungeons = () => require("./dungeons");
 const getStory = () => require("./story");
-const getGame = () => require("./game");
 const getMotion = () => require("./dungeonMotion");
 const getTools = () => require("./dungeonTools");
 
@@ -72,7 +70,7 @@ const getTools = () => require("./dungeonTools");
 const SONIDO = { fuego: 222, romper: 224, explosion: 226, flecha: 228, escudo: 229, bloqueo: 230 } as const;
 // Objetos de DUNGEON_OBJECTS (scripts/buildDungeonMaps.ts).
 const OBJETO = { pilar: 1953, pilarRajado: 1954, pilarRoto: 1955, espejoRoto: 1956, escombros: 1957 } as const;
-const CUERPO = { tortuga: 596, rueda: 628, aturdida: 629, abisal: 598, muerde: 631, asoma: 632, varado: 633, faraon: 612, faraonEnterrado: 624, coloso: 614, colosoNucleo: 626, dragon: 615, dragonPosado: 627 } as const;
+const CUERPO = { faraon: 612, faraonEnterrado: 624, coloso: 614, colosoNucleo: 626, dragon: 615, dragonPosado: 627 } as const;
 
 const arenas = new Map<string, Arena>();
 const claveDe = (mapId: number, jefe: string) => `${mapId}:${jefe}`;
@@ -85,11 +83,6 @@ function etapa(a: Arena, desde: number) {
 const recta = (desde: Pos, hacia: Pos, largo: number) => {
     const d = distancia(desde, hacia) || 1;
     return { x: desde.x + ((hacia.x - desde.x) / d) * largo, y: desde.y + ((hacia.y - desde.y) / d) * largo };
-};
-const direccion = (desde: Pos, hacia: Pos): Pos => {
-    const dx = hacia.x - desde.x;
-    const dy = hacia.y - desde.y;
-    return Math.abs(dx) >= Math.abs(dy) ? { x: Math.sign(dx) || 1, y: 0 } : { x: 0, y: Math.sign(dy) };
 };
 const limitar = (a: Arena, pos: Pos): Pos => ({ x: Math.max(a.caja.x1, Math.min(a.caja.x2, Math.round(pos.x))), y: Math.max(a.caja.y1, Math.min(a.caja.y2, Math.round(pos.y))) });
 
@@ -110,161 +103,6 @@ function* vencido(a: Arena): Guion {
     getDungeons().releaseRoomIfEmpty(a.mapId, a.sala);
     arenas.delete(a.clave);
     getStory().onBossDefeated(a.mapId, a.jefe);
-}
-
-// --- Tortuga Espinosa ---
-
-function* guionTortuga(a: Arena): Guion {
-    const npc = npcDe(a, "jefe");
-    const CAPARAZON = "El caparazón aguanta todo: hacela chocar contra una pared.";
-    a.vida.protegida = CAPARAZON;
-    cambiarCuerpo(a, npc, CUERPO.tortuga);
-    yield 900;
-    for (;;) {
-        yield* caminar(a, npc, () => cercano(a, npc.pos)?.pos ?? null, { cada: 380, parar: 3, ms: 2_400 });
-        const blanco = cercano(a, npc.pos);
-        if (!blanco) {
-            yield 300;
-            continue;
-        }
-        const furia = fraccion(a) < 0.5;
-        const vueltas = furia ? 2 : 1;
-        for (let i = 0; i < vueltas; i++) {
-            const dir = direccion(npc.pos, cercano(a, npc.pos)?.pos ?? blanco.pos);
-            let fin = { ...npc.pos };
-            const pisable = (x: number, y: number) => {
-                const ocupa = vars.mapData[a.mapId]?.[y]?.[x]?.id;
-                return libre(a, x, y, npc.id) || Boolean(ocupa && vars.personajes?.[ocupa]);
-            };
-            while (pisable(fin.x + dir.x, fin.y + dir.y)) fin = { x: fin.x + dir.x, y: fin.y + dir.y };
-            mirar(a, npc, fin);
-            const aviso = furia ? 520 : 760;
-            avisar(a, { tipo: "linea", x1: npc.pos.x, y1: npc.pos.y, x2: fin.x, y2: fin.y, ancho: 1 }, aviso, { dano: 0, texto: "", estilo: "rodada" });
-            yield aviso;
-            cambiarCuerpo(a, npc, CUERPO.rueda);
-            const tocados = new Set<string>();
-            while (npc.pos.x !== fin.x || npc.pos.y !== fin.y) {
-                const sigue = { x: npc.pos.x + dir.x, y: npc.pos.y + dir.y };
-                for (const user of jugadores(a)) {
-                    if (tocados.has(String(user.id)) || user.pos.x !== sigue.x || user.pos.y !== sigue.y) continue;
-                    tocados.add(String(user.id));
-                    pegar(user, { dano: 0.14, texto: "La Tortuga te pasó por encima.", salta: true }, npc.pos);
-                    // Lo corre para el costado: así no queda trabada contra él.
-                    getMotion().push(user, dir.x ? { x: 0, y: user.pos.y > (a.caja.y1 + a.caja.y2) / 2 ? -1 : 1 } : { x: user.pos.x > (a.caja.x1 + a.caja.x2) / 2 ? -1 : 1, y: 0 }, 1);
-                }
-                mover(a, npc, sigue);
-                yield 85;
-            }
-            temblor(a, 350, 5);
-            sonido(a, npc.pos, SONIDO.explosion);
-            if (i < vueltas - 1) yield 200;
-        }
-        cambiarCuerpo(a, npc, CUERPO.aturdida);
-        a.vida.protegida = null;
-        avisoTexto(a, "¡La Tortuga quedó patas para arriba!");
-        yield furia ? 2_600 : 3_400;
-        a.vida.protegida = CAPARAZON;
-        cambiarCuerpo(a, npc, CUERPO.tortuga);
-        yield 500;
-    }
-}
-
-// --- El Abisal ---
-
-const agua = (a: Arena, pos: Pos) => Boolean(getGame().hayAgua(a.mapId, pos));
-
-// Las baldosas de tierra pegadas al agua, con la baldosa de agua desde la que muerde.
-function orillas(a: Arena): Array<{ tierra: Pos; agua: Pos }> {
-    if (a.datos.orillas) return a.datos.orillas;
-    const lista: Array<{ tierra: Pos; agua: Pos }> = [];
-    const dungeons = getDungeons();
-    for (let y = a.caja.y1; y <= a.caja.y2; y++) {
-        for (let x = a.caja.x1; x <= a.caja.x2; x++) {
-            if (dungeons.roomAt(a.mapId, x, y) !== a.sala || agua(a, { x, y }) || vars.mapa[a.mapId]?.[y]?.[x]?.blocked) continue;
-            for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) {
-                const mojada = { x: x + dx, y: y + dy };
-                if (dungeons.roomAt(a.mapId, mojada.x, mojada.y) === a.sala && agua(a, mojada)) {
-                    lista.push({ tierra: { x, y }, agua: mojada });
-                    break;
-                }
-            }
-        }
-    }
-    a.datos.orillas = lista;
-    return lista;
-}
-
-function* guionAbisal(a: Arena): Guion {
-    const npc = npcDe(a, "jefe");
-    const HONDO = "Está en lo hondo: esperá a que salte a morder y quede en la orilla.";
-    a.vida.protegida = HONDO;
-    cambiarCuerpo(a, npc, CUERPO.abisal);
-    yield 1_000;
-    avisoTexto(a, "Algo enorme da vueltas alrededor de la isla. No te quedes en la orilla.");
-    for (;;) {
-        const parte = fraccion(a);
-        const mordidas = parte < 0.3 ? 3 : parte < 0.6 ? 2 : 1;
-        for (let i = 0; i < mordidas; i++) {
-            const blanco = cercano(a, npc.pos);
-            if (!blanco) {
-                yield 400;
-                continue;
-            }
-            const cerca = [...orillas(a)].sort((p, q) => distancia(p.tierra, blanco.pos) - distancia(q.tierra, blanco.pos));
-            const punto = i < mordidas - 1 ? cerca[Math.min(cerca.length - 1, Math.floor(azar(0, 4)))] : cerca[0];
-            // Se hunde y va por abajo del agua.
-            mostrar(a, npc, false, 220);
-            const viaje = Math.min(1_100, 260 + distancia(npc.pos, punto.agua) * 55);
-            paquete(a, "bajoAgua", { desde: { ...npc.pos }, hasta: punto.agua, ms: viaje });
-            yield viaje;
-            mover(a, npc, punto.agua);
-            cambiarCuerpo(a, npc, CUERPO.asoma);
-            mostrar(a, npc, true, 120);
-            const ms = parte < 0.3 ? 620 : 850;
-            avisar(a, { tipo: "circulo", x: punto.tierra.x, y: punto.tierra.y, r: 1.6 }, ms, { dano: 0.18, texto: "El Abisal te mordió.", empuja: 2, hacia: { x: Math.sign(punto.tierra.x - punto.agua.x), y: Math.sign(punto.tierra.y - punto.agua.y) }, estilo: "agua" });
-            yield ms - 220;
-            cambiarCuerpo(a, npc, CUERPO.muerde);
-            yield 380;
-            sonido(a, npc.pos, SONIDO.romper);
-            if (i < mordidas - 1) yield 260;
-            else {
-                // Falló: queda varado sobre la tierra.
-                const varada = libre(a, punto.tierra.x, punto.tierra.y, npc.id) ? punto.tierra : libreCerca(a, punto.tierra, npc.id, 2);
-                mover(a, npc, varada);
-                cambiarCuerpo(a, npc, CUERPO.varado);
-                a.vida.protegida = null;
-                avisoTexto(a, "¡Quedó varado! Pegale ahora.");
-                yield 2_800;
-                a.vida.protegida = HONDO;
-                mover(a, npc, punto.agua);
-                cambiarCuerpo(a, npc, CUERPO.abisal);
-                temblor(a, 250, 3);
-                yield 700;
-            }
-        }
-        if (fraccion(a) < 0.6) yield* oleada(a, npc);
-    }
-}
-
-// Se mete en lo hondo y manda olas que cruzan la isla: se pasa por el hueco.
-function* oleada(a: Arena, npc: any): Guion {
-    mostrar(a, npc, false, 200);
-    avisoTexto(a, "¡Olas! Buscá el hueco.");
-    const horizontal = Math.random() < 0.5;
-    const desde = horizontal ? a.caja.x1 : a.caja.y1;
-    const hasta = horizontal ? a.caja.x2 : a.caja.y2;
-    const ancho = 3;
-    const franjas: number[] = [];
-    for (let v = desde; v <= hasta; v += ancho) franjas.push(v);
-    for (let tanda = 0; tanda < 2; tanda++) {
-        for (const [i, v] of franjas.entries()) {
-            if (i % 2 !== tanda) continue;
-            const golpe: Golpe = { dano: 0.12, texto: "Te tapó una ola.", estilo: "agua", empuja: 1 };
-            if (horizontal) avisar(a, { tipo: "rect", x1: v, y1: a.caja.y1, x2: v + ancho - 1, y2: a.caja.y2 }, 1_150, golpe);
-            else avisar(a, { tipo: "rect", x1: a.caja.x1, y1: v, x2: a.caja.x2, y2: v + ancho - 1 }, 1_150, golpe);
-        }
-        yield 1_350;
-    }
 }
 
 // --- El Sepulturero Doble ---
@@ -1124,16 +962,6 @@ function* remate(a: Arena, npc: any): Guion {
 
 const guardarPos = (a: Arena, npc: any) => (a.datos.casa = { ...npc.pos });
 
-// Los dos de la Gruta ya están puestos por el plano; al cortarse la pelea vuelven a su lugar con toda la vida.
-function volverACasa(a: Arena) {
-    const npc = npcDe(a, "jefe");
-    if (!npc) return;
-    a.vida.actual = a.vida.max;
-    mostrar(a, npc, true, 0);
-    if (a.datos.casa) mover(a, npc, a.datos.casa);
-    getDungeons().broadcastNpcVitals(npc);
-}
-
 const uno = (papelNpc: keyof typeof NPC, dy: number) => (a: Arena) => {
     const medio = centro(a);
     const npc = poner(a, "jefe", NPC[papelNpc], { x: medio.x, y: medio.y + dy });
@@ -1144,8 +972,7 @@ const uno = (papelNpc: keyof typeof NPC, dy: number) => (a: Arena) => {
 
 const peleas: Record<string, Pelea & { etapas?: number[] }> = {
     ...PELEAS_DE_CENIZA,
-    tortuga: { nombre: "Tortuga Espinosa", armar: volverACasa, guion: guionTortuga },
-    abisal: { nombre: "El Abisal", etapas: [0.6, 0.3], armar: volverACasa, guion: guionAbisal },
+    ...PELEAS_CLASICAS,
     sepulturero: {
         nombre: "El Sepulturero Doble",
         etapas: [0.66, 0.33],
@@ -1282,6 +1109,7 @@ function arenaNueva(mapId: number, jefe: string, en: Pos, fase: number): Arena |
         barra: "",
         barraEn: 0,
         vacioDesde: 0,
+        esperaEn: 0,
     };
     arenas.set(arena.clave, arena);
     return arena;
@@ -1289,20 +1117,26 @@ function arenaNueva(mapId: number, jefe: string, en: Pos, fase: number): Arena |
 
 // Los jefes que pone el plano de una mazmorra: quedan en su lugar cuando la pelea se corta. Los de la Historia se ponen
 // con preparar().
-const DEL_PLANO = new Set(["tortuga", "abisal", ...Object.keys(PELEAS_DE_CENIZA)]);
+const DEL_PLANO = new Set([...Object.keys(PELEAS_CLASICAS), ...Object.keys(PELEAS_DE_CENIZA)]);
 
+// Le pone la vida de la pelea al jefe que puso el plano.
+function medir(arena: Arena, npc: any) {
+    const pelea = peleas[arena.jefe];
+    vidaNueva(arena, Number(npc.maxHp ?? npc.hp ?? 1), 0, pelea.golpes ?? 10);
+    ligar(arena, npc, pelea.alLastimar ? () => pelea.alLastimar!(arena, npc) : undefined);
+}
 
 export function register(npc: any): boolean {
     const jefe = vars.datNpc?.[Number(npc.templateNpcIndex ?? 0)]?.historiaJefe as string | undefined;
     if (!jefe) return false;
     npc.customMotion = true;
-    if (!DEL_PLANO.has(jefe)) return true;
+    // El que vuelve a su lugar al cortarse la pelea ya tiene la suya.
+    if (!DEL_PLANO.has(jefe) || arenas.has(claveDe(Number(npc.map), jefe))) return true;
     const arena = arenaNueva(Number(npc.map), jefe, npc.pos, 0);
     if (!arena) return true;
     arena.npcs.set("jefe", String(npc.id));
     guardarPos(arena, npc);
-    vidaNueva(arena, Number(npc.maxHp ?? npc.hp ?? 1), 0, 10);
-    ligar(arena, npc);
+    medir(arena, npc);
     return true;
 }
 
@@ -1341,6 +1175,10 @@ export function tick(mapId: number, now: number) {
             }
         }
         if (arena.corriendo) latir(arena, now);
+        else if (now >= arena.esperaEn) {
+            arena.esperaEn = now + 1_000;
+            peleas[arena.jefe].enEspera?.(arena);
+        }
     }
 }
 
@@ -1351,9 +1189,9 @@ function cortarPelea(arena: Arena) {
     arena.hilos.clear();
     limpiarPiso(arena);
     paquete(arena, "jefe", { fin: true });
-    const { casa, orillas: costas, conservaVida } = arena.datos;
+    const { casa, conservaVida } = arena.datos;
     peleas[arena.jefe].limpiar?.(arena);
-    arena.datos = { casa, orillas: costas, conservaVida };
+    arena.datos = { casa, conservaVida };
     arena.barra = "";
     if (!DEL_PLANO.has(arena.jefe)) quitarTodo(arena);
     peleas[arena.jefe].armar(arena);
@@ -1374,7 +1212,8 @@ export function onNpcDied(npc: { id?: EntityId; map?: number }) {
         if (quedan) avisoTexto(arena, quedan === 1 ? "Queda un espejo." : `Quedan ${quedan} espejos.`);
         return;
     }
-    if (papel !== "jefe") return;
+    const termina = peleas[arena.jefe].alMorir?.(arena, papel);
+    if (papel !== "jefe" && !termina) return;
     limpiarPiso(arena);
     paquete(arena, "jefe", { fin: true });
     arenas.delete(arena.clave);
@@ -1394,7 +1233,7 @@ export function invulnerableReason(npc: any, source?: string, attacker?: Runtime
     const arena = arenaDelNpc(npc);
     if (!arena) return null;
     const papel = papelDe(arena, npc);
-    if (papel?.startsWith("espejo") || papel?.startsWith("guardia")) return null;
+    if (papel?.startsWith("espejo") || papel?.startsWith("guardia") || papel?.startsWith("moco")) return null;
     if (npc.oculto) return "No está a tu alcance.";
     if (!arena.corriendo) return "Entrá a pelear de cerca.";
     // Un hechizo o una flecha a una copia también la revienta.
@@ -1403,6 +1242,30 @@ export function invulnerableReason(npc: any, source?: string, attacker?: Runtime
         return "Era una copia.";
     }
     return peleas[arena.jefe].protegido?.(arena, npc, source, attacker as Jugador | undefined) ?? arena.vida.protegida;
+}
+
+// --- La Carrera (dungeonMotion.ts) ---
+
+export function onDashCrash(user: RuntimeCharacter, at: Pos) {
+    for (const arena of arenasDe(Number(user.map))) {
+        if (arena.corriendo && getDungeons().roomAt(arena.mapId, user.pos.x, user.pos.y) === arena.sala) peleas[arena.jefe].alChocar?.(arena, user as Jugador, at);
+    }
+}
+
+export function dashPasses(npc: any, at: Pos, dir: Pos): boolean {
+    const arena = arenaDelNpc(npc);
+    return Boolean(arena?.corriendo && peleas[arena.jefe].dejaPasar?.(arena, npc, at, dir));
+}
+
+// Llegó a la baldosa por donde la cruza.
+export function onDashThrough(npc: any, user: RuntimeCharacter) {
+    const arena = arenaDelNpc(npc);
+    if (arena?.corriendo) peleas[arena.jefe].alCruzar?.(arena, user as Jugador);
+}
+
+export function onDashHit(npc: any, user: RuntimeCharacter): string | null {
+    const arena = arenaDelNpc(npc);
+    return arena?.corriendo ? (peleas[arena.jefe].alEmbestir?.(arena, npc, user as Jugador) ?? null) : null;
 }
 
 export function onTorchLit(mapId: number, at: Pos) {
@@ -1419,12 +1282,18 @@ export function checkpointOf(mapId: number): { map: number; x: number; y: number
 
 // Cambió cuántos son: si la pelea no empezó, el jefe se arma de nuevo con las medidas justas.
 export function remedir(mapId: number) {
-    for (const arena of arenasDe(mapId)) if (!arena.corriendo) cortarPelea(arena);
+    for (const arena of arenasDe(mapId)) {
+        if (arena.corriendo) continue;
+        const npc = npcDe(arena, "jefe");
+        if (npc && DEL_PLANO.has(arena.jefe)) medir(arena, npc);
+        cortarPelea(arena);
+    }
 }
 
 // Las criaturas de una pelea comparten el sello: lo lleva la pelea.
 export function duenoDelSello(npc: any): object {
-    return arenaDelNpc(npc) ?? npc;
+    const arena = arenaDelNpc(npc);
+    return arena && !papelDe(arena, npc)?.startsWith("moco") ? arena : npc;
 }
 
 export function _arenaDe(mapId: number, jefe: string): Arena | undefined {
@@ -1446,4 +1315,4 @@ export function _resetForTests() {
     arenas.clear();
 }
 
-module.exports = { register, preparar, onNpcDied, forgetMap, onNpcStruck, invulnerableReason, onTorchLit, tick, checkpointOf, remedir, duenoDelSello, ponerVida, _arenaDe, _resetForTests };
+module.exports = { register, preparar, onNpcDied, forgetMap, onNpcStruck, invulnerableReason, onDashCrash, dashPasses, onDashThrough, onDashHit, onTorchLit, tick, checkpointOf, remedir, duenoDelSello, ponerVida, _arenaDe, _resetForTests };

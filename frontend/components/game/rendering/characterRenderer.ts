@@ -1543,8 +1543,10 @@ export async function renderRemoteCharacter(
             showClanLabel: entity.isNpc
                 ? undefined
                 : Boolean(clanLabelText && shouldShowRemoteName),
+            // Los que se dibujan muy por debajo de su baldosa (el Abisal) la dejarían suelta: la suya es la de arriba de la pantalla.
             showHealthBar:
                 !entity.adminSummonedBot &&
+                Number(layoutBodyData?.baja ?? 0) < 100 &&
                 (engine.healthBarEntityIds.has(entity.id) ||
                     engine.hoveredEntityId === entity.id),
         },

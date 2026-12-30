@@ -20,10 +20,10 @@ type Slot = "uno" | "dos";
 // Los ítems de la serie (docs/mazmorras/00-PATRON_LINKS_AWAKENING.md), uno por mazmorra, en orden de juego. Los que
 // todavía no se tienen se ven como un hueco con la mazmorra que los da.
 const SERIES_ITEMS: Array<{ id: string; nombre: string; icon: string; uso: string; mazmorra: string }> = [
-    { id: "patas_de_rana", nombre: "Patas de rana", icon: "patas_de_rana", uso: "Nadar por el agua profunda (siempre activas)", mazmorra: "Gruta del Abisal" },
     { id: "pluma", nombre: "Pluma de Viento", icon: "pluma", uso: "Saltar pozos y obstáculos chicos", mazmorra: "Madriguera del Ciempiés" },
     { id: "pulsera", nombre: "Brazalete del Titán", icon: "brazalete", uso: "Levantar, llevar y tirar vasijas y piedras", mazmorra: "Gruta del Genio" },
     { id: "botas_de_pegaso", nombre: "Botas del Vendaval", icon: "botas", uso: "La Carrera; con la Pluma, el salto largo", mazmorra: "Caverna de los Cerrojos" },
+    { id: "patas_de_rana", nombre: "Patas de rana", icon: "patas_de_rana", uso: "Nadar por el agua profunda (siempre activas)", mazmorra: "Gruta del Abisal" },
     { id: "gancho", nombre: "Gancho", icon: "gancho", uso: "Engancharse a cofres, bloques y estatuas para cruzar; arma puentes sobre las anclas y aturde criaturas", mazmorra: "Fosas de la Anguila" },
     { id: "pulsera_poderosa", nombre: "Brazalete del Titán nivel 2", icon: "brazalete_2", uso: "Como el nivel 1, y además levanta las piedras pesadas", mazmorra: "Santuario de las Máscaras" },
     { id: "campo_de_proteccion", nombre: "Campo de Protección", icon: "campo", uso: "Levantarlo 3 s: frena lo que llega de frente y rebota los rayos, las bolas de fuego y las plumas", mazmorra: "Torre de la Tormenta" },
@@ -32,10 +32,10 @@ const SERIES_ITEMS: Array<{ id: string; nombre: string; icon: string; uso: strin
 
 // Los trofeos de los jefes, en orden de juego.
 const SERIES_TROPHIES: Array<{ id: string; nombre: string; icon?: string }> = [
-    { id: "escama_del_abisal", nombre: "Escama del Abisal" },
     { id: "aguijon_del_ciempies", nombre: "Aguijón del Ciempiés" },
     { id: "lampara_del_genio", nombre: "Lámpara del Genio" },
     { id: "iris_del_ojo", nombre: "Iris del Ojo" },
+    { id: "escama_del_abisal", nombre: "Escama del Abisal" },
     { id: "colmillo_de_la_anguila", nombre: "Colmillo de la Anguila" },
     { id: "mascara_de_piedra", nombre: "Máscara de Piedra" },
     { id: "garra_del_aguila", nombre: "Garra del Águila" },

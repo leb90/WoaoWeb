@@ -1,6 +1,6 @@
 # Mazmorras (PvE instanciado)
 
-Fecha: 2026-10-25. Estado: **etapa 1 (motor) hecha**; faltan las mecánicas, la Gruta y el balance (sección 4). La primera mazmorra está en [mazmorras/01-GRUTA_DEL_ABISAL.md](mazmorras/01-GRUTA_DEL_ABISAL.md).
+Fecha: 2026-10-25. Estado: **etapa 1 (motor) hecha**; faltan las mecánicas, la Gruta y el balance (sección 4). La primera que se diseñó (cuarta de la serie) está en [mazmorras/01-GRUTA_DEL_ABISAL.md](mazmorras/01-GRUTA_DEL_ABISAL.md).
 
 Una serie de mazmorras al estilo Zelda para el PvE del juego: puzzle, exploración, llaves y un jefe. Cada una da un **ítem de mazmorra** que se usa en las siguientes.
 
@@ -113,12 +113,12 @@ Todas por datos del mapa, para que las mazmorras siguientes se armen sin código
    - Un generador de mapas desde un plano en texto, con gráficos de AO, así las salas se editan fácil.
    - Los mapas 510-512, criaturas por sala, minijefe, jefe con fases, Patas de rana y recompensas.
 4. **Prueba y balance.** En vivo solo y en grupo de 5, ajuste de números y página de la wiki.
-5. **Caverna de los Cerrojos. [hecha, en desarrollo hasta que exista la mazmorra de la pluma]** Ver la sección 8. (Cuarta de la serie; el orden está en [mazmorras/00-PATRON_LINKS_AWAKENING.md](mazmorras/00-PATRON_LINKS_AWAKENING.md)). Diseño en [mazmorras/02-CAVERNA_DE_LAS_LLAVES.md](mazmorras/02-CAVERNA_DE_LAS_LLAVES.md).
+5. **Caverna de los Cerrojos. [hecha, en desarrollo hasta que exista la mazmorra de la pluma]** Ver la sección 8. (Tercera de la serie; el orden está en [mazmorras/00-PATRON_LINKS_AWAKENING.md](mazmorras/00-PATRON_LINKS_AWAKENING.md)). Diseño en [mazmorras/02-CAVERNA_DE_LAS_LLAVES.md](mazmorras/02-CAVERNA_DE_LAS_LLAVES.md).
    - Primero, los ítems y las mecánicas nuevas:
      - la Carrera (Botas del Vendaval) y el salto (Pluma, que va a dar la mazmorra anterior);
      - cristales, piso que se desmorona, placa con tiempo, paredes resquebrajadas, aplastadores, puertas de un solo sentido y estatuas que despiertan.
    - Después, los mapas 520-522, el minijefe, el jefe y las recompensas.
-6. **Madriguera del Ciempiés. [hecha, en desarrollo hasta probarla en producción]** Ver la sección 9. Segunda de la serie: da la Pluma de Viento, que pide la Caverna. Diseño en [mazmorras/03-CUEVA_DE_LA_COLA.md](mazmorras/03-CUEVA_DE_LA_COLA.md).
+6. **Madriguera del Ciempiés. [hecha, en desarrollo hasta probarla en producción]** Ver la sección 9. Primera de la serie: da la Pluma de Viento, que pide la Caverna. Diseño en [mazmorras/03-CUEVA_DE_LA_COLA.md](mazmorras/03-CUEVA_DE_LA_COLA.md).
    - Primero, las mecánicas nuevas: chispas, cuchillas, empujón, rodillo de púas, escalera y portal que aparecen, pozos con destino, cola débil, bloque con cerradura y placa que hace aparecer un cofre.
    - Después, los mapas 530-532, el jefe con su sprite nuevo, el minijefe y las recompensas. Con esto, la Caverna puede salir de desarrollo.
 7. **Montaña de Ceniza. [diseñada]** Adapta la Roca Tortuga (nivel 8 de Link's Awakening) y da el **Polvo de Fuego**. Diseño en [mazmorras/04-ROCA_DE_LA_TORTUGA.md](mazmorras/04-ROCA_DE_LA_TORTUGA.md). El orden de la serie se define al final; esta pide la pluma, el gancho y el brazalete.
@@ -290,7 +290,7 @@ Recorre todas las mecánicas en dos mapas:
 
 ## 8. Caverna de los Cerrojos: la Carrera, el salto y las mecánicas nuevas
 
-El diseño está en [mazmorras/02-CAVERNA_DE_LAS_LLAVES.md](mazmorras/02-CAVERNA_DE_LAS_LLAVES.md). Es la cuarta de la serie y pide la Pluma, que va a dar la mazmorra anterior. Mientras tanto, está marcada `soloDesarrollo` (en producción entra un GM), y un GM se puede dar la Pluma con `/mazmorra item pluma`.
+El diseño está en [mazmorras/02-CAVERNA_DE_LAS_LLAVES.md](mazmorras/02-CAVERNA_DE_LAS_LLAVES.md). Es la tercera de la serie y pide la Pluma, que da la Madriguera del Ciempiés. Mientras tanto, está marcada `soloDesarrollo` (en producción entra un GM), y un GM se puede dar la Pluma con `/mazmorra item pluma`.
 
 ### La Carrera y el salto
 Los dos son ítems del inventario de mazmorra y solo funcionan adentro. Se usan con su tecla (configurable en las teclas del juego) o con un clic en la franja, también en el celular.
@@ -1306,10 +1306,10 @@ El orden, la puerta y los niveles están en `server/jsons/dungeons.json` (`orden
 
 | Orden | Mazmorra | Entrada (mapa) | Desde nivel | Sube hasta |
 |---|---|---|---|---|
-| 1 | Gruta del Abisal | 8 | 5 | 10 |
-| 2 | Madriguera del Ciempiés | 2 | 10 | 15 |
-| 3 | Gruta del Genio | 53 | 15 | 20 |
-| 4 | Caverna de los Cerrojos | 56 | 20 | 25 |
+| 1 | Madriguera del Ciempiés | 2 | 5 | 10 |
+| 2 | Gruta del Genio | 53 | 10 | 15 |
+| 3 | Caverna de los Cerrojos | 8 | 15 | 20 |
+| 4 | Gruta del Abisal | 61 | 20 | 25 |
 | 5 | Fosas de la Anguila | 63 | 24 | 28 |
 | 6 | Santuario de las Máscaras | 16 | 28 | 32 |
 | 7 | Torre de la Tormenta | 17 | 31 | 36 |

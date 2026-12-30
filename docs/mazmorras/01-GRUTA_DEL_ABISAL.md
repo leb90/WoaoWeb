@@ -91,7 +91,7 @@ Celda = (columna, fila) en la cuadrícula del mapa 510; la fila 0 es la de arrib
    - Al este, el Ala derecha: pinchos, **K3**.
 3. **Minijefe:**
    - La K3 abre **L2** (Sala grande → Minijefe).
-   - La Tortuga Espinosa da vueltas a la plataforma y embiste. Queda aturdida al chocar contra la pared: ahí se le pega.
+   - La Tortuga Espinosa da vueltas a la plataforma sin parar y ocupa todo el pasillo: se la salta con la pluma y se le pega por atrás.
    - Después, la sala de Bloques: hay que dejar las dos placas apretadas con los bloques (o con jugadores) para abrir el paso a las **Patas de rana**.
 4. **Con las Patas de rana** (en cualquier orden):
    - Patas de rana → Sala larga (puerta de un solo sentido): **K4** junto al pozo; nadando se baja al Patio, que es el atajo al vestíbulo.
@@ -133,15 +133,15 @@ Además hay dos puertas de un solo sentido que acortan la vuelta (Patas de rana 
 ### Recompensa principal, minijefe y jefe
 - **Patas de rana**, en el altar de la sala (2,0), después del minijefe y los bloques.
   - Es un ítem de mazmorra permanente. Con ellas se nada **bajo el mar**: el agua profunda de las mazmorras (la parte oscura del mapa, que sin ellas no se puede pisar) pasa a ser transitable, con el personaje buceando.
-  - Nadando no se ataca ni se lanzan hechizos, como en Zelda.
+  - Nadando se puede atacar (desde el 2026-10-31): al Abisal se lo pelea en el agua.
   - Hace falta para la segunda mitad de esta mazmorra y se va a usar en las siguientes.
 - **Minijefe: Tortuga Espinosa**, en (3,1).
-  - Es la bola del original, con el cuerpo de la Tortuga gigante de AO.
+  - Es el Cue Ball del original. Da vueltas alrededor de la plataforma; de frente y de costado rebota todo. Cada golpe por atrás la hace girar como un trompo y sale para el otro lado, y a veces se arrepiente en la esquina.
   - La sala se cierra hasta vencerla.
-- **Jefe: El Abisal**, en el mapa 512, con el cuerpo del Leviatán de AO. Tiene tres fases:
-  - **Hasta 66 %:** nada alrededor de la plataforma y muerde al que está en el borde. Se le pega cuando sale a atacar.
-  - **66 % a 33 %:** llama peces chicos y hace caer piedras en zonas marcadas.
-  - **Menos de 33 %:** más rápido, embiste.
+- **Jefe: El Abisal**, en el mapa 511. Es el Angler Fish del original y se pelea nadando:
+  - Sube y baja contra la pared derecha, se sacude y embiste contra la otra pared. El golpe hace caer piedras del techo.
+  - Lo único que le duele es el farol que le cuelga adelante; el resto del cuerpo lastima al que lo toca.
+  - Con menos del 60 % de vida aparecen cardúmenes que cruzan la pileta.
   - **Recompensa:** la Escama del Abisal (trofeo de la serie) y un cofre con oro y un objeto, una vez por día por personaje.
 
 Cómo se ven, en la mazmorra de prueba (todavía con las criaturas de AO de las que toman el cuerpo; las plantillas con nombre, vida y fases propias van en la etapa 3):

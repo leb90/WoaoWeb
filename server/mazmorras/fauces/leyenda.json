@@ -215,7 +215,7 @@
             "def": 4,
             "poderAtaque": 60,
             "poderEvasion": 45,
-            "idBody": 579,
+            "idBody": 832,
             "pulga": true
         },
         "9813": {
@@ -235,7 +235,7 @@
             "def": 4,
             "poderAtaque": 60,
             "poderEvasion": 35,
-            "idBody": 580,
+            "idBody": 834,
             "aguaValida": 1,
             "tierraInvalida": 1
         },

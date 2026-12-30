@@ -158,6 +158,8 @@ type DashPlan = {
     impact: Pos | null;
     npcId: EntityId | null;
     crystals: Pos[];
+    // Una criatura a la que se puede cruzar por acá (el Ojo Vigía bien estirado).
+    cruza: { npcId: EntityId; at: Pos } | null;
     salto: { from: Pos; to: Pos } | null;
 };
 
@@ -166,7 +168,7 @@ export function planDash(user: RuntimeCharacter, canJump: boolean): DashPlan {
     const game = getGame();
     const mapId = Number(user.map);
     const dir = headingOffset(Number((user as MotionUser).heading ?? vars.direcciones.down));
-    const plan: DashPlan = { path: [], golpe: null, impact: null, npcId: null, crystals: [], salto: null };
+    const plan: DashPlan = { path: [], golpe: null, impact: null, npcId: null, crystals: [], cruza: null, salto: null };
     let current = { x: user.pos.x, y: user.pos.y };
     for (let i = 0; i < DASH_MAX_TILES; i++) {
         const next = { x: current.x + dir.x, y: current.y + dir.y };
@@ -185,7 +187,10 @@ export function planDash(user: RuntimeCharacter, canJump: boolean): DashPlan {
             break;
         }
         const occupantId = vars.mapData[mapId]?.[next.y]?.[next.x]?.id;
-        if (occupantId && String(occupantId) !== String(user.id)) {
+        const crossed = occupantId ? vars.npcs?.[occupantId] : undefined;
+        if (crossed && (plan.cruza?.npcId === crossed.id || require("./storyBosses").dashPasses(crossed, next, dir))) {
+            plan.cruza ??= { npcId: crossed.id, at: next };
+        } else if (occupantId && String(occupantId) !== String(user.id)) {
             const npc = vars.npcs?.[occupantId];
             plan.golpe = npc ? "criatura" : "obstaculo";
             plan.impact = next;
@@ -257,6 +262,7 @@ function runDash(sessionId: EntityId, heading: number) {
         setTimeout(() => {
             const mover = vars.personajes?.[sessionId] as MotionUser | undefined;
             if (!mover || mover.map !== mapId) return;
+            if (plan.cruza && plan.cruza.at.x === tile.x && plan.cruza.at.y === tile.y) require("./storyBosses").onDashThrough(vars.npcs?.[plan.cruza.npcId], mover);
             protocol.moveUserByServer(ws, tile.x, tile.y, heading);
             dungeons.afterStep(ws, mover);
         }, (index + 1) * DASH_STEP_MS);
@@ -271,11 +277,19 @@ function runDash(sessionId: EntityId, heading: number) {
             setTimeout(() => landJump(sessionId, to, heading), JUMP_MS);
             return;
         }
-        if (plan.golpe === "criatura" && plan.npcId) hitNpc(ws, mover, plan.npcId, heading);
-        if (plan.golpe === "pared" && plan.impact) dungeons.onDashImpact(ws, mover, plan.impact.x, plan.impact.y);
-        if (plan.golpe === "obstaculo") dungeons.playDungeonSound(mapId, mover.pos, "golpe");
+        const storyBosses = require("./storyBosses");
+        const bounce: string | null = plan.golpe === "criatura" && plan.npcId ? storyBosses.onDashHit(vars.npcs?.[plan.npcId], mover) : null;
+        if (plan.golpe === "criatura" && plan.npcId && !bounce) hitNpc(ws, mover, plan.npcId, heading);
+        if (plan.golpe === "pared" || plan.golpe === "obstaculo") dungeons.playDungeonSound(mapId, plan.impact ?? mover.pos, "golpe");
+        // Estrellarse contra una pared de la sala la hace temblar (chocar contra otro jugador, no).
+        if (plan.impact && (plan.golpe === "pared" || vars.mapa[mapId]?.[plan.impact.y]?.[plan.impact.x]?.blocked)) storyBosses.onDashCrash(mover, plan.impact);
         mover.dungeonMotion = null;
         getProtocol().syncOwnPosition(ws);
+        if (bounce) {
+            tell(sessionId, bounce);
+            const back = headingOffset(heading);
+            push(mover, { x: -back.x, y: -back.y }, 2);
+        }
     }, dashMs + 10);
 }
 
@@ -337,7 +351,8 @@ export function push(user: RuntimeCharacter, dir: Pos, tiles: number) {
         if (!dungeons.canPassOneWay(mapId, current, next)) break;
         const occupantId = vars.mapData[mapId]?.[next.y]?.[next.x]?.id;
         if (occupantId && String(occupantId) !== String(user.id)) break;
-        if (vars.mapa[mapId]?.[next.y]?.[next.x]?.blocked || game.hayAgua(mapId, next)) break;
+        // Al agua no se lo empuja, salvo que ya esté nadando.
+        if (vars.mapa[mapId]?.[next.y]?.[next.x]?.blocked || (game.hayAgua(mapId, next) && !game.hayAgua(mapId, user.pos))) break;
         path.push(next);
         current = next;
         if (dungeons.isHazard(mapId, next.x, next.y)) break;

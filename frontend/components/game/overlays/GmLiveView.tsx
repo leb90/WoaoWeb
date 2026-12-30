@@ -31,7 +31,15 @@ import {
 } from "@/utils/gameLoader";
 import { normalizeGraphicAnimationSpeed } from "@/lib/graphicAnimationSpeed";
 import type { GmLiveEntity, GmLiveFrame } from "@/lib/gmOnline";
+import type { Pixels } from "@/lib/raceFit";
 import { getMountEquipmentLift } from "../rendering/characterLayout";
+import {
+    drawPixels,
+    fitClothesPixels,
+    getRaceEquipmentDrop,
+    readImagePixels,
+    wearHelmetPixels,
+} from "../rendering/raceOutfit";
 
 const TILE = 32;
 export const LIVE_VIEW_TILES_X = 15;
@@ -142,6 +150,37 @@ function drawGraphic(ctx: CanvasRenderingContext2D, graphic: GraphicData, x: num
     ctx.drawImage(image, graphic.sX, graphic.sY, graphic.width, graphic.height, Math.round(x), Math.round(y), graphic.width, graphic.height);
 }
 
+function readGraphic(graphic: GraphicData | undefined): Pixels | null {
+    const image = graphic ? getImage(graphic) : null;
+    return graphic && image ? readImagePixels(image, graphic.sX, graphic.sY, graphic.width, graphic.height) : null;
+}
+
+type Fitted = { frames: HTMLCanvasElement[]; headOffsetX: number; headOffsetY: number };
+// Ropa y casco a medida de la raza (rendering/raceOutfit.ts), listos para dibujar. null = se está armando.
+const fittedDrawings = new Map<string, Fitted | null>();
+
+/** Lo que haya guardado con esa clave; si no hay nada lo manda a armar y, mientras tanto, se dibuja sin adaptar. */
+function fittedDrawing(key: string, build: () => Promise<Omit<Fitted, "frames"> & { frames: Pixels[] } | null>): Fitted | null {
+    const known = fittedDrawings.get(key);
+    if (known !== undefined) {
+        return known;
+    }
+    if (fittedDrawings.size > 400) {
+        fittedDrawings.clear();
+    }
+    fittedDrawings.set(key, null);
+    void build().then((fitted) => {
+        const frames = (fitted?.frames ?? []).map((frame) => drawPixels([frame]));
+        if (!fitted || !frames.length || frames.some((frame) => !frame)) {
+            // Todavía falta alguna imagen, o esa prenda va tal cual: se prueba de nuevo en un rato.
+            window.setTimeout(() => fittedDrawings.delete(key), 2_000);
+            return;
+        }
+        fittedDrawings.set(key, { ...fitted, frames: frames as HTMLCanvasElement[] });
+    });
+    return null;
+}
+
 type Placement = GmLiveFrame["placements"][number];
 
 /** Baldosa del mundo en coordenadas del mapa del personaje: el propio mapa, o el vecino que la cubre. */
@@ -204,30 +243,69 @@ function drawCharacter(
         return null;
     }
 
-    const bodyX = sx + 16 - Math.floor(bodyGraphic.width / 2);
-    const bodyY = sy + 32 - bodyGraphic.height;
-    const headOffsetX = Number(body.headOffsetX ?? 0);
-    const headOffsetY = Number(body.headOffsetY ?? 0);
+    const walk = assets.graphics[String(body[direction])];
+    const walkFrames = walk && walk.numFrames > 1 ? frameKeys(walk).map((key) => assets.graphics[String(walk.frames[key])]) : [walk];
+    const clothes =
+        entity.head > 0 && !entity.npc
+            ? fittedDrawing(`${entity.body}:${direction}>${entity.head}`, () =>
+                  fitClothesPixels(entity.head, entity.body, direction, assets.bodies, () => walkFrames.map(readGraphic)),
+              )
+            : null;
+    const clothesFrame = clothes?.frames[Math.max(0, walkFrames.indexOf(bodyGraphic))];
+    const bodyWidth = clothesFrame?.width ?? bodyGraphic.width;
+    const bodyHeight = clothesFrame?.height ?? bodyGraphic.height;
+    const bodyX = sx + 16 - Math.floor(bodyWidth / 2);
+    const bodyY = sy + 32 - bodyHeight;
+    const headOffsetX = Number(clothes?.headOffsetX ?? body.headOffsetX ?? 0);
+    const headOffsetY = Number(clothes?.headOffsetY ?? body.headOffsetY ?? 0);
+    const equipmentDrop = entity.npc ? 0 : getRaceEquipmentDrop(entity.head, Number(body.headOffsetY ?? 0));
     let headTop = bodyY;
 
-    const drawBody = () => drawGraphic(ctx, bodyGraphic, bodyX, bodyY);
+    const drawBody = () => {
+        if (clothesFrame) {
+            ctx.drawImage(clothesFrame, Math.round(bodyX), Math.round(bodyY));
+        } else {
+            drawGraphic(ctx, bodyGraphic, bodyX, bodyY);
+        }
+    };
     const drawHead = () => {
         const head = entity.head > 0 ? assets.heads[String(entity.head)] : undefined;
         const headGraphic = head ? resolveFrame(assets, Number(head[direction]), now, false) : null;
-        if (headGraphic) {
-            const y = bodyY + bodyGraphic.height - headGraphic.height + headOffsetY;
-            headTop = Math.min(headTop, y);
-            drawGraphic(ctx, headGraphic, bodyX + bodyGraphic.width / 2 - headGraphic.width / 2 + headOffsetX, y);
-        }
         const helmet = entity.helmet > 0 ? assets.helmets[String(entity.helmet)] : undefined;
         const helmetGraphic = helmet ? resolveFrame(assets, Number(helmet[direction]), now, false) : null;
+        const helmeted =
+            !entity.npc && head && headGraphic && helmet && helmetGraphic
+                ? fittedDrawing(`${entity.head}+${entity.helmet}:${direction}`, async () => {
+                      const pixels = await wearHelmetPixels(
+                          entity.head,
+                          Number(head[direction]),
+                          entity.helmet,
+                          helmet,
+                          direction,
+                          () => readGraphic(headGraphic),
+                          () => readGraphic(helmetGraphic),
+                      );
+                      return pixels ? { frames: [pixels], headOffsetX: 0, headOffsetY: 0 } : null;
+                  })?.frames[0]
+                : undefined;
+        if (helmeted) {
+            const y = bodyY + bodyHeight - helmeted.height + headOffsetY;
+            headTop = Math.min(headTop, y);
+            ctx.drawImage(helmeted, Math.round(bodyX + bodyWidth / 2 - helmeted.width / 2 + headOffsetX), Math.round(y));
+            return;
+        }
+        if (headGraphic) {
+            const y = bodyY + bodyHeight - headGraphic.height + headOffsetY;
+            headTop = Math.min(headTop, y);
+            drawGraphic(ctx, headGraphic, bodyX + bodyWidth / 2 - headGraphic.width / 2 + headOffsetX, y);
+        }
         if (helmet && helmetGraphic) {
-            const y = bodyY + bodyGraphic.height - helmetGraphic.height + headOffsetY - 34 + Number(helmet.offsetY ?? 0);
+            const y = bodyY + bodyHeight - helmetGraphic.height + headOffsetY - 34 + Number(helmet.offsetY ?? 0);
             headTop = Math.min(headTop, y);
             drawGraphic(
                 ctx,
                 helmetGraphic,
-                bodyX + bodyGraphic.width / 2 - helmetGraphic.width / 2 + headOffsetX + Number(helmet.offsetX ?? 0),
+                bodyX + bodyWidth / 2 - helmetGraphic.width / 2 + headOffsetX + Number(helmet.offsetX ?? 0),
                 y,
             );
         }
@@ -243,7 +321,7 @@ function drawCharacter(
             ctx,
             graphic,
             sx + 16 - Math.floor(graphic.width / 2) + Number(data.offsetX ?? 0),
-            sy + (kind === "weapon" ? 28 : 32) - graphic.height - getMountEquipmentLift(headOffsetY) + Number(data.offsetY ?? 0),
+            sy + (kind === "weapon" ? 28 : 32) - graphic.height - getMountEquipmentLift(Number(body.headOffsetY ?? 0)) + Number(data.offsetY ?? 0) + equipmentDrop,
         );
     };
 

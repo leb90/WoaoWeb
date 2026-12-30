@@ -8,7 +8,7 @@ import {
     Texture,
 } from "pixi.js";
 import type { RefObject } from "react";
-import type { BodyData, HelmetData, GraphicData } from "../../../types/game";
+import type { HelmetData, GraphicData } from "../../../types/game";
 import type {
     CharacterSnapshot,
     PlayerHudState,
@@ -47,7 +47,7 @@ import {
 import { getRowZIndex, Z_INDEX_LAYERS } from "./mapLayers";
 import { getMapRowLayerContainer } from "./rowLayerContainers";
 import { syncEquipmentAura } from "./equipmentAuras";
-import { getWarpedBodyTextures, isSmallRaceBodyId, resolveWarpRaceBodyId, setLayoutBodyData } from "./armorWarp";
+import { getRaceEquipmentDrop, resolveHelmetedHead, resolveRaceOutfit, setLayoutBodyData } from "./raceOutfit";
 import { rememberBreathBase } from "./breathing";
 
 export function shouldRenderHead(
@@ -922,57 +922,6 @@ function attachWalkFrameMs(
         Number.isFinite(speed) && speed >= 20 ? speed : 1000 / 18;
 }
 
-// Armadura adaptada a la silueta de la raza (rendering/armorWarp.ts). Devuelve los cuadros deformados
-// y el cuerpo de la raza, que manda en la ubicación de cabeza / casco y en la velocidad de animación.
-async function resolveArmorWarp(
-    engine: Engine,
-    entity: Character,
-    direction: string,
-    bodyGraphicId: number,
-    bodyTextures: Texture[],
-    deps: Pick<
-        CharacterRendererDeps,
-        "loadCharacterTextures" | "resolveNakedBodyIdFromHeadId"
-    >,
-): Promise<{ textures: Texture[]; bodyData: BodyData; graphicData: GraphicData } | null> {
-    const raceBodyId = resolveWarpRaceBodyId(
-        entity,
-        engine.objectsDB,
-        deps.resolveNakedBodyIdFromHeadId,
-        engine.bodiesDB,
-    );
-    const raceBodyData = raceBodyId
-        ? engine.bodiesDB?.[raceBodyId.toString()]
-        : undefined;
-    const raceGraphicId = raceBodyData?.[direction as "1" | "2" | "3" | "4"];
-    const raceGraphicData = raceGraphicId
-        ? engine.graphicsDB?.[raceGraphicId.toString()]
-        : undefined;
-    if (!raceBodyData || !raceGraphicId || !raceGraphicData) return null;
-
-    let raceTextures = engine.animatedTextureCache.get(raceGraphicId.toString());
-    if (!raceTextures) {
-        const loadedTextures = await deps.loadCharacterTextures(
-            engine,
-            raceGraphicId,
-            raceGraphicData,
-        );
-        if (!loadedTextures) return null;
-        raceTextures = loadedTextures;
-        engine.animatedTextureCache.set(raceGraphicId.toString(), loadedTextures);
-    }
-    const fitHeight = isSmallRaceBodyId(raceBodyId);
-    const textures = getWarpedBodyTextures(
-        `${bodyGraphicId}>${raceGraphicId}${fitHeight ? ":fit" : ""}`,
-        bodyTextures,
-        raceTextures,
-        fitHeight,
-    );
-    return textures
-        ? { textures, bodyData: raceBodyData, graphicData: raceGraphicData }
-        : null;
-}
-
 function ensureSpriteCharacterChild(
     container: CharacterDisplayContainer,
     key: CharacterDisplayStorageKey,
@@ -1115,22 +1064,20 @@ export async function renderRemoteCharacter(
     if (shouldAbortRender()) return;
     if (!bodyTextures || bodyTextures.length === 0) return;
 
+    // La ropa, a medida de la raza (rendering/raceOutfit.ts): la piel, el talle y la altura de la cabeza.
     let layoutBodyData = bodyData;
-    let walkGraphicData = bodyGraphicData;
-    if (!bodyRenderState?.isFallback) {
-        const warp = await resolveArmorWarp(
-            engine,
-            entity,
+    if (!bodyRenderState?.isFallback && !entity.isNpc && !entity.dead && !entity.navegando) {
+        const outfit = await resolveRaceOutfit(
+            entity.idHead,
+            entity.idBody,
             direction,
-            bodyGraphicId,
             bodyTextures,
-            deps,
+            engine.bodiesDB,
         );
         if (shouldAbortRender()) return;
-        if (warp) {
-            bodyTextures = warp.textures;
-            layoutBodyData = warp.bodyData;
-            walkGraphicData = warp.graphicData;
+        if (outfit) {
+            bodyTextures = outfit.textures;
+            layoutBodyData = outfit.bodyData;
         }
     }
 
@@ -1249,6 +1196,24 @@ export async function renderRemoteCharacter(
         }
     }
 
+    // La cara y el casco van en una sola imagen: así el pelo queda adentro y los cuernos y el hocico, afuera.
+    if (headData && headTexture && helmetTexture && helmetData && !entity.isNpc) {
+        const helmetedHead = await resolveHelmetedHead(
+            entity.idHead,
+            headData[direction as keyof typeof headData],
+            headTexture,
+            entity.idHelmet ?? 0,
+            helmetTexture,
+            helmetData,
+            direction,
+        );
+        if (shouldAbortRender()) return;
+        if (helmetedHead) {
+            headTexture = helmetedHead;
+            helmetTexture = undefined;
+        }
+    }
+
     if (shouldAbortRender()) {
         return;
     }
@@ -1281,7 +1246,7 @@ export async function renderRemoteCharacter(
         "isRemoteBody",
         bodyTextures,
     );
-    attachWalkFrameMs(bodySprite, walkGraphicData);
+    attachWalkFrameMs(bodySprite, bodyGraphicData);
     setLayoutBodyData(container, entity.idBody, layoutBodyData);
     const bodyPosition = getBodySpritePosition(bodyTextures[0], layoutBodyData);
     bodySprite.x = bodyPosition.x;
@@ -1303,6 +1268,7 @@ export async function renderRemoteCharacter(
     );
     bodySprite.visible = !hideBody;
 
+    const equipmentDrop = entity.isNpc ? 0 : getRaceEquipmentDrop(entity.idHead, bodyData.headOffsetY);
     if (weaponTextures && weaponTextures.length > 0) {
         const weaponSprite = ensureAnimatedCharacterChild(
             container,
@@ -1317,7 +1283,7 @@ export async function renderRemoteCharacter(
             weaponData,
         );
         weaponSprite.x = Math.round(weaponPosition.x);
-        weaponSprite.y = Math.round(weaponPosition.y);
+        weaponSprite.y = Math.round(weaponPosition.y) + equipmentDrop;
         rememberBreathBase(weaponSprite);
         weaponSprite.zIndex = getEquipmentLayerZIndex(entity.heading).weapon;
         weaponSprite.visible = !hideBody;
@@ -1344,7 +1310,7 @@ export async function renderRemoteCharacter(
             shieldData,
         );
         shieldSprite.x = Math.round(shieldPosition.x);
-        shieldSprite.y = Math.round(shieldPosition.y);
+        shieldSprite.y = Math.round(shieldPosition.y) + equipmentDrop;
         rememberBreathBase(shieldSprite);
         shieldSprite.zIndex = getEquipmentLayerZIndex(entity.heading).shield;
         shieldSprite.visible = !hideBody;
@@ -1701,22 +1667,20 @@ export async function renderLocalPlayer(
         return;
     }
 
+    // La ropa, a medida de la raza (rendering/raceOutfit.ts): la piel, el talle y la altura de la cabeza.
     let layoutBodyData = bodyData;
-    let walkGraphicData = bodyGraphicData;
-    if (!bodyRenderState?.isFallback) {
-        const warp = await resolveArmorWarp(
-            engine,
-            engine.user,
+    if (!bodyRenderState?.isFallback && !engine.user.isNpc && !engine.user.dead && !engine.user.navegando) {
+        const outfit = await resolveRaceOutfit(
+            engine.user.idHead,
+            engine.user.idBody,
             direction,
-            bodyGraphicId,
             bodyTextures,
-            deps,
+            engine.bodiesDB,
         );
         if (isStaleRender()) return;
-        if (warp) {
-            bodyTextures = warp.textures;
-            layoutBodyData = warp.bodyData;
-            walkGraphicData = warp.graphicData;
+        if (outfit) {
+            bodyTextures = outfit.textures;
+            layoutBodyData = outfit.bodyData;
         }
     }
 
@@ -1831,6 +1795,24 @@ export async function renderLocalPlayer(
         }
     }
 
+    // La cara y el casco van en una sola imagen: así el pelo queda adentro y los cuernos y el hocico, afuera.
+    if (headData && headTexture && helmetTexture && helmetData && !engine.user.isNpc) {
+        const helmetedHead = await resolveHelmetedHead(
+            engine.user.idHead,
+            headData[direction as keyof typeof headData],
+            headTexture,
+            engine.user.idHelmet ?? 0,
+            helmetTexture,
+            helmetData,
+            direction,
+        );
+        if (isStaleRender()) return;
+        if (helmetedHead) {
+            headTexture = helmetedHead;
+            helmetTexture = undefined;
+        }
+    }
+
     if (isStaleRender()) {
         return;
     }
@@ -1847,7 +1829,7 @@ export async function renderLocalPlayer(
         "isPlayerBody",
         bodyTextures,
     );
-    attachWalkFrameMs(bodySprite, walkGraphicData);
+    attachWalkFrameMs(bodySprite, bodyGraphicData);
     setLayoutBodyData(container, engine.user.idBody, layoutBodyData);
     const bodyPosition = getBodySpritePosition(bodyTextures[0], layoutBodyData);
     bodySprite.x = bodyPosition.x;
@@ -1866,6 +1848,7 @@ export async function renderLocalPlayer(
     (bodySprite as any).renderMetrics = bodyMetrics;
     container.bodyMetrics = bodyMetrics;
 
+    const equipmentDrop = engine.user.isNpc ? 0 : getRaceEquipmentDrop(engine.user.idHead, bodyData.headOffsetY);
     if (weaponTextures && weaponTextures.length > 0) {
         const weaponSprite = ensureAnimatedCharacterChild(
             container,
@@ -1880,7 +1863,7 @@ export async function renderLocalPlayer(
             weaponData,
         );
         weaponSprite.x = Math.round(weaponPosition.x);
-        weaponSprite.y = Math.round(weaponPosition.y);
+        weaponSprite.y = Math.round(weaponPosition.y) + equipmentDrop;
         rememberBreathBase(weaponSprite);
         weaponSprite.zIndex = getEquipmentLayerZIndex(engine.user.heading).weapon;
     } else {
@@ -1906,7 +1889,7 @@ export async function renderLocalPlayer(
             shieldData,
         );
         shieldSprite.x = Math.round(shieldPosition.x);
-        shieldSprite.y = Math.round(shieldPosition.y);
+        shieldSprite.y = Math.round(shieldPosition.y) + equipmentDrop;
         rememberBreathBase(shieldSprite);
         shieldSprite.zIndex = getEquipmentLayerZIndex(engine.user.heading).shield;
     } else {

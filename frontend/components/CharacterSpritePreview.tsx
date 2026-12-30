@@ -28,6 +28,7 @@ import {
     loadWeaponsDB,
 } from "../utils/gameLoader";
 import { getEquipmentLayerZIndex } from "./game/rendering/characterLayout";
+import { getRaceEquipmentDrop, resolveHelmetedHead, resolveRaceOutfit } from "./game/rendering/raceOutfit";
 
 type CharacterSpritePreviewProps = {
     bodyId: number;
@@ -157,6 +158,16 @@ function resolveGraphicFrame(
     }
 
     return graphicsDB[frameId.toString()] ?? null;
+}
+
+/** Todos los cuadros de una animación: la ropa a medida se calcula mirando el paso entero, como en el juego. */
+function resolveGraphicFrames(graphicsDB: GraphicsDB, graphicId: number): GraphicData[] {
+    const graphic = graphicsDB[graphicId.toString()];
+    if (!graphic || graphic.numFrames <= 1) return graphic ? [graphic] : [];
+    return Object.keys(graphic.frames ?? {})
+        .sort((a, b) => Number(a) - Number(b))
+        .map((key) => graphicsDB[String(graphic.frames[key])])
+        .filter(Boolean);
 }
 
 function resolveDirectionalGraphicFrame(
@@ -398,7 +409,7 @@ export default function CharacterSpritePreview({
         const disposableTextures: Texture[] = [];
 
         void (async () => {
-            const bodyData = bodiesDB?.[bodyId.toString()];
+            let bodyData = bodiesDB?.[bodyId.toString()];
             // Cuerpos completos (disfraces, NPC) traen la cabeza dibujada:
             // con headId 0 se dibuja solo el cuerpo.
             const headless = headId <= 0 && mode === "full";
@@ -406,6 +417,7 @@ export default function CharacterSpritePreview({
 
             if (
                 !bodyData ||
+                !bodiesDB ||
                 (!headData && !headless) ||
                 !graphicsDB ||
                 !weaponsDB ||
@@ -446,40 +458,62 @@ export default function CharacterSpritePreview({
                 return;
             }
 
-            const bodyTexture = await loadGraphicTexture(bodyGraphic);
-            const headTexture = headGraphic ? await loadGraphicTexture(headGraphic) : null;
+            // La ropa y el casco a medida (raceOutfit.ts) quedan guardados para la próxima: no se destruyen al cerrar.
+            const sharedTextures = new Set<Texture>();
+            let bodyTexture = await loadGraphicTexture(bodyGraphic);
+            let headTexture = headGraphic ? await loadGraphicTexture(headGraphic) : null;
             const weaponTexture = weaponGraphic
                 ? await loadGraphicTexture(weaponGraphic)
                 : null;
             const shieldTexture = shieldGraphic
                 ? await loadGraphicTexture(shieldGraphic)
                 : null;
-            const helmetTexture = helmetGraphic
+            let helmetTexture = helmetGraphic
                 ? await loadGraphicTexture(helmetGraphic)
                 : null;
+            const equipmentDrop = getRaceEquipmentDrop(headId, bodyData.headOffsetY);
+
+            if (headTexture) {
+                const clothesTextures = await Promise.all(
+                    resolveGraphicFrames(graphicsDB, bodyData[direction]).map(loadGraphicTexture),
+                );
+                const outfit = await resolveRaceOutfit(headId, bodyId, direction, clothesTextures, bodiesDB);
+                clothesTextures.forEach((texture) => texture.destroy());
+                if (outfit) {
+                    bodyTexture.destroy();
+                    bodyTexture = outfit.textures[0];
+                    bodyData = outfit.bodyData;
+                    sharedTextures.add(bodyTexture);
+                }
+            }
+            if (mode === "full" && headData && headTexture && helmetTexture && helmetData) {
+                const helmetedHead = await resolveHelmetedHead(
+                    headId,
+                    headData[direction],
+                    headTexture,
+                    helmetId,
+                    helmetTexture,
+                    helmetData,
+                    direction,
+                );
+                if (helmetedHead) {
+                    headTexture.destroy();
+                    helmetTexture.destroy();
+                    headTexture = helmetedHead;
+                    helmetTexture = null;
+                    sharedTextures.add(helmetedHead);
+                }
+            }
+            const ownTextures = [bodyTexture, headTexture, weaponTexture, shieldTexture, helmetTexture].filter(
+                (texture): texture is Texture => texture !== null && !sharedTextures.has(texture),
+            );
 
             if (cancelled) {
-                bodyTexture.destroy();
-                headTexture?.destroy();
-                weaponTexture?.destroy();
-                shieldTexture?.destroy();
-                helmetTexture?.destroy();
+                ownTextures.forEach((texture) => texture.destroy());
                 return;
             }
 
-            disposableTextures.push(bodyTexture);
-            if (headTexture) {
-                disposableTextures.push(headTexture);
-            }
-            if (weaponTexture) {
-                disposableTextures.push(weaponTexture);
-            }
-            if (shieldTexture) {
-                disposableTextures.push(shieldTexture);
-            }
-            if (helmetTexture) {
-                disposableTextures.push(helmetTexture);
-            }
+            disposableTextures.push(...ownTextures);
 
             stage
                 .removeChildren()
@@ -509,7 +543,7 @@ export default function CharacterSpritePreview({
                       weaponTexture.width,
                       weaponTexture.height,
                       weaponRecord?.offsetX ?? 0,
-                      weaponRecord?.offsetY ?? 0,
+                      (weaponRecord?.offsetY ?? 0) + equipmentDrop,
                   )
                 : null;
             const shieldPosition = shieldTexture
@@ -518,7 +552,7 @@ export default function CharacterSpritePreview({
                       shieldTexture.width,
                       shieldTexture.height,
                       shieldRecord?.offsetX ?? 0,
-                      shieldRecord?.offsetY ?? 0,
+                      (shieldRecord?.offsetY ?? 0) + equipmentDrop,
                   )
                 : null;
                 const helmetPosition = helmetTexture

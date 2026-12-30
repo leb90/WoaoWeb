@@ -186,5 +186,16 @@
             "Desde la lista de personajes podés cambiarle el aspecto a los que ya tenés, gratis y las veces que quieras.",
             "Arreglos: la pantalla ya no se congela en la pelea con el Machacador, los jefes aturdidos no se despiertan al instante y los cofres no repiten la animación."
         ]
+    },
+    {
+        "fecha": "2026-12-30",
+        "titulo": "Ropa y cascos a medida de cada raza",
+        "features": [
+            "Las manos y los brazos que se ven en túnicas y armaduras toman el color de piel de tu raza, también arriba de una montura.",
+            "La ropa conserva su forma en todas las razas: más ancha en orcos, tauros y licántropos, más corta en enanos, gnomos y goblins.",
+            "Los cascos tapan el pelo; los cuernos y el hocico salen por delante.",
+            "El escudo ya no le tapa la cara a las razas bajas.",
+            "Arreglados el Casco Espirálico, la Armadura de cuero (Bajas) y el Manto de la Horda."
+        ]
     }
 ]

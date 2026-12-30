@@ -122,6 +122,9 @@ export function updateDungeonBosses(engine: Engine, now: number) {
         }
         const head = headAt(view, now - DELAY_MS);
         if (!head) continue;
+        // La criatura de abajo es solo a la que se le pega: el cuerpo entero se dibuja acá.
+        const body = (engine.remoteEntities.get(view.id) as { bodySprite?: Sprite } | undefined)?.bodySprite;
+        if (body) body.renderable = false;
         const world = {
             x: engine.tileToWorldX(head.x, view.map) + TILE / 2,
             y: engine.tileToWorldY(head.y, view.map) + TILE / 2,

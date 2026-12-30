@@ -19,7 +19,7 @@ export const STORY_CINEMATICS: Record<string, StoryCinematic> = {
         textos: [
             { desde: 1, hasta: 5.5, texto: "En Ullathorpe dicen que el agua del pozo es tan quieta que se ve el otro lado." },
             { desde: 6.5, hasta: 11, texto: "Todas las noches, Lila se asomaba a saludar a la nena del agua." },
-            { desde: 12.5, hasta: 17, texto: "Esa noche, la nena del agua sonrió primero." },
+            { desde: 12.5, hasta: 17, texto: "Esa noche, la nena del agua saludó primero." },
             { desde: 19, hasta: 24, texto: "Se apagó una casa. Después otra. Después todas." },
             { desde: 26, hasta: 31, texto: "Y del pozo salió alguien que ya conocía el camino." },
             { desde: 33, hasta: 38, texto: "Tenía tu cara." },
@@ -33,7 +33,7 @@ export const STORY_CINEMATICS: Record<string, StoryCinematic> = {
         musica: "/cinematicas/pared.mp3",
         textos: [
             { desde: 1, hasta: 6, quien: "Dorian", texto: "Ocho clavos. Ocho. No sabés lo que me costó que alguien me creyera." },
-            { desde: 7.5, hasta: 12, texto: "Dorian apoyó la última Ancla. Y sonrió un segundo antes de tiempo." },
+            { desde: 7.5, hasta: 12, texto: "Dorian apoyó la última Ancla. Su reflejo, no." },
             { desde: 13.5, hasta: 18.5, texto: "En el agua, su nombre se leía al revés: NAIROD." },
             { desde: 20, hasta: 25, quien: "Nairod", texto: "Las Anclas no guardaban nada. Sostenían la pared." },
             { desde: 27, hasta: 32.5, texto: "Las calles de Nix se doblaron hacia arriba. Y del cielo empezó a colgar otra ciudad." },

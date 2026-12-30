@@ -49,7 +49,7 @@ import type {
 } from "../lib/aowProtocol";
 import type { GraphicData, ObjectsDB, SpellData } from "../types/game";
 import { OBJECT_TYPE } from "../lib/aowProtocol";
-import type { SoundCategory, SoundVolumes } from "../lib/soundVolumes";
+import { MIN_SOUND_VOLUMES, type SoundCategory, type SoundVolumes } from "../lib/soundVolumes";
 import {
     getTexturePath,
     loadGraphicsDB,
@@ -77,6 +77,8 @@ import { formatItemNameWithRarity, getRarityName, getRarityTextColor, getRarityS
 import { getEquippedItemAction } from "../lib/equipmentKinds";
 import DonationShopModal from "./transmog/DonationShopModal";
 import DungeonOverlay, { DungeonMinimapFog } from "./DungeonOverlay";
+import MissionTracker from "./missions/MissionTracker";
+import StoryOverlay from "./story/StoryOverlay";
 import { DungeonBar, DungeonMusicPlayer } from "./DungeonBackpack";
 import SkillsModal from "./SkillsModal";
 import PanelVitals from "./PanelVitals";
@@ -272,8 +274,9 @@ const classLabels: Record<number, string> = {
 
 const clanNamePattern = /^[A-Za-z ]+$/;
 // Los volúmenes de Configuración, uno por tipo de sonido (lib/soundVolumes.ts).
-const SOUND_VOLUME_CONTROLS: Array<{ key: SoundCategory; label: string; icon: LucideIcon }> = [
-    { key: "musica", label: "Música", icon: Music },
+const SOUND_VOLUME_CONTROLS: Array<{ key: SoundCategory; label: string; icon: LucideIcon; note?: string }> = [
+    { key: "musica", label: "Música del mundo", icon: Music },
+    { key: "mazmorras", label: "Música de las mazmorras", icon: DoorOpen, note: "Se puede bajar, pero no silenciar." },
     { key: "ambiente", label: "Clima y ambiente", icon: CloudRain },
     { key: "efectos", label: "Efectos", icon: Sparkles },
     { key: "pisadas", label: "Pisadas", icon: Footprints },
@@ -341,6 +344,12 @@ const HOTKEY_SECTIONS: HotkeySection[] = [
                 action: "toggleWorldMap",
                 label: "Abrir / cerrar mapa",
                 description: "Alterna el mapa del mundo.",
+                slots: 1,
+            },
+            {
+                action: "toggleMissions",
+                label: "Abrir / cerrar misiones",
+                description: "Tus misiones y cuáles seguir en pantalla.",
                 slots: 1,
             },
             {
@@ -1325,6 +1334,14 @@ export default function InventoryFloatingPanel({
     const [isShopOpen, setIsShopOpen] = React.useState(false);
     const [isQuestNpcDialogOpen, setIsQuestNpcDialogOpen] = React.useState(false);
     const [questBoard, setQuestBoard] = React.useState<QuestEntryState[] | null>(null);
+    // La misión con la que se abre la pestaña Misiones (la que se tocó en la pantalla).
+    const [missionFocus, setMissionFocus] = React.useState<"historia" | number | null>(null);
+    const openMissions = React.useCallback((mission: "historia" | number | null = null) => {
+        setIsQuestNpcDialogOpen(false);
+        setMissionFocus(mission);
+        setWoaoHubTab("misiones");
+    }, []);
+    const missionPlayer = hud?.pos ? { map: Number(hud.map), x: hud.pos.x, y: hud.pos.y } : null;
     const [clanOverview, setClanOverview] = React.useState<ClanOverview | null>(
         null,
     );
@@ -2893,6 +2910,16 @@ export default function InventoryFloatingPanel({
             }
 
             if (
+                isHotkeyMatch(event, hotkeySettings.toggleMissions) &&
+                !event.repeat
+            ) {
+                if (woaoHubTab === "misiones") setWoaoHubTab(null);
+                else openMissions();
+                event.preventDefault();
+                return;
+            }
+
+            if (
                 isHotkeyMatch(event, hotkeySettings.equipItem) &&
                 selectedSlot !== null
             ) {
@@ -2921,8 +2948,11 @@ export default function InventoryFloatingPanel({
         onEquipRequest,
         hotkeySettings.dropItem,
         hotkeySettings.equipItem,
+        hotkeySettings.toggleMissions,
         hotkeySettings.toggleWorldMap,
         isHotkeySettingsOpen,
+        openMissions,
+        woaoHubTab,
         openDropDialog,
         selectedSlot,
         selectedSpell,
@@ -3306,11 +3336,7 @@ export default function InventoryFloatingPanel({
         },
         {
             label: "Misiones",
-            onClick: () => {
-                setIsQuestNpcDialogOpen(false);
-                setWoaoHubTab("misiones");
-                onSendCommand?.("/quests");
-            },
+            onClick: () => openMissions(),
         },
         {
             label: "Montura",
@@ -3321,6 +3347,7 @@ export default function InventoryFloatingPanel({
         },
         { label: "Premios", onClick: () => setWoaoHubTab("premios") },
         { label: "Ranked", onClick: () => setWoaoHubTab("ranked") },
+        { label: "Mazmorras", onClick: () => setWoaoHubTab("mazmorras") },
         { label: "Viajes", onClick: () => setWoaoHubTab("viajes") },
         { label: "WOAO", onClick: () => setWoaoHubTab("eventos") },
     ];
@@ -6085,7 +6112,7 @@ export default function InventoryFloatingPanel({
                                 </div>
 
                                 <div className="mt-4 space-y-3.5">
-                                    {SOUND_VOLUME_CONTROLS.map(({ key, label, icon: Icon }) => (
+                                    {SOUND_VOLUME_CONTROLS.map(({ key, label, icon: Icon, note }) => (
                                         <div key={key} data-sound-volume={key}>
                                             <div className="mb-1.5 flex items-center gap-2 text-sm text-stone-200">
                                                 <Icon className="h-4 w-4 shrink-0 text-amber-200/80" strokeWidth={1.8} aria-hidden="true" />
@@ -6096,7 +6123,7 @@ export default function InventoryFloatingPanel({
                                             </div>
                                             <input
                                                 type="range"
-                                                min="0"
+                                                min={Math.round((MIN_SOUND_VOLUMES[key] ?? 0) * 100)}
                                                 max="100"
                                                 step="1"
                                                 value={Math.round(soundVolumes[key] * 100)}
@@ -6109,6 +6136,7 @@ export default function InventoryFloatingPanel({
                                                 className="h-2 w-full cursor-pointer appearance-none rounded-full bg-amber-200/15 accent-amber-400"
                                                 aria-label={`Volumen de ${label.toLowerCase()}`}
                                             />
+                                            {note ? <p className="mt-1 text-xs text-stone-400">{note}</p> : null}
                                         </div>
                                     ))}
                                     <div className="flex justify-between text-[10px] uppercase tracking-[0.2em] text-stone-500">
@@ -6220,14 +6248,37 @@ export default function InventoryFloatingPanel({
 
             {typeof document !== "undefined"
                 ? createPortal(
-                      <DungeonOverlay state={hud?.dungeonState} onSendCommand={onSendCommand} />,
+                      <>
+                          <DungeonOverlay state={hud?.dungeonState} onSendCommand={onSendCommand} onOpenParty={() => setWoaoHubTab("party")} />
+                          <StoryOverlay
+                              state={hud?.storyState}
+                              musicVolume={soundVolumes.musica}
+                              onSendCommand={onSendCommand}
+                          />
+                          <MissionTracker
+                              story={hud?.storyState}
+                              quests={hud?.questState?.active}
+                              guide={hud?.missionGuide}
+                              dungeon={hud?.dungeonEntrances?.find((entrance) => entrance.seguida)}
+                              onOpenDungeons={() => setWoaoHubTab("mazmorras")}
+                              player={missionPlayer}
+                              skills={skillsState}
+                              castsSpells={Number(hud?.maxMana ?? 0) > 0}
+                              insideDungeon={Boolean(hud?.dungeonState?.enMazmorra)}
+                              onOpenSkills={() => setIsSkillsOpen(true)}
+                              onOpen={openMissions}
+                              onSendCommand={onSendCommand}
+                          />
+                      </>,
                       portalTarget ?? document.body,
                   )
                 : null}
-            <DungeonMusicPlayer inside={hud?.dungeonState?.enMazmorra} volume={soundVolumes.musica} />
+            <DungeonMusicPlayer inside={hud?.dungeonState?.enMazmorra} volume={soundVolumes.mazmorras} aggro={hud?.aggroState} />
             {/* Afuera de las mazmorras de la serie, la música del lugar (ciudad o tipo de lugar). */}
             <WorldMusicPlayer
-                musicKey={hud?.dungeonState?.enMazmorra ? null : environment?.music}
+                musicKey={environment?.music}
+                off={Boolean(hud?.dungeonState?.enMazmorra)}
+                aggro={hud?.aggroState}
                 volume={soundVolumes.musica}
             />
 
@@ -6250,6 +6301,12 @@ export default function InventoryFloatingPanel({
                           tab={woaoHubTab}
                           mapId={hud?.map}
                           questState={hud?.questState}
+                          storyState={hud?.storyState}
+                          missionGuide={hud?.missionGuide}
+                          dungeonEntrances={hud?.dungeonEntrances}
+                          missionPlayer={missionPlayer}
+                          missionFocus={missionFocus}
+                          musicVolume={soundVolumes.musica}
                           mountState={hud?.mountState}
                           rankedState={hud?.rankedState}
                           bossEventState={hud?.bossEventState}

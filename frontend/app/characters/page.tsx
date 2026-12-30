@@ -1,9 +1,10 @@
 "use client";
 
-import { Trash2 } from "lucide-react";
+import { Trash2, UserRoundPen } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import ChangeLookModal from "@/components/character-creation/ChangeLookModal";
 import CharacterSpritePreview from "@/components/CharacterSpritePreview";
 import UpdatesPanel from "@/components/UpdatesPanel";
 import WorldClosedModal from "@/components/WorldClosedModal";
@@ -64,6 +65,7 @@ export default function CharactersPage() {
     const [deleteCandidate, setDeleteCandidate] =
         useState<DeleteCandidate | null>(null);
     const [deleteConfirmationText, setDeleteConfirmationText] = useState("");
+    const [lookCandidate, setLookCandidate] = useState<AuthSession["characters"][number] | null>(null);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
@@ -308,6 +310,21 @@ export default function CharactersPage() {
                                                         type="button"
                                                         onClick={(event) => {
                                                             event.stopPropagation();
+                                                            setLookCandidate(character);
+                                                            setError(null);
+                                                        }}
+                                                        onKeyDown={(event) => event.stopPropagation()}
+                                                        disabled={isBusy}
+                                                        aria-label={`Cambiar el aspecto de ${character.name}`}
+                                                        title="Cambiar aspecto"
+                                                        className="rounded-full border border-amber-300/30 bg-amber-300/10 p-2 text-amber-100 transition hover:border-amber-300/55 hover:bg-amber-300/16 disabled:cursor-not-allowed disabled:opacity-50"
+                                                    >
+                                                        <UserRoundPen className="h-3.5 w-3.5" />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={(event) => {
+                                                            event.stopPropagation();
                                                             setDeleteCandidate({
                                                                 id: character._id,
                                                                 name: character.name,
@@ -352,6 +369,18 @@ export default function CharactersPage() {
                     </div>
                 )}
             </div>
+
+            {lookCandidate ? (
+                <ChangeLookModal
+                    character={lookCandidate}
+                    onClose={() => setLookCandidate(null)}
+                    onChanged={(changed) => {
+                        setLocalSession(changed);
+                        setLookCandidate(null);
+                        router.refresh();
+                    }}
+                />
+            ) : null}
 
             {deleteCandidate ? (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/70 px-4 backdrop-blur-sm">

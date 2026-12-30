@@ -1,4 +1,4 @@
-nombre: Torre del Águila (lo alto)
+nombre: Torre de la Tormenta (lo alto)
 musica: 15
 restringir: GM
 origen: 22,40

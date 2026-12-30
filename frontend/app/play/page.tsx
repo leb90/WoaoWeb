@@ -3115,6 +3115,12 @@ function HomeContent() {
                 ),
             },
             {
+                label: "Abrir / cerrar misiones",
+                value: formatHotkeyBinding(
+                    DEFAULT_HOTKEY_SETTINGS.toggleMissions,
+                ),
+            },
+            {
                 label: "Activar / desactivar seguro",
                 value: formatHotkeyBinding(
                     DEFAULT_HOTKEY_SETTINGS.toggleSeguro,

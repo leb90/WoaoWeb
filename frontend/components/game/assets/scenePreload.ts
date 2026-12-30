@@ -4,13 +4,15 @@ import {
     VIEWPORT_TILE_HEIGHT,
     VIEWPORT_TILE_WIDTH,
 } from "../../../lib/viewport";
+import { NEW_NAKED_BODY_IDS, newNakedBodyOfHead } from "../../../lib/raceLooks";
 import { getTileAt } from "../../../utils/gameLoader";
 import type { Engine } from "../engine/Engine";
 
 export const NAKED_BODY_IDS = [
-    21, 32, 39, 40, 53, 60, 178, 212, 215, 217, 486, 488, 526, 527, 528, 529, 530, 531,
-] as const;
+    21, 32, 39, 40, 53, 60, 178, 212, 215, 217, 486, 488, 526, 527, 528, 529, 530, 531, ...NEW_NAKED_BODY_IDS,
+];
 
+// Las caras de antes, que siguen usando los personajes que no la cambiaron. Las nuevas salen de lib/raceLooks.ts.
 const HEAD_ID_TO_NAKED_BODY_RANGES = [
     { startHeadId: 3, endHeadId: 53, bodyId: 21 },
     { startHeadId: 70, endHeadId: 82, bodyId: 39 },
@@ -278,6 +280,9 @@ export function getInitialVisibleBounds(
 }
 
 export function resolveNakedBodyIdFromHeadId(headId: number): number | null {
+    const newBody = newNakedBodyOfHead(headId);
+    if (newBody !== null) return newBody;
+
     for (const range of HEAD_ID_TO_NAKED_BODY_RANGES) {
         if (headId >= range.startHeadId && headId <= range.endHeadId) {
             return range.bodyId;

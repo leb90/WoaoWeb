@@ -1,4 +1,4 @@
-// Los jefes del Santuario del Rostro (docs/mazmorras/06-SANTUARIO_DEL_ROSTRO.md, sección 5), sacados del código del
+// Los jefes del Santuario de las Máscaras (docs/mazmorras/06-SANTUARIO_DEL_ROSTRO.md, sección 5), sacados del código del
 // original (zladx/LADX-Disassembly):
 //
 // El Machacador, el minijefe (el Smasher, 06_smasher.asm):
@@ -31,6 +31,7 @@ const vars = require("./vars");
 const SEEK_STEP_MS = 340;
 const WANDER_STEP_MS = 520;
 const LIFT_MS = 550;
+const THROW_POSE_MS = 330;
 const APPROACH_STEP_MS = 480;
 const APPROACH_STEPS = 2;
 const BOSS_THROW_RANGE = 5;
@@ -244,7 +245,7 @@ function headingFrom(from: Pos, toward: Pos): number {
 
 function face(npc: any, toward: Pos) {
     npc.heading = headingFrom(npc.pos, toward);
-    require("./npcs").npcToArea(npc.id, npc.heading);
+    getDungeons().turnNpc(npc);
 }
 
 function eachClientNear(mapId: number, pos: Pos, send: (client: RuntimeClient) => void) {
@@ -298,6 +299,8 @@ function touch(npc: any, touchedAt: Map<string, number>, user: Player, dir: Pos,
 // Le saca vida sin pasar por la invulnerabilidad (la bola del Machacador, la bomba tragada, la bomba en la cara). Si
 // muere, cuenta para el que lo hizo (o para cualquiera de la sala si ya no está).
 function strike(npc: any, amount: number, killerId: string | null, room: number) {
+    // En grupo, un jefe sellado no la siente hasta que rompan el sello entre varios.
+    if (require("./dungeonGroup").golpe(npc, killerId ? { id: killerId } : null)) return;
     npc.hp = Math.max(0, Number(npc.hp ?? 0) - amount);
     const handleProtocol = getHandleProtocol();
     eachClientNear(Number(npc.map), npc.pos, (client) => handleProtocol.dialog(npc.id, `${amount}`, "", "red", 0, client));
@@ -307,7 +310,7 @@ function strike(npc: any, amount: number, killerId: string | null, room: number)
     if (killer) require("./respawn").muere(killer, npc.id);
 }
 
-const hitFor = (npc: any, hits: number) => Math.max(1, Math.ceil(Number(npc.maxHp ?? npc.hp ?? 1) / hits));
+const hitFor = (npc: any, hits: number) => Math.max(1, Math.ceil(Number(npc.maxHp ?? npc.hp ?? 1) / (hits * require("./dungeonSerie").golpesDeMas(getDungeons().groupSizeOf(Number(npc.map))))));
 
 // --- Registro ---
 
@@ -492,6 +495,7 @@ function bossThrow(boss: Smasher, npc: any, players: Player[], now: number) {
     const end = path[path.length - 1];
     const ms = path.length * BALL_TILE_MS;
     if (target) face(npc, target.pos);
+    getDungeons().posePacket(npc, "machacadorTira", THROW_POSE_MS);
     ball.estado = "vuela";
     sendBall(boss, { desde: { x: npc.pos.x, y: npc.pos.y }, hasta: end, ms, alto: true });
     sound(boss.mapId, npc.pos, getTools().TOOL_SOUNDS.levantar);
@@ -559,6 +563,7 @@ function tickSmasher(boss: Smasher, npc: any, players: Player[], now: number) {
         ball.estado = "jefe";
         boss.mode = "levanta";
         boss.nextAt = now + LIFT_MS;
+        getDungeons().posePacket(npc, "machacadorLevanta", LIFT_MS);
         sound(boss.mapId, npc.pos, getTools().TOOL_SOUNDS.levantar);
         sendBall(boss);
         return;
@@ -617,6 +622,7 @@ export function throwBall(user: Player, heading: number, dir: Pos) {
             if (canStand(boss.mapId, boss.room, back, boss.npcId)) moveNpc(npc, boss.mapId, back);
             boss.mode = "pausa";
             boss.nextAt = Date.now() + FLINCH_MS;
+            getDungeons().posePacket(npc, "machacadorTambalea", FLINCH_MS);
         }
         landBall(boss, landing);
     }, distance * PLAYER_THROW_STEP_MS);

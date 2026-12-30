@@ -38,7 +38,7 @@ export function ClassInfoPanel({ option }: { option: CharacterClassOption | null
                     <h2 className="text-[13px] tracking-[0.16em] text-[#eee5d3]">CLASE: SIN ELEGIR</h2>
                 </header>
                 <p className="text-[13px] leading-relaxed text-[#d7ccb4]">
-                    Elegí la raza y la cara mirando el cuerpo desnudo; después elegí una clase abajo y el personaje se viste con su equipo.
+                    Elegí la raza y la cara: así se ve tu personaje al empezar. Después elegí una clase abajo y lo ves con su equipo.
                 </p>
             </section>
         );

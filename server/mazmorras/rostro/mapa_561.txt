@@ -1,4 +1,4 @@
-nombre: Santuario del Rostro (pasajes)
+nombre: Santuario de las Máscaras (pasajes)
 musica: 15
 restringir: GM
 origen: 10,10

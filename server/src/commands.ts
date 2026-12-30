@@ -39,6 +39,7 @@ const game = require("./game") as GameApi;
 const homeRecall = require("./homeRecall");
 const npcs = require("./npcs");
 const vars = require("./vars");
+const raceLooks = require("./raceLooks") as typeof import("./raceLooks");
 const itemKinds = require("./itemKinds") as {
     getEquipObjectType: (obj: { objType?: number; subtipo?: number } | null | undefined) => number;
 };
@@ -1527,7 +1528,7 @@ function rebuildCharacterEquipmentState(user: CommandCharacter) {
 
         if (equipType === vars.objType.armaduras) {
             if (!user.navegando) {
-                user.idBody = obj.anim;
+                user.idBody = raceLooks.clothedBody(user, obj);
             }
             user.idItemBody = idPos;
             continue;
@@ -3249,6 +3250,12 @@ const command: CommandApi = {
                     break;
                 }
 
+                case "/questseguir": {
+                    const [questId, visible] = nextText.trim().split(/\s+/);
+                    require("./quests").trackQuest(String(clientId), Number(questId), visible !== "0");
+                    break;
+                }
+
                 case "/questabandonar": {
                     require("./quests").abandonQuest(String(clientId), Number(nextText.trim()));
                     break;
@@ -3713,6 +3720,12 @@ const command: CommandApi = {
                 case "/viaje": {
                     const result = require("./fastTravel").travel(String(clientId), nextText.trim());
                     handleProtocol.console(result.message, "#E69500", 1, 0, ws as CommandClient);
+                    break;
+                }
+
+                // Modo Historia (story.ts): lo manda la pantalla de la Historia.
+                case "/historia": {
+                    require("./story").handleCommand(clientId, nextText);
                     break;
                 }
 
@@ -4283,6 +4296,8 @@ const command: CommandApi = {
                         const posY = Number.parseInt(splitText[2] ?? "50", 10) || 50;
 
                         game.telep(ws as CommandClient, numMap, posX, posY, `/telepme ${numMap}@${posX},${posY}`);
+                        // Adentro de una mazmorra: el minimapa y las salas a oscuras del piso al que fue.
+                        require("./dungeons").sendLoginState(String(ws.id));
                     }
                     break;
 

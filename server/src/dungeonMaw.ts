@@ -1,4 +1,4 @@
-// Las mecánicas propias de las Fauces del Bagre (docs/mazmorras/07-FAUCES_DEL_BAGRE.md), como en el original
+// Las mecánicas propias de las Fosas de la Anguila (docs/mazmorras/07-FAUCES_DEL_BAGRE.md), como en el original
 // (zladx/LADX-Disassembly):
 // - el ancla del Gancho: si la cadena pasa por encima, nace un puente que vuelve hacia el jugador por la columna de
 //   pozos hasta el piso firme (queda armado toda la corrida);
@@ -112,7 +112,7 @@ function templateOf(npc: { templateNpcIndex?: number } | undefined): {
     return (npc ? vars.datNpc?.[Number(npc.templateNpcIndex ?? 0)] : undefined) ?? {};
 }
 
-// El estado de las Fauces de un mapa de corrida: se arma la primera vez que hace falta.
+// El estado de las Fosas de un mapa de corrida: se arma la primera vez que hace falta.
 function stateOf(mapId: number): MawMap | null {
     if (maps.has(mapId)) return maps.get(mapId)!;
     const found = getDungeons().mawDataOf(mapId);
@@ -295,6 +295,7 @@ function breakCrystal(state: MawMap, key: string) {
     const tile = parseKey(key);
     const dungeons = getDungeons();
     dungeons.setShrineObject(state.mapId, tile.x, tile.y, 0, false);
+    dungeons.effectPacket(state.mapId, tile, "cristalGolpe");
     sound(state.mapId, tile, dungeons.DUNGEON_SOUNDS.cristal);
     return true;
 }
@@ -443,7 +444,7 @@ function throwBone(creature: Creature, npc: any, target: Player) {
     const span = Math.max(Math.abs(dx), Math.abs(dy));
     if (!span) return;
     npc.heading = headingFrom(from, target.pos);
-    require("./npcs").npcToArea(npc.id, npc.heading);
+    getDungeons().turnNpc(npc);
     const path: Pos[] = [];
     for (let i = 1; i <= Math.min(BONE_RANGE, span + 2); i++) {
         const tile = { x: Math.round(from.x + (dx * i) / span), y: Math.round(from.y + (dy * i) / span) };

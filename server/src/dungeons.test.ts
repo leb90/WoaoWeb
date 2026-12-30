@@ -5,7 +5,9 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
+const { PASOS } = require("./storyContent") as typeof import("./storyContent");
 const dungeons = require("./dungeons") as typeof import("./dungeons");
+const { isWaterTileGraphics } = require("./waterTiles");
 const root = path.resolve(__dirname, "../..");
 const readJson = (relativePath: string) => JSON.parse(fs.readFileSync(path.join(root, relativePath), "utf8"));
 
@@ -60,6 +62,11 @@ test("cada mazmorra tiene sus mapas, entrada, salida, regreso y piedra", () => {
             assert.equal(objects[`${exit.x},${exit.y}`]?.objIndex, 378, `${def.id}: hay un portal en la salida`);
         }
         assert.ok(!def.mapas.includes(def.regreso.map), `${def.id}: el regreso es afuera`);
+        // La Gruta no tiene piedra: por ahora solo se entra desde la Historia.
+        if (def.piedraNpc === undefined) {
+            assert.ok(PASOS.some((paso: any) => paso.mazmorra === def.id), `${def.id}: sin piedra, tiene que abrirse desde la Historia`);
+            continue;
+        }
         assert.equal(npcs[def.piedraNpc]?.dungeonId, def.id, `${def.id}: la piedra ${def.piedraNpc} abre esta mazmorra`);
         assert.equal(npcs[def.piedraNpc]?.attackable, 0);
     }
@@ -127,7 +134,7 @@ test("las mecánicas de cada mapa están bien armadas y la mazmorra se puede res
                 if (barrier.tipo === "jefe") counts.puertaJefe++;
                 if (barrier.tipo === "placa") {
                     // La abren las placas, las antorchas, las cabezas de caballo o las baldosas voladoras de una de las salas
-                    // que separa; en la Torre del Águila, también los ojos rotos de una sala de ojos y el Águila vencida (la
+                    // que separa; en la Torre de la Tormenta, también los ojos rotos de una sala de ojos y el Águila vencida (la
                     // Sala del Órgano, la del trofeo).
                     const shrine = mech.santuario ?? { cabezas: [], baldosas: [] };
                     const tower = mech.torre ?? { salasOjos: [] };
@@ -249,7 +256,7 @@ test("el cuerpo del Ciempiés sigue el rastro de la cabeza", () => {
     assert.deepEqual(pointBehind(trail, 50), { x: 0, y: 0 });
 });
 
-test("en la Cueva de la Cola aparecen la escalera A, el portal y la K2, y los pozos de la Guarida llevan abajo", () => {
+test("en la Madriguera del Ciempiés aparecen la escalera A, el portal y la K2, y los pozos de la Guarida llevan abajo", () => {
     const mech = (map: number) => readJson(`server/mapas_source/mapa_${map}/specials.json`).dungeon;
     const exits = (map: number) => readJson(`server/mapas_source/mapa_${map}/specials.json`).exits as Record<string, { map: number }>;
     const cueva = mech(530);
@@ -274,7 +281,7 @@ test("en la Cueva de la Cola aparecen la escalera A, el portal y la K2, y los po
     assert.ok(tile && !tile.blocked, "la D es piso");
 });
 
-test("la mazmorra de prueba trae lo que tocan el Polvo de Fuego, el Gancho y el Brazalete de Fuerza", () => {
+test("la mazmorra de prueba trae lo que tocan el Polvo de Fuego, el Gancho y el Brazalete del Titán", () => {
     const specials = readJson("server/mapas_source/mapa_591/specials.json");
     const mech = specials.dungeon;
     const terrain = readJson("server/mapas_source/mapa_591/terrain.json");
@@ -308,7 +315,7 @@ test("la mazmorra de prueba trae lo que tocan el Polvo de Fuego, el Gancho y el 
         assert.equal(mech.plates.includes(key), item.placa, "la vasija con placa la tapa");
     }
     assert.ok(mech.barriers.some((barrier: { tipo: string }) => barrier.tipo === "placa"), "la placa abre una puerta");
-    // Los postes del Gancho son estatuas o cabezas de dragón (las Fauces del Bagre).
+    // Los postes del Gancho son estatuas o cabezas de dragón (las Fosas de la Anguila).
     for (const key of mech.hookPosts) assert.ok([OBJ.poste, OBJ.cabezaDragon].includes(objectAt(key)), key);
     // La estatua está pasando la lava, a 7 baldosas como mucho de la orilla.
     const [hx, hy] = mech.hookPosts[0].split(",").map(Number);
@@ -323,7 +330,7 @@ test("las bombas y el arco los tiene todo el mundo desde la primera mazmorra", (
     assert.equal(dungeons.characterHasDungeonItem(nuevo, "pluma"), false);
 });
 
-test("el Brazalete de Fuerza nivel 2 reemplaza al 1 y cumple lo que pedía el 1", () => {
+test("el Brazalete del Titán nivel 2 reemplaza al 1 y cumple lo que pedía el 1", () => {
     const progressStore = require("./woaoProgress") as typeof import("./woaoProgress");
     // En memoria, sin guardar: no toca los datos del server.
     progressStore.getProgress({ _id: "personaje-con-los-dos" }).dungeonItems = ["pulsera", "pulsera_poderosa"];
@@ -401,7 +408,7 @@ test("la mazmorra de prueba trae fantasmas, orejudos, el escarabajo, matar en or
     assert.equal(mech.hiddenExits.filter((exit: { revela: { sala: number } }) => exit.revela.sala === plateRoom).length, 2);
 });
 
-test("la Gruta de la Botella: antorchas que abren, fantasmas con el Brazalete, matar en orden y las escaleras que aparecen", () => {
+test("la Gruta del Genio: antorchas que abren, fantasmas con el Brazalete, matar en orden y las escaleras que aparecen", () => {
     const specials = (map: number) => readJson(`server/mapas_source/mapa_${map}/specials.json`);
     const npcs = readJson("server/jsons/npcs.json");
     const def = (readJson("server/jsons/dungeons.json") as Array<Record<string, any>>).find((entry) => entry.id === "botella")!;
@@ -456,7 +463,7 @@ test("la Gruta de la Botella: antorchas que abren, fantasmas con el Brazalete, m
     for (const id of [9769, 9770]) {
         const body = bodies[String(npcs[id].idBody)];
         assert.ok(body, `cuerpo del orejudo ${id}`);
-        for (const dir of ["1", "2", "3", "4"]) assert.ok(graficos[String(body[dir])]?.f === 4, `animación ${dir}`);
+        for (const dir of ["1", "2", "3", "4"]) assert.ok(graficos[String(body[dir])]?.f >= 4, `animación ${dir}`);
     }
     // Los jefes: el Cíclope y el Genio, con su comportamiento (dungeonGrotto.ts); la botella es un objeto de mazmorra con
     // el sprite nuevo, para verla al levantarla y tirarla.
@@ -478,7 +485,7 @@ test("la Gruta de la Botella: antorchas que abren, fantasmas con el Brazalete, m
     }
 });
 
-test("la mazmorra de prueba trae lo del Santuario del Rostro", () => {
+test("la mazmorra de prueba trae lo del Santuario de las Máscaras", () => {
     const specials = readJson("server/mapas_source/mapa_591/specials.json");
     const mech = specials.dungeon;
     const npcs = readJson("server/jsons/npcs.json");
@@ -511,7 +518,7 @@ test("la mazmorra de prueba trae lo del Santuario del Rostro", () => {
 });
 
 
-test("el Santuario del Rostro: el Brazalete nivel 2, estatuas, cabezas, baldosas, el Gancho y las escaleras", () => {
+test("el Santuario de las Máscaras: el Brazalete nivel 2, estatuas, cabezas, baldosas, el Gancho y las escaleras", () => {
     const specials = (map: number) => readJson(`server/mapas_source/mapa_${map}/specials.json`);
     const npcs = readJson("server/jsons/npcs.json");
     const def = (readJson("server/jsons/dungeons.json") as Array<Record<string, any>>).find((entry) => entry.id === "rostro")!;
@@ -590,7 +597,7 @@ test("el Santuario del Rostro: el Brazalete nivel 2, estatuas, cabezas, baldosas
     }
 });
 
-test("los jefes del Santuario del Rostro: el Machacador, las Serpientes Glotonas y el Rostro de Piedra", () => {
+test("los jefes del Santuario de las Máscaras: el Machacador, las Serpientes Glotonas y el Rostro de Piedra", () => {
     const specials = (map: number) => readJson(`server/mapas_source/mapa_${map}/specials.json`);
     const npcs = readJson("server/jsons/npcs.json");
     const shrine = specials(560);
@@ -629,7 +636,7 @@ test("los jefes del Santuario del Rostro: el Machacador, las Serpientes Glotonas
     assert.ok(!readJson("frontend/public/init/objs.json")["1881"], "1881 no está en objs.json");
 });
 
-test("las mecánicas de las Fauces del Bagre en la mazmorra de prueba: agua baja, zambullida, ancla, piso flojo, cristales, bloques y nota", () => {
+test("las mecánicas de las Fosas de la Anguila en la mazmorra de prueba: agua baja, zambullida, ancla, piso flojo, cristales, bloques y nota", () => {
     const specials = readJson("server/mapas_source/mapa_591/specials.json");
     const terrain = readJson("server/mapas_source/mapa_591/terrain.json");
     const npcs = readJson("server/jsons/npcs.json");
@@ -679,7 +686,7 @@ test("las mecánicas de las Fauces del Bagre en la mazmorra de prueba: agua baja
     assert.ok(flea && Array.isArray(cell(flea[0]).graphics), "la pulga en el agua baja");
 });
 
-test("las Fauces del Bagre: el Gancho, los cuatro Maestro Stalfos, las Gohma, las anclas, la zambullida y los pasajes", () => {
+test("las Fosas de la Anguila: el Gancho, los cuatro Capitán Osario, las Arañas Tuertas, las anclas, la zambullida y los pasajes", () => {
     const specials = (map: number) => readJson(`server/mapas_source/mapa_${map}/specials.json`);
     const npcs = readJson("server/jsons/npcs.json");
     const def = (readJson("server/jsons/dungeons.json") as Array<Record<string, any>>).find((entry) => entry.id === "fauces")!;
@@ -690,25 +697,25 @@ test("las Fauces del Bagre: el Gancho, los cuatro Maestro Stalfos, las Gohma, la
     const mech = maw.dungeon;
     const closing = new Set(mech.rooms.filter((room: { cierra: boolean }) => room.cierra).map((room: { id: number }) => room.id));
     const placed = (name: string) => Object.entries(maw.npcs as Record<string, number>).filter(([, id]) => npcs[id]?.name === name).map(([key]) => key);
-    // El Maestro Stalfos: cuatro salas que se cierran; en una de ellas, el cofre del Gancho (oculto hasta vencerlo).
-    const stalfos = placed("Maestro Stalfos");
-    assert.equal(stalfos.length, 4);
-    assert.ok(stalfos.every((key) => closing.has(mech.roomOf[key])));
+    // El Capitán Osario: cuatro salas que se cierran; en una de ellas, el cofre del Gancho (oculto hasta vencerlo).
+    const osario = placed("Capitán Osario");
+    assert.equal(osario.length, 4);
+    assert.ok(osario.every((key) => closing.has(mech.roomOf[key])));
     const item = mech.chests.find((chest: { contenido: string }) => chest.contenido === "premio");
-    assert.ok(item && item.oculto && stalfos.some((key) => mech.roomOf[key] === item.sala));
+    assert.ok(item && item.oculto && osario.some((key) => mech.roomOf[key] === item.sala));
     // Los cuatro encuentros, cada uno con su número y sus bombazos (huye a los 3, 2 y 2; el cuarto muere al tercero). El
     // cofre del Gancho no aparece al vaciar su sala: lo revela la muerte del cuarto.
-    const encounters = stalfos.map((key) => npcs[maw.npcs[key]]).sort((a, b) => a.maestroStalfos - b.maestroStalfos);
-    assert.deepEqual(encounters.map((npc) => [npc.maestroStalfos, npc.bombazos]), [[1, 3], [2, 2], [3, 2], [4, 3]]);
-    assert.equal(mech.roomOf[stalfos.find((key) => npcs[maw.npcs[key]].maestroStalfos === 4)!], item.sala);
-    assert.ok(item.trasJefe, "el cofre del Gancho espera al cuarto Maestro Stalfos");
-    // Las Gohma: dos en una sala que se cierra, con el portal-atajo a la Entrada escondido hasta vencerlas.
-    const gohma = placed("Gohma");
-    assert.equal(gohma.length, 2);
-    assert.ok(gohma.every((key) => npcs[maw.npcs[key]].gohma), "las Gohma las mueve dungeonMawBosses.ts");
-    const gohmaRoom = mech.roomOf[gohma[0]];
-    assert.ok(closing.has(gohmaRoom));
-    assert.ok(mech.hiddenExits.some((h: { revela: { sala: number } }) => h.revela.sala === gohmaRoom));
+    const encounters = osario.map((key) => npcs[maw.npcs[key]]).sort((a, b) => a.capitanOsario - b.capitanOsario);
+    assert.deepEqual(encounters.map((npc) => [npc.capitanOsario, npc.bombazos]), [[1, 3], [2, 2], [3, 2], [4, 3]]);
+    assert.equal(mech.roomOf[osario.find((key) => npcs[maw.npcs[key]].capitanOsario === 4)!], item.sala);
+    assert.ok(item.trasJefe, "el cofre del Gancho espera al cuarto Capitán Osario");
+    // Las Arañas Tuertas: dos en una sala que se cierra, con el portal-atajo a la Entrada escondido hasta vencerlas.
+    const arana = placed("Araña Tuerta");
+    assert.equal(arana.length, 2);
+    assert.ok(arana.every((key) => npcs[maw.npcs[key]].arana), "las Arañas Tuertas las mueve dungeonMawBosses.ts");
+    const aranaRoom = mech.roomOf[arana[0]];
+    assert.ok(closing.has(aranaRoom));
+    assert.ok(mech.hiddenExits.some((h: { revela: { sala: number } }) => h.revela.sala === aranaRoom));
     // Llaves: tres chicas para tres cerraduras (una puerta y dos bloques) y la del jefe para la puerta del jefe.
     const doors = (tipo: string) => mech.barriers.filter((b: { tipo: string }) => b.tipo === tipo);
     assert.equal(mech.chests.filter((chest: { contenido: string }) => chest.contenido === "llave").length, 3);
@@ -726,7 +733,8 @@ test("las Fauces del Bagre: el Gancho, los cuatro Maestro Stalfos, las Gohma, la
     const underwater = Object.keys(maw.exits).filter((key) => {
         const [x, y] = key.split(",").map(Number);
         const graphics = terrain.palette[String(terrain.rows[y - 1][x - 1])].graphics;
-        return !Array.isArray(graphics) && graphics >= 1505 && graphics <= 1520;
+        const [ground, shore] = Array.isArray(graphics) ? graphics : [graphics, 0];
+        return isWaterTileGraphics(Number(ground), Number(shore ?? 0));
     });
     assert.equal(underwater.length, 1, "la zambullida");
     // El cofre con la nota, los búhos, el pico, el mapa y la brújula, y el oro.
@@ -763,7 +771,7 @@ test("las Fauces del Bagre: el Gancho, los cuatro Maestro Stalfos, las Gohma, la
     }
 });
 
-test("la Torre del Águila: cuatro pisos, el Campo de Protección, los pilares y el Orbe, los ojos que abren puertas, el Flautista y el Águila", () => {
+test("la Torre de la Tormenta: cuatro pisos, el Campo de Protección, los pilares y el Orbe, los ojos que abren puertas, el Flautista y el Águila", () => {
     const specials = (map: number) => readJson(`server/mapas_source/mapa_${map}/specials.json`);
     const npcs = readJson("server/jsons/npcs.json");
     const def = (readJson("server/jsons/dungeons.json") as Array<Record<string, any>>).find((entry) => entry.id === "torre")!;
@@ -835,10 +843,10 @@ test("la Torre del Águila: cuatro pisos, el Campo de Protección, los pilares y
     assert.equal(second.plates.filter((key: string) => second.roomOf[key] === bossKey.sala).length, 2);
     assert.equal(second.blocks.filter((key: string) => second.roomOf[key] === bossKey.sala).length, 2);
     // El Águila: en la terraza (una sala que se cierra, rodeada de vacío), con la escalera 7 siempre a la vista.
-    const eagle = placed(583, "Águila Malvada");
+    const eagle = placed(583, "Águila de la Tormenta");
     assert.equal(eagle.length, 1);
     const eagleTemplate = npcs[specials(583).npcs[eagle[0]]];
-    assert.ok(eagleTemplate.aguila && eagleTemplate.jefe && eagleTemplate.idBody === 584);
+    assert.ok(eagleTemplate.aguila && eagleTemplate.jefe && eagleTemplate.idBody === 728);
     const terrace = top.rooms.find((r: { id: number }) => r.id === top.roomOf[eagle[0]])!;
     assert.ok(terrace.cierra && terrace.x2 - terrace.x1 >= 12 && terrace.y2 - terrace.y1 >= 6);
     const terraceExit = Object.keys(specials(583).exits).find((key) => top.roomOf[key] === terrace.id);

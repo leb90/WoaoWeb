@@ -1,4 +1,4 @@
-// Las mecánicas propias del Santuario del Rostro (docs/mazmorras/06-SANTUARIO_DEL_ROSTRO.md), como en el original
+// Las mecánicas propias del Santuario de las Máscaras (docs/mazmorras/06-SANTUARIO_DEL_ROSTRO.md), como en el original
 // (zladx/LADX-Disassembly):
 // - cabezas de caballo: se levantan con el Brazalete y se tiran; al caer quedan paradas o acostadas (mitad y mitad).
 //   Con todas las de la sala paradas, la sala se resuelve (abre sus puertas "=");
@@ -454,7 +454,7 @@ function tickEyes(state: ShrineMap, players: Player[], now: number) {
 }
 
 // El rayo rebotado por el Campo de Protección vuelve al ojo y lo rompe: queda como piedra rota (sigue tapando el paso)
-// y no tira más. La Torre del Águila abre puertas al romper todos los de una sala (dungeonTower.ts).
+// y no tira más. La Torre de la Tormenta abre puertas al romper todos los de una sala (dungeonTower.ts).
 function reflectToEye(state: ShrineMap, eye: ShrineMap["eyes"][number], user: Player) {
     const from = { x: user.pos.x, y: user.pos.y };
     const ms = Math.max(120, Math.round(Math.hypot(eye.x - from.x, eye.y - from.y) * 40));
@@ -569,6 +569,7 @@ function tickWizrobe(creature: Creature, npc: any, players: Player[], now: numbe
         setTimeout(() => {
             const alive = vars.npcs?.[creature.npcId];
             if (!alive || creature.hidden || !creatures.has(creature.npcId)) return;
+            getDungeons().posePacket(alive, "hechiceroConjura", 440);
             fireLine(creature.mapId, alive.pos, headingDir(alive), BOLT_TILE_MS, BOLT_DAMAGE, "Te pegó el rayo de un hechicero:", "magia", (user) => reflectToWizard(creature, user));
         }, WIZROBE_FIRE_AFTER_MS);
         return;

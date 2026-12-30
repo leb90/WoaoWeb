@@ -40,7 +40,7 @@ Sonidos al estilo de las mazmorras de Zelda, pero originales: ninguno copia melo
 | 214 | Se cierran las puertas de una sala (sala que se cierra o cofre trampa) | `rock_metal_slide_2.wav`, del mismo autor, acelerado ×1,5 | Hansjörg Malthaner (Varkalandar) | CC-BY 4.0: **pide atribución** |
 | 215 | Cofre de oro | `sfx_coin_cluster3.wav` de "The Essential Retro Video Game Sound Effects Collection" | Juhani Junkala (SubspaceAudio) | CC0 |
 
-Para la Caverna de las Llaves se sumaron sonidos del mismo paquete de Juhani Junkala (CC0). Se igualaron por volumen medio, porque son demasiado cortos para medirlos en LUFS: entre −19 y −22 dB.
+Para la Caverna de los Cerrojos se sumaron sonidos del mismo paquete de Juhani Junkala (CC0). Se igualaron por volumen medio, porque son demasiado cortos para medirlos en LUFS: entre −19 y −22 dB.
 
 | Número | Uso | Original | Autor | Licencia |
 |---|---|---|---|---|
@@ -51,14 +51,14 @@ Para la Caverna de las Llaves se sumaron sonidos del mismo paquete de Juhani Jun
 | 220 | Salto con la Pluma | `sfx_movement_jump13.wav` | Juhani Junkala (SubspaceAudio) | CC0 |
 | 221 | Bajan los aplastadores | `sfx_exp_shortest_hard1.wav` | Juhani Junkala (SubspaceAudio) | CC0 |
 
-Para el Polvo de Fuego, el Gancho, el Brazalete de Fuerza, el Campo de Protección, las Bombas y el Arco, del mismo paquete y con el mismo criterio de volumen (entre −19 y −20 dB):
+Para el Polvo de Fuego, el Gancho, el Brazalete del Titán, el Campo de Protección, las Bombas y el Arco, del mismo paquete y con el mismo criterio de volumen (entre −19 y −20 dB):
 
 | Número | Uso | Original | Autor | Licencia |
 |---|---|---|---|---|
 | 222 | Llamarada del Polvo de Fuego | `sfx_exp_short_soft5.wav` | Juhani Junkala (SubspaceAudio) | CC0 |
 | 223 | Cadena del Gancho | `sfx_movement_ladder2loop.wav` (con un corte suave al final) | Juhani Junkala (SubspaceAudio) | CC0 |
-| 224 | Se rompe una vasija o una piedra tirada con el Brazalete de Fuerza | `sfx_exp_shortest_soft3.wav` | Juhani Junkala (SubspaceAudio) | CC0 |
-| 225 | El Brazalete de Fuerza levanta algo | `sfx_sounds_interaction5.wav` | Juhani Junkala (SubspaceAudio) | CC0 |
+| 224 | Se rompe una vasija o una piedra tirada con el Brazalete del Titán | `sfx_exp_shortest_soft3.wav` | Juhani Junkala (SubspaceAudio) | CC0 |
+| 225 | El Brazalete del Titán levanta algo | `sfx_sounds_interaction5.wav` | Juhani Junkala (SubspaceAudio) | CC0 |
 | 226 | Explota una bomba | `sfx_exp_medium1.wav` | Juhani Junkala (SubspaceAudio) | CC0 |
 | 227 | Se pone una bomba | `sfx_movement_jump10_landing.wav` | Juhani Junkala (SubspaceAudio) | CC0 |
 | 228 | Se tira una flecha con el Arco | `sfx_wpn_sword2.wav` | Juhani Junkala (SubspaceAudio) | CC0 |
@@ -78,38 +78,59 @@ Cada mazmorra tiene tres temas que suenan uno detrás del otro y uno de combate,
 | `prueba/2.mp3` | Gruta, tema 2 | "Underwater Theme II", https://opengameart.org/content/underwater-theme-ii | CleytonKauffman | CC0 |
 | `prueba/3.mp3` | Gruta, tema 3 | "Nautilus", https://opengameart.org/content/nautilus | poinl | CC0 |
 | `prueba/combate.mp3` | Gruta, combate | "Epic Boss Battle", https://opengameart.org/content/boss-battle-music | Juhani Junkala (SubspaceAudio) | CC0 |
-| `caverna/1.mp3` | Caverna de las Llaves, tema 1 | "Cave Theme", https://opengameart.org/content/cave-theme | Brandon75689 (publicado por HaelDB) | CC0 (también OGA-BY 3.0) |
+| `caverna/1.mp3` | Caverna de los Cerrojos, tema 1 | "Cave Theme", https://opengameart.org/content/cave-theme | Brandon75689 (publicado por HaelDB) | CC0 (también OGA-BY 3.0) |
 | `caverna/2.mp3` | Caverna, tema 2 | "Dungeon Ambience", https://opengameart.org/content/dungeon-ambience | yd | CC0 |
 | `caverna/3.mp3` | Caverna, tema 3 | "RPG Exploration - (The Black Temple)", https://opengameart.org/content/rpg-exploration-the-black-temple | Hitctrl | [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | `caverna/combate.mp3` | Caverna, combate | "Battle Theme A", https://opengameart.org/content/battle-theme-a | cynicmusic (cynicmusic.com, pixelsphere.org) | CC0 |
-| `cueva/1.mp3` | Cueva de la Cola, tema 1 | "8bit Dungeon Level", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200066 | Kevin MacLeod (incompetech.com) | [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `cueva/1.mp3` | Madriguera del Ciempiés, tema 1 | "8bit Dungeon Level", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200066 | Kevin MacLeod (incompetech.com) | [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `cueva/2.mp3` | Cueva, tema 2 | "Video Dungeon Crawl", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200064 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
 | `cueva/3.mp3` | Cueva, tema 3 | "Dubious Dungeon", https://opengameart.org/content/dubious-dungeon | Bogart VGM | CC-BY 4.0 |
-| `cueva/combate.mp3` | Cueva, combate | "Zelda Style 8-bit Boss Theme", https://opengameart.org/content/zelda-style-8-bit-boss-theme | HydroGene | CC0 |
-| `botella/1.mp3` | Gruta de la Botella, tema 1 | "Mirage", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100877 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `botella/2.mp3` | Gruta de la Botella, tema 2 | "Mystery Bazaar", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700005 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `botella/3.mp3` | Gruta de la Botella, tema 3 | "Hidden Wonders", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700006 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `botella/combate.mp3` | Gruta de la Botella, combate | "Ibn Al-Noor", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100706 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `rostro/1.mp3` | Santuario del Rostro, tema 1 | "Temple of the Manes", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100053 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `rostro/2.mp3` | Santuario del Rostro, tema 2 | "Vulcan", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100525 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `rostro/3.mp3` | Santuario del Rostro, tema 3 | "Shamanistic", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100353 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `rostro/combate.mp3` | Santuario del Rostro, combate | "Grim Idol", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700043 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `fauces/1.mp3` | Fauces del Bagre, tema 1 | "Water Prelude", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100017 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `fauces/2.mp3` | Fauces del Bagre, tema 2 | "Floating Cities", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600018 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `fauces/3.mp3` | Fauces del Bagre, tema 3 | "Immersed", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600010 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `fauces/combate.mp3` | Fauces del Bagre, combate | "Eternal Terminal", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700047 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `torre/1.mp3` | Torre del Águila, tema 1 | "Thunderbird", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600017 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `torre/2.mp3` | Torre del Águila, tema 2 | "Ascending the Vale", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600064 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `torre/3.mp3` | Torre del Águila, tema 3 | "The Sky of our Ancestors", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700056 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
-| `torre/combate.mp3` | Torre del Águila, combate | "Crossing the Chasm", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700026 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `cueva/combate.mp3` | Cueva, combate | "Five Armies", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100875 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `botella/1.mp3` | Gruta del Genio, tema 1 | "Mirage", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100877 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `botella/2.mp3` | Gruta del Genio, tema 2 | "Mystery Bazaar", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700005 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `botella/3.mp3` | Gruta del Genio, tema 3 | "Hidden Wonders", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700006 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `botella/combate.mp3` | Gruta del Genio, combate | "Ibn Al-Noor", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100706 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `rostro/1.mp3` | Santuario de las Máscaras, tema 1 | "Temple of the Manes", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100053 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `rostro/2.mp3` | Santuario de las Máscaras, tema 2 | "Vulcan", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100525 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `rostro/3.mp3` | Santuario de las Máscaras, tema 3 | "Shamanistic", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100353 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `rostro/combate.mp3` | Santuario de las Máscaras, combate | "Grim Idol", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700043 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `fauces/1.mp3` | Fosas de la Anguila, tema 1 | "Water Prelude", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100017 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `fauces/2.mp3` | Fosas de la Anguila, tema 2 | "Floating Cities", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600018 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `fauces/3.mp3` | Fosas de la Anguila, tema 3 | "Immersed", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600010 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `fauces/combate.mp3` | Fosas de la Anguila, combate | "Eternal Terminal", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700047 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `torre/1.mp3` | Torre de la Tormenta, tema 1 | "Thunderbird", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600017 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `torre/2.mp3` | Torre de la Tormenta, tema 2 | "Ascending the Vale", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600064 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `torre/3.mp3` | Torre de la Tormenta, tema 3 | "The Sky of our Ancestors", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700056 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `torre/combate.mp3` | Torre de la Tormenta, combate | "Crossing the Chasm", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700026 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
 
 Atribución que piden las licencias CC-BY:
 - "RPG Exploration - (The Black Temple)", de Hitctrl, CC-BY 3.0, convertido y nivelado.
-- "8bit Dungeon Level" y "Video Dungeon Crawl", de Kevin MacLeod (incompetech.com), con licencia Creative Commons: By Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/), convertidos y nivelados.
+- "8bit Dungeon Level", "Video Dungeon Crawl" y "Five Armies", de Kevin MacLeod (incompetech.com), con licencia Creative Commons: By Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/), convertidos y nivelados.
 - "Dubious Dungeon", de Bogart VGM, CC-BY 4.0, convertido y nivelado.
 - "Mirage", "Mystery Bazaar", "Hidden Wonders" e "Ibn Al-Noor", de Kevin MacLeod (incompetech.com), con licencia Creative Commons: By Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/), convertidos, nivelados y con los silencios de las puntas recortados.
 - "Temple of the Manes", "Vulcan", "Shamanistic" y "Grim Idol", de Kevin MacLeod (incompetech.com), con licencia Creative Commons: By Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/), recortados, normalizados y recodificados a MP3 (a "Shamanistic" también se le limitaron los picos).
 - "Water Prelude", "Floating Cities", "Immersed" y "Eternal Terminal", de Kevin MacLeod (incompetech.com), con licencia Creative Commons: By Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/), recortados, normalizados y recodificados a MP3 ("Water Prelude" se cortó en 4:37 con un fundido de salida, porque el original termina de golpe, y a "Immersed" se le limitaron los picos).
+
+## Música de combate (`frontend/public/music/combate/`)
+
+Las peleas de las salas de cada mazmorra, las del mundo, las de los jefes de mundo y las de la Historia (`lib/combatMusic.ts` y `lib/dungeonMusic.ts`). La de las mazmorras se puede bajar pero no silenciar; la del mundo, sí. Se pasaron a MP3 de 96 kbps y al mismo volumen que las demás (`taller-cine/temas.cjs`, fuera del repo).
+
+| Archivo | Uso | Original | Autor | Licencia |
+|---|---|---|---|---|
+| `sala-agua.mp3` | Salas de la Gruta del Abisal y las Fosas de la Anguila | "Movement Proposition", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100778 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `sala-cueva.mp3` | Salas de la Madriguera del Ciempiés, la Caverna de los Cerrojos y la cripta | "Chase Pulse", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100383 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `sala-ruinas.mp3` | Salas de la Gruta del Genio y el Santuario de las Máscaras | "Exotic Battle", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100451 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `sala-torre.mp3` | Salas de la Torre de la Tormenta y de Xin | "Prelude and Action", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100887 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `mundo-1.mp3` | Peleas en el mundo | "Unholy Knight", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700052 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `mundo-2.mp3` | Peleas en el mundo | "Failing Defense", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100726 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `jefe-de-mundo.mp3` | Jefes de mundo | "Black Vortex", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300037 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `historia.mp3` | Jefes de la Historia | "Volatile Reaction", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400039 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `nairod.mp3` | Pelea final, primeras partes | "Final Battle of the Dark Wizards", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500085 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `coloso.mp3` | Pelea final, el Coloso | "Colossus", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100358 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `dragon.mp3` | Pelea final, el Dragón | "Clash Defiant", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600003 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+| `xin.mp3` | Xin | "Oppressive Gloom", https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100885 | Kevin MacLeod (incompetech.com) | CC-BY 4.0 |
+
+Atribución que piden las licencias CC-BY: "Movement Proposition", "Chase Pulse", "Exotic Battle", "Prelude and Action", "Unholy Knight", "Failing Defense", "Black Vortex", "Volatile Reaction", "Final Battle of the Dark Wizards", "Colossus", "Clash Defiant" y "Oppressive Gloom", de Kevin MacLeod (incompetech.com), con licencia Creative Commons: By Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/), convertidos y nivelados.
 
 ## Música del mundo y del menú (`frontend/public/music/mundo/` y `frontend/public/music/menu/`)
 

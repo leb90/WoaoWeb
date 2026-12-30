@@ -30,6 +30,7 @@ import {
     X,
 } from "lucide-react";
 import type {
+    MissionGuidePayload,
     MountStateEntry,
     MountStatePayload,
     QuestEntryState,
@@ -37,7 +38,9 @@ import type {
     QuestStatePayload,
     RankedMode,
     RankedStatePayload,
+    StoryStatePayload,
     BossEventStatePayload,
+    DungeonEntrance,
 } from "../lib/aowProtocol";
 import {
     getRankFromElo,
@@ -45,10 +48,15 @@ import {
     RANKED_TIER_VISUALS,
 } from "../lib/rankedVisuals";
 import type { GraphicData, ObjectsDB } from "../types/game";
+import { MissionNote, MissionWay, TrackSwitch, wayTo, type MissionPlayer } from "./missions/missionWay";
+import StoryMissionDetail, { STORY_NAME, storyActLabel } from "./story/StoryMissionDetail";
+import { storyCover, storyPlace } from "./story/storyWay";
+import DungeonsTab from "./dungeons/DungeonsTab";
 import { getTexturePath, loadGraphicsDB, loadObjectsDB } from "../utils/gameLoader";
 
 export type WoaoHubTab =
     | "misiones"
+    | "mazmorras"
     | "montura"
     | "premios"
     | "ranked"
@@ -94,6 +102,13 @@ type WoaoHubModalProps = {
     tab: WoaoHubTab;
     mapId?: number;
     questState?: QuestStatePayload | null;
+    storyState?: StoryStatePayload;
+    missionGuide?: MissionGuidePayload;
+    dungeonEntrances?: DungeonEntrance[];
+    missionPlayer?: MissionPlayer | null;
+    // Con cuál se abre la pestaña Misiones.
+    missionFocus?: "historia" | number | null;
+    musicVolume?: number;
     mountState?: MountStatePayload | null;
     rankedState?: RankedStatePayload | null;
     bossEventState?: BossEventStatePayload | null;
@@ -114,6 +129,7 @@ type WoaoHubModalProps = {
 
 const TABS: Array<{ id: WoaoHubTab; label: string; icon?: React.ReactNode }> = [
     { id: "misiones", label: "Misiones" },
+    { id: "mazmorras", label: "Mazmorras" },
     { id: "montura", label: "Montura" },
     { id: "premios", label: "Premios" },
     { id: "ranked", label: "Ranked" },
@@ -414,7 +430,26 @@ function buildAutomaticEvents(
     now: number,
     bossEventState?: BossEventStatePayload | null,
 ): AutomaticEvent[] {
-    return AUTOMATIC_EVENT_DEFINITIONS.map(({ startsInMinutes, schedule, ...event }) => {
+    // Los jefes de mundo que vuelven cada tantas horas y no tienen su propia ficha: salen de lo que manda el server.
+    const known = new Set(AUTOMATIC_EVENT_DEFINITIONS.map((event) => event.bossKey));
+    const timed = new Set(bossEventState?.events.map((event) => event.key));
+    const others: AutomaticEventDefinition[] = (bossEventState?.dungeons ?? []).flatMap((dungeon) =>
+        dungeon.jefes
+            .filter((boss) => timed.has(boss.clave) && !known.has(boss.clave))
+            .map((boss) => ({
+                id: boss.clave,
+                name: boss.nombre,
+                description: `Jefe de mundo, nivel ${boss.nivel}. Conviene ir en grupo.`,
+                category: "boss" as const,
+                locationLabel: `${dungeon.nombre} · ${boss.mapa}`,
+                mapId: boss.mapa,
+                status: "upcoming" as const,
+                actionLabel: "Activo",
+                actionType: "details" as const,
+                bossKey: boss.clave,
+            })),
+    );
+    return [...AUTOMATIC_EVENT_DEFINITIONS, ...others].map(({ startsInMinutes, schedule, ...event }) => {
         if (event.bossKey) {
             const live = bossEventState?.events.find((entry) => entry.key === event.bossKey);
 
@@ -450,6 +485,11 @@ function buildAutomaticEvents(
             startsAt: anchorTime + (startsInMinutes ?? 0) * 60_000,
         };
     });
+}
+
+function worldBossNames(state: BossEventStatePayload | null | undefined, travelKey: string): string {
+    const bosses = state?.dungeons?.find((dungeon) => dungeon.viaje === travelKey)?.jefes ?? [];
+    return bosses.length ? ` · ${bosses.length > 1 ? "Jefes" : "Jefe"} de mundo: ${bosses.map((boss) => boss.nombre).join(", ")}` : "";
 }
 
 function resolveEventStatus(event: AutomaticEvent, now: number): EventStatus {
@@ -555,6 +595,58 @@ function AbandonQuestButton({
                 No
             </button>
         </span>
+    );
+}
+
+// Una misión en la lista: tocarla la abre a la derecha; el interruptor la muestra en pantalla.
+function MissionRow({
+    title,
+    status,
+    highlight,
+    cover,
+    selected,
+    onSelect,
+    tracking,
+    onTrack,
+    children,
+}: {
+    title: string;
+    // Solo la Historia tiene ilustración: es la misión principal.
+    cover?: string;
+    status: string;
+    highlight?: boolean;
+    selected: boolean;
+    onSelect: () => void;
+    tracking?: boolean;
+    onTrack: (on: boolean) => void;
+    children: React.ReactNode;
+}) {
+    return (
+        <div
+            className={`relative overflow-hidden rounded border transition-colors ${
+                cover
+                    ? selected ? "border-violet-300 bg-[#1b1233]" : "border-violet-300/40 bg-[#1b1233] hover:border-violet-300/70"
+                    : selected ? "border-amber-300/50 bg-amber-300/10" : "border-transparent bg-white/[0.03] hover:border-stone-600/70 hover:bg-white/[0.06]"
+            }`}
+        >
+            {cover ? (
+                <>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={cover} alt="" className="absolute inset-y-0 right-0 h-full w-[62%] object-cover object-[50%_35%]" />
+                    <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#1b1233_40%,rgba(27,18,51,0.72)_62%,rgba(27,18,51,0.12)_100%)]" />
+                </>
+            ) : null}
+            <button type="button" aria-pressed={selected} onClick={onSelect} className={`relative block w-full text-left ${cover ? "p-3.5" : "p-3"}`}>
+                <span className={`block pr-14 ${cover ? "font-serif text-2xl leading-tight text-white" : "text-sm font-semibold text-stone-50"}`}>{title}</span>
+                <span className={`mt-0.5 block pr-14 text-xs ${cover ? "text-violet-200" : highlight ? "text-amber-200" : "text-stone-400"}`}>{status}</span>
+                {children}
+            </button>
+            {tracking === undefined ? null : (
+                <span className="absolute right-1.5 top-1.5">
+                    <TrackSwitch tone={cover ? "historia" : "comun"} on={tracking} name={title} onChange={onTrack} />
+                </span>
+            )}
+        </div>
     );
 }
 
@@ -1550,6 +1642,12 @@ export default function WoaoHubModal({
     tab,
     mapId,
     questState,
+    storyState,
+    missionGuide,
+    dungeonEntrances,
+    missionPlayer = null,
+    missionFocus = null,
+    musicVolume,
     mountState,
     rankedState,
     bossEventState,
@@ -1841,17 +1939,10 @@ export default function WoaoHubModal({
     const visibleQuestEntries = React.useMemo(() => {
         return questState?.active ?? [];
     }, [questState?.active]);
-    const [selectedQuestId, setSelectedQuestId] = React.useState<number | null>(null);
-    const selectedQuest =
-        visibleQuestEntries.find((entry) => entry.id === selectedQuestId) ?? visibleQuestEntries[0] ?? null;
-
-    React.useEffect(() => {
-        if (selectedQuestId && visibleQuestEntries.some((entry) => entry.id === selectedQuestId)) {
-            return;
-        }
-
-        setSelectedQuestId(visibleQuestEntries[0]?.id ?? null);
-    }, [selectedQuestId, visibleQuestEntries]);
+    const [selectedMission, setSelectedMission] = React.useState<"historia" | number | null>(missionFocus);
+    const chosenQuest = visibleQuestEntries.find((entry) => entry.id === selectedMission) ?? null;
+    const isStorySelected = Boolean(storyState) && !chosenQuest;
+    const selectedQuest = isStorySelected ? null : (chosenQuest ?? visibleQuestEntries[0] ?? null);
 
     const ownedMounts = React.useMemo(() => mountState?.mounts ?? [], [mountState?.mounts]);
     const selectedMount =
@@ -1937,7 +2028,7 @@ export default function WoaoHubModal({
     }
 
     const contentOverflowClass =
-        tab === "premios" || tab === "ranked" || tab === "montura" || tab === "eventos" || tab === "subastas" || tab === "viajes" || tab === "clanes" ? "overflow-hidden" : "overflow-y-auto";
+        tab === "premios" || tab === "ranked" || tab === "montura" || tab === "eventos" || tab === "subastas" || tab === "viajes" || tab === "clanes" || tab === "mazmorras" ? "overflow-hidden" : "overflow-y-auto";
 
     if (tab === "misiones" && questDialog) {
         return (
@@ -1958,15 +2049,15 @@ export default function WoaoHubModal({
         >
             {/* Mismo tamaño para todas las pestañas: el panel no salta al cambiar de una a otra. */}
             <div
-                className="woao-hub-open flex h-[min(820px,calc(100dvh-32px))] w-[min(1280px,calc(100vw-32px))] flex-col overflow-hidden rounded border border-amber-200/20 bg-[#120c08]/96 text-stone-100 shadow-[0_28px_90px_rgba(0,0,0,0.6)]"
+                className="woao-hub-open flex h-[min(820px,calc(100dvh-32px))] [@media(max-height:500px)]:h-[calc(100dvh-12px)] w-[min(1280px,calc(100vw-32px))] flex-col overflow-hidden rounded border border-amber-200/20 bg-[#120c08]/96 text-stone-100 shadow-[0_28px_90px_rgba(0,0,0,0.6)]"
                 onClick={(event) => event.stopPropagation()}
             >
-                <div className="flex items-center justify-between gap-4 border-b border-amber-200/10 bg-[linear-gradient(180deg,rgba(127,78,35,0.28),rgba(18,12,8,0))] px-4 py-3">
+                <div className="flex items-center justify-between gap-4 border-b border-amber-200/10 bg-[linear-gradient(180deg,rgba(127,78,35,0.28),rgba(18,12,8,0))] px-4 py-3 [@media(max-height:500px)]:py-1">
                     <div>
-                        <p className="text-[11px] uppercase tracking-[0.28em] text-amber-300/72">
+                        <p className="text-[11px] uppercase tracking-[0.28em] text-amber-300/72 [@media(max-height:500px)]:hidden">
                             World of AO
                         </p>
-                        <h3 className="mt-1 text-lg font-semibold text-[#f2e5ca]">
+                        <h3 className="mt-1 text-lg font-semibold text-[#f2e5ca] [@media(max-height:500px)]:mt-0 [@media(max-height:500px)]:text-sm">
                             Panel WOAO
                         </h3>
                     </div>
@@ -1980,7 +2071,7 @@ export default function WoaoHubModal({
                     </button>
                 </div>
 
-                <div className="border-b border-amber-200/10 px-3 py-2">
+                <div className="border-b border-amber-200/10 px-3 py-2 [@media(max-height:500px)]:py-1">
                     <div ref={tabBarRef} role="tablist" aria-label="Secciones del Panel WOAO" className="relative flex flex-wrap gap-1">
                         {tabIndicator ? (
                             <span
@@ -2035,69 +2126,96 @@ export default function WoaoHubModal({
 
                     {tab === "clanes" ? clanPanel : null}
 
+                    {tab === "mazmorras" ? (
+                        <DungeonsTab entrances={dungeonEntrances} bosses={bossEventState} guide={missionGuide} player={missionPlayer} send={(command) => onSendCommand?.(command)} />
+                    ) : null}
+
                     {tab === "misiones" ? (
                         <div className="grid h-full min-h-0 gap-3 md:grid-cols-[minmax(220px,0.85fr)_minmax(280px,1.15fr)]">
                             <div className="flex min-h-0 flex-col rounded border border-amber-200/10 bg-black/32">
-                                <div className="flex items-center justify-between gap-3 border-b border-white/10 px-3 py-2">
-                                    <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-amber-200">
-                                        Misiones
-                                    </p>
-                                    <button
-                                        type="button"
-                                        onClick={() => onSendCommand?.("/quests")}
-                                        className="rounded border border-stone-600/40 px-2 py-1 text-xs text-stone-300 transition hover:border-stone-400 hover:text-white"
-                                    >
-                                        Actualizar
-                                    </button>
-                                </div>
+                                <p className="border-b border-white/10 px-3 py-2 text-xs text-stone-400">Prendé las que quieras ver en pantalla</p>
 
                                 <div className="min-h-0 flex-1 overflow-y-auto p-2">
-                                    {visibleQuestEntries.length ? (
-                                        <div className="space-y-2">
-                                            {visibleQuestEntries.map((quest) => (
-                                                <button
-                                                    key={quest.id}
-                                                    type="button"
-                                                    onClick={() => setSelectedQuestId(quest.id)}
-                                                    className={`w-full rounded border p-3 text-left transition ${
-                                                        selectedQuest?.id === quest.id
-                                                            ? "border-amber-300/50 bg-amber-300/10"
-                                                            : "border-transparent bg-white/[0.03] hover:border-stone-600/70 hover:bg-white/[0.06]"
-                                                    }`}
-                                                >
-                                                    <div className="flex items-start justify-between gap-2">
-                                                        <p className="min-w-0 text-sm font-semibold text-stone-50">{quest.name}</p>
-                                                        <span className={quest.status === "ready" ? "shrink-0 text-xs text-amber-200" : "shrink-0 text-xs text-stone-400"}>
-                                                            {questStatusLabel(quest.status)}
-                                                        </span>
+                                    <div className="space-y-2">
+                                        {storyState ? <h3 className="px-1 text-sm font-semibold text-violet-200">Misión principal</h3> : null}
+                                        {storyState ? (
+                                            <MissionRow
+                                                cover={storyCover(storyState)}
+                                                title={STORY_NAME}
+                                                status={storyActLabel(storyState)}
+                                                selected={isStorySelected}
+                                                onSelect={() => setSelectedMission("historia")}
+                                                tracking={storyState.terminada && !storyState.activa ? undefined : storyState.activa}
+                                                onTrack={(on) => onSendCommand?.(`/historia mostrar ${on ? 1 : 0}`)}
+                                            >
+                                                {storyState.terminada && !storyState.activa ? null : (
+                                                    <div className="mt-1.5 space-y-1">
+                                                        <p className="max-w-[78%] text-sm text-stone-100">{storyPlace(storyState, missionPlayer?.map).objetivo}</p>
+                                                        <MissionWay tone="historia" way={wayTo(missionGuide?.historia, missionPlayer, storyState.marcas)} />
                                                     </div>
-                                                    <QuestProgressRows quest={quest} />
-                                                </button>
-                                            ))}
-                                        </div>
-                                    ) : (
-                                        <div className="flex min-h-[260px] items-center justify-center px-4 text-center text-sm text-stone-400">
-                                            No tenes misiones activas. Hablale a un NPC con signo amarillo para pedir una.
-                                        </div>
-                                    )}
+                                                )}
+                                            </MissionRow>
+                                        ) : null}
+                                        <h3 className={`flex items-baseline justify-between gap-3 px-1 text-sm font-semibold text-amber-200 ${storyState ? "pt-3" : ""}`}>
+                                            Misiones comunes
+                                            <span className="text-xs font-normal tabular-nums text-stone-400">{`${visibleQuestEntries.filter((quest) => quest.status !== "available").length} de 3`}</span>
+                                        </h3>
+                                        {visibleQuestEntries.map((quest) => (
+                                            <MissionRow
+                                                key={quest.id}
+                                                title={quest.name}
+                                                status={quest.status === "ready" ? "Lista para entregar" : questStatusLabel(quest.status)}
+                                                highlight={quest.status === "ready"}
+                                                selected={selectedQuest?.id === quest.id}
+                                                onSelect={() => setSelectedMission(quest.id)}
+                                                tracking={quest.siguiendo}
+                                                onTrack={(on) => onSendCommand?.(`/questseguir ${quest.id} ${on ? 1 : 0}`)}
+                                            >
+                                                <QuestProgressRows quest={quest} />
+                                                <div className="mt-2.5 space-y-1">
+                                                    <MissionWay way={wayTo(missionGuide?.misiones[quest.id], missionPlayer)} />
+                                                    <MissionNote way={missionGuide?.misiones[quest.id]} />
+                                                </div>
+                                            </MissionRow>
+                                        ))}
+                                        {visibleQuestEntries.length ? null : (
+                                            <p className="px-1 py-2 text-sm leading-6 text-stone-400">
+                                                No tenés ninguna. Hablale a alguien con un signo amarillo arriba para pedir una.
+                                            </p>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
 
                             <div className="min-h-0 overflow-hidden rounded border border-amber-200/10 bg-black/28">
-                                {selectedQuest ? (
+                                {isStorySelected && storyState ? (
+                                    <StoryMissionDetail
+                                        state={storyState}
+                                        way={missionGuide?.historia}
+                                        player={missionPlayer}
+                                        musicVolume={musicVolume}
+                                        send={(command) => onSendCommand?.(command)}
+                                        onClose={onClose}
+                                    />
+                                ) : selectedQuest ? (
                                     <div className="h-full overflow-y-auto p-4">
                                         <div className="flex items-start justify-between gap-3">
                                             <div className="min-w-0">
-                                                <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-amber-200">
-                                                    Mision
-                                                </p>
-                                                <h3 className="mt-1 text-xl font-semibold leading-7 text-stone-50">
+                                                <h3 className="text-xl font-semibold leading-7 text-stone-50">
                                                     {selectedQuest.name}
                                                 </h3>
+                                                <p className={selectedQuest.status === "ready" ? "mt-0.5 text-sm text-amber-200" : "mt-0.5 text-sm text-stone-400"}>
+                                                    {questStatusLabel(selectedQuest.status)}
+                                                </p>
                                             </div>
-                                            <span className={selectedQuest.status === "ready" ? "text-sm text-amber-200" : "text-sm text-stone-400"}>
-                                                {questStatusLabel(selectedQuest.status)}
-                                            </span>
+                                            {canAbandonQuest(selectedQuest) ? (
+                                                <TrackSwitch
+                                                    on={Boolean(selectedQuest.siguiendo)}
+                                                    name={selectedQuest.name}
+                                                    label="En pantalla"
+                                                    onChange={(on) => onSendCommand?.(`/questseguir ${selectedQuest.id} ${on ? 1 : 0}`)}
+                                                />
+                                            ) : null}
                                         </div>
 
                                         <p className="mt-4 text-sm leading-6 text-stone-300">{selectedQuest.desc}</p>
@@ -2820,7 +2938,10 @@ export default function WoaoHubModal({
                                                 <span className="block truncate text-base font-semibold text-stone-50">
                                                     {route.name}
                                                 </span>
-                                                <span className="text-xs text-stone-400">Entrada · mapa {route.map}</span>
+                                                <span className="text-xs text-stone-400">
+                                                    Entrada · mapa {route.map}
+                                                    {worldBossNames(bossEventState, route.key)}
+                                                </span>
                                             </span>
                                             <span className="shrink-0 text-sm font-semibold text-amber-200">
                                                 {BETA_FREE_TRAVEL ? "Gratis" : `${formatAmount(route.cost)} pts`}
@@ -3010,7 +3131,7 @@ export default function WoaoHubModal({
                         </button>
                     </div>
                 ) : (
-                    <div className="flex shrink-0 justify-end border-t border-amber-200/10 bg-black/20 px-4 py-3">
+                    <div className="flex shrink-0 justify-end border-t border-amber-200/10 bg-black/20 px-4 py-3 [@media(max-height:500px)]:hidden">
                         <button
                             type="button"
                             onClick={onClose}

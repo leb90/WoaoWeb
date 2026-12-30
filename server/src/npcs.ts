@@ -626,7 +626,8 @@ function handleNpcSpellKillUser(npc: NpcCharacter, user: PlayerCharacter) {
 
     withUserClient(user.id, (userClient) => {
         handleProtocol.console(`${npc.nameCharacter} te ha matado.`, "red", 1, 0, userClient);
-        handleProtocol.console("En 15 segundos entraras al mundo de los muertos.", "gray", 1, 0, userClient);
+        // En las mazmorras se vuelve a la entrada (dungeons.ts lo avisa).
+        if (!require("./dungeons").isDungeonInstanceMap(user.map)) handleProtocol.console("En 15 segundos entraras al mundo de los muertos.", "gray", 1, 0, userClient);
     });
 
     if (user.disconnectOnDeath && !getClientById(user.id)) {
@@ -2802,6 +2803,7 @@ function Npcs(this: NpcsApi) {
             const npc = getNpc(idNpc);
             require("./bloodCastle").onNpcDied(Number(npc?.templateNpcIndex ?? 0), Number(npc?.map ?? 0));
             require("./summonRoom").onNpcDied(npc);
+            require("./worldBosses").onNpcDied(npc);
 
             if (isSummonedNpc(npc)) {
                 despawnSummon(npc);
@@ -3317,13 +3319,15 @@ function Npcs(this: NpcsApi) {
 
                         withUserClient(idUser, (userClient) => {
                             handleProtocol.console(`${npc.nameCharacter} te ha matado.`, "red", 1, 0, userClient);
-                            handleProtocol.console(
-                                "En 15 segundos entraras al mundo de los muertos.",
-                                "gray",
-                                1,
-                                0,
-                                userClient,
-                            );
+                            if (!require("./dungeons").isDungeonInstanceMap(user.map)) {
+                                handleProtocol.console(
+                                    "En 15 segundos entraras al mundo de los muertos.",
+                                    "gray",
+                                    1,
+                                    0,
+                                    userClient,
+                                );
+                            }
                         });
 
                         if (user.disconnectOnDeath && !getClientById(idUser)) {

@@ -1,4 +1,4 @@
-// El Ciempiés Colosal de la Cueva de la Cola, que se mueve como el Moldorm de Link's Awakening
+// El Ciempiés Colosal de la Madriguera del Ciempiés, que se mueve como el Moldorm de Link's Awakening
 // (docs/mazmorras/03-CUEVA_DE_LA_COLA.md, sección 6.1; código del original en zladx/LADX-Disassembly,
 // 04_moldorm.asm y 04_minimoldorm.asm):
 // - la cabeza va en una de 16 direcciones (de a 22,5°) a velocidad constante y gira una dirección por vez (en el

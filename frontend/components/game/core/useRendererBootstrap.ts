@@ -36,6 +36,7 @@ import {
     getHudStatusTextStyle,
     setTextIfChanged,
 } from "../rendering/textStyles";
+import { applyHudToEngine } from "./engineHud";
 import { Engine } from "../engine/Engine";
 import { exposeTeaserControls } from "../../../lib/teaserRecording";
 import { getHoverRelation, updateHoverHighlight } from "../rendering/hoverHighlight";
@@ -232,6 +233,7 @@ export function useRendererBootstrap(options: UseRendererBootstrapOptions) {
                 engine.runtimeTiming = options.runtimeTimingRef.current;
                 engine.isServerDriven = Boolean(options.connection);
                 engine.partyMemberIds = options.partyMemberIdsRef.current;
+                applyHudToEngine(engine, options.playerHudRef.current);
                 engine.canProcessMovementInput =
                     options.canProcessMovementInput;
                 options.engineRef.current = engine;

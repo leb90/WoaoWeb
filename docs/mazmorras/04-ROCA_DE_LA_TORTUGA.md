@@ -1,17 +1,17 @@
-# Roca de la Tortuga
+# Montaña de Ceniza
 
-Fecha: 2026-10-26. Estado: **diseño aprobado** (nombres, cuerpos, gráficos y construcción por etapas). Leandro pidió que el Gancho y el Brazalete de Fuerza se hagan como en el original, para que queden listos para las mazmorras que los dan, y un sprite nuevo para la Cabeza de la Tortuga. El sistema (instancias, grupo, ítems de mazmorra, mecánicas) está en [../MAZMORRAS.md](../MAZMORRAS.md); el patrón de la serie, en [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md).
+Fecha: 2026-10-26. Estado: **diseño aprobado** (nombres, cuerpos, gráficos y construcción por etapas). Leandro pidió que el Gancho y el Brazalete del Titán se hagan como en el original, para que queden listos para las mazmorras que los dan, y un sprite nuevo para la Cabeza de la Tortuga. El sistema (instancias, grupo, ítems de mazmorra, mecánicas) está en [../MAZMORRAS.md](../MAZMORRAS.md); el patrón de la serie, en [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md).
 
-**Lugar en la serie: a definir.** Leandro pasa las mazmorras sin orden y el orden se decide al final, según qué ítem pide cada una. Usa la **Pluma de Roc** (Cueva de la Cola) y, como en el original, el **Gancho** y el **Brazalete de Fuerza**, que en Link's Awakening dan otras mazmorras. Esos dos se hacen ahora y quedan listos para cuando se diseñen sus mazmorras; mientras tanto, un GM los da con `/mazmorra item` para probar, como se hizo con la Pluma en la Caverna. Las bombas y el arco los tiene todo el mundo desde la primera mazmorra (sección 6.3). En el original es la octava, la última antes del final.
+**Lugar en la serie: a definir.** Leandro pasa las mazmorras sin orden y el orden se decide al final, según qué ítem pide cada una. Usa la **Pluma de Viento** (Madriguera del Ciempiés) y, como en el original, el **Gancho** y el **Brazalete del Titán**, que en Link's Awakening dan otras mazmorras. Esos dos se hacen ahora y quedan listos para cuando se diseñen sus mazmorras; mientras tanto, un GM los da con `/mazmorra item` para probar, como se hizo con la Pluma en la Caverna. Las bombas y el arco los tiene todo el mundo desde la primera mazmorra (sección 6.3). En el original es la octava, la última antes del final.
 
 Adaptación de la **Roca Tortuga** (*Turtle Rock*), el nivel 8 de *Link's Awakening*, que da la **Vara de Fuego**. Acá el ítem es el **Polvo de Fuego**. No se copia baldosa por baldosa; se respeta la estructura jugable:
 - **Es la más grande y laberíntica de la serie:** 45 salas, 6 pasajes y un tramo afuera.
 - **Hay que volver atrás muchas veces:** el centro (la Laguna central) es el punto de paso, y los pasajes y un portal acortan las vueltas.
 - **Primera parte, sin el ítem:** seis llaves chicas, el mapa, la brújula, el pico de piedra y cinco minijefes que ya se vieron en otras mazmorras (revanchas).
 - **Mitad de mazmorra:** por las salas oscuras se llega al pasaje de lava, al **Gigante Púgil** (el minijefe propio) y al **Polvo de Fuego**.
-- **Con el Polvo:** se encienden antorchas (llave 7), se derrite el hielo de los dos pasajes que faltan (la Tortuga Espinosa, la llave del jefe y la puerta del jefe) y se pelea con la **Cabeza Ardiente**.
+- **Con el Polvo:** se encienden antorchas (llave 7), se derrite el hielo de los dos pasajes que faltan (la Tortuga Espinosa, la llave del jefe y la puerta del jefe) y se pelea con la **Caldera Viva**.
 
-![Plano de la Roca de la Tortuga](04-roca-de-la-tortuga.png)
+![Plano de la Montaña de Ceniza](04-roca-de-la-tortuga.png)
 
 ## 1. Cómo funciona el original
 
@@ -37,9 +37,9 @@ Lo leímos con el mapa del pedido y lo cruzamos con el código del juego (el des
 
 | Mapa | Nombre | Qué entra |
 |---|---|---|
-| **540** | Roca de la Tortuga | La grilla entera del original en un solo mapa: 8 × 8 celdas de 12 × 12 baldosas (89 × 89), con 45 salas. Las celdas vacías y las de los pasajes son roca. |
+| **540** | Montaña de Ceniza | La grilla entera del original en un solo mapa: 8 × 8 celdas de 12 × 12 baldosas (89 × 89), con 45 salas. Las celdas vacías y las de los pasajes son roca. |
 | **541** | Pasajes de lava y Afuera | Los 6 pasajes de costado, como túneles vistos desde arriba (lava, plataformas, hielo), y el sendero de afuera. |
-| **542** | Guarida de la Cabeza Ardiente | La laguna de lava del jefe, la sala del trofeo y el portal de salida. Va aparte por el combate de hasta 5 jugadores. |
+| **542** | Guarida de la Caldera Viva | La laguna de lava del jefe, la sala del trofeo y el portal de salida. Va aparte por el combate de hasta 5 jugadores. |
 
 - **Las salas son de 12 × 12,** más chicas que las de la Cueva (16 × 12) y más cerca de las de Zelda (10 × 8). Así la grilla de 8 × 8 entra entera en un mapa y el mapa grande de la Mochila la muestra completa, como en el original.
 - **Los pasajes de costado no se pueden hacer en AO:** pasan a ser túneles vistos desde arriba, donde las plataformas son islas entre lava.
@@ -71,19 +71,19 @@ Celdas (columna, fila) desde arriba a la izquierda, de 0 a 7. El número de sect
 | Laguna central | (4,5) | 2 | Roca rodante sobre una laguna de lava: con ella se arma el camino al norte. **Escalera A** (pasaje A ↔ B) | — | Lava |
 | Bloque cerrado | (4,4) | 2 | Bloque con cerradura **L1** al este | — | — |
 | Hélices | (3,4) | 2 | **Escalera K** (pasaje K ↔ L); antorchas encendidas | 3 hélices | — |
-| Recarga | (2,4) | 6 | Vasijas con pociones (se levantan con el Brazalete de Fuerza) | — | Lava |
+| Recarga | (2,4) | 6 | Vasijas con pociones (se levantan con el Brazalete del Titán) | — | Lava |
 
 **Sureste** (fase B)
 | Sala | Celda | Sector | Contenido | Criaturas | Trampas |
 |---|---|---|---|---|---|
-| Pico de piedra | (7,7) | 8 | **Pico de piedra**; la **escalera L** está tapada por vasijas (Brazalete de Fuerza); al vaciarla se abre el norte | 4 serpientes | Pozos |
-| Golem de la Bola | (7,6) | 7 | **Revancha: Golem de la Bola** (el Smasher): se le tira su propia bola con el Brazalete de Fuerza; abre norte, oeste y sur | Minijefe | Se cierra |
-| Búho del botón | (7,5) | 8 | Búho (pista de la roca rodante). Te encierra: el botón está bajo una vasija, que se levanta con el Brazalete de Fuerza. **Escalera J** | 2 babosas | Ojo de piedra, pozos |
+| Pico de piedra | (7,7) | 8 | **Pico de piedra**; la **escalera L** está tapada por vasijas (Brazalete del Titán); al vaciarla se abre el norte | 4 serpientes | Pozos |
+| Golem de la Bola | (7,6) | 7 | **Revancha: Golem de la Bola** (el Smasher): se le tira su propia bola con el Brazalete del Titán; abre norte, oeste y sur | Minijefe | Se cierra |
+| Búho del botón | (7,5) | 8 | Búho (pista de la roca rodante). Te encierra: el botón está bajo una vasija, que se levanta con el Brazalete del Titán. **Escalera J** | 2 babosas | Ojo de piedra, pozos |
 | Roca del pozo | (6,6) | 7 | Roca rodante sobre un pozo en diagonal: tapar todos da la **K2** | 2 babosas | Pozos |
 | Cristal | (6,5) | 7 | **Cristal**: al golpearlo se invierten los bloques de color de toda la mazmorra (los azules bajan y los naranjas suben, o al revés) | — | — |
 | Escalera C | (5,5) | 11 | **Escalera C** (pasaje C ↔ D, al final) | — | — |
 | Cofre trampa | (5,6) | 7 | Cofre del que sale una babosa | — | Lava |
-| Vasijas | (4,6) | 7 | Un botón bajo una vasija (Brazalete de Fuerza) abre el este y el sur | Hada | 2 chispas |
+| Vasijas | (4,6) | 7 | Un botón bajo una vasija (Brazalete del Titán) abre el este y el sur | Hada | 2 chispas |
 | Imitadores | (4,7) | 7 | Al vencer a los imitadores aparece la **escalera I** (pasaje I ↔ J: atajo al Búho) | 2 imitadores | 2 braseros que escupen fuego |
 
 **Este y norte** (fase C)
@@ -131,10 +131,10 @@ Celdas (columna, fila) desde arriba a la izquierda, de 0 a 7. El número de sect
 | K ↔ L | Hélices ↔ Pico de piedra | Pilares sobre lava, 5 burbujas | Pluma |
 | Afuera | Salida afuera → cornisa de las Serpientes | Sendero por la ladera, **caracola secreta** y un mini gusano | — |
 
-### Mapa 542 (Guarida de la Cabeza Ardiente)
+### Mapa 542 (Guarida de la Caldera Viva)
 | Sala | Sector | Contenido |
 |---|---|---|
-| Guarida | 11 | Laguna de lava de unas 16 × 10 con piso alrededor, en una sala de unas 22 × 16. **Jefe: Cabeza Ardiente** (sección 6.1) |
+| Guarida | 11 | Laguna de lava de unas 16 × 10 con piso alrededor, en una sala de unas 22 × 16. **Jefe: Caldera Viva** (sección 6.1) |
 | Sala del trofeo | 11 | Al norte, pasando un hueco de lava de un salto, como en el original. Cofre del jefe (trofeo y oro, una vez por día) y portal de salida |
 
 ## 4. Recorrido
@@ -202,7 +202,7 @@ Celdas (columna, fila) desde arriba a la izquierda, de 0 a 7. El número de sect
 
 ### Minijefes y jefe
 
-![Cuerpos de AO propuestos: Cabeza Ardiente, Gigante Púgil, Cíclope y Golem de la Bola](jefes/roca-de-la-tortuga.png)
+![Cuerpos de AO propuestos: Caldera Viva, Gigante Púgil, Cíclope y Golem de la Bola](jefes/roca-de-la-tortuga.png)
 
 En el original hay seis minijefes, cinco de ellos revanchas de las mazmorras anteriores. Acá las revanchas son los nuestros. Las de las mazmorras que todavía no existen usan un cuerpo de AO y se pueden cambiar cuando se diseñen:
 
@@ -211,7 +211,7 @@ En el original hay seis minijefes, cinco de ellos revanchas de las mazmorras ant
 | **Cabeza de la Tortuga** | La cabeza de la entrada | Entrada | Sprite nuevo: SwordTortoise (abajo) | Sale de la pared norte, se mueve de costado y estira el cuello para embestir. Abre la mazmorra |
 | **Cíclope** | Hinox (mazmorra 2) | Cíclope | Cíclope (582) | Embiste y empuja; guardián fuerte |
 | **Ogro del Rodillo** | Rolling Bones (mazmorra 1) | Ogro del Rodillo | Ogro (577), el de la Cueva | Igual que en la Cueva: el rodillo se salta |
-| **Golem de la Bola** | Smasher (mazmorra 6) | Golem de la Bola | Golem de Hierro (579) | Tira su bola de hierro, que queda un rato en el piso. Como en el original, se la levanta con el Brazalete de Fuerza y se le tira de vuelta: cada bolazo le saca mucha vida |
+| **Golem de la Bola** | Smasher (mazmorra 6) | Golem de la Bola | Golem de Hierro (579) | Tira su bola de hierro, que queda un rato en el piso. Como en el original, se la levanta con el Brazalete del Titán y se le tira de vuelta: cada bolazo le saca mucha vida |
 | **Serpientes Gemelas** | Serpientes Dodongo (mazmorra 3) | Serpientes | Serpiente (504), las de la Caverna | Como en el original: solo mueren tragando bombas (3 cada una), que se les ponen desde la cornisa alta. Como en la Caverna, hay que bajarlas juntas |
 | **Tortuga Espinosa** | Cue Ball (mazmorra 4) | Tortuga Espinosa | Tortuga gigante (539) | Como en la Gruta: da vueltas al anillo y embiste; aturdida al chocar, se le pega |
 | **Gigante Púgil** | Blaino (propio) | Gigante Púgil | Gigante (586) | Ver abajo |
@@ -221,7 +221,7 @@ En el original hay seis minijefes, cinco de ellos revanchas de las mazmorras ant
   - **Ataques:** tira cinco golpes cortos y después uno al azar. Uno es una embestida que te deja mareado unos 2,5 s. Otro es un **gancho** que te manda volando a la **Entrada**, como en el original.
   - **Defensa:** bloquea todo lo que le llega **de frente**, golpes y hechizos. Hay que pegarle de costado o por la espalda; en grupo, rodearlo.
   - **Al vencerlo:** se abre el paso al Polvo y aparece el portal-atajo.
-- **Jefe: Cabeza Ardiente** (Hot Head), en la Guarida (542), con el cuerpo del Genio Infernal (748), que ya es una bola de fuego. Cómo se pelea, en la sección 6.1.
+- **Jefe: Caldera Viva** (Hot Head), en la Guarida (542), con el cuerpo del Genio Infernal (748), que ya es una bola de fuego. Cómo se pelea, en la sección 6.1.
 - **Cabeza de la Tortuga:** la Tortuga gigante de AO es chica para una cabeza que sale de la roca. Se indexa la [SwordTortoise](https://opengameart.org/content/swordtortoise) de SCaydi (CC-BY 4.0: solo pide el crédito): una tortuga con púas vista de frente. Es un solo cuadro; el movimiento (de costado, el cuello que se estira, el temblor al recibir daño) lo hace el código, como con el Ciempiés.
 
 ![Cabeza de la Tortuga: SwordTortoise](jefes/cabeza-de-la-tortuga-propuesta.png)
@@ -260,11 +260,11 @@ Adapta la Vara de Fuego (*Magic Rod*) del original. Es un ítem de mazmorra como
   - **Enciende antorchas:** las de las salas oscuras, que se iluminan, y las dos de Antorchas, que dan la K7.
   - **Derrite el hielo:** los bloques de los pasajes A ↔ B y C ↔ D, que son el camino a la llave del jefe y al jefe.
   - **Quema criaturas:** hace daño de fuego y el doble a babosas, momias, hélices y vire.
-  - **Contra el jefe:** apaga a la Cabeza Ardiente en el aire y, cuando se le rompe la coraza, le hace daño directo.
+  - **Contra el jefe:** apaga a la Caldera Viva en el aire y, cuando se le rompe la coraza, le hace daño directo.
 - **Uso real:** sin el Polvo no se consiguen la K7 ni la llave del jefe, y no se llega al jefe ni se lo vence.
 - **Para las otras mazmorras:** sirve para antorchas, hielo y telarañas que tapan pasos.
 
-### 6.1 Cómo se pelea la Cabeza Ardiente (Hot Head)
+### 6.1 Cómo se pelea la Caldera Viva (Hot Head)
 
 Lo sacamos del código del original (`05_hot_head.asm`). La sala de Hot Head tiene una laguna de lava de 7 × 5 en una sala de 10 × 8; la de AO es más grande, para hasta 5 jugadores.
 
@@ -284,9 +284,9 @@ Lo sacamos del código del original (`05_hot_head.asm`). La sala de Hot Head tie
   - En la fase 2: más chico.
 - **Pista del búho de la Guarida:** "Apagala en el aire con el Polvo y pegale mientras es carbón."
 
-### 6.2 Los otros ítems que usa: Gancho y Brazalete de Fuerza
+### 6.2 Los otros ítems que usa: Gancho y Brazalete del Titán
 
-En el original esta mazmorra pide el Gancho (mazmorra 5) y el Brazalete de Fuerza (la Pulsera, mazmorra 2). Se hacen ahora, como ítems de mazmorra de la serie, y quedan listos para cuando se diseñen esas mazmorras. Van en sus casillas de la Mochila y en las teclas Z o X, y solo funcionan adentro.
+En el original esta mazmorra pide el Gancho (mazmorra 5) y el Brazalete del Titán (la Pulsera, mazmorra 2). Se hacen ahora, como ítems de mazmorra de la serie, y quedan listos para cuando se diseñen esas mazmorras. Van en sus casillas de la Mochila y en las teclas Z o X, y solo funcionan adentro.
 
 - **Gancho** (*Hookshot*):
   - **Qué hace:** tira una cadena hacia adonde mirás, hasta 7 baldosas.
@@ -294,7 +294,7 @@ En el original esta mazmorra pide el Gancho (mazmorra 5) y el Brazalete de Fuerz
   - **Si pega en una criatura,** la aturde un momento y le saca un poco de vida.
   - **Si no encuentra nada,** vuelve.
   - **Acá:** el cofre de la Poción, el de 200 de oro de la Salida afuera, el bloque de la Oscura del medio y la gárgola del pasaje G ↔ H. Y el oro de Pozos y chispas, si no se salta.
-- **Brazalete de Fuerza** (la *Power Bracelet*):
+- **Brazalete del Titán** (la *Power Bracelet*):
   - **Levantar:** levanta lo que tenés adelante (vasijas, piedras chicas, la bola del Golem) y lo llevás sobre la cabeza. Mientras lo llevás podés caminar, pero no atacar.
   - **Tirar:** apretando otra vez lo tirás hacia adonde mirás, hasta 4 baldosas. Se rompe al caer y lastima a la criatura que toque.
   - **Debajo puede haber algo:** un botón, una escalera o un objeto.
@@ -312,14 +312,14 @@ En Zelda se compran: no los da ninguna mazmorra. Acá los tiene todo el mundo de
 
 ## 7. Qué cambia respecto del original
 
-El Gancho y el Brazalete de Fuerza se usan como en el original (sección 6.2), y las bombas y el arco son los básicos que tiene todo el mundo (sección 6.3). Solo se reemplaza lo que es del mundo de afuera, sin cambiar el rol de cada sala:
+El Gancho y el Brazalete del Titán se usan como en el original (sección 6.2), y las bombas y el arco son los básicos que tiene todo el mundo (sección 6.3). Solo se reemplaza lo que es del mundo de afuera, sin cambiar el rol de cada sala:
 
 | En el original | Para qué | Acá |
 |---|---|---|
 | Canción del Alma de la Rana | Despertar la cabeza de la entrada | Despierta sola al llegar |
 | Bombas | Paredes bombeables y las Serpientes Dodongo | **Igual que en el original** (sección 6.3): las paredes rajadas se vuelan y las Serpientes se las tragan |
 | Gancho | El oro de la Salida afuera, la medicina, un bloque de la sala oscura y un pasaje | **Igual que en el original** (sección 6.2) |
-| Brazalete de Fuerza | Vasijas sobre botones y la bola de Smasher | **Igual que en el original** (sección 6.2) |
+| Brazalete del Titán | Vasijas sobre botones y la bola de Smasher | **Igual que en el original** (sección 6.2) |
 | Arco | La estatua-ojo | **Igual que en el original**: una flecha |
 | Polvo mágico | Encender las salas oscuras antes de tener la vara | Se cruzan a oscuras; con el Polvo se iluminan |
 | Pico de piedra | Que hablen los búhos | Igual: sin el pico, los búhos no dicen nada |
@@ -339,7 +339,7 @@ Faltan:
 |---|---|
 | Polvo de Fuego | El ítem: la llamarada, con su efecto que vuela (sección 6) |
 | Gancho | Cadena que engancha y arrastra, o aturde (sección 6.2) |
-| Brazalete de Fuerza | Levantar, llevar y tirar vasijas, piedras y la bola del Golem (sección 6.2) |
+| Brazalete del Titán | Levantar, llevar y tirar vasijas, piedras y la bola del Golem (sección 6.2) |
 | Antorchas | Apagadas y encendidas; al encender todas las de una sala aparece un cofre |
 | Salas oscuras | Se ve poco hasta encender las antorchas de la sala |
 | Bloques de hielo | Tapan el paso hasta derretirlos con el Polvo |
@@ -348,13 +348,13 @@ Faltan:
 | Ojo de piedra y braseros | Disparan fuego por su fila o columna: el ojo, al verte; el brasero, cada tanto |
 | Burbujas de lava | Saltan de la lava en puntos fijos |
 | Remolino | Arrastra hacia el centro, salvo al que está en el aire; el centro lleva a la Entrada |
-| Vasijas | Se levantan con el Brazalete de Fuerza; abajo puede haber un botón |
+| Vasijas | Se levantan con el Brazalete del Titán; abajo puede haber un botón |
 | Estatua-ojo | Una flecha suelta una llave |
 | Pico de piedra y búhos | Ítem de la corrida, como el mapa; sin él los búhos no hablan. Va en la Mochila |
 | Serpientes que tragan bombas | Las Serpientes Gemelas solo mueren con bombas (3 cada una) |
 | Golpes de frente bloqueados y gancho a la Entrada | El Gigante Púgil |
 | Imitadores | Criaturas que se mueven al revés que el jugador más cercano |
-| Cabeza de la Tortuga, Tortuga Espinosa y Cabeza Ardiente | Movimiento propio de cada una (sección 5 y 6.1) |
+| Cabeza de la Tortuga, Tortuga Espinosa y Caldera Viva | Movimiento propio de cada una (sección 5 y 6.1) |
 
 ## 9. Los 11 sectores del pedido
 
@@ -364,7 +364,7 @@ Faltan:
 | 2. Sector central principal | Laguna central, Mapa, Bloque cerrado y Hélices: el punto de paso al que se vuelve siempre |
 | 3. Rama superior de exploración | El norte: Momias, Serpientes, Lava, Salida afuera, Bloques, el Pasillo G y el Afuera |
 | 4. Sector del ítem principal | Pasaje E ↔ F y Sala del Polvo |
-| 5. Puzzle con fuego | Las salas oscuras, Antorchas (K7), los pasajes con hielo y la Cabeza Ardiente |
+| 5. Puzzle con fuego | Las salas oscuras, Antorchas (K7), los pasajes con hielo y la Caldera Viva |
 | 6. Rama izquierda secundaria | Cíclope, Roca rodante, Ogro del Rodillo, Vire y chispa (K1), Brújula con el remolino y Recarga |
 | 7. Rama derecha de progresión | Vire y lava, Cuchillas, Babosas, Cristal, Roca del pozo (K2), Golem de la Bola, Vasijas, Cofre trampa e Imitadores |
 | 8. Lore / pista | Pico de piedra y los búhos (Búho del botón, Babosas, Estatua-ojo y la Guarida) |
@@ -376,15 +376,15 @@ Faltan:
 
 Es la mazmorra más grande. Para que cada parte se pueda probar y mergear sola, se arma en cuatro PR después de este:
 1. **Los tres ítems:**
-   - Polvo de Fuego, Gancho y Brazalete de Fuerza, con sus efectos (la llamarada, la cadena, lo que se lleva y se tira);
+   - Polvo de Fuego, Gancho y Brazalete del Titán, con sus efectos (la llamarada, la cadena, lo que se lleva y se tira);
    - lo que tocan: antorchas, hielo, vasijas y postes para el Gancho;
    - probados en la mazmorra de prueba.
-2. **Mecánicas de recorrido.** Las compartidas con la Gruta de la Botella ya están hechas ([../MAZMORRAS.md](../MAZMORRAS.md), sección 13): salas oscuras, cristal y bloques de color, remolino, imitadores, pico y búhos. Faltan las propias: roca rodante, ojo de piedra y braseros (que consultan el Campo de Protección), burbujas de lava, estatua-ojo (con flecha) y las Serpientes que tragan bombas.
+2. **Mecánicas de recorrido.** Las compartidas con la Gruta del Genio ya están hechas ([../MAZMORRAS.md](../MAZMORRAS.md), sección 13): salas oscuras, cristal y bloques de color, remolino, imitadores, pico y búhos. Faltan las propias: roca rodante, ojo de piedra y braseros (que consultan el Campo de Protección), burbujas de lava, estatua-ojo (con flecha) y las Serpientes que tragan bombas.
 3. **Mapas 540-542, criaturas, revanchas y música:**
    - el recorrido completo hasta la puerta del jefe;
    - las revanchas, con los minijefes de la Cueva y de la Caverna;
    - tres temas y uno de combate. Candidatos libres en OpenGameArt: *Lava Area Theme*, *Tower of Lava*, *Shrine to the Smoldering Volcano* y, para el combate, *Lava Dungeon Battle*.
-4. **Jefes:** Cabeza de la Tortuga (sprite nuevo), Gigante Púgil, Golem de la Bola, Tortuga Espinosa y Cabeza Ardiente. La prueba completa en vivo va acá.
+4. **Jefes:** Cabeza de la Tortuga (sprite nuevo), Gigante Púgil, Golem de la Bola, Tortuga Espinosa y Caldera Viva. La prueba completa en vivo va acá.
 
 **Números:**
 - Mapas 540-542.
@@ -398,10 +398,10 @@ Aprobado por Leandro (2026-10-26):
 
 | Tema | Decisión |
 |---|---|
-| Nombre de la mazmorra | Roca de la Tortuga |
+| Nombre de la mazmorra | Montaña de Ceniza |
 | Ítem | Polvo de Fuego, en la casilla de la Vara mágica de la Mochila |
-| Otros ítems | El Gancho y el Brazalete de Fuerza se hacen ahora, como en el original, y quedan listos para sus mazmorras |
-| Jefe | Cabeza Ardiente, con el cuerpo del Genio Infernal |
+| Otros ítems | El Gancho y el Brazalete del Titán se hacen ahora, como en el original, y quedan listos para sus mazmorras |
+| Jefe | Caldera Viva, con el cuerpo del Genio Infernal |
 | Minijefe propio | Gigante Púgil, con el cuerpo del Gigante |
 | Revanchas | Cíclope, Ogro del Rodillo, Golem de la Bola, Serpientes Gemelas y Tortuga Espinosa |
 | Cabeza de la Tortuga | Sprite nuevo: SwordTortoise |

@@ -1,0 +1,59 @@
+{
+    "dungeons": [
+        { "id": "catacumbas_ullathorpe", "nombre": "Catacumbas de Ullathorpe", "mapas": [40, 41, 42], "jefes": ["bursol"] },
+        { "id": "oeste_nix", "nombre": "Dungeon oeste de Nix", "mapas": [33], "jefes": ["faren"] },
+        { "id": "minas", "nombre": "Minas Rapajik", "mapas": [50, 51, 52], "jefes": ["tirgan"] },
+        { "id": "catacumbas_nix", "nombre": "Catacumbas de Nix", "mapas": [43, 44, 45], "jefes": ["mirgan"] },
+        { "id": "cueva_oscura", "nombre": "Cueva Oscura", "mapas": [244], "jefes": ["hechicera"] },
+        { "id": "piramides", "nombre": "Pirámides", "mapas": [178, 179, 180, 181, 182], "viaje": "21", "jefes": ["mummyPharaoh"] },
+        { "id": "terror", "nombre": "Bosque del Terror", "mapas": [112, 175], "viaje": "112", "jefes": ["gollum", "devir"] },
+        { "id": "minotauro", "nombre": "Laberinto del Minotauro", "mapas": [272, 273, 274, 275, 276], "jefes": ["colossus"] },
+        { "id": "helado", "nombre": "Dungeon Helado", "mapas": [90, 91, 92], "viaje": "90", "jefes": ["iceKnight"] },
+        { "id": "tenebroso", "nombre": "Dungeon Tenebroso", "mapas": [79, 147, 148], "viaje": "79", "jefes": ["rey_mago"] },
+        { "id": "isla_extrana", "nombre": "Isla Extraña", "mapas": [102, 279], "viaje": "102", "jefes": ["darkKnight"] },
+        { "id": "veriil", "nombre": "Dungeon Veriil", "mapas": [139, 140, 141, 142, 143, 144, 145, 146], "viaje": "139", "jefes": ["lostel"] },
+        { "id": "dragon", "nombre": "Dungeon Dragon", "mapas": [158, 159, 160, 161, 162], "viaje": "160", "jefes": ["dragon_legendario", "dragon_verde", "dragon_azul"] }
+    ],
+    "jefes": {
+        "mummyPharaoh": { "npc": 611, "nivel": 40, "mapa": 182 },
+        "iceKnight": { "npc": 633, "nivel": 40, "mapa": 92 },
+        "darkKnight": { "npc": 726, "nombre": "Caballero Oscuro", "nivel": 45, "mapa": 279 },
+        "gollum": { "npc": 594, "nivel": 35, "mapa": 175 },
+        "bursol": {
+            "npc": 700, "nombre": "Bursol el Caníbal", "nivel": 20, "mapa": 42, "cadaHoras": 3, "duraMinutos": 60,
+            "medidas": { "maxHp": 40000, "minHit": 90, "maxHit": 160, "poderAtaque": 160, "poderEvasion": 90, "exp": 90000, "gold": 2500 },
+            "aviso": "Bursol el Caníbal salió a comer. Está en el fondo de las Catacumbas de Ullathorpe."
+        },
+        "faren": {
+            "npc": 701, "nombre": "Faren el Rastreador", "nivel": 20, "mapa": 33, "cadaHoras": 3, "duraMinutos": 60,
+            "medidas": { "maxHp": 45000, "minHit": 90, "maxHit": 170, "poderAtaque": 160, "poderEvasion": 100, "exp": 100000, "gold": 2500 },
+            "aviso": "Faren el Rastreador encontró un rastro nuevo: el de ustedes. Está en el dungeon oeste de Nix."
+        },
+        "tirgan": {
+            "npc": 703, "nombre": "Tirgan el Desterrado", "nivel": 25, "mapa": 52, "cadaHoras": 4, "duraMinutos": 60,
+            "medidas": { "maxHp": 60000, "minHit": 130, "maxHit": 220, "poderAtaque": 190, "poderEvasion": 120, "exp": 160000, "gold": 3500 },
+            "aviso": "Tirgan el Desterrado volvió por lo suyo. Está en lo más hondo de las Minas Rapajik."
+        },
+        "mirgan": {
+            "npc": 702, "nombre": "Mirgan la Maldita", "nivel": 25, "mapa": 45, "cadaHoras": 4, "duraMinutos": 60,
+            "medidas": { "maxHp": 65000, "minHit": 130, "maxHit": 230, "poderAtaque": 190, "poderEvasion": 130, "exp": 170000, "gold": 3500 },
+            "aviso": "Mirgan la Maldita se levantó de su tumba. Está en las Catacumbas de Nix."
+        },
+        "colossus": {
+            "npc": 704, "nombre": "Colossus", "nivel": 35, "mapa": 276, "cadaHoras": 5, "duraMinutos": 90,
+            "medidas": { "maxHp": 160000, "minHit": 260, "maxHit": 420, "poderAtaque": 260, "poderEvasion": 160, "exp": 550000, "gold": 8000 },
+            "aviso": "Colossus despertó y tiembla todo el Laberinto del Minotauro."
+        },
+        "lostel": {
+            "npc": 705, "nombre": "Lostel el Caído", "nivel": 40, "mapa": 146, "cadaHoras": 6, "duraMinutos": 90,
+            "medidas": { "maxHp": 280000, "minHit": 380, "maxHit": 620, "poderAtaque": 300, "poderEvasion": 200, "exp": 1200000, "gold": 14000 },
+            "aviso": "Lostel el Caído abrió los ojos en el fondo del Dungeon Veriil."
+        },
+        "hechicera": { "npc": 631, "nivel": 30, "mapa": 244, "fijo": true },
+        "devir": { "npc": 699, "nivel": 35, "mapa": 175, "fijo": true },
+        "rey_mago": { "npc": 761, "nivel": 40, "mapa": 148, "fijo": true },
+        "dragon_verde": { "npc": 563, "nivel": 45, "mapa": 158, "fijo": true },
+        "dragon_azul": { "npc": 568, "nivel": 45, "mapa": 158, "fijo": true },
+        "dragon_legendario": { "npc": 754, "nivel": 50, "mapa": 162, "fijo": true }
+    }
+}

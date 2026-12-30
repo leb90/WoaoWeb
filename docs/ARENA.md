@@ -101,7 +101,7 @@ Cada clase va con la raza que mejor le rinde según `docs/balance/RAZAS.md`. La 
 | Chamán | Elfo | Set Elemental y Anillo de Energía |
 
 Los datos están en dos lugares que hay que cambiar juntos:
-- `server/src/arenaClasses.ts`: equipo, hechizos, raza y cabezas.
+- `server/src/arenaClasses.ts`: equipo, hechizos y raza (las caras salen de `raceLooks.ts`).
 - `frontend/lib/arenas.ts`: textos y apariencia de la página.
 
 `server/src/arenaClasses.test.ts` comprueba que cada clase pueda ponerse su equipo y aprender sus hechizos.

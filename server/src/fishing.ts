@@ -14,7 +14,7 @@ const vars = require("./vars");
 const handleProtocol = require("./handleProtocol") as HandleProtocolApi;
 const socket = require("./socket") as SocketApi;
 const workingLock = require("./workingLock");
-const { isWaterGraphic } = require("./waterTiles");
+const { isWaterTileGraphics } = require("./waterTiles");
 const workProfessions = require("./workProfessions");
 
 type FishingUser = RuntimeCharacter & {
@@ -95,7 +95,7 @@ function isWaterTile(idMap: number, pos: Position) {
     const graphicLayer1 = tile?.graphics?.[1] ?? 0;
     const graphicLayer2 = tile?.graphics?.[2] ?? 0;
 
-    return isWaterGraphic(graphicLayer1) && !graphicLayer2;
+    return isWaterTileGraphics(graphicLayer1, graphicLayer2);
 }
 
 function isAdjacentToWater(idMap: number, pos: Position) {

@@ -1,9 +1,9 @@
-// Los jefes de la Torre del Águila (docs/mazmorras/08-TORRE_DEL_AGUILA.md), movidos por el server (customMotion) como
+// Los jefes de la Torre de la Tormenta (docs/mazmorras/08-TORRE_DEL_AGUILA.md), movidos por el server (customMotion) como
 // los de las otras mazmorras. En la plantilla se marcan con `flautista` y `aguila`.
 // - El Flautista (el Grim Creeper): no se lo puede lastimar. Al entrar toca la flauta y llama a sus murciélagos
 //   (`murcielagos`: la plantilla; `bandada`: cuántos). Si los matan a todos, dice su frase y huye; si tardan, toca otra
 //   vez y vuelven los que faltan. Después aparece montado en el Águila.
-// - El Águila Malvada (el Evil Eagle), en lo alto de la torre: ronda alto fuera de alcance y ataca de tres maneras.
+// - El Águila de la Tormenta (el Evil Eagle), en lo alto de la torre: ronda alto fuera de alcance y ataca de tres maneras.
 //   La pasada: cruza la terraza a baja altura por la fila de alguien (ahí se la golpea; empuja al que atropella). El
 //   viento: se queda en un costado y aletea: empuja a todos hacia el borde del otro lado (el que se cae va a parar al
 //   piso de abajo), mientras tira plumas por las filas; con el Campo de Protección de frente, el viento no empuja y la
@@ -41,7 +41,7 @@ const EAGLE_DIVE_MS = 260;
 const EAGLE_DIVE_DAMAGE = 0.15;
 const EAGLE_GROUNDED_MS = 4_000;
 const EAGLE_DEATH_MS = 1_600;
-const EAGLE_BODY_PERCHED = 585;
+const EAGLE_BODY_PERCHED = 732;
 const TOUCH_COOLDOWN_MS = 900;
 
 type Pos = { x: number; y: number };
@@ -174,7 +174,7 @@ function present(npc: any) {
 
 function face(npc: any, toward: Pos) {
     npc.heading = headingFrom(npc.pos, toward);
-    require("./npcs").npcToArea(npc.id, npc.heading);
+    getDungeons().turnNpc(npc);
 }
 
 function eachClientNear(mapId: number, pos: Pos, send: (client: RuntimeClient) => void) {
@@ -218,6 +218,8 @@ function hurt(user: Player, fraction: number, message: string) {
 
 // Le saca vida sin pasar por la invulnerabilidad; si muere, cuenta para el que lo hizo.
 function strike(npc: any, amount: number, killerId: string | null, room: number) {
+    // En grupo, un jefe sellado no la siente hasta que rompan el sello entre varios.
+    if (require("./dungeonGroup").golpe(npc, killerId ? { id: killerId } : null)) return;
     npc.hp = Math.max(0, Number(npc.hp ?? 0) - amount);
     const handleProtocol = getHandleProtocol();
     eachClientNear(Number(npc.map), npc.pos, (client) => handleProtocol.dialog(npc.id, `${amount}`, "", "red", 0, client));
@@ -227,7 +229,7 @@ function strike(npc: any, amount: number, killerId: string | null, room: number)
     if (killer) require("./respawn").muere(killer, npc.id);
 }
 
-const hitFor = (npc: any, hits: number) => Math.max(1, Math.ceil(Number(npc.maxHp ?? npc.hp ?? 1) / hits));
+const hitFor = (npc: any, hits: number) => Math.max(1, Math.ceil(Number(npc.maxHp ?? npc.hp ?? 1) / (hits * require("./dungeonSerie").golpesDeMas(getDungeons().groupSizeOf(Number(npc.map))))));
 
 // --- Registro ---
 
@@ -392,7 +394,7 @@ function tickPiper(piper: Piper, npc: any, players: Player[], now: number) {
     }
 }
 
-// --- El Águila Malvada ---
+// --- El Águila de la Tormenta ---
 
 function eaglePacket(eagle: Eagle, npc: any, estado: string, extra: Record<string, unknown> = {}) {
     bossPacket(eagle.mapId, npc?.pos ?? { x: eagle.bounds.x1, y: eagle.bounds.y1 }, { id: Number(eagle.npcId), tipo: "aguila", x: npc?.pos?.x, y: npc?.pos?.y, estado, ...extra });
@@ -453,7 +455,7 @@ function tickSwoop(eagle: Eagle, npc: any, players: Player[], now: number) {
     const tile = eagle.path[eagle.step];
     const dir = { x: Math.sign(tile.x - npc.pos.x), y: 0 };
     moveNpc(npc, eagle.mapId, tile, false);
-    touchPlayers(eagle, npc, players, dir, EAGLE_SWOOP_DAMAGE, "¡El Águila Malvada te atropelló!", now);
+    touchPlayers(eagle, npc, players, dir, EAGLE_SWOOP_DAMAGE, "¡El Águila de la Tormenta te atropelló!", now);
 }
 
 // El viento: se queda en un costado, fuera de la terraza, y aletea hacia el otro lado.
@@ -469,7 +471,7 @@ function startWind(eagle: Eagle, npc: any, now: number) {
     eagle.attacksSinceWind = 0;
     moveNpc(npc, eagle.mapId, at, false);
     npc.heading = eagle.side > 0 ? vars.direcciones.right : vars.direcciones.left;
-    require("./npcs").npcToArea(npc.id, npc.heading);
+    getDungeons().turnNpc(npc);
     eaglePacket(eagle, npc, "viento", { ms: EAGLE_WIND_MS, dir: eagle.side, alto: true });
     tellRoom(eagle.mapId, eagle.room, "¡El Águila aletea! Plantate con el Campo de Protección mirándola, o te lleva al borde.", "#FF6B3D");
 }
@@ -509,7 +511,7 @@ function shootFeather(eagle: Eagle, npc: any, target: Player, wind: Pos) {
                 return;
             }
             if (tools.mirrorBlocks(user, wind)) return;
-            hurt(user, EAGLE_FEATHER_DAMAGE, "Te clavó una pluma el Águila Malvada:");
+            hurt(user, EAGLE_FEATHER_DAMAGE, "Te clavó una pluma el Águila de la Tormenta:");
             return;
         }
     }, ms);
@@ -573,7 +575,7 @@ function tickDive(eagle: Eagle, npc: any, players: Player[], now: number) {
     for (const user of players) {
         if (chebyshev(user.pos, at) > 0 || getMotion().isAirborne(user)) continue;
         if (getTools().mirrorBlocksNpcHit(user, npc)) continue;
-        hurt(user, EAGLE_DIVE_DAMAGE, "¡El Águila Malvada te cayó encima!");
+        hurt(user, EAGLE_DIVE_DAMAGE, "¡El Águila de la Tormenta te cayó encima!");
         if (!user.dead) getMotion().push(user, { x: Math.random() < 0.5 ? 1 : -1, y: 0 }, 1);
     }
     eagle.mode = "ronda";
@@ -597,7 +599,7 @@ function tickRound(eagle: Eagle, npc: any, players: Player[], now: number) {
         moveNpc(npc, eagle.mapId, next, false);
         if (turned) {
             npc.heading = next.x === eagle.bounds.x1 ? vars.direcciones.right : vars.direcciones.left;
-            require("./npcs").npcToArea(npc.id, npc.heading);
+            getDungeons().turnNpc(npc);
         }
         return;
     }

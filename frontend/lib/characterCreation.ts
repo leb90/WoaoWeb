@@ -1,3 +1,5 @@
+import { facesOf, raceLooks, type RaceLook } from "./raceLooks";
+
 export type CharacterClassKey =
     | "mago"
     | "clerigo"
@@ -98,19 +100,13 @@ export type CombatPreview = {
     danoMagia: number;
 };
 
-type RaceGenderConfig = {
-    bodyId: number;
-    startHeadId: number;
-    endHeadId: number;
-};
-
 export type RaceOption = {
     key: RaceKey;
     label: string;
     summary: string;
     faction: FactionKey;
     bonus: RaceBonus;
-    genders: Record<GenderKey, RaceGenderConfig>;
+    genders: Record<GenderKey, RaceLook>;
 };
 
 const BASE_STAT = 18;
@@ -282,10 +278,7 @@ export const raceOptions: RaceOption[] = [
         faction: "alianza",
         summary: "Los humanos tienen 5% de resistencia mágica y el hechizo Remover Paralisis consume 50% menos de mana.",
         bonus: { fuerza: 1, inteligencia: 2, agilidad: 1, carisma: 0, constitucion: 2 },
-        genders: {
-            male: { bodyId: 21, startHeadId: 3, endHeadId: 53 },
-            female: { bodyId: 39, startHeadId: 70, endHeadId: 82 },
-        },
+        genders: raceLooks(1),
     },
     {
         key: "elfo",
@@ -293,10 +286,7 @@ export const raceOptions: RaceOption[] = [
         faction: "alianza",
         summary: "Los elfos tienen 10% probabilidad de restaurar un 15% de su mana total, al lanzar cualquier hechizo.",
         bonus: { fuerza: 0, inteligencia: 3, agilidad: 2, carisma: 0, constitucion: 1 },
-        genders: {
-            male: { bodyId: 21, startHeadId: 101, endHeadId: 119 },
-            female: { bodyId: 39, startHeadId: 170, endHeadId: 180 },
-        },
+        genders: raceLooks(2),
     },
     {
         key: "enano",
@@ -304,12 +294,7 @@ export const raceOptions: RaceOption[] = [
         faction: "alianza",
         summary: "Los enanos cuando tienen menos de 33% de vida, su daño físico aumenta un 50%.",
         bonus: { fuerza: 2, inteligencia: 0, agilidad: 1, carisma: 0, constitucion: 2 },
-        genders: {
-            // Cabezas de enano (barbudos) 301-315 y 370-373, como en el AO clásico; el CharInfo.dat del cliente viejo
-            // las tenía cruzadas con las de gnomo (401-411 y 470-476).
-            male: { bodyId: 53, startHeadId: 301, endHeadId: 315 },
-            female: { bodyId: 60, startHeadId: 370, endHeadId: 373 },
-        },
+        genders: raceLooks(4),
     },
     {
         key: "gnomo",
@@ -317,10 +302,7 @@ export const raceOptions: RaceOption[] = [
         faction: "alianza",
         summary: "Los gnomos tienen un 10% de evasión extra.",
         bonus: { fuerza: -1, inteligencia: 4, agilidad: 1, carisma: 0, constitucion: 0 },
-        genders: {
-            male: { bodyId: 53, startHeadId: 401, endHeadId: 411 },
-            female: { bodyId: 60, startHeadId: 470, endHeadId: 476 },
-        },
+        genders: raceLooks(5),
     },
     {
         key: "tauros",
@@ -328,10 +310,7 @@ export const raceOptions: RaceOption[] = [
         faction: "alianza",
         summary: "Los Tauros tienen 5% de resistencia mágica, 5% de resistencia física y 5% de resistencia a flechas.",
         bonus: { fuerza: 1, inteligencia: 1, agilidad: 2, carisma: 0, constitucion: 1 },
-        genders: {
-            male: { bodyId: 529, startHeadId: 920, endHeadId: 923 },
-            female: { bodyId: 528, startHeadId: 910, endHeadId: 913 },
-        },
+        genders: raceLooks(10),
     },
     {
         key: "abisario",
@@ -339,10 +318,7 @@ export const raceOptions: RaceOption[] = [
         faction: "alianza",
         summary: "Poseen un 10% de probabilidad al recibir un golpe mortal, quedar en 1 de vida, evitando la muerte.",
         bonus: { fuerza: 2, inteligencia: -1, agilidad: 2, carisma: 0, constitucion: 1 },
-        genders: {
-            male: { bodyId: 488, startHeadId: 801, endHeadId: 804 },
-            female: { bodyId: 486, startHeadId: 851, endHeadId: 853 },
-        },
+        genders: raceLooks(8),
     },
     {
         key: "elfoDrow",
@@ -350,11 +326,7 @@ export const raceOptions: RaceOption[] = [
         faction: "horda",
         summary: "Los elfos de la noche poseen 5% de evasión extra y 5% de daño extra con arcos.",
         bonus: { fuerza: 1, inteligencia: 1, agilidad: 2, carisma: 0, constitucion: 1 },
-        genders: {
-            // La 201 es una cabeza de elfo común (piel clara): el elfo oscuro arranca en la 202.
-            male: { bodyId: 32, startHeadId: 202, endHeadId: 216 },
-            female: { bodyId: 40, startHeadId: 270, endHeadId: 277 },
-        },
+        genders: raceLooks(3),
     },
     {
         key: "orco",
@@ -362,10 +334,7 @@ export const raceOptions: RaceOption[] = [
         faction: "horda",
         summary: "Los Orcos tienen 10% de probabilidad de evitar hechizos dañinos.",
         bonus: { fuerza: 2, inteligencia: 0, agilidad: 1, carisma: 0, constitucion: 2 },
-        genders: {
-            male: { bodyId: 215, startHeadId: 601, endHeadId: 606 },
-            female: { bodyId: 217, startHeadId: 607, endHeadId: 609 },
-        },
+        genders: raceLooks(6),
     },
     {
         key: "vampiro",
@@ -373,10 +342,7 @@ export const raceOptions: RaceOption[] = [
         faction: "horda",
         summary: "Los Vampiros pueden restaurar un 5% de su vida al recibir daño y tienen robo de vida reducido contra criaturas.",
         bonus: { fuerza: 0, inteligencia: 3, agilidad: 2, carisma: 0, constitucion: 1 },
-        genders: {
-            male: { bodyId: 32, startHeadId: 505, endHeadId: 512 },
-            female: { bodyId: 40, startHeadId: 501, endHeadId: 503 },
-        },
+        genders: raceLooks(7),
     },
     {
         key: "goblin",
@@ -384,10 +350,7 @@ export const raceOptions: RaceOption[] = [
         faction: "horda",
         summary: "Los goblins tienen 15% de probabilidad de evitar ser paralizados.",
         bonus: { fuerza: -1, inteligencia: 4, agilidad: 1, carisma: 0, constitucion: 0 },
-        genders: {
-            male: { bodyId: 178, startHeadId: 705, endHeadId: 712 },
-            female: { bodyId: 212, startHeadId: 701, endHeadId: 704 },
-        },
+        genders: raceLooks(9),
     },
     {
         key: "licantropo",
@@ -395,10 +358,7 @@ export const raceOptions: RaceOption[] = [
         faction: "horda",
         summary: "Los licantropos tienen probabilidad de acertar golpes críticos con daño cuerpo a cuerpo y con arcos.",
         bonus: { fuerza: 2, inteligencia: -1, agilidad: 2, carisma: 0, constitucion: 1 },
-        genders: {
-            male: { bodyId: 531, startHeadId: 900, endHeadId: 903 },
-            female: { bodyId: 530, startHeadId: 890, endHeadId: 893 },
-        },
+        genders: raceLooks(11),
     },
     {
         key: "nomuerto",
@@ -406,10 +366,7 @@ export const raceOptions: RaceOption[] = [
         faction: "horda",
         summary: "Los No-Muertos tienen 10% de resistencia a los daños con flechas y el hechizo Paralizar consume 50% menos de mana.",
         bonus: { fuerza: 1, inteligencia: 2, agilidad: 1, carisma: 0, constitucion: 2 },
-        genders: {
-            male: { bodyId: 527, startHeadId: 860, endHeadId: 863 },
-            female: { bodyId: 526, startHeadId: 880, endHeadId: 883 },
-        },
+        genders: raceLooks(12),
     },
 ];
 
@@ -659,12 +616,7 @@ export function getClassCreationPreview(
 }
 
 export function getHeadIds(raceKey: RaceKey, genderKey: GenderKey): number[] {
-    const appearance = getRaceAppearance(raceKey, genderKey);
-    const headIds: number[] = [];
-    for (let id = appearance.startHeadId; id <= appearance.endHeadId; id += 1) {
-        headIds.push(id);
-    }
-    return headIds;
+    return facesOf(getRaceAppearance(raceKey, genderKey));
 }
 
 export function getFinalStats(raceKey: RaceKey): RaceBonus {

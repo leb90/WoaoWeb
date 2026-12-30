@@ -22,36 +22,36 @@
 //   ?  losa de piedra (texto en "losas" de leyenda.json, en orden de lectura)
 //   cofres: K llave chica, N llave del jefe, M mapa, X brújula, $ oro, G oro grande, R ítem de la mazmorra, T trampa,
 //           Y cofre del jefe (trofeo y oro, una vez por día), C caracola secreta (una por mazmorra)
-// Caverna de las Llaves (la Carrera y el salto, dungeonMotion.ts):
+// Caverna de los Cerrojos (la Carrera y el salto, dungeonMotion.ts):
 //   *  bloque de cristal (lo rompe la Carrera)      :  piso que se desmorona (se cruza corriendo o saltando)
 //   P  runa con tiempo (abre las puertas Q por unos segundos)      Q  reja que abre la runa con tiempo
 //   W  pared rajada (tiembla con la Carrera; en la arena del jefe, lo baja)      Z  aplastador
 //   < > { }  puerta de un solo sentido hacia el oeste, el este, el norte y el sur
-// Cueva de la Cola:
+// Madriguera del Ciempiés:
 //   &  bloque con cerradura (se abre con una llave chica y desaparece)
 //   ,  piso que las criaturas no pisan (los puentes de la arena del Ciempiés)
 //   D  adonde se cae desde los pozos de otro mapa (el plano de ese mapa dice "caida: <este mapa>")
-// Roca de la Tortuga (el Polvo de Fuego, el Gancho y el Brazalete de Fuerza, dungeonTools.ts):
+// Montaña de Ceniza (el Polvo de Fuego, el Gancho y el Brazalete del Titán, dungeonTools.ts):
 //   F  antorcha apagada (se enciende con el Polvo; si la sala tiene cofres, aparecen al encender todas)
 //   A  antorcha encendida      I  bloque de hielo (lo derrite el Polvo)      H  estatua (se engancha con el Gancho)
-//   U  vasija    V  vasija sobre una placa    ;  piedra suelta (se levantan y se tiran con el Brazalete de Fuerza)
-//   ]  piedra pesada (solo con el Brazalete de Fuerza II)
-// Mecánicas compartidas (Roca de la Tortuga y Gruta de la Botella):
+//   U  vasija    V  vasija sobre una placa    ;  piedra suelta (se levantan y se tiran con el Brazalete del Titán)
+//   ]  piedra pesada (solo con el Brazalete del Titán II)
+// Mecánicas compartidas (Montaña de Ceniza y Gruta del Genio):
 //   0  cofre del pico de piedra      /  estatua búho: habla (texto en "buhos" de leyenda.json) si el grupo tiene el pico
 //   (  bloque azul (arranca levantado)      )  bloque naranja (arranca bajado)      |  cristal: al golpearlo se
 //      invierten los bloques de color de toda la corrida      "  remolino: arrastra hacia el centro y lleva a la entrada
 //   Las salas con antorchas (F o A) están a oscuras mientras quede alguna apagada.
-// Gruta de la Botella:
+// Gruta del Genio:
 //   -  placa de peso: solo se aprieta si el que la pisa carga algo con el Brazalete (cuenta para las puertas =)
 //   Las escaleras de una sala con placas aparecen al apretarlas todas (los bloques que abren la escalera A), y los
 //   cofres de una sala con criaturas "orden" aparecen al matarlas en orden.
-// Santuario del Rostro:
+// Santuario de las Máscaras:
 //   ♜  estatua pesada (solo con el Brazalete nivel 2)      ♞  cabeza de caballo: se tira y cae parada o acostada; con
 //      todas las de la sala paradas, la sala se resuelve (abre sus puertas =)      [  persiana: se abre tirándole algo
 //   Ñ  cofre de la llave del jefe trabado: se abre tirándole algo
 //   ▦  baldosa voladora (se despega y vuela hacia el jugador)      ▩  la que deja un pozo; romperlas todas resuelve la sala
 //   → ← ↑ ↓  cinta transportadora      ♨  lanzallamas (escupe fuego hacia la sala)      ◉  ojo de piedra (rayo)
-// Fauces del Bagre (dungeonMaw.ts):
+// Fosas de la Anguila (dungeonMaw.ts):
 //   ≈  agua baja: se camina (es agua con un reflejo encima)      ∿  agua profunda donde salta un pez
 //   ⚓  ancla: si el Gancho pasa por encima, arma un puente sobre la columna de pozos que vuelve hacia el jugador
 //   ▾  piso que se hunde si te quedás quieto encima      ◇  cristal que se rompe de un golpe (o con una bomba)
@@ -59,7 +59,7 @@
 //   ✉  cofre con una nota (texto en "notas" de leyenda.json, en orden de lectura)      Ψ  cabeza de dragón (se engancha)
 //   Las escaleras de "bajoElAgua" (por número) quedan bajo el agua profunda en la punta que tiene agua al lado: solo se
 //   llega nadando (la otra punta es una escalera común).
-// Torre del Águila (dungeonTower.ts):
+// Torre de la Tormenta (dungeonTower.ts):
 //   ¶  pilar: lo tira el Orbe (con los cuatro rotos se derrumba el piso de arriba y aparecen las escaleras de
 //      "escalerasTrasPilares" de leyenda.json)      ●  el Orbe, en el piso (se levanta con el Brazalete y se tira)
 //   Con "ojosAbrenPuertas" en leyenda.json, las puertas = de una sala con ojos de piedra se abren al romperlos todos
@@ -87,10 +87,8 @@ const DEFAULT_FLOOR_GRH = 9428; // bloque de 4×4 del piso verde del mapa 116
 const DEFAULT_WALL_FACE_GRH = 9412; // bloque de 4×4 de la cara de las paredes
 const VOID_GRH = 1; // negro
 const WATER_GRH = 1505; // bloque de 4×4 de agua (waterTiles.ts)
-// Gráficos de las Fauces del Bagre (docs/CREDITOS_GRAFICOS.md). El agua baja es un bloque de 4 × 4, como el agua.
+// Gráficos de las Fosas de la Anguila (docs/CREDITOS_GRAFICOS.md). El agua baja es un bloque de 4 × 4, como el agua.
 const MAW_GRH = { aguaBaja: 42326, anclaNorte: 42342, anclaSur: 42343, anclaEste: 42344, anclaOeste: 42345, pisoFlojo: 42346, cristalGolpe: 42348, cabezaDragon: 42349, puente: 42350, puenteHorizontal: 42351 };
-// Gráficos de la Torre del Águila (docs/CREDITOS_GRAFICOS.md).
-const TOWER_GRH = { pilar: 42448, pilarRoto: 42449, orbe: 42450, ojoRoto: 42451 };
 // El reflejo del agua baja (capa 2): con algo en la capa 2, el juego no la toma como agua y se camina.
 const SHALLOW_WATER_GRH = MAW_GRH.aguaBaja;
 const PORTAL_OBJ = 378; // Teleport (portal azul, no se puede levantar)
@@ -101,77 +99,83 @@ const LAVA_GRHS = [9487, 9488, 9489, 9490, 9491, 9492, 9493, 9494, 9495]; // pis
 const NO_NPC_TRIGGER = 2;
 // Objetos de mazmorra (tipo 0, no se levantan): se crean o actualizan en objs.json al correr el generador.
 export const DUNGEON_OBJECTS = {
-    cofre: { id: 1832, name: "Cofre de mazmorra", grh: 18532 },
-    cofreAbierto: { id: 1833, name: "Cofre de mazmorra abierto", grh: 502 },
+    cofre: { id: 1832, name: "Cofre de mazmorra", grh: 44298 },
+    cofreAbierto: { id: 1833, name: "Cofre de mazmorra abierto", grh: 44301 },
     puerta: { id: 1834, name: "Puerta de piedra", grh: 9193 },
     puertaAbierta: { id: 1835, name: "Puerta de piedra abierta", grh: 9199 },
-    bloque: { id: 1836, name: "Bloque de piedra", grh: 8623 },
-    placa: { id: 1837, name: "Runa del suelo", grh: 36796 },
-    placaApretada: { id: 1838, name: "Runa del suelo encendida", grh: 36797 },
-    losa: { id: 1839, name: "Losa de piedra", grh: 513 },
+    bloque: { id: 1836, name: "Bloque de piedra", grh: 44306 },
+    placa: { id: 1837, name: "Runa del suelo", grh: 44308 },
+    placaApretada: { id: 1838, name: "Runa del suelo encendida", grh: 44309 },
+    losa: { id: 1839, name: "Losa de piedra", grh: 44312 },
     barrera: { id: 1840, name: "Barrera de cristal", grh: 18543 },
-    cristal: { id: 1841, name: "Bloque de cristal", grh: 18542 },
-    pisoRajado: { id: 1842, name: "Baldosa rajada", grh: 8629 },
-    hueco: { id: 1843, name: "Hueco", grh: 1 },
-    runaTiempo: { id: 1844, name: "Runa del tiempo", grh: 36798 },
-    runaTiempoEncendida: { id: 1845, name: "Runa del tiempo encendida", grh: 36797 },
+    cristal: { id: 1841, name: "Bloque de cristal", grh: 44346 },
+    pisoRajado: { id: 1842, name: "Baldosa rajada", grh: 44347 },
+    hueco: { id: 1843, name: "Hueco", grh: 44352 },
+    runaTiempo: { id: 1844, name: "Runa del tiempo", grh: 44432 },
+    runaTiempoEncendida: { id: 1845, name: "Runa del tiempo encendida", grh: 44433 },
     paredRajada: { id: 1846, name: "Pared rajada", grh: 2161 },
-    losaAplastador: { id: 1847, name: "Losa del aplastador", grh: 9413 },
-    aplastador: { id: 1848, name: "Aplastador", grh: 8623 },
-    cofreJefe: { id: 1849, name: "Cofre del jefe", grh: 18532 },
-    rodillo: { id: 1851, name: "Rodillo de púas", grh: 18537 },
-    // Roca de la Tortuga: lo que tocan el Polvo de Fuego, el Gancho y el Brazalete de Fuerza (docs/CREDITOS_GRAFICOS.md).
-    vasija: { id: 1852, name: "Vasija", grh: 38215 },
-    piedra: { id: 1853, name: "Piedra suelta", grh: 38216 },
-    hielo: { id: 1854, name: "Bloque de hielo", grh: 38217 },
-    poste: { id: 1855, name: "Estatua de piedra", grh: 38218 },
-    antorchaApagada: { id: 1856, name: "Antorcha apagada", grh: 38219 },
-    antorchaEncendida: { id: 1857, name: "Antorcha encendida", grh: 38229 },
+    losaAplastador: { id: 1847, name: "Losa del aplastador", grh: 44357 },
+    aplastador: { id: 1848, name: "Aplastador", grh: 44356 },
+    cofreJefe: { id: 1849, name: "Cofre del jefe", grh: 44302 },
+    rodillo: { id: 1851, name: "Rodillo de púas", grh: 44463 },
+    // Montaña de Ceniza: lo que tocan el Polvo de Fuego, el Gancho y el Brazalete del Titán (docs/CREDITOS_GRAFICOS.md).
+    vasija: { id: 1852, name: "Vasija", grh: 44334 },
+    piedra: { id: 1853, name: "Piedra suelta", grh: 44425 },
+    hielo: { id: 1854, name: "Bloque de hielo", grh: 44427 },
+    poste: { id: 1855, name: "Estatua de piedra", grh: 44335 },
+    antorchaApagada: { id: 1856, name: "Antorcha apagada", grh: 44336 },
+    antorchaEncendida: { id: 1857, name: "Antorcha encendida", grh: 44345 },
     // Pared que se vuela con una bomba: un arco tapiado (pared horizontal) o un montón de rocas (vertical).
     paredBombeable: { id: 1858, name: "Pared rajada", grh: 38230 },
     rocas: { id: 1859, name: "Rocas sueltas", grh: 38231 },
-    // Piedra pesada: solo la levanta el Brazalete de Fuerza II.
-    piedraPesada: { id: 1860, name: "Piedra pesada", grh: 38232 },
-    // Mecánicas compartidas de la Roca de la Tortuga y la Gruta de la Botella.
-    buho: { id: 1861, name: "Estatua búho", grh: 42253 },
-    bloqueAzul: { id: 1862, name: "Bloque azul", grh: 42249 },
-    bloqueAzulBajo: { id: 1863, name: "Bloque azul bajado", grh: 42250 },
-    bloqueNaranja: { id: 1864, name: "Bloque naranja", grh: 42251 },
-    bloqueNaranjaBajo: { id: 1865, name: "Bloque naranja bajado", grh: 42252 },
-    cristalAzul: { id: 1866, name: "Cristal azul", grh: 18543 },
-    cristalNaranja: { id: 1867, name: "Cristal naranja", grh: 18544 },
-    remolino: { id: 1868, name: "Remolino", grh: 42266 },
+    // Piedra pesada: solo la levanta el Brazalete del Titán II.
+    piedraPesada: { id: 1860, name: "Piedra pesada", grh: 44426 },
+    // Mecánicas compartidas de la Montaña de Ceniza y la Gruta del Genio.
+    buho: { id: 1861, name: "Estatua búho", grh: 44313 },
+    bloqueAzul: { id: 1862, name: "Bloque azul", grh: 44317 },
+    bloqueAzulBajo: { id: 1863, name: "Bloque azul bajado", grh: 44318 },
+    bloqueNaranja: { id: 1864, name: "Bloque naranja", grh: 44319 },
+    bloqueNaranjaBajo: { id: 1865, name: "Bloque naranja bajado", grh: 44320 },
+    cristalAzul: { id: 1866, name: "Cristal azul", grh: 44315 },
+    cristalNaranja: { id: 1867, name: "Cristal naranja", grh: 44316 },
+    remolino: { id: 1868, name: "Remolino", grh: 44333 },
     // La botella del Genio (dungeonGrotto.ts): no va en el plano; es lo que se ve al levantarla y tirarla.
     botellaGenio: { id: 1869, name: "Botella del Genio", grh: 42287 },
-    // Santuario del Rostro (dungeonShrine.ts).
-    estatuaPesada: { id: 1870, name: "Estatua pesada", grh: 42289 },
-    cabezaParada: { id: 1871, name: "Cabeza de caballo (parada)", grh: 42290 },
-    cabezaAcostada: { id: 1872, name: "Cabeza de caballo (acostada)", grh: 42291 },
-    baldosaVoladora: { id: 1873, name: "Baldosa con dibujo", grh: 42292 },
-    pozoAbierto: { id: 1874, name: "Pozo", grh: 42293 },
-    cintaNorte: { id: 1875, name: "Cinta transportadora", grh: 42294 },
-    cintaSur: { id: 1876, name: "Cinta transportadora", grh: 42295 },
-    cintaEste: { id: 1877, name: "Cinta transportadora", grh: 42296 },
-    cintaOeste: { id: 1878, name: "Cinta transportadora", grh: 42297 },
-    lanzallamas: { id: 1879, name: "Lanzallamas", grh: 42298 },
-    ojoDePiedra: { id: 1880, name: "Ojo de piedra", grh: 42299 },
-    // Fauces del Bagre (dungeonMaw.ts).
+    // Santuario de las Máscaras (dungeonShrine.ts).
+    estatuaPesada: { id: 1870, name: "Estatua pesada", grh: 44431 },
+    cabezaParada: { id: 1871, name: "Cabeza de caballo (parada)", grh: 44359 },
+    cabezaAcostada: { id: 1872, name: "Cabeza de caballo (acostada)", grh: 44358 },
+    baldosaVoladora: { id: 1873, name: "Baldosa con dibujo", grh: 44360 },
+    pozoAbierto: { id: 1874, name: "Pozo", grh: 44365 },
+    cintaNorte: { id: 1875, name: "Cinta transportadora", grh: 44382 },
+    cintaSur: { id: 1876, name: "Cinta transportadora", grh: 44383 },
+    cintaEste: { id: 1877, name: "Cinta transportadora", grh: 44384 },
+    cintaOeste: { id: 1878, name: "Cinta transportadora", grh: 44385 },
+    lanzallamas: { id: 1879, name: "Lanzallamas", grh: 44388 },
+    ojoDePiedra: { id: 1880, name: "Ojo de piedra", grh: 44394 },
+    // Fosas de la Anguila (dungeonMaw.ts).
     // El ancla apunta hacia donde avanza el puente (hacia los pozos).
-    ancla: { id: 1882, name: "Ancla del Gancho", grh: MAW_GRH.anclaNorte },
-    pisoFlojo: { id: 1883, name: "Piso flojo", grh: MAW_GRH.pisoFlojo },
-    cristalGolpe: { id: 1884, name: "Cristal", grh: MAW_GRH.cristalGolpe },
-    cabezaDragon: { id: 1885, name: "Cabeza de dragón", grh: MAW_GRH.cabezaDragon },
-    puente: { id: 1886, name: "Puente", grh: MAW_GRH.puente },
-    anclaSur: { id: 1887, name: "Ancla del Gancho", grh: MAW_GRH.anclaSur },
-    anclaEste: { id: 1888, name: "Ancla del Gancho", grh: MAW_GRH.anclaEste },
-    anclaOeste: { id: 1889, name: "Ancla del Gancho", grh: MAW_GRH.anclaOeste },
-    puenteHorizontal: { id: 1890, name: "Puente", grh: MAW_GRH.puenteHorizontal },
-    // Torre del Águila (dungeonTower.ts, docs/CREDITOS_GRAFICOS.md): el pilar entero y el roto, el Orbe (la bola de
+    ancla: { id: 1882, name: "Ancla del Gancho", grh: 44438 },
+    pisoFlojo: { id: 1883, name: "Piso flojo", grh: 44403 },
+    cristalGolpe: { id: 1884, name: "Cristal", grh: 44406 },
+    cabezaDragon: { id: 1885, name: "Cabeza de dragón", grh: 44442 },
+    puente: { id: 1886, name: "Puente", grh: 44447 },
+    anclaSur: { id: 1887, name: "Ancla del Gancho", grh: 44439 },
+    anclaEste: { id: 1888, name: "Ancla del Gancho", grh: 44440 },
+    anclaOeste: { id: 1889, name: "Ancla del Gancho", grh: 44441 },
+    puenteHorizontal: { id: 1890, name: "Puente", grh: 44452 },
+    // Torre de la Tormenta (dungeonTower.ts, docs/CREDITOS_GRAFICOS.md): el pilar entero y el roto, el Orbe (la bola de
     // hierro del Machacador, ahora como objeto del piso) y el ojo de piedra roto.
-    pilar: { id: 1891, name: "Pilar de la torre", grh: TOWER_GRH.pilar },
-    pilarRoto: { id: 1892, name: "Pilar roto", grh: TOWER_GRH.pilarRoto },
-    orbe: { id: 1893, name: "Orbe", grh: TOWER_GRH.orbe },
-    ojoRoto: { id: 1894, name: "Ojo de piedra roto", grh: TOWER_GRH.ojoRoto },
+    pilar: { id: 1891, name: "Pilar de la torre", grh: 44453 },
+    pilarRoto: { id: 1892, name: "Pilar roto", grh: 44454 },
+    orbe: { id: 1893, name: "Orbe", grh: 44455 },
+    ojoRoto: { id: 1894, name: "Ojo de piedra roto", grh: 44402 },
+    // La Historia (storyBosses.ts): los pilares del Faraón, el espejo roto de la Duquesa y las casas que tira el Coloso.
+    pilarArena: { id: 1953, name: "Pilar de arena", grh: 45839 },
+    pilarArenaRajado: { id: 1954, name: "Pilar de arena rajado", grh: 45840 },
+    pilarArenaRoto: { id: 1955, name: "Pilar de arena roto", grh: 45841 },
+    espejoRoto: { id: 1956, name: "Espejo roto", grh: 45819 },
+    escombros: { id: 1957, name: "Escombros", grh: 45813 },
 } as const;
 const CONVEYOR_DIR: Record<string, string> = { "↑": "norte", "↓": "sur", "→": "este", "←": "oeste" };
 const CHEST_CONTENT: Record<string, string> = {
@@ -186,9 +190,9 @@ const CHEST_CONTENT: Record<string, string> = {
     Y: "trofeo",
     C: "caracola",
     "0": "pico",
-    // La llave del jefe del Santuario del Rostro, en un cofre trabado que se abre tirándole algo.
+    // La llave del jefe del Santuario de las Máscaras, en un cofre trabado que se abre tirándole algo.
     Ñ: "jefe",
-    // El cofre vacío con la nota del Maestro Stalfos (Fauces del Bagre).
+    // El cofre vacío con la nota del Capitán Osario (Fosas de la Anguila).
     "✉": "nota",
 };
 const BARRIER_TYPE: Record<string, string> = {
@@ -211,8 +215,12 @@ const OPEN_BARRIERS = new Set(["+", "<", ">", "{", "}"]);
 
 type Tile = {
     graphics: number;
-    // Capa 2 (el reflejo del agua baja).
+    // Capa 2 (el reflejo del agua baja, las orillas y los adornos del piso).
     graphics2?: number;
+    // Capa 3: lo que está parado en el piso (decorados).
+    graphics3?: number;
+    // Capa 4: los techos de un mapa con fondo.
+    graphics4?: number;
     blocked?: boolean;
     trigger?: number;
     object?: number;
@@ -245,13 +253,21 @@ type Skin = {
     // Puertas en paredes horizontales: la abierta ("abierta") y la cerrada de cada tipo de barrera (sala, llave, jefe...).
     puertas?: Record<string, string>;
     // Puertas en paredes verticales de tres de grosor, abiertas y cerradas, en la pared oeste o este de una sala.
-    puertasLaterales?: { abierta: { izquierda: string; derecha: string }; cerrada: { izquierda: string; derecha: string } };
+    // "porTipo": la cerrada de cada tipo de barrera (llave, jefe...); sin eso, "cerrada".
+    puertasLaterales?: { abierta: { izquierda: string; derecha: string }; cerrada: { izquierda: string; derecha: string }; porTipo?: Record<string, { izquierda: string; derecha: string }> };
+    // Puertas en un muro bajo ("muro"), de frente (muro horizontal) y de costado: "abierta" y la cerrada de cada tipo de
+    // barrera. "norte", "sur", "este" y "oeste" son las de una sola mano; "rota", lo que queda de una pared volada.
+    finas?: { frente: Record<string, string>; costado: Record<string, string> };
+    // La pared rajada (W) de una pared alta, según de qué lado de la sala está.
+    rajada?: { arriba: string; abajo: string; izquierda: string; derecha: string };
+    // El bloque con cerradura (&).
+    bloque?: string;
 };
 type Legend = {
     // En el banco de pruebas los pozos arrancan cubiertos y ceden a la segunda pisada.
     pozosCubiertos?: number[];
     criaturas?: Record<string, number | { npc: number; movimiento?: number }>;
-    // Torre del Águila: escaleras que aparecen al tirar los cuatro pilares, y si romper los ojos de una sala abre sus puertas.
+    // Torre de la Tormenta: escaleras que aparecen al tirar los cuatro pilares, y si romper los ojos de una sala abre sus puertas.
     escalerasTrasPilares?: string[];
     ojosAbrenPuertas?: boolean;
     // Textos de las losas de cada mapa, en orden de lectura (de arriba abajo y de izquierda a derecha).
@@ -267,22 +283,40 @@ type Legend = {
     plantillas?: Record<string, { base: number } & Record<string, unknown>>;
     // Piso y cara de pared propios (bloques de 4 × 4); sin esto, los del mapa 116. Con "paredes", las paredes se arman
     // con tramos y esquinas que rodean cada sala por los cuatro lados (ver themedWallGrh).
-    graficos?: { piso?: number; pared?: number; paredes?: WallSet };
+    // Opcionales: "agua", "aguaBaja" y "lava" (bloques de 4 × 4, animados) y "pozo", "aguaOrilla" y "lavaOrilla", las 47
+    // piezas de borde (ver edgePiece). El agua y su orilla van en los números de waterTiles.ts.
+    // "muro" son las 47 piezas de un muro bajo (transparentes donde se ve el piso): lo usan las paredes finas (ver isThin).
+    graficos?: { piso?: number; pared?: number; paredes?: WallSet; muro?: number; pozo?: number; agua?: number; aguaOrilla?: number; aguaBaja?: number; lava?: number; lavaOrilla?: number; cielo?: number; cieloBorde?: number };
+    // Mapas al aire libre: los pozos son cielo ("cielo", animado, con su borde de 47 piezas), también donde solo hay pared
+    // lejos de un piso.
+    terrazas?: number[];
     // Los objetos de mazmorra dibujados para esta mazmorra (ver Skin).
     piel?: Skin;
-    // Escaleras (por número) que se ven como portal: el atajo de la Cueva de la Cola.
+    // Adornos chicos del piso (se pisan), repartidos solos: uno cada tantas baldosas libres, más cerca de las paredes.
+    adornos?: { grh: number[]; cada?: number };
+    // Decorados de cada mapa: dibujos parados en el piso (o en el piso mismo, con "plano"), que tapan el paso si dicen "bloquea".
+    decorados?: Record<string, Array<{ x: number; y: number; grh: number; bloquea?: boolean; plano?: boolean }>>;
+    // Mapas que no se dibujan con piso y paredes de mazmorra sino con el dibujo de otro mapa ya armado (la Nix partida y
+    // Xin, de la Historia): archivo con "paleta" ([capa 1, 2, 3, 4]) y "filas" (índices de la paleta; 0 es nada). El
+    // plano sigue diciendo por dónde se camina; el agua, los pozos y los objetos se dibujan encima.
+    fondos?: Record<string, string>;
+    // Antorchas apagadas que no dejan la sala a oscuras (los faroles de Xin).
+    sinOscuridad?: boolean;
+    // Cuánta luz queda (0 a 1) en una sala con todas las antorchas apagadas; sin esto, nada.
+    penumbra?: number;
+    // Escaleras (por número) que se ven como portal: el atajo de la Madriguera del Ciempiés.
     portales?: string[];
     // Escaleras (por número) que llegan a una sala que se cierra y se ven siempre: se llega por ellas y la sala se
-    // cierra hasta vaciarla (la F del Santuario del Rostro).
+    // cierra hasta vaciarla (la F del Santuario de las Máscaras).
     siempreVisibles?: string[];
-    // Escaleras (por número) bajo el agua profunda: solo se llega nadando (la zambullida de las Fauces del Bagre).
+    // Escaleras (por número) bajo el agua profunda: solo se llega nadando (la zambullida de las Fosas de la Anguila).
     bajoElAgua?: string[];
     // Lo que dice cada cofre con nota de cada mapa, en orden de lectura.
     notas?: Record<string, string[]>;
-    // Símbolos de escalera además de los números del 1 al 9, para mazmorras con más de nueve pares (las Fauces del Bagre).
+    // Símbolos de escalera además de los números del 1 al 9, para mazmorras con más de nueve pares (las Fosas de la Anguila).
     escalerasExtra?: string[];
     // Cofres (por letra) que no aparecen al vaciar su sala sino cuando lo dice el módulo del jefe (el del Gancho, al vencer
-    // al cuarto Maestro Stalfos).
+    // al cuarto Capitán Osario).
     cofresTrasJefe?: string[];
 };
 
@@ -303,6 +337,7 @@ const extraStairs = new Set(legend.escalerasExtra ?? []);
 // Una escalera: un número del 1 al 9 o uno de los símbolos de "escalerasExtra".
 const isStair = (c: string) => /[1-9]/.test(c) || extraStairs.has(c);
 
+const isWall = (c: string) => c === "#" || c === "W";
 function readPlan(file: string): Plan {
     const mapId = Number(/mapa_(\d+)\.txt$/.exec(file)?.[1]);
     const text = fs.readFileSync(path.join(planDir, file), "utf8").replace(/\r/g, "");
@@ -315,7 +350,25 @@ function readPlan(file: string): Plan {
     const [ox, oy] = (meta.origen ?? "1,1").split(",").map((v) => Number(v.trim()));
     const grid = rest.join("\n---\n").split("\n");
     while (grid.length && !grid[grid.length - 1].trim()) grid.pop();
-    return { mapId, meta, origin: { x: ox, y: oy }, grid };
+    return widenEdge({ mapId, meta, origin: { x: ox, y: oy }, grid });
+}
+
+// Con paredes altas y muros bajos, el borde de afuera de la mazmorra crece sobre el vacío hasta tener tres baldosas de
+// grosor: así se ve como pared alta aunque en el plano tenga una sola.
+function widenEdge(plan: Plan): Plan {
+    if (!legend.graficos?.muro || !legend.graficos.paredes) return plan;
+    const at = (x: number, y: number) => plan.grid[y - plan.origin.y]?.[x - plan.origin.x] ?? " ";
+    const nearRoom = (x: number, y: number) => {
+        for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) if (at(x + dx, y + dy) !== " " && !isWall(at(x + dx, y + dy))) return true;
+        return false;
+    };
+    const grid = Array.from({ length: SIZE }, (_, gy) =>
+        Array.from({ length: SIZE }, (_, gx) => {
+            const c = at(gx + 1, gy + 1);
+            return c === " " && nearRoom(gx + 1, gy + 1) ? "#" : c;
+        }).join(""),
+    );
+    return { ...plan, origin: { x: 1, y: 1 }, grid };
 }
 
 const plans = fs
@@ -325,12 +378,46 @@ const plans = fs
     .sort((a, b) => a.mapId - b.mapId);
 
 const charAt = (plan: Plan, x: number, y: number) => plan.grid[y - plan.origin.y]?.[x - plan.origin.x] ?? " ";
-const isWall = (c: string) => c === "#" || c === "W";
 const isOpen = (c: string) => !isWall(c) && c !== " ";
 const isBarrier = (c: string) => c in BARRIER_TYPE;
 // Lo que forma parte de una sala (las puertas la cierran).
 const isRoomTile = (c: string) => isOpen(c) && !isBarrier(c);
 const block4 = (base: number, x: number, y: number, row?: number) => base + (row ?? (y - 1) % 4) * 4 + ((x - 1) % 4);
+// Los bordes de un pozo, del agua o de la lava: 47 piezas según qué vecinos son del mismo material (N 1, NE 2, E 4,
+// SE 8, S 16, SO 32, O 64, NO 128; una diagonal solo cuenta si están sus dos lados), ordenadas por ese número. Contra una
+// pared el material sigue de largo, menos en la de arriba: ahí se ve el borde al pie de la cara.
+const edgeMask = (mask: number) => {
+    const on = (bit: number) => Boolean(mask & bit);
+    let result = mask;
+    if (!(on(1) && on(4))) result &= ~2;
+    if (!(on(4) && on(16))) result &= ~8;
+    if (!(on(16) && on(64))) result &= ~32;
+    if (!(on(64) && on(1))) result &= ~128;
+    return result;
+};
+const EDGE_MASKS = [...new Set(Array.from({ length: 256 }, (_, mask) => edgeMask(mask)))].sort((a, b) => a - b);
+type Fondo = { paleta: number[][]; filas: number[][] };
+const fondos = new Map<number, Fondo>(
+    Object.entries(legend.fondos ?? {}).map(([mapId, file]) => [Number(mapId), JSON.parse(fs.readFileSync(path.join(planDir, file), "utf8"))]),
+);
+const fondoAt = (plan: Plan, x: number, y: number): number[] | null => {
+    const fondo = fondos.get(plan.mapId);
+    return fondo?.paleta[fondo.filas[y - 1]?.[x - 1] ?? 0] ?? null;
+};
+function edgePiece(plan: Plan, x: number, y: number, same: (c: string, x: number, y: number) => boolean): number {
+    const around: Array<[number, number]> = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
+    let mask = 0;
+    around.forEach(([dx, dy], bit) => {
+        const c = charAt(plan, x + dx, y + dy);
+        // Con fondo no hay paredes de tres cuartos: el borde se ve siempre, menos contra el vacío de afuera.
+        if (fondos.has(plan.mapId)) {
+            if (same(c, x + dx, y + dy) || c === " ") mask |= 1 << bit;
+            return;
+        }
+        if (same(c, x + dx, y + dy) || (dy >= 0 && isWall(c)) || (dy < 0 && dx !== 0 && isWall(c) && same(charAt(plan, x, y - 1), x, y - 1))) mask |= 1 << bit;
+    });
+    return EDGE_MASKS.indexOf(edgeMask(mask));
+}
 
 // Paredes con tramos y esquinas (legend.graficos.paredes): cada baldosa de pared mira a qué distancia (1 a 3) tiene
 // piso en línea recta hacia cada lado, atravesando solo pared. Con piso abajo es la cara norte de esa sala (en vista de
@@ -359,8 +446,64 @@ function isDoorway(plan: Plan, x: number, y: number): boolean {
         return false;
     });
 }
-const isSolid = (plan: Plan, x: number, y: number) => isWall(charAt(plan, x, y)) || isDoorway(plan, x, y);
-const isRoomFloor = (plan: Plan, x: number, y: number) => isOpen(charAt(plan, x, y)) && !isDoorway(plan, x, y);
+// Con "muro" en los gráficos hay dos clases de pared: la alta (bloques de 3 × 3 de pared unidos al borde de afuera o a un
+// macizo de 5 × 5) y la fina, que se dibuja como un muro bajo sobre el piso: las divisiones, los pilares y los salientes
+// de hasta cuatro baldosas de ancho. Para la alta, la fina es piso.
+const MURO = legend.graficos?.muro;
+const thickCache = new Map<number, Set<string>>();
+function thickWalls(plan: Plan): Set<string> {
+    const cached = thickCache.get(plan.mapId);
+    if (cached) return cached;
+    const wall = (x: number, y: number) => x < 1 || y < 1 || x > SIZE || y > SIZE || !isOpen(charAt(plan, x, y)) || isDoorway(plan, x, y);
+    const narrow = (x: number, y: number) => {
+        let left = 0;
+        let right = 0;
+        while (left < 5 && wall(x - left - 1, y)) left++;
+        while (right < 5 && wall(x + right + 1, y)) right++;
+        return left + right + 1 <= 4;
+    };
+    const solid = (x: number, y: number) => wall(x, y) && !narrow(x, y);
+    const blocks = new Set<string>();
+    for (let y = 0; y <= SIZE + 1; y++) {
+        for (let x = 0; x <= SIZE + 1; x++) {
+            let full = true;
+            for (let dy = -1; dy <= 1 && full; dy++) for (let dx = -1; dx <= 1 && full; dx++) full = solid(x + dx, y + dy);
+            if (full) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) blocks.add(`${x + dx},${y + dy}`);
+        }
+    }
+    const thick = new Set<string>(["0,0"]);
+    const queue: Array<[number, number]> = [[0, 0]];
+    for (let y = 3; y <= SIZE - 2; y++) {
+        for (let x = 3; x <= SIZE - 2; x++) {
+            let full = true;
+            for (let dy = -2; dy <= 2 && full; dy++) for (let dx = -2; dx <= 2 && full; dx++) full = solid(x + dx, y + dy);
+            if (!full || thick.has(`${x},${y}`)) continue;
+            thick.add(`${x},${y}`);
+            queue.push([x, y]);
+        }
+    }
+    while (queue.length) {
+        const [x, y] = queue.pop()!;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const key = `${x + dx},${y + dy}`;
+            if (!blocks.has(key) || thick.has(key)) continue;
+            thick.add(key);
+            queue.push([x + dx, y + dy]);
+        }
+    }
+    thickCache.set(plan.mapId, thick);
+    return thick;
+}
+const isLowWall = (plan: Plan, x: number, y: number) => MURO !== undefined && isWall(charAt(plan, x, y)) && !thickWalls(plan).has(`${x},${y}`);
+const isSolid = (plan: Plan, x: number, y: number) =>
+    MURO === undefined ? isWall(charAt(plan, x, y)) || isDoorway(plan, x, y) : (isWall(charAt(plan, x, y)) || isDoorway(plan, x, y)) && thickWalls(plan).has(`${x},${y}`);
+const isRoomFloor = (plan: Plan, x: number, y: number) => (isOpen(charAt(plan, x, y)) || isLowWall(plan, x, y)) && !isSolid(plan, x, y);
+// La pieza del muro bajo: sigue contra otro muro, contra la pared alta y contra una puerta metida en él.
+function lowWallGrh(plan: Plan, x: number, y: number): number {
+    const joins = (nx: number, ny: number) => isWall(charAt(plan, nx, ny)) || isDoorway(plan, nx, ny);
+    const around: Array<[number, number]> = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
+    return MURO! + EDGE_MASKS.indexOf(edgeMask(around.reduce((mask, [dx, dy], bit) => (joins(x + dx, y + dy) ? mask | (1 << bit) : mask), 0)));
+}
 
 // Las salas de cada mapa (lo abierto, sin puertas) y en qué orden se llega a cada una desde donde se entra al mapa (la
 // entrada, o las escaleras que vienen de un mapa anterior).
@@ -441,7 +584,7 @@ function sharedWallSide(plan: Plan, lx: number, rx: number, y: number): "izquier
 function floorDistance(plan: Plan, x: number, y: number, dx: number, dy: number): number {
     for (let d = 1; d <= 3; d++) {
         if (isSolid(plan, x + dx * d, y + dy * d)) continue;
-        return isOpen(charAt(plan, x + dx * d, y + dy * d)) ? d : 0;
+        return isRoomFloor(plan, x + dx * d, y + dy * d) ? d : 0;
     }
     return 0;
 }
@@ -507,6 +650,8 @@ function computeWallTile(plan: Plan, x: number, y: number): WallTile | null {
         const row = thickness >= 3 ? 3 - s : thickness === 2 ? (s === 1 ? 2 : 0) : 0;
         return { piece: "arriba", col: x - 1, row, floor: [x, y + s], thin: thickness < 3 };
     }
+    // La punta de arriba de un macizo (piso arriba y a un costado): sigue el borde de arriba.
+    if (MURO !== undefined && n && (e || w)) return { piece: "abajo", col: x - 1, row: n - 1, floor: [x, y - n] };
     if (e || w) {
         const thickness = e && w ? e + w - 1 : 3;
         if (thickness < 3) {
@@ -774,7 +919,7 @@ for (const [digit, ends] of stairs) {
     }
 }
 
-// Torre del Águila: las escaleras que aparecen con el derrumbe quedan escondidas hasta que el mapa de los pilares las
+// Torre de la Tormenta: las escaleras que aparecen con el derrumbe quedan escondidas hasta que el mapa de los pilares las
 // revela (sala -1: no la vacía nadie; las revela dungeonTower.ts al caer el cuarto pilar).
 const pillarsMap = plans.find((plan) => plan.grid.some((row) => row.includes("¶")))?.mapId;
 for (const digit of legend.escalerasTrasPilares ?? []) {
@@ -794,13 +939,42 @@ function isThickSideDoor(plan: Plan, x: number, y: number): boolean {
     return [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([dx, dy]) => isWall(charAt(plan, x + dx, y + dy)));
 }
 
+// Los dibujos de la puerta (o de la pared rajada) de (x, y) si está metida en un muro bajo.
+function lowDoorSkin(plan: Plan, x: number, y: number): Record<string, string> | undefined {
+    const c = charAt(plan, x, y);
+    if (!SKIN?.finas || c === "&" || !(isBarrier(c) || c === "W")) return undefined;
+    if (c === "W" && !isLowWall(plan, x, y)) return undefined;
+    const sideWalls = isWall(charAt(plan, x - 1, y)) && isWall(charAt(plan, x + 1, y));
+    const thick = sideWalls ? isSolid(plan, x - 1, y) && isSolid(plan, x + 1, y) : isSolid(plan, x, y - 1) && isSolid(plan, x, y + 1);
+    return thick && isSolid(plan, x, y) ? undefined : SKIN.finas[sideWalls ? "frente" : "costado"];
+}
+
+// De qué lado de la sala está una pared: el piso le queda abajo si es la de arriba, a la derecha si es la izquierda…
+function wallSide(plan: Plan, x: number, y: number): "arriba" | "abajo" | "izquierda" | "derecha" {
+    if (isOpen(charAt(plan, x, y + 1))) return "arriba";
+    if (isOpen(charAt(plan, x, y - 1))) return "abajo";
+    return isOpen(charAt(plan, x + 1, y)) ? "izquierda" : "derecha";
+}
+
 // La piel de una baldosa: objeto de base -> el de la piel. Las puertas, según su tipo y su pared; el cofre del jefe
 // (cerrado y abierto); las escaleras, según si bajan o suben.
 function tileSkin(plan: Plan, x: number, y: number): Record<number, number> {
     const skin: Record<number, number> = {};
     if (!SKIN) return skin;
     const c = charAt(plan, x, y);
-    if (isBarrier(c) && (BARRIER_TYPE[c] !== "bomba" || SKIN.puertas?.bomba)) {
+    const low = lowDoorSkin(plan, x, y);
+    if (c === "&" && skinId(SKIN.bloque)) {
+        skin[DUNGEON_OBJECTS.puerta.id] = skinId(SKIN.bloque)!;
+    } else if (low) {
+        const closed = skinId(low[ONE_WAY_DIR[c] ?? (c === "W" ? "bomba" : BARRIER_TYPE[c])] ?? low.sala);
+        const open = skinId(BARRIER_TYPE[c] === "bomba" ? low.rota : low.abierta);
+        const { puerta, barrera, paredBombeable, rocas, paredRajada, puertaAbierta } = DUNGEON_OBJECTS;
+        if (closed) for (const base of c === "W" ? [paredRajada] : BARRIER_TYPE[c] === "bomba" ? [paredBombeable, rocas] : [puerta, barrera]) skin[base.id] = closed;
+        if (open && c !== "W") skin[puertaAbierta.id] = open;
+    } else if (c === "W" && SKIN.rajada) {
+        const cracked = skinId(SKIN.rajada[wallSide(plan, x, y)]);
+        if (cracked) skin[DUNGEON_OBJECTS.paredRajada.id] = cracked;
+    } else if (isBarrier(c) && (BARRIER_TYPE[c] !== "bomba" || SKIN.puertas?.bomba)) {
         const horizontal = isWall(charAt(plan, x - 1, y)) && isWall(charAt(plan, x + 1, y));
         if (horizontal) {
             const closed = skinId(SKIN.puertas?.[BARRIER_TYPE[c]]);
@@ -811,7 +985,7 @@ function tileSkin(plan: Plan, x: number, y: number): Record<number, number> {
         } else if (SKIN.puertasLaterales && isThickSideDoor(plan, x, y)) {
             // La de la pared de la sala a la que se llega primero (sharedWallSide): abre hacia esa sala.
             const side = sharedWallSide(plan, x - 2, x + 2, y);
-            const closed = skinId(SKIN.puertasLaterales.cerrada[side]);
+            const closed = skinId((SKIN.puertasLaterales.porTipo?.[BARRIER_TYPE[c]] ?? SKIN.puertasLaterales.cerrada)[side]);
             const open = skinId(SKIN.puertasLaterales.abierta[side]);
             if (closed) {
                 skin[DUNGEON_OBJECTS.barrera.id] = closed;
@@ -873,8 +1047,10 @@ function buildMechanics(plan: Plan) {
         crushers: [] as string[],
         hiddenExits: hiddenExits.get(plan.mapId) ?? [],
         caida: null as { map: number; x: number; y: number } | null,
-        // Roca de la Tortuga: antorchas, hielo, lo que se levanta con el Brazalete y las estatuas del Gancho.
+        // Montaña de Ceniza: antorchas, hielo, lo que se levanta con el Brazalete y las estatuas del Gancho.
         torches: [] as Array<{ x: number; y: number; encendida: boolean; sala: number }>,
+        ...(legend.sinOscuridad ? { sinOscuridad: true } : {}),
+        ...(legend.penumbra ? { penumbra: legend.penumbra } : {}),
         ice: [] as string[],
         liftables: [] as Array<{ x: number; y: number; tipo: "vasija" | "piedra" | "pesada" | "estatua"; placa: boolean }>,
         hookPosts: [] as string[],
@@ -884,7 +1060,7 @@ function buildMechanics(plan: Plan) {
         switches: [] as string[],
         vortexes: [] as string[],
         weightPlates: [] as string[],
-        // Santuario del Rostro (dungeonShrine.ts).
+        // Santuario de las Máscaras (dungeonShrine.ts).
         santuario: {
             cabezas: [] as Array<{ x: number; y: number; sala: number }>,
             baldosas: [] as Array<{ x: number; y: number; pozo: boolean; sala: number }>,
@@ -892,7 +1068,7 @@ function buildMechanics(plan: Plan) {
             lanzallamas: [] as Array<{ x: number; y: number; dir: string; sala: number }>,
             ojos: [] as Array<{ x: number; y: number; sala: number }>,
         },
-        // Fauces del Bagre (dungeonMaw.ts).
+        // Fosas de la Anguila (dungeonMaw.ts).
         fauces: {
             anclas: [] as string[],
             pisoFlojo: [] as string[],
@@ -901,7 +1077,7 @@ function buildMechanics(plan: Plan) {
             peces: [] as Array<{ x: number; y: number; sala: number }>,
             aguaBaja: [] as string[],
         },
-        // Torre del Águila (dungeonTower.ts): los pilares, dónde arranca el Orbe y las salas cuyas puertas abren los ojos rotos.
+        // Torre de la Tormenta (dungeonTower.ts): los pilares, dónde arranca el Orbe y las salas cuyas puertas abren los ojos rotos.
         torre: {
             pilares: [] as Array<{ x: number; y: number; sala: number }>,
             orbe: null as { x: number; y: number } | null,
@@ -991,14 +1167,95 @@ function buildMechanics(plan: Plan) {
     return data;
 }
 
+const PITS = legend.graficos?.pozo;
+// Agua profunda con la orilla del tema en la capa 2 (waterTiles.ts la sigue tomando como agua).
+function waterTile(plan: Plan, x: number, y: number): Tile {
+    const water = legend.graficos?.agua ?? WATER_GRH;
+    const shore = legend.graficos?.aguaOrilla;
+    const edge = shore ? edgePiece(plan, x, y, (n, nx, ny) => ["~", "∿", "≈"].includes(n) || isWaterCreature(n) || isUnderwaterStair(plan, nx, ny)) : -1;
+    return { graphics: block4(water, x, y), ...(shore && edge < EDGE_MASKS.length - 1 ? { graphics2: shore + edge } : {}) };
+}
+const shallowTile = (x: number, y: number): Tile => ({
+    graphics: block4(legend.graficos?.agua ?? WATER_GRH, x, y),
+    graphics2: block4(legend.graficos?.aguaBaja ?? SHALLOW_WATER_GRH, x, y),
+});
+// El cielo de una terraza: los pozos y todo lo que queda a más de tres baldosas de un piso (lo que ya no es pared).
+function skyTile(plan: Plan, x: number, y: number): Tile | undefined {
+    const sky = legend.graficos?.cielo;
+    if (!sky || !legend.terrazas?.includes(plan.mapId)) return undefined;
+    const isSky = (px: number, py: number) => {
+        if (charAt(plan, px, py) === "O") return true;
+        if (isOpen(charAt(plan, px, py))) return false;
+        for (let dy = -3; dy <= 3; dy++) {
+            for (let dx = -3; dx <= 3; dx++) {
+                const c = charAt(plan, px + dx, py + dy);
+                if (c !== "O" && isOpen(c)) return false;
+            }
+        }
+        return true;
+    };
+    if (!isSky(x, y)) return undefined;
+    const edge = edgePiece(plan, x, y, (c) => c === "O" || isWall(c) || c === " ");
+    const border = legend.graficos?.cieloBorde;
+    return {
+        graphics: block4(sky, x, y),
+        ...(border && edge < EDGE_MASKS.length - 1 ? { graphics2: border + edge } : {}),
+        ...(charAt(plan, x, y) === "O" ? { trigger: NO_NPC_TRIGGER } : { blocked: true }),
+    };
+}
+// Una criatura que nace en el agua (profunda o baja).
+function isWaterCreature(c: string): boolean {
+    if (!/[a-z]/.test(c)) return false;
+    const entry = legend.criaturas?.[c];
+    const id = typeof entry === "number" ? entry : entry?.npc;
+    return Boolean(id && (templateFlag(id, "tierraInvalida") || templateFlag(id, "pulga")));
+}
+
+// Los decorados y los adornos del piso, encima de lo que arma el plano.
+const decorAt = new Map<string, { grh: number; bloquea?: boolean; plano?: boolean }>();
+for (const [mapId, list] of Object.entries(legend.decorados ?? {})) for (const entry of list) decorAt.set(`${mapId}:${entry.x},${entry.y}`, entry);
 function buildTile(plan: Plan, x: number, y: number): Tile {
+    const tile = buildPlanTile(plan, x, y);
+    const fondo = fondoAt(plan, x, y);
+    if (fondo && !["~", "∿", "≈", "O", "^", "%"].includes(charAt(plan, x, y))) {
+        [tile.graphics, tile.graphics2, tile.graphics3, tile.graphics4] = [fondo[0] || tile.graphics, fondo[1] || undefined, fondo[2] || undefined, fondo[3] || undefined];
+    }
+    const decor = decorAt.get(`${plan.mapId}:${x},${y}`);
+    if (decor) {
+        if (decor.plano) tile.graphics2 = decor.grh;
+        else tile.graphics3 = decor.grh;
+        if (decor.bloquea) tile.blocked = true;
+        return tile;
+    }
+    const small = legend.adornos;
+    if (small?.grh.length && charAt(plan, x, y) === "." && !tile.graphics2) {
+        const around = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].map(([dx, dy]) => charAt(plan, x + dx, y + dy));
+        // Nunca en un pasillo ni pegado a una puerta, una escalera o un cofre.
+        if (around.every((c) => c === "." || c === "#") && around.filter((c) => c === "#").length <= 5 && around.some((c) => c === ".")) {
+            const roll = (((x * 73856093) ^ (y * 19349663) ^ (plan.mapId * 83492791)) >>> 0) % 10_000;
+            const chance = 10_000 / (small.cada ?? 26) / (around.includes("#") ? 1 : 3);
+            if (roll < chance) tile.graphics2 = small.grh[roll % small.grh.length];
+        }
+    }
+    return tile;
+}
+
+function buildPlanTile(plan: Plan, x: number, y: number): Tile {
     const c = charAt(plan, x, y);
+    if (c === "O" || !isOpen(c)) {
+        const sky = skyTile(plan, x, y);
+        if (sky) return sky;
+    }
     if (c === " ") return { graphics: VOID_GRH, blocked: true };
     if (isWall(c)) {
         // Cara de la pared si hay piso abajo a 4 baldosas o menos; la fila de la textura depende de la distancia.
         let distance = 1;
         while (distance <= 4 && isWall(charAt(plan, x, y + distance))) distance++;
         const object = c === "W" ? DUNGEON_OBJECTS.paredRajada.id : undefined;
+        // La pared rajada de un muro bajo es toda del objeto: al romperse queda el piso.
+        if (isLowWall(plan, x, y)) {
+            return { graphics: block4(FLOOR_GRH, x, y), ...(object && lowDoorSkin(plan, x, y) ? {} : { graphics2: lowWallGrh(plan, x, y) }), blocked: true, object };
+        }
         if (WALLS) return { graphics: themedWallGrh(plan, x, y, WALLS), blocked: true, object };
         if (distance <= 4 && isOpen(charAt(plan, x, y + distance))) {
             return { graphics: block4(WALL_FACE_GRH, x, y, 4 - distance), blocked: true, object };
@@ -1008,12 +1265,22 @@ function buildTile(plan: Plan, x: number, y: number): Tile {
     if (c === "~" || c === "∿" || isUnderwaterStair(plan, x, y)) {
         // La escalera bajo el agua no se ve: es la zambullida.
         const exit = isStair(c) ? stairExit(plan, c, x, y) : undefined;
-        return { graphics: block4(WATER_GRH, x, y), ...(exit ? { exit } : {}) };
+        return { ...waterTile(plan, x, y), ...(exit ? { exit } : {}) };
     }
     // El agua baja es agua con un reflejo encima (capa 2): así el juego no la toma como agua y se camina.
-    if (c === "≈") return { graphics: block4(WATER_GRH, x, y), graphics2: block4(SHALLOW_WATER_GRH, x, y) };
-    if (c === "O") return { graphics: legend.pozosCubiertos?.includes(plan.mapId) ? block4(FLOOR_GRH, x, y) : VOID_GRH, trigger: NO_NPC_TRIGGER };
-    if (c === "^" || c === "%") return { graphics: LAVA_GRHS[(x * 7 + y * 3) % LAVA_GRHS.length], trigger: NO_NPC_TRIGGER };
+    if (c === "≈") return shallowTile(x, y);
+    if (c === "O") {
+        const pit = PITS ? PITS + edgePiece(plan, x, y, (n) => n === "O") : VOID_GRH;
+        return { graphics: legend.pozosCubiertos?.includes(plan.mapId) ? block4(FLOOR_GRH, x, y) : pit, trigger: NO_NPC_TRIGGER };
+    }
+    if (c === "^" || c === "%") {
+        const edge = legend.graficos?.lavaOrilla ? edgePiece(plan, x, y, (n) => n === "^" || n === "%") : -1;
+        return {
+            graphics: legend.graficos?.lava ? block4(legend.graficos.lava, x, y) : LAVA_GRHS[(x * 7 + y * 3) % LAVA_GRHS.length],
+            ...(edge >= 0 && edge < EDGE_MASKS.length - 1 ? { graphics2: legend.graficos!.lavaOrilla! + edge } : {}),
+            trigger: NO_NPC_TRIGGER,
+        };
+    }
     const tile: Tile = { graphics: block4(FLOOR_GRH, x, y) };
     if (c === "S") tile.object = PORTAL_OBJ;
     if (isBarrier(c)) {
@@ -1028,7 +1295,7 @@ function buildTile(plan: Plan, x: number, y: number): Tile {
                       : DUNGEON_OBJECTS.puerta.id
                   : open
                     ? // Con piel, la puerta lateral abierta también se ve (dungeons.ts, setBarrier).
-                      SKIN?.puertasLaterales && isThickSideDoor(plan, x, y)
+                      lowDoorSkin(plan, x, y) || (SKIN?.puertasLaterales && isThickSideDoor(plan, x, y))
                         ? DUNGEON_OBJECTS.puertaAbierta.id
                         : undefined
                     : DUNGEON_OBJECTS.barrera.id;
@@ -1054,7 +1321,7 @@ function buildTile(plan: Plan, x: number, y: number): Tile {
         tile.object = DUNGEON_OBJECTS.bloque.id;
         tile.blocked = true;
     }
-    // Fauces del Bagre: el ancla y el piso flojo se pisan (las criaturas no pisan el piso flojo); el cristal de golpe y
+    // Fosas de la Anguila: el ancla y el piso flojo se pisan (las criaturas no pisan el piso flojo); el cristal de golpe y
     // la cabeza de dragón tapan el paso.
     if (c === "⚓") tile.object = anchorObject(plan, x, y);
     if (c === "▾") {
@@ -1065,7 +1332,7 @@ function buildTile(plan: Plan, x: number, y: number): Tile {
         tile.object = c === "◇" ? DUNGEON_OBJECTS.cristalGolpe.id : DUNGEON_OBJECTS.cabezaDragon.id;
         tile.blocked = true;
     }
-    // Torre del Águila: el pilar y el Orbe tapan el paso (el Orbe, hasta que lo levantan).
+    // Torre de la Tormenta: el pilar y el Orbe tapan el paso (el Orbe, hasta que lo levantan).
     if (c === "¶" || c === "●") {
         tile.object = c === "¶" ? DUNGEON_OBJECTS.pilar.id : DUNGEON_OBJECTS.orbe.id;
         tile.blocked = true;
@@ -1074,7 +1341,7 @@ function buildTile(plan: Plan, x: number, y: number): Tile {
         tile.object = DUNGEON_OBJECTS.losa.id;
         tile.blocked = true;
     }
-    // Roca de la Tortuga: F antorcha apagada, A encendida, I hielo, U vasija, V vasija sobre una placa, ; piedra
+    // Montaña de Ceniza: F antorcha apagada, A encendida, I hielo, U vasija, V vasija sobre una placa, ; piedra
     // suelta y H estatua para el Gancho. Todo tapa el paso hasta que se lo enciende, derrite o levanta.
     const tortoiseObject: Record<string, number> = {
         F: DUNGEON_OBJECTS.antorchaApagada.id,
@@ -1085,7 +1352,7 @@ function buildTile(plan: Plan, x: number, y: number): Tile {
         ";": DUNGEON_OBJECTS.piedra.id,
         "]": DUNGEON_OBJECTS.piedraPesada.id,
         H: DUNGEON_OBJECTS.poste.id,
-        // Santuario del Rostro: la estatua pesada, la cabeza de caballo (arranca acostada), el lanzallamas y el ojo.
+        // Santuario de las Máscaras: la estatua pesada, la cabeza de caballo (arranca acostada), el lanzallamas y el ojo.
         "♜": DUNGEON_OBJECTS.estatuaPesada.id,
         "♞": DUNGEON_OBJECTS.cabezaAcostada.id,
         "♨": DUNGEON_OBJECTS.lanzallamas.id,
@@ -1139,11 +1406,8 @@ function buildTile(plan: Plan, x: number, y: number): Tile {
         if (!entry) throw new Error(`La letra "${c}" del mapa ${plan.mapId} no está en criaturas de leyenda.json.`);
         tile.npc = typeof entry === "number" ? entry : entry.npc;
         // Las criaturas de agua nacen en el agua profunda; las pulgas, en el agua baja.
-        if (templateFlag(tile.npc, "tierraInvalida")) tile.graphics = block4(WATER_GRH, x, y);
-        if (templateFlag(tile.npc, "pulga")) {
-            tile.graphics = block4(WATER_GRH, x, y);
-            tile.graphics2 = block4(SHALLOW_WATER_GRH, x, y);
-        }
+        if (templateFlag(tile.npc, "tierraInvalida")) Object.assign(tile, waterTile(plan, x, y));
+        if (templateFlag(tile.npc, "pulga")) Object.assign(tile, shallowTile(x, y));
     }
     return tile;
 }
@@ -1152,7 +1416,7 @@ function buildTile(plan: Plan, x: number, y: number): Tile {
 const serverNpcsForFlags = JSON.parse(fs.readFileSync(path.join(ROOT, "server/jsons/npcs.json"), "utf8"));
 function templateFlag(id: number, flag: string): boolean {
     const custom = legend.plantillas?.[String(id)] as Record<string, unknown> | undefined;
-    return Boolean(custom?.[flag] ?? serverNpcsForFlags[String(id)]?.[flag]);
+    return Boolean(custom?.[flag] ?? serverNpcsForFlags[String(custom?.base ?? id)]?.[flag]);
 }
 
 // El ancla apunta hacia el pozo que tiene al lado: por ahí avanza el puente.
@@ -1284,19 +1548,19 @@ for (const plan of plans) {
         const expandedRow: Record<string, Record<string, unknown>> = {};
         for (let x = 1; x <= SIZE; x++) {
             const tile = buildTile(plan, x, y);
-            const key = `${tile.graphics}|${tile.graphics2 ?? 0}|${tile.blocked ? 1 : 0}`;
+            const key = `${tile.graphics}|${tile.graphics2 ?? 0}|${tile.graphics3 ?? 0}|${tile.graphics4 ?? 0}|${tile.blocked ? 1 : 0}`;
             let paletteId = paletteIds.get(key);
             if (!paletteId) {
                 paletteId = paletteIds.size + 1;
                 paletteIds.set(key, paletteId);
-                const graphics = tile.graphics2 ? [tile.graphics, tile.graphics2] : tile.graphics;
+                const graphics = tile.graphics4 ? [tile.graphics, tile.graphics2 ?? 0, tile.graphics3 ?? 0, tile.graphics4] : tile.graphics3 ? [tile.graphics, tile.graphics2 ?? 0, tile.graphics3] : tile.graphics2 ? [tile.graphics, tile.graphics2] : tile.graphics;
                 palette[String(paletteId)] = tile.blocked ? { graphics, blocked: true } : { graphics };
             }
             row.push(paletteId);
             const coord = `${x},${y}`;
             const cell: Record<string, unknown> = {};
             if (tile.blocked) cell.blocked = 1;
-            cell.graphics = tile.graphics2 ? { "1": tile.graphics, "2": tile.graphics2 } : { "1": tile.graphics };
+            cell.graphics = { "1": tile.graphics, ...(tile.graphics2 ? { "2": tile.graphics2 } : {}), ...(tile.graphics3 ? { "3": tile.graphics3 } : {}), ...(tile.graphics4 ? { "4": tile.graphics4 } : {}) };
             if (tile.trigger) {
                 specials.triggers[coord] = tile.trigger;
                 cell.trigger = tile.trigger;

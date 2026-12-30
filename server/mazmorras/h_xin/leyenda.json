@@ -1,0 +1,236 @@
+{
+ "graficos": {
+  "piso": 45993,
+  "paredes": {
+   "arriba": {
+    "grh": 46009,
+    "ancho": 11,
+    "alto": 3
+   },
+   "abajo": {
+    "grh": 46042,
+    "ancho": 11,
+    "alto": 3
+   },
+   "izquierda": {
+    "grh": 46075,
+    "ancho": 3,
+    "alto": 10
+   },
+   "derecha": {
+    "grh": 46105,
+    "ancho": 3,
+    "alto": 10
+   },
+   "no": {
+    "grh": 46135,
+    "ancho": 6,
+    "alto": 6
+   },
+   "ne": {
+    "grh": 46171,
+    "ancho": 6,
+    "alto": 6
+   },
+   "so": {
+    "grh": 46207,
+    "ancho": 6,
+    "alto": 6
+   },
+   "se": {
+    "grh": 46243,
+    "ancho": 6,
+    "alto": 6
+   }
+  },
+  "pozo": 46279,
+  "muro": 46327,
+  "agua": 43937,
+  "aguaOrilla": 44204
+ },
+ "piel": {
+  "objetos": {
+   "portal": {
+    "id": 1923,
+    "name": "Portal",
+    "grh": 44415
+   },
+   "portalAtajo": {
+    "id": 1924,
+    "name": "Portal",
+    "grh": 44424
+   },
+   "cofreJefe": {
+    "id": 1925,
+    "name": "Cofre del jefe",
+    "grh": 44302
+   },
+   "cofreJefeAbierto": {
+    "id": 1926,
+    "name": "Cofre del jefe abierto",
+    "grh": 44305
+   },
+   "puerta_abierta": {
+    "id": 1958,
+    "name": "Puerta de Xin",
+    "grh": 46631
+   },
+   "puerta_cerrada": {
+    "id": 1959,
+    "name": "Puerta de Xin",
+    "grh": 46632
+   },
+   "lateral_abierta_izquierda": {
+    "id": 1960,
+    "name": "Puerta de Xin",
+    "grh": 46633
+   },
+   "lateral_abierta_derecha": {
+    "id": 1961,
+    "name": "Puerta de Xin",
+    "grh": 46634
+   },
+   "lateral_cerrada_izquierda": {
+    "id": 1962,
+    "name": "Puerta de Xin",
+    "grh": 46635
+   },
+   "lateral_cerrada_derecha": {
+    "id": 1963,
+    "name": "Puerta de Xin",
+    "grh": 46636
+   }
+  },
+  "portal": "portal",
+  "portalAtajo": "portalAtajo",
+  "cofreJefe": {
+   "cerrado": "cofreJefe",
+   "abierto": "cofreJefeAbierto"
+  },
+  "puertas": {
+   "abierta": "puerta_abierta",
+   "sala": "puerta_cerrada",
+   "llave": "puerta_cerrada",
+   "jefe": "puerta_cerrada",
+   "placa": "puerta_cerrada",
+   "tiempo": "puerta_cerrada",
+   "golpe": "puerta_cerrada",
+   "unica": "puerta_cerrada",
+   "bomba": "puerta_cerrada"
+  },
+  "puertasLaterales": {
+   "abierta": {
+    "izquierda": "lateral_abierta_izquierda",
+    "derecha": "lateral_abierta_derecha"
+   },
+   "cerrada": {
+    "izquierda": "lateral_cerrada_izquierda",
+    "derecha": "lateral_cerrada_derecha"
+   },
+   "porTipo": {}
+  }
+ },
+ "fondos": {
+  "597": "fondo_597.json"
+ },
+ "sinOscuridad": true,
+ "criaturas": {
+  "e": 9868,
+  "o": 9869,
+  "r": 9866
+ },
+ "decorados": {
+  "597": [
+   {
+    "x": 66,
+    "y": 53,
+    "grh": 45842,
+    "bloquea": true
+   },
+   {
+    "x": 72,
+    "y": 71,
+    "grh": 45842,
+    "bloquea": true
+   },
+   {
+    "x": 49,
+    "y": 74,
+    "grh": 45842,
+    "bloquea": true
+   },
+   {
+    "x": 27,
+    "y": 52,
+    "grh": 45842,
+    "bloquea": true
+   },
+   {
+    "x": 56,
+    "y": 34,
+    "grh": 45842,
+    "bloquea": true
+   },
+   {
+    "x": 30,
+    "y": 33,
+    "grh": 45842,
+    "bloquea": true
+   },
+   {
+    "x": 36,
+    "y": 73,
+    "grh": 45813,
+    "bloquea": true
+   },
+   {
+    "x": 41,
+    "y": 73,
+    "grh": 45813,
+    "bloquea": true
+   },
+   {
+    "x": 42,
+    "y": 71,
+    "grh": 45813,
+    "bloquea": true
+   },
+   {
+    "x": 35,
+    "y": 73,
+    "grh": 45842,
+    "bloquea": true
+   },
+   {
+    "x": 36,
+    "y": 66,
+    "grh": 45812,
+    "bloquea": true
+   },
+   {
+    "x": 43,
+    "y": 60,
+    "grh": 45812,
+    "bloquea": true
+   },
+   {
+    "x": 50,
+    "y": 86,
+    "grh": 45810,
+    "bloquea": true
+   },
+   {
+    "x": 29,
+    "y": 89,
+    "grh": 45810,
+    "bloquea": true
+   },
+   {
+    "x": 21,
+    "y": 80,
+    "grh": 45842,
+    "bloquea": true
+   }
+  ]
+ }
+}

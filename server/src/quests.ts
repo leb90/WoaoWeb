@@ -4,6 +4,7 @@ import { isInventorySlot,
 import { planQuestInventory, type RolledQuestReward } from "./questRewards";
 import { queueQuestReward } from "./questWallet";
 import crypto from "node:crypto";
+import { criaturasDe, type Destino } from "./missionGuide";
 
 const game = require("./game");
 const vars = require("./vars");
@@ -55,6 +56,7 @@ type QuestEntryState = {
     requiredLevel: number;
     objectives: QuestObjectiveState[];
     rewards: QuestRewardState[];
+    siguiendo?: boolean;
 };
 
 const quests = new Map<number, QuestDefinition>();
@@ -218,7 +220,10 @@ function getActiveQuestStates(user: any): QuestEntryState[] {
             continue;
         }
 
-        entries.push(buildQuestEntryState(user, quest, isQuestReady(user, quest, entry) ? "ready" : "active", { progress: entry }));
+        entries.push({
+            ...buildQuestEntryState(user, quest, isQuestReady(user, quest, entry) ? "ready" : "active", { progress: entry }),
+            siguiendo: entry.siguiendo !== false,
+        });
     }
 
     return entries;
@@ -581,6 +586,28 @@ export function acceptQuest(idUser: string, requestedId?: number) {
     sendQuestState(idUser, null);
     sendAreaNpcQuestSnapshot(idUser);
     tell(idUser, `Has aceptado la mision "${quest.name}".`);
+}
+
+// Mostrar o sacar una misión de la pantalla (/questseguir <id> <0|1>).
+export function trackQuest(idUser: string, questNumber: number, visible: boolean) {
+    const user = vars.personajes[idUser];
+    const entry = user ? getProgress(user).quests.find((quest) => quest.questIndex === questNumber) : undefined;
+    if (!entry) return;
+    entry.siguiendo = visible;
+    saveProgress(user);
+    sendQuestState(idUser, null);
+}
+
+// Adónde hay que ir por cada misión: las criaturas que faltan o, si ya está cumplida, quien la recibe.
+export function questTargets(user: any): Array<{ id: number; destinos: Destino[] }> {
+    return getProgress(user).quests.flatMap((entry) => {
+        const quest = quests.get(entry.questIndex);
+        if (!quest) return [];
+        const plantillas = isQuestReady(user, quest, entry)
+            ? [...questGivers].filter(([, questNumber]) => questNumber === quest.id || questNumber === -1).map(([npcIndex]) => npcIndex)
+            : quest.requiredNpcs.filter((req, index) => Number(entry.npcsKilled[index] ?? 0) < req.amount).map((req) => req.index);
+        return [{ id: quest.id, destinos: criaturasDe(plantillas) }];
+    });
 }
 
 export function abandonQuest(idUser: string, questNumber: number) {

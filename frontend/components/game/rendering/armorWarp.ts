@@ -6,15 +6,16 @@
 // cuerpo de la raza (sus headOffset), así quedan a la altura natural del personaje.
 import { Rectangle, Texture } from "pixi.js";
 import type { BodyData, BodiesDB, ObjectsDB } from "../../../types/game";
+import { NEW_RESHAPED_BODY_IDS, NEW_SMALL_BODY_IDS } from "../../../lib/raceLooks";
 import type { Character } from "../engine/Engine";
 
 // Cuerpos desnudos de las razas que se adaptan (hombre / mujer). Humano, elfo, drow y vampiro usan el
 // cuerpo humano y enano / gnomo tienen armaduras propias, así que ahí la deformación no aporta.
-const WARP_RACE_BODY_IDS = new Set([215, 217, 178, 212, 486, 488, 526, 527, 528, 529, 530, 531]);
+const WARP_RACE_BODY_IDS = new Set([215, 217, 178, 212, 486, 488, 526, 527, 528, 529, 530, 531, ...NEW_RESHAPED_BODY_IDS]);
 // Enano y gnomo (hombre / mujer). Con su ropa "(Bajo/as)" se dibujan tal cual; con una ropa de altos (las piezas
 // de los sets de clase, que existen en una sola versión) la armadura se achica a la altura y el ancho del cuerpo
 // bajo, así no queda un cuerpo de humano con cabeza de enano.
-const SMALL_RACE_BODY_IDS = new Set([53, 60]);
+const SMALL_RACE_BODY_IDS = new Set([53, 60, ...NEW_SMALL_BODY_IDS]);
 
 const ALPHA_THRESHOLD = 16;
 const MAX_CACHED_WARPS = 400;

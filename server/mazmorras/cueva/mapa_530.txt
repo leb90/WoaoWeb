@@ -1,4 +1,4 @@
-nombre: Cueva de la Cola
+nombre: Madriguera del Ciempiés
 musica: 15
 restringir: GM
 origen: 5,3

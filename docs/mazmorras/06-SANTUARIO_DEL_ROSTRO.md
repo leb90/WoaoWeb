@@ -1,13 +1,13 @@
-# Santuario del Rostro
+# Santuario de las Máscaras
 
 Fecha: 2026-10-27. Estado: **diseño aprobado** (Leandro aprobó todo y pidió el gancho como en el original); en construcción. El sistema (instancias, grupo, ítems de mazmorra, mecánicas) está en [../MAZMORRAS.md](../MAZMORRAS.md); el patrón de la serie, en [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md).
 
 **Lugar en la serie: a definir.** Leandro pasa las mazmorras sin orden y el orden se decide cuando estén todas. En el original es la sexta.
-- **Ítem:** da el **Brazalete de Fuerza nivel 2**.
-- **Para entrar:** pide el **Brazalete de Fuerza**, porque las vasijas, las cabezas de caballo y la bola del minijefe se levantan con el nivel 1.
-- **Otros ítems que usa:** como en el original, la Pluma de Roc, las Botas de Pegaso, el **Gancho** (lo da la mazmorra que sigue) y los básicos (bombas, arco y polvo mágico).
+- **Ítem:** da el **Brazalete del Titán nivel 2**.
+- **Para entrar:** pide el **Brazalete del Titán**, porque las vasijas, las cabezas de caballo y la bola del minijefe se levantan con el nivel 1.
+- **Otros ítems que usa:** como en el original, la Pluma de Viento, las Botas del Vendaval, el **Gancho** (lo da la mazmorra que sigue) y los básicos (bombas, arco y polvo mágico).
 
-Adaptación del **Santuario del Rostro** (*Face Shrine*), el nivel 6 de *Link's Awakening*. No se copia baldosa por baldosa; se respeta la estructura jugable:
+Adaptación del **Santuario de las Máscaras** (*Face Shrine*), el nivel 6 de *Link's Awakening*. No se copia baldosa por baldosa; se respeta la estructura jugable:
 - **Un laberinto grande:** 40 salas en una grilla de 8 × 7 y tres pasajes, con cristales que cambian los bloques de toda la mazmorra.
 - **La primera parte:**
   - se busca el **Brazalete nivel 2** por la sala oscura de los mocos y un pasaje;
@@ -17,7 +17,7 @@ Adaptación del **Santuario del Rostro** (*Face Shrine*), el nivel 6 de *Link's 
   - la **llave del jefe**, en un cofre rodeado de vasijas que se abre tirándole una vasija.
 - **El final:** el **Rostro de Piedra**, una cara en el piso que tira las baldosas y las vasijas de su sala y abre pozos alrededor. Solo le hacen daño las bombas.
 
-![Plano del Santuario del Rostro](06-santuario-del-rostro.png)
+![Plano del Santuario de las Máscaras](06-santuario-del-rostro.png)
 
 ## 1. Cómo funciona el original
 
@@ -47,7 +47,7 @@ Lo leímos con el mapa del pedido (VinnyVideo, 2008) y lo cruzamos con el códig
 
 | Mapa | Nombre | Qué entra |
 |---|---|---|
-| **560** | Santuario del Rostro | La grilla del original en un mapa: 8 × 7 celdas de 12 × 10 baldosas, con salas de 10 × 8 adentro (las del original). Ocupa 89 × 67 |
+| **560** | Santuario de las Máscaras | La grilla del original en un mapa: 8 × 7 celdas de 12 × 10 baldosas, con salas de 10 × 8 adentro (las del original). Ocupa 89 × 67 |
 | **561** | Pasajes | Los 3 pasajes de costado, como túneles vistos desde arriba |
 | **562** | Guarida del Rostro | La sala del jefe (más grande que la del original, para hasta 5 jugadores) y la del trofeo |
 
@@ -66,7 +66,7 @@ Celdas (columna, fila) desde arriba a la izquierda, de 0 a 7 y de 0 a 6. El núm
 | Entrada | (3,6) | 1 | Aparecés acá; portal de salida; **portal-atajo** al Machacador (al vencerlo) | — | — |
 | Hechiceros | (2,6) | 1 | Paso hacia el corredor | 3 hechiceros | — |
 | Escalera B | (1,6) | 4 | Llega la **escalera B** dentro de un anillo de bloques altos (se sale bajándolos con un cristal) | Mini gusano, 2 hechiceros | Bloques de color |
-| Brazalete nivel 2 | (1,5) | 4 | Cofre del **Brazalete de Fuerza nivel 2**. Dos estatuas tapan la pared giratoria hacia el Cristal central (de un solo sentido) | — | Estatuas |
+| Brazalete nivel 2 | (1,5) | 4 | Cofre del **Brazalete del Titán nivel 2**. Dos estatuas tapan la pared giratoria hacia el Cristal central (de un solo sentido) | — | Estatuas |
 | Corredor | (2,5) | 2 | Cofre de **50 de oro** detrás de una estatua; un corredor une la Entrada con el Cristal central | Mini gusano, chispa | — |
 | Cintas | (4,6) | 1 | Dos lazos de **cinta transportadora** con pozos y 2 cuchillas | — | Cintas, pozos, cuchillas |
 | Baldosas | (5,6) | 1 | 16 **baldosas voladoras** | — | Baldosas voladoras |
@@ -178,7 +178,7 @@ Cerraduras: la puerta de las Estatuas de la puerta, el bloque de las Baldosas de
 | Remolino | Aspiradora → Entrada | Si te chupa, volvés a empezar |
 
 ### Recompensas
-- **Principal:** el **Brazalete de Fuerza nivel 2**. Reemplaza al nivel 1 en la Mochila y en las teclas, como en Zelda.
+- **Principal:** el **Brazalete del Titán nivel 2**. Reemplaza al nivel 1 en la Mochila y en las teclas, como en Zelda.
 - **Secundarias:**
   - mapa, brújula y pico de piedra;
   - oro: **50** (Corredor), **100** (Cien de oro y Cabezas del oeste), **200** (Cabezas del este) y el bolsillo de los Hechiceros;
@@ -222,10 +222,10 @@ Plantillas nuevas con cuerpos de AO, con los roles del original:
   - los **orejudos** (solo con algo tirado);
   - el **ojo de piedra** y los **lanzallamas**, trampas que no se matan.
 
-## 6. El ítem: Brazalete de Fuerza nivel 2
+## 6. El ítem: Brazalete del Titán nivel 2
 
-**Ya está hecho** (era el "Brazalete de Fuerza II"). Decisión de Leandro: **es la mejora del Brazalete de Fuerza, como en Zelda.**
-- **En la Mochila y en las teclas:** al conseguirlo **reemplaza al nivel 1**, con el nombre "Brazalete de Fuerza nivel 2". La tecla que tenía el 1 pasa al 2.
+**Ya está hecho** (era el "Brazalete del Titán II"). Decisión de Leandro: **es la mejora del Brazalete del Titán, como en Zelda.**
+- **En la Mochila y en las teclas:** al conseguirlo **reemplaza al nivel 1**, con el nombre "Brazalete del Titán nivel 2". La tecla que tenía el 1 pasa al 2.
 - **Requisitos:** lo que pedía el nivel 1 lo cumple el 2.
 - **Atributos:** no toca la fuerza del personaje (el hechizo es parte del meta de AO); solo levanta más.
 - **Qué hace:** lo mismo que el nivel 1 (vasijas y piedras) y además las **piedras pesadas** y las **estatuas**.
@@ -277,13 +277,13 @@ Ver la sección 5. Lo nuevo para construir: la cara en el piso, las baldosas que
 | Serpientes Glotonas | Solo mueren comiendo bombas |
 | Rostro de Piedra | Las baldosas, las vasijas y los pozos; solo bombas |
 
-El ojo de piedra también lo pide la Roca de la Tortuga: se hace una vez para las dos.
+El ojo de piedra también lo pide la Montaña de Ceniza: se hace una vez para las dos.
 
 ## 9. Los 12 sectores del pedido
 
 | Sector del pedido | Dónde queda |
 |---|---|
-| 1. Entrada / hub inicial | La Entrada, los Hechiceros, las Cintas y las Baldosas. Para entrar hace falta el Brazalete de Fuerza |
+| 1. Entrada / hub inicial | La Entrada, los Hechiceros, las Cintas y las Baldosas. Para entrar hace falta el Brazalete del Titán |
 | 2. Sector central | El Cristal central y el Corredor: el núcleo del recorrido y del ir y volver |
 | 3. Rama superior | Mocos escondidos, Cabezas del medio y Hechiceros del piso bajo (K1) |
 | 4. Ítem principal | La sala oscura de los mocos, el pasaje A → B y el Brazalete nivel 2 |
@@ -309,19 +309,19 @@ Para que no tarde tanto, en tres PR seguidos:
 - Plantillas de criaturas: desde 9776.
 - Objetos de mazmorra: desde el 1870.
 - Gráficos: desde el grh 42289 y el archivo 330013.
-- Va como `soloDesarrollo`. Pide el Brazalete de Fuerza, la Pluma, las Botas y el Gancho, como el original.
+- Va como `soloDesarrollo`. Pide el Brazalete del Titán, la Pluma, las Botas y el Gancho, como el original.
 
 ## 11. Para confirmar
 
 | Tema | Propuesta |
 |---|---|
-| Nombre | Santuario del Rostro |
+| Nombre | Santuario de las Máscaras |
 | Jefe | Rostro de Piedra |
 | Minijefes | Machacador y Serpientes Glotonas |
 | Trofeo | Máscara de Piedra |
 | Salas de 10 × 8 | Como en Zelda, para que las 40 entren en un mapa |
 | El gancho del Canal | **Decidido:** el Gancho, como en el original. Lo da la mazmorra que sigue |
-| Requisitos | **Decidido:** el Brazalete de Fuerza, la Pluma, las Botas y el Gancho |
+| Requisitos | **Decidido:** el Brazalete del Titán, la Pluma, las Botas y el Gancho |
 
 ## Fuentes
 - El mapa del pedido (VinnyVideo, 2008), con la leyenda de llaves, warps y objetos.

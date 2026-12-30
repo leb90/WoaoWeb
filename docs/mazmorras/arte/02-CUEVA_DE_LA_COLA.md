@@ -1,12 +1,12 @@
-# Arte: Cueva de la Cola
+# Arte: Madriguera del Ciempiés
 
-Inventario de todos los gráficos de la mazmorra **Cueva de la Cola** para rehacerlos de cero. Cada fila tiene el gráfico actual (de ejemplo), qué hace en el juego y qué hay que entregar. Al final está el prompt completo para Claude Opus 5.5. El índice y la dirección de arte común están en [README.md](README.md).
+Inventario de todos los gráficos de la mazmorra **Madriguera del Ciempiés** para rehacerlos de cero. Cada fila tiene el gráfico actual (de ejemplo), qué hace en el juego y qué hay que entregar. Al final está el prompt completo para Claude Opus 5.5. El índice y la dirección de arte común están en [README.md](README.md).
 
 | | |
 |---|---|
 | **Mazmorra** | 2 de 8 de la serie |
 | **Estado** | Hecha (mapas 530-532). |
-| **Ítem que da** | Pluma de Roc |
+| **Ítem que da** | Pluma de Viento |
 | **Mapas** | 530, 531, 532 |
 | **Tema** | Una cueva de tierra con raíces que cuelgan del techo, piedras sueltas y musgo; antorchas en las paredes. Cálida y polvorienta. |
 | **Paleta** | marrón tierra, ocre, verde musgo apagado y naranja de antorcha |
@@ -37,7 +37,7 @@ Las marcadas **común** se dibujan una sola vez para todas las mazmorras (están
 | CC-05 | <img src="img/familia-puerta.png"> | **Puerta (pared horizontal).** Hoy las puertas cerradas (con llave, del jefe, la persiana que abre la sala y el bloque cerradura) usan el mismo dibujo, y las abiertas o de un solo sentido, otro. En el nuevo cada tipo tiene que distinguirse a la vista. | común abierta y cerrada; con cerradura de llave chica; del jefe (cerradura grande); persiana (reja); de un solo sentido (con flecha); bloque cerradura | 1834 (Puerta de piedra, 96 × 96); 1835 (Puerta de piedra abierta, 96 × 96) | 96 × 96 como hoy (el arco ocupa la baldosa de la puerta y el muro de los costados), anclada abajo al centro |
 | CC-06 | <img src="img/familia-barrera.png"> | **Puerta (pared vertical).** Las puertas en las paredes de los costados. Hoy es un cristal que tapa el paso. | los mismos tipos que la horizontal, vistos de costado; abierta no se dibuja | 1840 (Barrera de cristal, 32 × 32) | 32 × 64, anclada abajo |
 | CO-04 (común) | <img src="img/familia-bloque.png"> | **Bloque que se empuja.** Se empuja una baldosa con un clic. Tapa pasos, aprieta placas y corta el camino de las cuchillas. | uno solo | 1836 (Bloque de piedra, 32 × 32) | 32 × 32 (el dibujo puede tener 32 × 40 para mostrar el alto) |
-| CO-05 (común) | <img src="img/familia-placa.png"> | **Placa (botón del piso).** Se aprieta con un jugador o un bloque encima. Abre puertas o hace aparecer cofres y escaleras. La de peso solo baja si el que la pisa carga algo con el Brazalete. | suelta y apretada; la placa de peso (Gruta de la Botella) distinta | 1837 (Runa del suelo, 32 × 32); 1838 (Runa del suelo encendida, 32 × 32) | 32 × 32 |
+| CO-05 (común) | <img src="img/familia-placa.png"> | **Placa (botón del piso).** Se aprieta con un jugador o un bloque encima. Abre puertas o hace aparecer cofres y escaleras. La de peso solo baja si el que la pisa carga algo con el Brazalete. | suelta y apretada; la placa de peso (Gruta del Genio) distinta | 1837 (Runa del suelo, 32 × 32); 1838 (Runa del suelo encendida, 32 × 32) | 32 × 32 |
 | CO-06 (común) | <img src="img/familia-losa.png"> | **Losa de piedra.** Una losa con un texto grabado (pistas del jefe o de la mazmorra). Se lee con un clic. | una sola | 1839 (Losa de piedra, 32 × 32) | 32 × 48, anclada abajo |
 | CC-07 | <img src="img/familia-rodillo.png"> | **Rodillo de púas.** Lo empuja el Ogro del Rodillo de punta a punta de la sala. Se salta con la Pluma. | una pieza que se repite en columna; opcional: 2 cuadros de giro | 1851 (Rodillo de púas, 32 × 32) | 32 × 32 por pieza |
 | CO-PI (común) | <img src="img/cuerpo-256.png"> | **Piedra de invocación.** Está en el mundo: con un clic se entra a la mazmorra, solo o en grupo. Hoy es una estatua dorada que no tiene que ver con las mazmorras. | Una por mazmorra (con el símbolo de su ítem), con un brillo en bucle | cuerpo 256 | 64 × 96, anclada abajo; 6 cuadros de brillo |
@@ -82,7 +82,7 @@ Copiar entero y pegarlo en una sesión nueva de Claude Code abierta en el repo. 
 ```text
 Sos un artista técnico de videojuegos y trabajás en el repo de WoAO (/Users/leandrobisceglie/AoWeb/aoweb): un MMORPG web (Next.js + PixiJS) basado en Argentum Online. Tiene una serie de 8 mazmorras PvE con la estructura de las de *The Legend of Zelda: Link's Awakening* (llaves, puertas que se cierran, puzzles, un ítem por mazmorra, minijefe y jefe).
 
-Tu trabajo: rehacer de cero TODOS los gráficos de la mazmorra "Cueva de la Cola" (2 de 8; ítem: Pluma de Roc), para que se vea profesional y coherente. Hoy es una mezcla de gráficos de AO, paquetes libres de otros estilos y cosas dibujadas con formas por código. El inventario completo, con la imagen actual de cada cosa, está en docs/mazmorras/arte/02-CUEVA_DE_LA_COLA.md. Leelo entero antes de empezar y mirá cada imagen de referencia.
+Tu trabajo: rehacer de cero TODOS los gráficos de la mazmorra "Madriguera del Ciempiés" (2 de 8; ítem: Pluma de Viento), para que se vea profesional y coherente. Hoy es una mezcla de gráficos de AO, paquetes libres de otros estilos y cosas dibujadas con formas por código. El inventario completo, con la imagen actual de cada cosa, está en docs/mazmorras/arte/02-CUEVA_DE_LA_COLA.md. Leelo entero antes de empezar y mirá cada imagen de referencia.
 
 TEMA DE ESTA MAZMORRA
 Una cueva de tierra con raíces que cuelgan del techo, piedras sueltas y musgo; antorchas en las paredes. Cálida y polvorienta.

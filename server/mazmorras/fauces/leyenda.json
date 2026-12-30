@@ -1,438 +1,812 @@
 {
- "criaturas": {
-  "m": 9803,
-  "s": 9804,
-  "d": 9805,
-  "b": 9806,
-  "a": 9807,
-  "o": 9808,
-  "y": 9809,
-  "z": 9810,
-  "v": 9811,
-  "p": 9812,
-  "k": 9813,
-  "q": 9814,
-  "c": 9815,
-  "t": 9816,
-  "g": 9817,
-  "e": 9818,
-  "u": 9819,
-  "w": 9820,
-  "x": 9821
- },
- "plantillas": {
-  "9803": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 503,
-   "name": "Máscara de Hierro",
-   "hp": 320,
-   "maxHp": 320,
-   "minHit": 14,
-   "maxHit": 24,
-   "exp": 420,
-   "gold": 18,
-   "desc": "De frente se cubre: pegale de costado o por la espalda, o arrancale la máscara con el Gancho.",
-   "def": 10,
-   "poderAtaque": 60,
-   "poderEvasion": 35,
-   "idBody": 582,
-   "cuerpoSinMascara": 583,
-   "mascara": true
-  },
-  "9804": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 520,
-   "name": "Esqueleto saltarín",
-   "hp": 240,
-   "maxHp": 240,
-   "minHit": 14,
-   "maxHit": 24,
-   "exp": 320,
-   "gold": 12,
-   "desc": "Si te acercás, te salta encima.",
-   "def": 6,
-   "poderAtaque": 60,
-   "poderEvasion": 35,
-   "saltarin": true
-  },
-  "9805": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 520,
-   "name": "Esqueleto esquivo",
-   "hp": 220,
-   "maxHp": 220,
-   "minHit": 12,
-   "maxHit": 20,
-   "exp": 320,
-   "gold": 12,
-   "desc": "Salta para atrás y te tira un hueso.",
-   "def": 6,
-   "poderAtaque": 60,
-   "poderEvasion": 35,
-   "esquiva": true
-  },
-  "9806": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 566,
-   "name": "Murciélago",
-   "hp": 120,
-   "maxHp": 120,
-   "minHit": 8,
-   "maxHit": 14,
-   "exp": 160,
-   "gold": 6,
-   "desc": "Duerme sobre su estatua hasta que te acercás.",
-   "def": 6,
-   "poderAtaque": 50,
-   "poderEvasion": 50
-  },
-  "9807": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 689,
-   "name": "Orco arquero",
-   "hp": 260,
-   "maxHp": 260,
-   "minHit": 12,
-   "maxHit": 20,
-   "exp": 340,
-   "gold": 14,
-   "desc": "Tira flechas desde lejos.",
-   "def": 6,
-   "poderAtaque": 60,
-   "poderEvasion": 35
-  },
-  "9808": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 522,
-   "name": "Orco espadachín",
-   "hp": 300,
-   "maxHp": 300,
-   "minHit": 16,
-   "maxHit": 26,
-   "exp": 380,
-   "gold": 16,
-   "desc": "Patrulla y te persigue si te ve.",
-   "def": 10,
-   "poderAtaque": 60,
-   "poderEvasion": 35
-  },
-  "9809": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 503,
-   "name": "Moco escondido",
-   "hp": 200,
-   "maxHp": 200,
-   "minHit": 12,
-   "maxHit": 20,
-   "exp": 280,
-   "gold": 10,
-   "desc": "No se ve hasta que te acercás.",
-   "def": 4,
-   "poderAtaque": 60,
-   "poderEvasion": 35,
-   "idBody": 146,
-   "escondido": true
-  },
-  "9810": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 503,
-   "name": "Moco",
-   "hp": 180,
-   "maxHp": 180,
-   "minHit": 10,
-   "maxHit": 18,
-   "exp": 240,
-   "gold": 10,
-   "desc": "Un moco del agua del santuario.",
-   "def": 4,
-   "poderAtaque": 60,
-   "poderEvasion": 35,
-   "idBody": 146
-  },
-  "9811": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 503,
-   "name": "Estrella",
-   "hp": 140,
-   "maxHp": 140,
-   "minHit": 10,
-   "maxHit": 18,
-   "exp": 220,
-   "gold": 10,
-   "desc": "Rebota en diagonal contra las paredes.",
-   "def": 4,
-   "poderAtaque": 60,
-   "poderEvasion": 40,
-   "idBody": 578,
-   "estrella": true
-  },
-  "9812": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 503,
-   "name": "Pulga de agua",
-   "hp": 140,
-   "maxHp": 140,
-   "minHit": 8,
-   "maxHit": 14,
-   "exp": 200,
-   "gold": 8,
-   "desc": "Patina por el agua.",
-   "def": 4,
-   "poderAtaque": 60,
-   "poderEvasion": 45,
-   "idBody": 579,
-   "pulga": true
-  },
-  "9813": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 503,
-   "name": "Calamar",
-   "hp": 160,
-   "maxHp": 160,
-   "minHit": 10,
-   "maxHit": 16,
-   "exp": 220,
-   "gold": 8,
-   "desc": "Nada hacia vos por el túnel inundado.",
-   "def": 4,
-   "poderAtaque": 60,
-   "poderEvasion": 35,
-   "idBody": 580,
-   "aguaValida": 1,
-   "tierraInvalida": 1
-  },
-  "9814": {
-   "base": 504,
-   "name": "Chispa",
-   "idBody": 413,
-   "hp": 1,
-   "maxHp": 1,
-   "exp": 0,
-   "gold": 0,
-   "drop": [],
-   "hostile": 0,
-   "attackable": 0,
-   "movement": 1,
-   "desc": "Una chispa que da vueltas alrededor de un pilar y quema al que toca.",
-   "chispa": true
-  },
-  "9815": {
-   "base": 504,
-   "name": "Cuchilla",
-   "idBody": 244,
-   "hp": 1,
-   "maxHp": 1,
-   "exp": 0,
-   "gold": 0,
-   "drop": [],
-   "hostile": 0,
-   "attackable": 0,
-   "movement": 1,
-   "desc": "Una trampa de cuchillas: sale disparada si te ve en su fila.",
-   "cuchilla": true
-  },
-  "9816": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 520,
-   "name": "Maestro Stalfos",
-   "hp": 2800,
-   "maxHp": 2800,
-   "minHit": 30,
-   "maxHit": 50,
-   "exp": 5200,
-   "gold": 250,
-   "desc": "Un esqueleto espadachín con escudo: un golpe justo después de su espadazo, o de costado, lo desarma, y desarmado solo le entran las bombas.",
-   "def": 15,
-   "poderAtaque": 90,
-   "poderEvasion": 30,
-   "movement": 3,
-   "minijefe": true,
-   "maestroStalfos": 1,
-   "bombazos": 3,
-   "idBody": 482
-  },
-  "9817": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 510,
-   "name": "Gohma",
-   "hp": 1400,
-   "maxHp": 1400,
-   "minHit": 20,
-   "maxHit": 40,
-   "exp": 2600,
-   "gold": 140,
-   "desc": "Una araña gigante: solo se la lastima con el ojo abierto, con flechas o con el Gancho.",
-   "def": 12,
-   "poderAtaque": 80,
-   "poderEvasion": 30,
-   "movement": 3,
-   "minijefe": true,
-   "gohma": true
-  },
-  "9818": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 504,
-   "name": "Anguila Viscosa",
-   "hp": 3200,
-   "maxHp": 3200,
-   "minHit": 35,
-   "maxHit": 70,
-   "exp": 16000,
-   "gold": 600,
-   "desc": "Asoma por los agujeros de la pared. Engánchala y pegale donde le late el corazón.",
-   "def": 10,
-   "poderAtaque": 100,
-   "poderEvasion": 40,
-   "idBody": 13,
-   "movement": 3,
-   "jefe": true,
-   "anguila": true
-  },
-  "9819": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 520,
-   "name": "Maestro Stalfos",
-   "hp": 2800,
-   "maxHp": 2800,
-   "minHit": 30,
-   "maxHit": 50,
-   "exp": 5200,
-   "gold": 250,
-   "desc": "Un esqueleto espadachín que huye cuando lo vencés... hasta la última vez.",
-   "def": 15,
-   "poderAtaque": 90,
-   "poderEvasion": 30,
-   "movement": 3,
-   "minijefe": true,
-   "maestroStalfos": 2,
-   "bombazos": 2,
-   "idBody": 482
-  },
-  "9820": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 520,
-   "name": "Maestro Stalfos",
-   "hp": 2800,
-   "maxHp": 2800,
-   "minHit": 30,
-   "maxHit": 50,
-   "exp": 5200,
-   "gold": 250,
-   "desc": "Un esqueleto espadachín que huye cuando lo vencés... hasta la última vez.",
-   "def": 15,
-   "poderAtaque": 90,
-   "poderEvasion": 30,
-   "movement": 3,
-   "minijefe": true,
-   "maestroStalfos": 3,
-   "bombazos": 2,
-   "idBody": 482
-  },
-  "9821": {
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "base": 520,
-   "name": "Maestro Stalfos",
-   "hp": 2800,
-   "maxHp": 2800,
-   "minHit": 30,
-   "maxHit": 50,
-   "exp": 5200,
-   "gold": 250,
-   "desc": "Esta vez no se escapa.",
-   "def": 15,
-   "poderAtaque": 90,
-   "poderEvasion": 30,
-   "movement": 3,
-   "minijefe": true,
-   "maestroStalfos": 4,
-   "bombazos": 3,
-   "idBody": 482
-  }
- },
- "graficos": {
-  "piso": 9731,
-  "pared": 34062
- },
- "portales": [
-  "Ⅰ"
- ],
- "escalerasExtra": [
-  "Ⅰ"
- ],
- "siempreVisibles": [
-  "6"
- ],
- "bajoElAgua": [
-  "3"
- ],
- "notas": {
-  "570": [
-   "Lo que había en este cofre lo tengo yo. ¡Vení a buscarlo, si podés! — El Maestro"
-  ]
- },
- "buhos": {
-  "570": [
-   "Zambullite donde se cruzan las luces de las lámparas.",
-   "Si asoma la cabeza, enganchala; si asoma el corazón, pegale.",
-   "Si un esqueleto no se rompe con un golpe, probá con una bomba."
-  ]
- },
- "losas": {},
- "oro": 50,
- "oroGrande": 200,
- "trampa": [],
- "cofresTrasJefe": [
-  "R"
- ]
+    "criaturas": {
+        "m": 9803,
+        "s": 9804,
+        "d": 9805,
+        "b": 9806,
+        "a": 9807,
+        "o": 9808,
+        "y": 9809,
+        "z": 9810,
+        "v": 9811,
+        "p": 9812,
+        "k": 9813,
+        "q": 9814,
+        "c": 9815,
+        "t": 9816,
+        "g": 9817,
+        "e": 9818,
+        "u": 9819,
+        "w": 9820,
+        "x": 9821
+    },
+    "plantillas": {
+        "9803": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 503,
+            "name": "Máscara de Hierro",
+            "hp": 320,
+            "maxHp": 320,
+            "minHit": 14,
+            "maxHit": 24,
+            "exp": 420,
+            "gold": 18,
+            "desc": "De frente se cubre: pegale de costado o por la espalda, o arrancale la máscara con el Gancho.",
+            "def": 10,
+            "poderAtaque": 60,
+            "poderEvasion": 35,
+            "idBody": 672,
+            "cuerpoSinMascara": 673,
+            "mascara": true
+        },
+        "9804": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 520,
+            "name": "Esqueleto saltarín",
+            "hp": 240,
+            "maxHp": 240,
+            "minHit": 14,
+            "maxHit": 24,
+            "exp": 320,
+            "gold": 12,
+            "desc": "Si te acercás, te salta encima.",
+            "def": 6,
+            "poderAtaque": 60,
+            "poderEvasion": 35,
+            "saltarin": true,
+            "idBody": 674
+        },
+        "9805": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 520,
+            "name": "Esqueleto esquivo",
+            "hp": 220,
+            "maxHp": 220,
+            "minHit": 12,
+            "maxHit": 20,
+            "exp": 320,
+            "gold": 12,
+            "desc": "Salta para atrás y te tira un hueso.",
+            "def": 6,
+            "poderAtaque": 60,
+            "poderEvasion": 35,
+            "esquiva": true,
+            "idBody": 675
+        },
+        "9806": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 566,
+            "name": "Murciélago",
+            "hp": 120,
+            "maxHp": 120,
+            "minHit": 8,
+            "maxHit": 14,
+            "exp": 160,
+            "gold": 6,
+            "desc": "Duerme sobre su estatua hasta que te acercás.",
+            "def": 6,
+            "poderAtaque": 50,
+            "poderEvasion": 50,
+            "idBody": 676
+        },
+        "9807": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 689,
+            "name": "Orco arquero",
+            "hp": 260,
+            "maxHp": 260,
+            "minHit": 12,
+            "maxHit": 20,
+            "exp": 340,
+            "gold": 14,
+            "desc": "Tira flechas desde lejos.",
+            "def": 6,
+            "poderAtaque": 60,
+            "poderEvasion": 35,
+            "idBody": 678
+        },
+        "9808": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 522,
+            "name": "Orco espadachín",
+            "hp": 300,
+            "maxHp": 300,
+            "minHit": 16,
+            "maxHit": 26,
+            "exp": 380,
+            "gold": 16,
+            "desc": "Patrulla y te persigue si te ve.",
+            "def": 10,
+            "poderAtaque": 60,
+            "poderEvasion": 35,
+            "idBody": 679
+        },
+        "9809": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 503,
+            "name": "Moco escondido",
+            "hp": 200,
+            "maxHp": 200,
+            "minHit": 12,
+            "maxHit": 20,
+            "exp": 280,
+            "gold": 10,
+            "desc": "No se ve hasta que te acercás.",
+            "def": 4,
+            "poderAtaque": 60,
+            "poderEvasion": 35,
+            "idBody": 680,
+            "escondido": true
+        },
+        "9810": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 503,
+            "name": "Moco",
+            "hp": 180,
+            "maxHp": 180,
+            "minHit": 10,
+            "maxHit": 18,
+            "exp": 240,
+            "gold": 10,
+            "desc": "Un moco del agua del santuario.",
+            "def": 4,
+            "poderAtaque": 60,
+            "poderEvasion": 35,
+            "idBody": 681
+        },
+        "9811": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 503,
+            "name": "Estrella",
+            "hp": 140,
+            "maxHp": 140,
+            "minHit": 10,
+            "maxHit": 18,
+            "exp": 220,
+            "gold": 10,
+            "desc": "Rebota en diagonal contra las paredes.",
+            "def": 4,
+            "poderAtaque": 60,
+            "poderEvasion": 40,
+            "idBody": 700,
+            "estrella": true
+        },
+        "9812": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 503,
+            "name": "Pulga de agua",
+            "hp": 140,
+            "maxHp": 140,
+            "minHit": 8,
+            "maxHit": 14,
+            "exp": 200,
+            "gold": 8,
+            "desc": "Patina por el agua.",
+            "def": 4,
+            "poderAtaque": 60,
+            "poderEvasion": 45,
+            "idBody": 579,
+            "pulga": true
+        },
+        "9813": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 503,
+            "name": "Calamar",
+            "hp": 160,
+            "maxHp": 160,
+            "minHit": 10,
+            "maxHit": 16,
+            "exp": 220,
+            "gold": 8,
+            "desc": "Nada hacia vos por el túnel inundado.",
+            "def": 4,
+            "poderAtaque": 60,
+            "poderEvasion": 35,
+            "idBody": 580,
+            "aguaValida": 1,
+            "tierraInvalida": 1
+        },
+        "9814": {
+            "base": 504,
+            "name": "Chispa",
+            "idBody": 638,
+            "hp": 1,
+            "maxHp": 1,
+            "exp": 0,
+            "gold": 0,
+            "drop": [],
+            "hostile": 0,
+            "attackable": 0,
+            "movement": 1,
+            "desc": "Una chispa que da vueltas alrededor de un pilar y quema al que toca.",
+            "chispa": true
+        },
+        "9815": {
+            "base": 504,
+            "name": "Cuchilla",
+            "idBody": 639,
+            "hp": 1,
+            "maxHp": 1,
+            "exp": 0,
+            "gold": 0,
+            "drop": [],
+            "hostile": 0,
+            "attackable": 0,
+            "movement": 1,
+            "desc": "Una trampa de cuchillas: sale disparada si te ve en su fila.",
+            "cuchilla": true
+        },
+        "9816": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 520,
+            "name": "Capitán Osario",
+            "hp": 2800,
+            "maxHp": 2800,
+            "minHit": 30,
+            "maxHit": 50,
+            "exp": 5200,
+            "gold": 250,
+            "desc": "Un esqueleto espadachín con escudo: un golpe justo después de su espadazo, o de costado, lo desarma, y desarmado solo le entran las bombas.",
+            "def": 15,
+            "poderAtaque": 90,
+            "poderEvasion": 30,
+            "movement": 3,
+            "minijefe": true,
+            "capitanOsario": 1,
+            "bombazos": 3,
+            "idBody": 682
+        },
+        "9817": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 510,
+            "name": "Araña Tuerta",
+            "hp": 1400,
+            "maxHp": 1400,
+            "minHit": 20,
+            "maxHit": 40,
+            "exp": 2600,
+            "gold": 140,
+            "desc": "Una araña gigante: solo se la lastima con el ojo abierto, con flechas o con el Gancho.",
+            "def": 12,
+            "poderAtaque": 80,
+            "poderEvasion": 30,
+            "movement": 3,
+            "minijefe": true,
+            "arana": true,
+            "idBody": 686
+        },
+        "9818": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 504,
+            "name": "Anguila Voraz",
+            "hp": 3200,
+            "maxHp": 3200,
+            "minHit": 35,
+            "maxHit": 70,
+            "exp": 16000,
+            "gold": 600,
+            "desc": "Asoma por los agujeros de la pared. Engánchala y pegale donde le late el corazón.",
+            "def": 10,
+            "poderAtaque": 100,
+            "poderEvasion": 40,
+            "idBody": 689,
+            "movement": 3,
+            "jefe": true,
+            "anguila": true
+        },
+        "9819": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 520,
+            "name": "Capitán Osario",
+            "hp": 2800,
+            "maxHp": 2800,
+            "minHit": 30,
+            "maxHit": 50,
+            "exp": 5200,
+            "gold": 250,
+            "desc": "Un esqueleto espadachín que huye cuando lo vencés... hasta la última vez.",
+            "def": 15,
+            "poderAtaque": 90,
+            "poderEvasion": 30,
+            "movement": 3,
+            "minijefe": true,
+            "capitanOsario": 2,
+            "bombazos": 2,
+            "idBody": 682
+        },
+        "9820": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 520,
+            "name": "Capitán Osario",
+            "hp": 2800,
+            "maxHp": 2800,
+            "minHit": 30,
+            "maxHit": 50,
+            "exp": 5200,
+            "gold": 250,
+            "desc": "Un esqueleto espadachín que huye cuando lo vencés... hasta la última vez.",
+            "def": 15,
+            "poderAtaque": 90,
+            "poderEvasion": 30,
+            "movement": 3,
+            "minijefe": true,
+            "capitanOsario": 3,
+            "bombazos": 2,
+            "idBody": 682
+        },
+        "9821": {
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "base": 520,
+            "name": "Capitán Osario",
+            "hp": 2800,
+            "maxHp": 2800,
+            "minHit": 30,
+            "maxHit": 50,
+            "exp": 5200,
+            "gold": 250,
+            "desc": "Esta vez no se escapa.",
+            "def": 15,
+            "poderAtaque": 90,
+            "poderEvasion": 30,
+            "movement": 3,
+            "minijefe": true,
+            "capitanOsario": 4,
+            "bombazos": 3,
+            "idBody": 682
+        }
+    },
+    "graficos": {
+        "piso": 48895,
+        "paredes": {
+            "arriba": {
+                "grh": 48911,
+                "ancho": 11,
+                "alto": 3
+            },
+            "abajo": {
+                "grh": 48944,
+                "ancho": 11,
+                "alto": 3
+            },
+            "izquierda": {
+                "grh": 48977,
+                "ancho": 3,
+                "alto": 10
+            },
+            "derecha": {
+                "grh": 49007,
+                "ancho": 3,
+                "alto": 10
+            },
+            "no": {
+                "grh": 49037,
+                "ancho": 6,
+                "alto": 6
+            },
+            "ne": {
+                "grh": 49073,
+                "ancho": 6,
+                "alto": 6
+            },
+            "so": {
+                "grh": 49109,
+                "ancho": 6,
+                "alto": 6
+            },
+            "se": {
+                "grh": 49145,
+                "ancho": 6,
+                "alto": 6
+            }
+        },
+        "pozo": 49181,
+        "muro": 49229,
+        "agua": 43889,
+        "aguaOrilla": 44063,
+        "aguaBaja": 49597
+    },
+    "portales": [
+        "Ⅰ"
+    ],
+    "escalerasExtra": [
+        "Ⅰ"
+    ],
+    "siempreVisibles": [
+        "6"
+    ],
+    "bajoElAgua": [
+        "3"
+    ],
+    "notas": {
+        "570": [
+            "Lo que había en este cofre lo tengo yo. ¡Vení a buscarlo, si podés! — El Maestro"
+        ]
+    },
+    "buhos": {
+        "570": [
+            "Zambullite donde se cruzan las luces de las lámparas.",
+            "Si asoma la cabeza, enganchala; si asoma el corazón, pegale.",
+            "Si un esqueleto no se rompe con un golpe, probá con una bomba."
+        ]
+    },
+    "losas": {},
+    "oro": 50,
+    "oroGrande": 200,
+    "trampa": [],
+    "cofresTrasJefe": [
+        "R"
+    ],
+    "piel": {
+        "objetos": {
+            "portal": {
+                "id": 1923,
+                "name": "Portal",
+                "grh": 44415
+            },
+            "portalAtajo": {
+                "id": 1924,
+                "name": "Portal",
+                "grh": 44424
+            },
+            "cofreJefe": {
+                "id": 1925,
+                "name": "Cofre del jefe",
+                "grh": 44302
+            },
+            "cofreJefeAbierto": {
+                "id": 1926,
+                "name": "Cofre del jefe abierto",
+                "grh": 44305
+            },
+            "puerta_abierta": {
+                "id": 2024,
+                "name": "Puerta de las fosas",
+                "grh": 49613
+            },
+            "puerta_cerrada": {
+                "id": 2025,
+                "name": "Puerta de las fosas",
+                "grh": 49614
+            },
+            "puerta_llave": {
+                "id": 2026,
+                "name": "Puerta de las fosas",
+                "grh": 49615
+            },
+            "puerta_jefe": {
+                "id": 2027,
+                "name": "Puerta de las fosas",
+                "grh": 49616
+            },
+            "puerta_reja": {
+                "id": 2028,
+                "name": "Puerta de las fosas",
+                "grh": 49617
+            },
+            "puerta_unica": {
+                "id": 2029,
+                "name": "Puerta de las fosas",
+                "grh": 49618
+            },
+            "lateral_abierta_izquierda": {
+                "id": 2030,
+                "name": "Puerta de las fosas",
+                "grh": 49619
+            },
+            "lateral_abierta_derecha": {
+                "id": 2031,
+                "name": "Puerta de las fosas",
+                "grh": 49620
+            },
+            "lateral_cerrada_izquierda": {
+                "id": 2032,
+                "name": "Puerta de las fosas",
+                "grh": 49621
+            },
+            "lateral_cerrada_derecha": {
+                "id": 2033,
+                "name": "Puerta de las fosas",
+                "grh": 49622
+            },
+            "lateral_llave_izquierda": {
+                "id": 2034,
+                "name": "Puerta de las fosas",
+                "grh": 49623
+            },
+            "lateral_llave_derecha": {
+                "id": 2035,
+                "name": "Puerta de las fosas",
+                "grh": 49624
+            },
+            "lateral_jefe_izquierda": {
+                "id": 2036,
+                "name": "Puerta de las fosas",
+                "grh": 49625
+            },
+            "lateral_jefe_derecha": {
+                "id": 2037,
+                "name": "Puerta de las fosas",
+                "grh": 49626
+            },
+            "lateral_reja_izquierda": {
+                "id": 2038,
+                "name": "Puerta de las fosas",
+                "grh": 49627
+            },
+            "lateral_reja_derecha": {
+                "id": 2039,
+                "name": "Puerta de las fosas",
+                "grh": 49628
+            },
+            "lateral_unica_izquierda": {
+                "id": 2040,
+                "name": "Puerta de las fosas",
+                "grh": 49629
+            },
+            "lateral_unica_derecha": {
+                "id": 2041,
+                "name": "Puerta de las fosas",
+                "grh": 49630
+            },
+            "escaleraBaja": {
+                "id": 2042,
+                "name": "Escalera de las fosas",
+                "grh": 49631
+            },
+            "escaleraSube": {
+                "id": 2043,
+                "name": "Escalera de las fosas",
+                "grh": 49632
+            },
+            "fina_fina_abierta": {
+                "id": 2139,
+                "name": "Puerta de las fosas",
+                "grh": 50747
+            },
+            "fina_fina_cerrada": {
+                "id": 2140,
+                "name": "Puerta de las fosas",
+                "grh": 50748
+            },
+            "fina_fina_llave": {
+                "id": 2141,
+                "name": "Puerta de las fosas",
+                "grh": 50749
+            },
+            "fina_fina_jefe": {
+                "id": 2142,
+                "name": "Puerta de las fosas",
+                "grh": 50750
+            },
+            "fina_fina_reja": {
+                "id": 2143,
+                "name": "Puerta de las fosas",
+                "grh": 50751
+            },
+            "fina_fina_unica": {
+                "id": 2144,
+                "name": "Puerta de las fosas",
+                "grh": 50752
+            },
+            "fina_fina_unica_sur": {
+                "id": 2145,
+                "name": "Puerta de las fosas",
+                "grh": 50753
+            },
+            "fina_porton_abierta": {
+                "id": 2146,
+                "name": "Puerta de las fosas",
+                "grh": 50754
+            },
+            "fina_porton_cerrada": {
+                "id": 2147,
+                "name": "Puerta de las fosas",
+                "grh": 50755
+            },
+            "fina_porton_llave": {
+                "id": 2148,
+                "name": "Puerta de las fosas",
+                "grh": 50756
+            },
+            "fina_porton_jefe": {
+                "id": 2149,
+                "name": "Puerta de las fosas",
+                "grh": 50757
+            },
+            "fina_porton_reja": {
+                "id": 2150,
+                "name": "Puerta de las fosas",
+                "grh": 50758
+            },
+            "fina_porton_unica_este": {
+                "id": 2151,
+                "name": "Puerta de las fosas",
+                "grh": 50759
+            },
+            "fina_porton_unica_oeste": {
+                "id": 2152,
+                "name": "Puerta de las fosas",
+                "grh": 50760
+            },
+            "fina_muro_rajado": {
+                "id": 2153,
+                "name": "Pared rajada",
+                "grh": 50761
+            },
+            "fina_muro_rajado_vertical": {
+                "id": 2154,
+                "name": "Pared rajada",
+                "grh": 50762
+            },
+            "fina_muro_volado": {
+                "id": 2155,
+                "name": "Pared rajada",
+                "grh": 50763
+            },
+            "fina_muro_volado_vertical": {
+                "id": 2156,
+                "name": "Pared rajada",
+                "grh": 50764
+            },
+            "bloqueCerradura": {
+                "id": 2102,
+                "name": "Bloque con cerradura",
+                "grh": 44307
+            }
+        },
+        "portal": "portal",
+        "portalAtajo": "portalAtajo",
+        "cofreJefe": {
+            "cerrado": "cofreJefe",
+            "abierto": "cofreJefeAbierto"
+        },
+        "puertas": {
+            "abierta": "puerta_abierta",
+            "sala": "puerta_cerrada",
+            "llave": "puerta_llave",
+            "jefe": "puerta_jefe",
+            "placa": "puerta_reja",
+            "tiempo": "puerta_reja",
+            "golpe": "puerta_reja",
+            "unica": "puerta_unica",
+            "bomba": "puerta_reja"
+        },
+        "puertasLaterales": {
+            "abierta": {
+                "izquierda": "lateral_abierta_izquierda",
+                "derecha": "lateral_abierta_derecha"
+            },
+            "cerrada": {
+                "izquierda": "lateral_cerrada_izquierda",
+                "derecha": "lateral_cerrada_derecha"
+            },
+            "porTipo": {
+                "llave": {
+                    "izquierda": "lateral_llave_izquierda",
+                    "derecha": "lateral_llave_derecha"
+                },
+                "jefe": {
+                    "izquierda": "lateral_jefe_izquierda",
+                    "derecha": "lateral_jefe_derecha"
+                },
+                "placa": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "tiempo": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "golpe": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "unica": {
+                    "izquierda": "lateral_unica_izquierda",
+                    "derecha": "lateral_unica_derecha"
+                },
+                "bomba": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                }
+            }
+        },
+        "escaleras": {
+            "baja": "escaleraBaja",
+            "sube": "escaleraSube"
+        },
+        "finas": {
+            "frente": {
+                "abierta": "fina_fina_abierta",
+                "sala": "fina_fina_cerrada",
+                "llave": "fina_fina_llave",
+                "jefe": "fina_fina_jefe",
+                "placa": "fina_fina_reja",
+                "tiempo": "fina_fina_reja",
+                "golpe": "fina_fina_reja",
+                "norte": "fina_fina_unica",
+                "sur": "fina_fina_unica_sur",
+                "bomba": "fina_muro_rajado",
+                "rota": "fina_muro_volado"
+            },
+            "costado": {
+                "abierta": "fina_porton_abierta",
+                "sala": "fina_porton_cerrada",
+                "llave": "fina_porton_llave",
+                "jefe": "fina_porton_jefe",
+                "placa": "fina_porton_reja",
+                "tiempo": "fina_porton_reja",
+                "golpe": "fina_porton_reja",
+                "este": "fina_porton_unica_este",
+                "oeste": "fina_porton_unica_oeste",
+                "bomba": "fina_muro_rajado_vertical",
+                "rota": "fina_muro_volado_vertical"
+            }
+        },
+        "bloque": "bloqueCerradura"
+    },
+    "adornos": {
+        "grh": [
+            45879,
+            45880,
+            45881,
+            45882,
+            45883,
+            45884,
+            45885,
+            45886
+        ],
+        "cada": 24
+    }
 }

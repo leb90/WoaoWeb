@@ -1,17 +1,17 @@
-# Cueva de la Cola
+# Madriguera del Ciempiés
 
 Fecha: 2026-10-26. Estado: **hecha, en desarrollo** hasta probarla en producción (cómo quedó: [../MAZMORRAS.md](../MAZMORRAS.md), sección 9). Leandro aprobó todo lo propuesto (nombres, trofeo, caracola y gráficos). El sistema (instancias, grupo, ítems de mazmorra, mecánicas) está en [../MAZMORRAS.md](../MAZMORRAS.md). La mazmorra anterior de la serie es [01-GRUTA_DEL_ABISAL.md](01-GRUTA_DEL_ABISAL.md); la siguiente que ya existe es [02-CAVERNA_DE_LAS_LLAVES.md](02-CAVERNA_DE_LAS_LLAVES.md).
 
-**Lugar en la serie:** es la segunda, y la que da la **Pluma de Roc** (ver [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md)). La Caverna de las Llaves pide la pluma para entrar, así que con esta mazmorra la Caverna se puede abrir para todos.
+**Lugar en la serie:** es la segunda, y la que da la **Pluma de Viento** (ver [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md)). La Caverna de los Cerrojos pide la pluma para entrar, así que con esta mazmorra la Caverna se puede abrir para todos.
 
-Adaptación de la **Cueva de la Cola** (*Tail Cave*), el nivel 1 de *Link's Awakening*. No se copia baldosa por baldosa: se respeta la estructura jugable, que es esta:
+Adaptación de la **Madriguera del Ciempiés** (*Tail Cave*), el nivel 1 de *Link's Awakening*. No se copia baldosa por baldosa: se respeta la estructura jugable, que es esta:
 - **Primera mitad:** tres llaves chicas, el mapa y la brújula, sin el ítem.
 - **El ítem:** se llega bajando por un túnel, lejos del resto.
 - **Después del ítem:** con la pluma se saltan los pozos que antes cortaban el paso a la llave del jefe y al minijefe.
 - **El minijefe:** se vence saltando su rodillo.
 - **El jefe:** pelea al borde del vacío. Si te tira, caés al piso de abajo y tenés que volver a subir.
 
-![Plano de la Cueva de la Cola](03-cueva-de-la-cola.png)
+![Plano de la Madriguera del Ciempiés](03-cueva-de-la-cola.png)
 
 ## 1. Cómo funciona el original
 
@@ -27,7 +27,7 @@ Lo leímos sala por sala en el mapa del pedido (7 × 6 salas de Game Boy), con l
   - una trampa de cuchillas que se frena empujando un bloque;
   - arriba, en una cornisa, la llave del jefe, que se ve desde el principio pero no se alcanza.
 - **Rama superior:** pasando la puerta con llave de la sala grande, una pasarela angosta con chispas. Después, la sala de los escarabajos de púas: al vencerlos aparece una escalera.
-- **El ítem:** la escalera A baja a un pasaje lateral (plataformas, duendes y cuchillas) que sube por B a una columna aparte: un pasillo largo y la sala del cofre con la **Pluma de Roc**.
+- **El ítem:** la escalera A baja a un pasaje lateral (plataformas, duendes y cuchillas) que sube por B a una columna aparte: un pasillo largo y la sala del cofre con la **Pluma de Viento**.
 - **Con la pluma:**
   - se salta el pozo de la cornisa y se abre un bloque con cerradura: **llave del jefe**;
   - se salta el foso que corta la sala de al lado de la losa: **minijefe Rolling Bones**. Empuja un rodillo de púas del alto de la sala, que solo se esquiva saltando. Al vencerlo aparece un portal a la entrada.
@@ -38,7 +38,7 @@ Lo leímos sala por sala en el mapa del pedido (7 × 6 salas de Game Boy), con l
 
 | Mapa | Nombre | Qué entra |
 |---|---|---|
-| **530** | Cueva de la Cola | Todas las salas del original menos la columna de la pluma: una cuadrícula de 6 × 5 salas de 16 × 12 baldosas (91 × 59), con roca en las celdas vacías. |
+| **530** | Madriguera del Ciempiés | Todas las salas del original menos la columna de la pluma: una cuadrícula de 6 × 5 salas de 16 × 12 baldosas (91 × 59), con roca en las celdas vacías. |
 | **531** | Galerías | Lo que en Zelda es de costado (los dos pasajes) y la columna de la pluma: el Túnel de los duendes (A → B), la Sala B, el Pasillo y la Cámara de la pluma, y la Galería baja (D → C). |
 | **532** | Guarida del Ciempiés | La plataforma del jefe (20 × 15) rodeada de pozos, la sala del trofeo y el portal de salida. Va aparte por el combate de hasta 5 jugadores y porque sus pozos llevan a otro mapa. |
 
@@ -81,7 +81,7 @@ La Gran sala son las cuatro celdas de (1,1) a (3,2) sin paredes entre sí, como 
 | Túnel de los duendes | 4 | **Escalera A** al oeste → **escalera B** al este, unas 60 × 9. Sin pluma se pasa por cornisas; con la pluma, un atajo saltando | Duendes | Pozos |
 | Sala B | 4 | Llegada de la escalera B | — | — |
 | Pasillo de la pluma | 4 | Pasillo largo de 1 a 2 baldosas | Murciélagos | Pasillo angosto |
-| Cámara de la pluma | 4 | Cofre de la **Pluma de Roc** sobre una plataforma entre pozos | 2 escarabajos de púas | Pozos |
+| Cámara de la pluma | 4 | Cofre de la **Pluma de Viento** sobre una plataforma entre pozos | 2 escarabajos de púas | Pozos |
 | Galería baja | 11 | **D**: adonde se cae desde la Guarida, al oeste. **Escalera C** al este, que sube a la Antesala. Cofre de **50 de oro** de consuelo | Esqueletos | — |
 
 ### Mapa 532 (Guarida del Ciempiés)
@@ -102,7 +102,7 @@ La Gran sala son las cuatro celdas de (1,1) a (3,2) sin paredes entre sí, como 
      - Murciélagos es la vuelta al sur.
    - **L3** (Bloques → Foso): el foso corta la sala, pero al norte está la Losa. Se vence a Tres de un palo y se lee la pista del jefe.
    - Cuchilla: se empuja el bloque para cortarle el recorrido a la cuchilla, y **L1** abre la Pasarela de las chispas. El bloque sobre la placa abre la puerta oeste → Escarabajos de púas: al vencerlos aparece la **escalera A**.
-2. **La pluma:** escalera A → Túnel de los duendes (531) → escalera B → Sala B → Pasillo → Cámara de la pluma: **Pluma de Roc**. Se vuelve por el túnel, ahora con un atajo saltando.
+2. **La pluma:** escalera A → Túnel de los duendes (531) → escalera B → Sala B → Pasillo → Cámara de la pluma: **Pluma de Viento**. Se vuelve por el túnel, ahora con un atajo saltando.
 3. **Con la pluma** (en cualquier orden):
    - Cornisa: se salta el pozo y **L2** (bloque con cerradura): **llave del jefe**.
    - Isla: se salta el corte del puente: **caracola secreta** (opcional).
@@ -134,7 +134,7 @@ Las llaves chicas abren cualquier cerradura; el orden de la tabla es el natural.
 | Portal | Entrada ↔ Rodillo (530) | Atajo; aparece al vencer al minijefe |
 
 ### Recompensas
-- **Principal: Pluma de Roc** (sección 6), en la Cámara de la pluma.
+- **Principal: Pluma de Viento** (sección 6), en la Cámara de la pluma.
 - **Secundarias:**
   - el mapa, la brújula y la losa;
   - la **caracola secreta** en la Isla, para el que ya domina el salto. Propuesta: un coleccionable nuevo de la serie que se guarda en el personaje, como los trofeos; en Zelda las caracolas se juntan para un premio;
@@ -185,7 +185,7 @@ Son plantillas nuevas con cuerpos que ya existen en AO, menos el jefe. Cumplen l
 
 Pasean en 3 × 3 cuando no persiguen a nadie, y la dificultad escala con el tamaño del grupo, como en las otras.
 
-## 6. El ítem: Pluma de Roc
+## 6. El ítem: Pluma de Viento
 
 **Ya está programada:** se hizo con la Caverna (ver [02-CAVERNA_DE_LAS_LLAVES.md](02-CAVERNA_DE_LAS_LLAVES.md), sección 7). Hasta ahora solo la daba un GM; esta mazmorra la entrega en un cofre.
 - **Qué hace:** salta 2 baldosas adelante, en arco, por encima de 1 de pozo, lava, pinchos o piso que se desmorona. Corriendo con las botas cae 3 adelante.
@@ -243,17 +243,17 @@ Las de las mazmorras anteriores ya están hechas: llaves, salas que se cierran, 
 | 10. Encuentro importante | Ogro del Rodillo: abre la recta final y el portal-atajo |
 | 11. Recta final | Antesala → puerta del jefe → Umbral → Guarida; la Galería baja y la escalera C para volver al caerse |
 
-## 9. Qué cambia en la Caverna de las Llaves
+## 9. Qué cambia en la Caverna de los Cerrojos
 
 - **Entrada:** la Caverna pide la pluma. Cuando esta mazmorra esté abierta para todos, la Caverna puede dejar de estar en desarrollo, porque la pluma ya se consigue jugando.
 - **El salto** no cambia: es el mismo que ya usa la Caverna. Lo nuevo es que lo entrega un cofre.
-- **El orden de la serie** queda: Gruta del Abisal (1), Cueva de la Cola (2), la de la pulsera (3, a definir) y Caverna de las Llaves (4).
+- **El orden de la serie** queda: Gruta del Abisal (1), Madriguera del Ciempiés (2), la de la pulsera (3, a definir) y Caverna de los Cerrojos (4).
 
 ## 10. Para confirmar
 
 | Tema | Propuesta |
 |---|---|
-| Nombre de la mazmorra | Cueva de la Cola |
+| Nombre de la mazmorra | Madriguera del Ciempiés |
 | Minijefe | Ogro del Rodillo, con el cuerpo del Ogro de AO |
 | Jefe | Ciempiés Colosal, con el LPC Centipede indexado (sprite nuevo) y el movimiento de Moldorm |
 | Trofeo | Aguijón del Ciempiés |

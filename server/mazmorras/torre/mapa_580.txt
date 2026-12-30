@@ -1,4 +1,4 @@
-nombre: Torre del Águila
+nombre: Torre de la Tormenta
 musica: 15
 restringir: GM
 origen: 28,30

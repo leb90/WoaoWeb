@@ -1,5 +1,5 @@
 // Ítems de mazmorra que mueven al personaje (docs/mazmorras/02-CAVERNA_DE_LAS_LLAVES.md, secciones 6 y 7): la
-// Carrera de las Botas de Pegaso y el salto de la Pluma. Solo funcionan adentro de una mazmorra.
+// Carrera de las Botas del Vendaval y el salto de la Pluma. Solo funcionan adentro de una mazmorra.
 //
 // El server decide el movimiento entero y se lo manda de una vez a los que miran (paquete dungeonMotion): cada
 // cliente lo anima (la carga previa, la corrida con su estela, el arco del salto). Después el server mueve al
@@ -30,7 +30,7 @@ const PUSH_STEP_MS = 70;
 type Motion = { tipo: "carga" | "carrera" | "salto" | "empujon" | "gancho" | "tragado"; until: number };
 type MotionUser = RuntimeCharacter & {
     dungeonMotion?: Motion | null;
-    // Lo que lleva sobre la cabeza con el Brazalete de Fuerza (dungeonTools.ts).
+    // Lo que lleva sobre la cabeza con el Brazalete del Titán (dungeonTools.ts).
     dungeonCarry?: { tipo: string; objIndex: number; map: number } | null;
     nextDashAt?: number;
     nextJumpAt?: number;
@@ -97,7 +97,7 @@ export function isAirborne(user: RuntimeCharacter | undefined): boolean {
 }
 
 // Mientras carga, corre, salta, lo empujan o lo arrastra el Gancho no se ataca ni se lanzan hechizos; tampoco con
-// algo levantado con el Brazalete de Fuerza.
+// algo levantado con el Brazalete del Titán.
 export function getMotionBlockReason(user: RuntimeCharacter | undefined): string | null {
     const mover = user as MotionUser | undefined;
     const motion = mover?.dungeonMotion;
@@ -211,7 +211,7 @@ export function planDash(user: RuntimeCharacter, canJump: boolean): DashPlan {
 export function startDash(sessionId: EntityId) {
     const user = vars.personajes?.[sessionId] as MotionUser | undefined;
     const ws = vars.clients?.[sessionId] as RuntimeClient | undefined;
-    if (!user || !ws || !canAct(sessionId, user, DASH_ITEM, "las Botas de Pegaso")) return;
+    if (!user || !ws || !canAct(sessionId, user, DASH_ITEM, "las Botas del Vendaval")) return;
     const now = Date.now();
     if (now < Number(user.nextDashAt ?? 0)) return;
     const heading = Number(user.heading ?? vars.direcciones.down);

@@ -1,279 +1,674 @@
 {
- "criaturas": {
-  "h": 9800,
-  "t": 9822,
-  "c": 9814,
-  "k": 9815,
-  "g": 9823,
-  "e": 9805,
-  "z": 9809,
-  "m": 9810,
-  "n": 9825,
-  "p": 9824,
-  "w": 9739,
-  "s": 9827,
-  "i": 9803,
-  "o": 9831,
-  "f": 9833,
-  "a": 9834,
-  "q": 9828,
-  "r": 9829,
-  "u": 9830
- },
- "plantillas": {
-  "9822": {
-   "base": 768,
-   "name": "Tragón",
-   "hp": 260,
-   "maxHp": 260,
-   "minHit": 10,
-   "maxHit": 16,
-   "exp": 300,
-   "gold": 12,
-   "def": 6,
-   "poderAtaque": 55,
-   "poderEvasion": 20,
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "desc": "Un moco grande que se arrastra hacia vos y te traga. Si tenías el Campo de Protección levantado, se lo come.",
-   "tragon": true
-  },
-  "9823": {
-   "base": 608,
-   "name": "Momia",
-   "hp": 320,
-   "maxHp": 320,
-   "minHit": 16,
-   "maxHit": 26,
-   "exp": 380,
-   "gold": 14,
-   "def": 10,
-   "poderAtaque": 65,
-   "poderEvasion": 25,
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "desc": "Una momia de la torre: lenta y dura."
-  },
-  "9824": {
-   "base": 75,
-   "name": "Cuervo de la torre",
-   "hp": 140,
-   "maxHp": 140,
-   "minHit": 8,
-   "maxHit": 14,
-   "exp": 180,
-   "gold": 6,
-   "def": 4,
-   "poderAtaque": 55,
-   "poderEvasion": 55,
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "desc": "Un cuervo que da vueltas por la torre y picotea."
-  },
-  "9825": {
-   "base": 503,
-   "name": "Hongo",
-   "idBody": 146,
-   "hp": 150,
-   "maxHp": 150,
-   "minHit": 8,
-   "maxHit": 14,
-   "exp": 180,
-   "gold": 6,
-   "def": 4,
-   "poderAtaque": 50,
-   "poderEvasion": 25,
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "desc": "Un hongo que camina. No se mete con nadie que no se meta con él."
-  },
-  "9827": {
-   "base": 504,
-   "name": "Serpiente de la torre",
-   "hp": 220,
-   "maxHp": 220,
-   "minHit": 12,
-   "maxHit": 20,
-   "exp": 260,
-   "gold": 8,
-   "def": 5,
-   "poderAtaque": 60,
-   "poderEvasion": 40,
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "desc": "Una serpiente que vive entre las piedras de la torre."
-  },
-  "9828": {
-   "base": 503,
-   "name": "Naipe I",
-   "idBody": 12,
-   "hp": 160,
-   "maxHp": 160,
-   "minHit": 8,
-   "maxHit": 14,
-   "exp": 200,
-   "gold": 8,
-   "def": 4,
-   "poderAtaque": 50,
-   "poderEvasion": 30,
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "desc": "El primero de tres Naipes: hay que vencerlos en orden.",
-   "orden": 1
-  },
-  "9829": {
-   "base": 503,
-   "name": "Naipe II",
-   "idBody": 12,
-   "hp": 160,
-   "maxHp": 160,
-   "minHit": 8,
-   "maxHit": 14,
-   "exp": 200,
-   "gold": 8,
-   "def": 4,
-   "poderAtaque": 50,
-   "poderEvasion": 30,
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "desc": "El segundo de tres Naipes: hay que vencerlos en orden.",
-   "orden": 2
-  },
-  "9830": {
-   "base": 503,
-   "name": "Naipe III",
-   "idBody": 12,
-   "hp": 160,
-   "maxHp": 160,
-   "minHit": 8,
-   "maxHit": 14,
-   "exp": 200,
-   "gold": 8,
-   "def": 4,
-   "poderAtaque": 50,
-   "poderEvasion": 30,
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "desc": "El tercero de tres Naipes: hay que vencerlos en orden.",
-   "orden": 3
-  },
-  "9831": {
-   "base": 9774,
-   "name": "Cíclope rojo",
-   "hp": 4200,
-   "maxHp": 4200,
-   "minHit": 40,
-   "maxHit": 60,
-   "exp": 6000,
-   "gold": 300,
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "desc": "Un Cíclope más grande y más bravo que el de la Gruta: tira bombas y arremete.",
-   "ciclope": true,
-   "minijefe": true
-  },
-  "9832": {
-   "base": 566,
-   "name": "Murciélago del Flautista",
-   "hp": 90,
-   "maxHp": 90,
-   "minHit": 7,
-   "maxHit": 12,
-   "exp": 120,
-   "gold": 4,
-   "def": 3,
-   "poderAtaque": 50,
-   "poderEvasion": 55,
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "desc": "Uno de los murciélagos que llama el Flautista con su flauta."
-  },
-  "9833": {
-   "base": 607,
-   "name": "Flautista",
-   "idBody": 251,
-   "hp": 600,
-   "maxHp": 600,
-   "minHit": 1,
-   "maxHit": 1,
-   "exp": 2500,
-   "gold": 200,
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 0,
-   "movement": 1,
-   "desc": "Un flautista encapuchado que llama a sus murciélagos. No se lo puede lastimar: vencé a los murciélagos y huye.",
-   "flautista": true,
-   "murcielagos": 9832,
-   "bandada": 6,
-   "minijefe": true
-  },
-  "9834": {
-   "base": 91,
-   "name": "Águila Malvada",
-   "idBody": 584,
-   "idHead": 0,
-   "hp": 6000,
-   "maxHp": 6000,
-   "minHit": 50,
-   "maxHit": 80,
-   "exp": 12000,
-   "gold": 600,
-   "def": 20,
-   "poderAtaque": 100,
-   "poderEvasion": 60,
-   "drop": [],
-   "spells": [],
-   "attackable": 1,
-   "hostile": 1,
-   "movement": 1,
-   "desc": "El águila gigante que vive en lo alto de la torre, con el Flautista montado. Solo se la alcanza cuando vuela bajo.",
-   "aguila": true,
-   "golpes": 12,
-   "jefe": true
-  }
- },
- "graficos": {
-  "piso": 9688,
-  "pared": 7812
- },
- "portales": ["Ⅰ"],
- "escalerasExtra": ["Ⅰ"],
- "siempreVisibles": ["7"],
- "escalerasTrasPilares": ["6"],
- "ojosAbrenPuertas": true,
- "losas": {
-  "580": ["Cuatro pilares sostienen el piso de arriba. Si los cuatro caen, cae todo lo que descansa sobre ellos."],
-  "583": ["Dicen que el Águila solo cae cuando sus propias plumas se le vuelven en contra."]
- },
- "buhos": {
-  "580": ["El Orbe pesa, pero el Brazalete lo levanta. Tiralo contra un pilar y el pilar se va a rendir."],
-  "581": ["Cuatro pilares sostienen el piso de arriba: tiralos con el Orbe y la torre te va a abrir el camino a lo alto.", "Los Naipes se vencen en orden: primero el I, después el II y al final el III. Si te apurás, vuelven todos."]
- },
- "notas": {},
- "oro": 50,
- "oroGrande": 200,
- "trampa": [],
- "cofresTrasJefe": ["Y"]
+    "criaturas": {
+        "h": 9800,
+        "t": 9822,
+        "c": 9814,
+        "k": 9815,
+        "g": 9823,
+        "e": 9805,
+        "z": 9809,
+        "m": 9810,
+        "n": 9825,
+        "p": 9824,
+        "w": 9739,
+        "s": 9827,
+        "i": 9803,
+        "o": 9831,
+        "f": 9833,
+        "a": 9834,
+        "q": 9828,
+        "r": 9829,
+        "u": 9830
+    },
+    "plantillas": {
+        "9822": {
+            "base": 768,
+            "name": "Tragón",
+            "hp": 260,
+            "maxHp": 260,
+            "minHit": 10,
+            "maxHit": 16,
+            "exp": 300,
+            "gold": 12,
+            "def": 6,
+            "poderAtaque": 55,
+            "poderEvasion": 20,
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "desc": "Un moco grande que se arrastra hacia vos y te traga. Si tenías el Campo de Protección levantado, se lo come.",
+            "tragon": true,
+            "idBody": 714
+        },
+        "9823": {
+            "base": 608,
+            "name": "Momia",
+            "hp": 320,
+            "maxHp": 320,
+            "minHit": 16,
+            "maxHit": 26,
+            "exp": 380,
+            "gold": 14,
+            "def": 10,
+            "poderAtaque": 65,
+            "poderEvasion": 25,
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "desc": "Una momia de la torre: lenta y dura.",
+            "idBody": 715
+        },
+        "9824": {
+            "base": 75,
+            "name": "Cuervo de la torre",
+            "hp": 140,
+            "maxHp": 140,
+            "minHit": 8,
+            "maxHit": 14,
+            "exp": 180,
+            "gold": 6,
+            "def": 4,
+            "poderAtaque": 55,
+            "poderEvasion": 55,
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "desc": "Un cuervo que da vueltas por la torre y picotea.",
+            "idBody": 716
+        },
+        "9825": {
+            "base": 503,
+            "name": "Hongo",
+            "idBody": 717,
+            "hp": 150,
+            "maxHp": 150,
+            "minHit": 8,
+            "maxHit": 14,
+            "exp": 180,
+            "gold": 6,
+            "def": 4,
+            "poderAtaque": 50,
+            "poderEvasion": 25,
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "desc": "Un hongo que camina. No se mete con nadie que no se meta con él."
+        },
+        "9827": {
+            "base": 504,
+            "name": "Serpiente de la torre",
+            "hp": 220,
+            "maxHp": 220,
+            "minHit": 12,
+            "maxHit": 20,
+            "exp": 260,
+            "gold": 8,
+            "def": 5,
+            "poderAtaque": 60,
+            "poderEvasion": 40,
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "desc": "Una serpiente que vive entre las piedras de la torre.",
+            "idBody": 718
+        },
+        "9828": {
+            "base": 503,
+            "name": "Naipe I",
+            "idBody": 719,
+            "hp": 160,
+            "maxHp": 160,
+            "minHit": 8,
+            "maxHit": 14,
+            "exp": 200,
+            "gold": 8,
+            "def": 4,
+            "poderAtaque": 50,
+            "poderEvasion": 30,
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "desc": "El primero de tres Naipes: hay que vencerlos en orden.",
+            "orden": 1
+        },
+        "9829": {
+            "base": 503,
+            "name": "Naipe II",
+            "idBody": 720,
+            "hp": 160,
+            "maxHp": 160,
+            "minHit": 8,
+            "maxHit": 14,
+            "exp": 200,
+            "gold": 8,
+            "def": 4,
+            "poderAtaque": 50,
+            "poderEvasion": 30,
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "desc": "El segundo de tres Naipes: hay que vencerlos en orden.",
+            "orden": 2
+        },
+        "9830": {
+            "base": 503,
+            "name": "Naipe III",
+            "idBody": 721,
+            "hp": 160,
+            "maxHp": 160,
+            "minHit": 8,
+            "maxHit": 14,
+            "exp": 200,
+            "gold": 8,
+            "def": 4,
+            "poderAtaque": 50,
+            "poderEvasion": 30,
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "desc": "El tercero de tres Naipes: hay que vencerlos en orden.",
+            "orden": 3
+        },
+        "9831": {
+            "base": 9774,
+            "name": "Cíclope rojo",
+            "hp": 4200,
+            "maxHp": 4200,
+            "minHit": 40,
+            "maxHit": 60,
+            "exp": 6000,
+            "gold": 300,
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "desc": "Un Cíclope más grande y más bravo que el de la Gruta: tira bombas y arremete.",
+            "ciclope": true,
+            "minijefe": true,
+            "idBody": 723
+        },
+        "9832": {
+            "base": 566,
+            "name": "Murciélago del Flautista",
+            "hp": 90,
+            "maxHp": 90,
+            "minHit": 7,
+            "maxHit": 12,
+            "exp": 120,
+            "gold": 4,
+            "def": 3,
+            "poderAtaque": 50,
+            "poderEvasion": 55,
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "desc": "Uno de los murciélagos que llama el Flautista con su flauta.",
+            "idBody": 722
+        },
+        "9833": {
+            "base": 607,
+            "name": "Flautista",
+            "idBody": 726,
+            "hp": 600,
+            "maxHp": 600,
+            "minHit": 1,
+            "maxHit": 1,
+            "exp": 2500,
+            "gold": 200,
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 0,
+            "movement": 1,
+            "desc": "Un flautista encapuchado que llama a sus murciélagos. No se lo puede lastimar: vencé a los murciélagos y huye.",
+            "flautista": true,
+            "murcielagos": 9832,
+            "bandada": 6,
+            "minijefe": true
+        },
+        "9834": {
+            "base": 91,
+            "name": "Águila de la Tormenta",
+            "idBody": 728,
+            "idHead": 0,
+            "hp": 6000,
+            "maxHp": 6000,
+            "minHit": 50,
+            "maxHit": 80,
+            "exp": 12000,
+            "gold": 600,
+            "def": 20,
+            "poderAtaque": 100,
+            "poderEvasion": 60,
+            "drop": [],
+            "spells": [],
+            "attackable": 1,
+            "hostile": 1,
+            "movement": 1,
+            "desc": "El águila gigante que vive en lo alto de la torre, con el Flautista montado. Solo se la alcanza cuando vuela bajo.",
+            "aguila": true,
+            "golpes": 12,
+            "jefe": true
+        }
+    },
+    "graficos": {
+        "piso": 50291,
+        "paredes": {
+            "arriba": {
+                "grh": 50307,
+                "ancho": 11,
+                "alto": 3
+            },
+            "abajo": {
+                "grh": 50340,
+                "ancho": 11,
+                "alto": 3
+            },
+            "izquierda": {
+                "grh": 50373,
+                "ancho": 3,
+                "alto": 10
+            },
+            "derecha": {
+                "grh": 50403,
+                "ancho": 3,
+                "alto": 10
+            },
+            "no": {
+                "grh": 50433,
+                "ancho": 6,
+                "alto": 6
+            },
+            "ne": {
+                "grh": 50469,
+                "ancho": 6,
+                "alto": 6
+            },
+            "so": {
+                "grh": 50505,
+                "ancho": 6,
+                "alto": 6
+            },
+            "se": {
+                "grh": 50541,
+                "ancho": 6,
+                "alto": 6
+            }
+        },
+        "pozo": 50577,
+        "muro": 50625,
+        "cielo": 52841,
+        "cieloBorde": 52857
+    },
+    "portales": [
+        "Ⅰ"
+    ],
+    "escalerasExtra": [
+        "Ⅰ"
+    ],
+    "siempreVisibles": [
+        "7"
+    ],
+    "escalerasTrasPilares": [
+        "6"
+    ],
+    "ojosAbrenPuertas": true,
+    "losas": {
+        "580": [
+            "Cuatro pilares sostienen el piso de arriba. Si los cuatro caen, cae todo lo que descansa sobre ellos."
+        ],
+        "583": [
+            "Dicen que el Águila solo cae cuando sus propias plumas se le vuelven en contra."
+        ]
+    },
+    "buhos": {
+        "580": [
+            "El Orbe pesa, pero el Brazalete lo levanta. Tiralo contra un pilar y el pilar se va a rendir."
+        ],
+        "581": [
+            "Cuatro pilares sostienen el piso de arriba: tiralos con el Orbe y la torre te va a abrir el camino a lo alto.",
+            "Los Naipes se vencen en orden: primero el I, después el II y al final el III. Si te apurás, vuelven todos."
+        ]
+    },
+    "notas": {},
+    "oro": 50,
+    "oroGrande": 200,
+    "trampa": [],
+    "cofresTrasJefe": [
+        "Y"
+    ],
+    "piel": {
+        "objetos": {
+            "portal": {
+                "id": 1923,
+                "name": "Portal",
+                "grh": 44415
+            },
+            "portalAtajo": {
+                "id": 1924,
+                "name": "Portal",
+                "grh": 44424
+            },
+            "cofreJefe": {
+                "id": 1925,
+                "name": "Cofre del jefe",
+                "grh": 44302
+            },
+            "cofreJefeAbierto": {
+                "id": 1926,
+                "name": "Cofre del jefe abierto",
+                "grh": 44305
+            },
+            "puerta_abierta": {
+                "id": 2064,
+                "name": "Puerta de la torre",
+                "grh": 50673
+            },
+            "puerta_cerrada": {
+                "id": 2065,
+                "name": "Puerta de la torre",
+                "grh": 50674
+            },
+            "puerta_llave": {
+                "id": 2066,
+                "name": "Puerta de la torre",
+                "grh": 50675
+            },
+            "puerta_jefe": {
+                "id": 2067,
+                "name": "Puerta de la torre",
+                "grh": 50676
+            },
+            "puerta_reja": {
+                "id": 2068,
+                "name": "Puerta de la torre",
+                "grh": 50677
+            },
+            "puerta_unica": {
+                "id": 2069,
+                "name": "Puerta de la torre",
+                "grh": 50678
+            },
+            "lateral_abierta_izquierda": {
+                "id": 2070,
+                "name": "Puerta de la torre",
+                "grh": 50679
+            },
+            "lateral_abierta_derecha": {
+                "id": 2071,
+                "name": "Puerta de la torre",
+                "grh": 50680
+            },
+            "lateral_cerrada_izquierda": {
+                "id": 2072,
+                "name": "Puerta de la torre",
+                "grh": 50681
+            },
+            "lateral_cerrada_derecha": {
+                "id": 2073,
+                "name": "Puerta de la torre",
+                "grh": 50682
+            },
+            "lateral_llave_izquierda": {
+                "id": 2074,
+                "name": "Puerta de la torre",
+                "grh": 50683
+            },
+            "lateral_llave_derecha": {
+                "id": 2075,
+                "name": "Puerta de la torre",
+                "grh": 50684
+            },
+            "lateral_jefe_izquierda": {
+                "id": 2076,
+                "name": "Puerta de la torre",
+                "grh": 50685
+            },
+            "lateral_jefe_derecha": {
+                "id": 2077,
+                "name": "Puerta de la torre",
+                "grh": 50686
+            },
+            "lateral_reja_izquierda": {
+                "id": 2078,
+                "name": "Puerta de la torre",
+                "grh": 50687
+            },
+            "lateral_reja_derecha": {
+                "id": 2079,
+                "name": "Puerta de la torre",
+                "grh": 50688
+            },
+            "lateral_unica_izquierda": {
+                "id": 2080,
+                "name": "Puerta de la torre",
+                "grh": 50689
+            },
+            "lateral_unica_derecha": {
+                "id": 2081,
+                "name": "Puerta de la torre",
+                "grh": 50690
+            },
+            "escaleraBaja": {
+                "id": 2082,
+                "name": "Escalera de la torre",
+                "grh": 50691
+            },
+            "escaleraSube": {
+                "id": 2083,
+                "name": "Escalera de la torre",
+                "grh": 50692
+            },
+            "fina_fina_abierta": {
+                "id": 2175,
+                "name": "Puerta de la torre",
+                "grh": 50783
+            },
+            "fina_fina_cerrada": {
+                "id": 2176,
+                "name": "Puerta de la torre",
+                "grh": 50784
+            },
+            "fina_fina_llave": {
+                "id": 2177,
+                "name": "Puerta de la torre",
+                "grh": 50785
+            },
+            "fina_fina_jefe": {
+                "id": 2178,
+                "name": "Puerta de la torre",
+                "grh": 50786
+            },
+            "fina_fina_reja": {
+                "id": 2179,
+                "name": "Puerta de la torre",
+                "grh": 50787
+            },
+            "fina_fina_unica": {
+                "id": 2180,
+                "name": "Puerta de la torre",
+                "grh": 50788
+            },
+            "fina_fina_unica_sur": {
+                "id": 2181,
+                "name": "Puerta de la torre",
+                "grh": 50789
+            },
+            "fina_porton_abierta": {
+                "id": 2182,
+                "name": "Puerta de la torre",
+                "grh": 50790
+            },
+            "fina_porton_cerrada": {
+                "id": 2183,
+                "name": "Puerta de la torre",
+                "grh": 50791
+            },
+            "fina_porton_llave": {
+                "id": 2184,
+                "name": "Puerta de la torre",
+                "grh": 50792
+            },
+            "fina_porton_jefe": {
+                "id": 2185,
+                "name": "Puerta de la torre",
+                "grh": 50793
+            },
+            "fina_porton_reja": {
+                "id": 2186,
+                "name": "Puerta de la torre",
+                "grh": 50794
+            },
+            "fina_porton_unica_este": {
+                "id": 2187,
+                "name": "Puerta de la torre",
+                "grh": 50795
+            },
+            "fina_porton_unica_oeste": {
+                "id": 2188,
+                "name": "Puerta de la torre",
+                "grh": 50796
+            },
+            "fina_muro_rajado": {
+                "id": 2189,
+                "name": "Pared rajada",
+                "grh": 50797
+            },
+            "fina_muro_rajado_vertical": {
+                "id": 2190,
+                "name": "Pared rajada",
+                "grh": 50798
+            },
+            "fina_muro_volado": {
+                "id": 2191,
+                "name": "Pared rajada",
+                "grh": 50799
+            },
+            "fina_muro_volado_vertical": {
+                "id": 2192,
+                "name": "Pared rajada",
+                "grh": 50800
+            },
+            "bloqueCerradura": {
+                "id": 2102,
+                "name": "Bloque con cerradura",
+                "grh": 44307
+            }
+        },
+        "portal": "portal",
+        "portalAtajo": "portalAtajo",
+        "cofreJefe": {
+            "cerrado": "cofreJefe",
+            "abierto": "cofreJefeAbierto"
+        },
+        "puertas": {
+            "abierta": "puerta_abierta",
+            "sala": "puerta_cerrada",
+            "llave": "puerta_llave",
+            "jefe": "puerta_jefe",
+            "placa": "puerta_reja",
+            "tiempo": "puerta_reja",
+            "golpe": "puerta_reja",
+            "unica": "puerta_unica",
+            "bomba": "puerta_reja"
+        },
+        "puertasLaterales": {
+            "abierta": {
+                "izquierda": "lateral_abierta_izquierda",
+                "derecha": "lateral_abierta_derecha"
+            },
+            "cerrada": {
+                "izquierda": "lateral_cerrada_izquierda",
+                "derecha": "lateral_cerrada_derecha"
+            },
+            "porTipo": {
+                "llave": {
+                    "izquierda": "lateral_llave_izquierda",
+                    "derecha": "lateral_llave_derecha"
+                },
+                "jefe": {
+                    "izquierda": "lateral_jefe_izquierda",
+                    "derecha": "lateral_jefe_derecha"
+                },
+                "placa": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "tiempo": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "golpe": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "unica": {
+                    "izquierda": "lateral_unica_izquierda",
+                    "derecha": "lateral_unica_derecha"
+                },
+                "bomba": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                }
+            }
+        },
+        "escaleras": {
+            "baja": "escaleraBaja",
+            "sube": "escaleraSube"
+        },
+        "finas": {
+            "frente": {
+                "abierta": "fina_fina_abierta",
+                "sala": "fina_fina_cerrada",
+                "llave": "fina_fina_llave",
+                "jefe": "fina_fina_jefe",
+                "placa": "fina_fina_reja",
+                "tiempo": "fina_fina_reja",
+                "golpe": "fina_fina_reja",
+                "norte": "fina_fina_unica",
+                "sur": "fina_fina_unica_sur",
+                "bomba": "fina_muro_rajado",
+                "rota": "fina_muro_volado"
+            },
+            "costado": {
+                "abierta": "fina_porton_abierta",
+                "sala": "fina_porton_cerrada",
+                "llave": "fina_porton_llave",
+                "jefe": "fina_porton_jefe",
+                "placa": "fina_porton_reja",
+                "tiempo": "fina_porton_reja",
+                "golpe": "fina_porton_reja",
+                "este": "fina_porton_unica_este",
+                "oeste": "fina_porton_unica_oeste",
+                "bomba": "fina_muro_rajado_vertical",
+                "rota": "fina_muro_volado_vertical"
+            }
+        },
+        "bloque": "bloqueCerradura"
+    },
+    "adornos": {
+        "grh": [
+            45895,
+            45896,
+            45897,
+            45898,
+            45899,
+            45900,
+            45901,
+            45902
+        ],
+        "cada": 24
+    },
+    "terrazas": [
+        583
+    ]
 }

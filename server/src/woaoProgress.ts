@@ -6,6 +6,8 @@ export type QuestProgress = {
     rewardOperationId?: string;
     questIndex: number;
     npcsKilled: number[];
+    // Se muestra en pantalla (missionGuide.ts); solo se guarda cuando se la saca.
+    siguiendo?: boolean;
 };
 
 export type MountProgress = {

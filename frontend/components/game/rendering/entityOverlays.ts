@@ -787,6 +787,8 @@ export function createEntityOverlays(options: CreateEntityOverlaysOptions) {
                 if (owner) {
                     bubble.x = Math.round(owner.x + Number((bubble as any).npcLabelOffsetX ?? 0));
                     bubble.y = Math.round(owner.y + Number((bubble as any).npcLabelOffsetY ?? 0));
+                    // Quien está escondido para este jugador (la Historia) tampoco deja su nombre a la vista.
+                    bubble.visible = owner.visible;
                 }
                 continue;
             }

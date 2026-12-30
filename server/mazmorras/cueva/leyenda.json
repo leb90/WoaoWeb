@@ -1,7 +1,7 @@
 {
     "criaturas": {
-        "m": 566,
-        "s": 503,
+        "m": 9888,
+        "s": 9889,
         "e": 9730,
         "h": 9734,
         "z": 9735,
@@ -18,7 +18,7 @@
         "9734": {
             "base": 505,
             "name": "Escarabajo",
-            "idBody": 74,
+            "idBody": 636,
             "hp": 160,
             "maxHp": 160,
             "minHit": 12,
@@ -32,7 +32,7 @@
         "9735": {
             "base": 504,
             "name": "Babosa",
-            "idBody": 412,
+            "idBody": 637,
             "hp": 70,
             "maxHp": 70,
             "minHit": 6,
@@ -45,7 +45,7 @@
         "9736": {
             "base": 504,
             "name": "Chispa",
-            "idBody": 413,
+            "idBody": 638,
             "hp": 1,
             "maxHp": 1,
             "exp": 0,
@@ -60,7 +60,7 @@
         "9737": {
             "base": 504,
             "name": "Cuchilla",
-            "idBody": 244,
+            "idBody": 639,
             "hp": 1,
             "maxHp": 1,
             "exp": 0,
@@ -75,7 +75,7 @@
         "9738": {
             "base": 508,
             "name": "Escarabajo de púas",
-            "idBody": 51,
+            "idBody": 640,
             "hp": 380,
             "maxHp": 380,
             "minHit": 18,
@@ -88,7 +88,7 @@
         "9739": {
             "base": 505,
             "name": "Mini gusano",
-            "idBody": 375,
+            "idBody": 641,
             "hp": 450,
             "maxHp": 450,
             "minHit": 14,
@@ -101,7 +101,7 @@
         "9740": {
             "base": 505,
             "name": "Fuego del palo",
-            "idBody": 153,
+            "idBody": 642,
             "hp": 260,
             "maxHp": 260,
             "minHit": 14,
@@ -111,12 +111,13 @@
             "drop": [],
             "desc": "Tres fuegos del mismo palo: si no caen juntos, vuelven.",
             "pareja": "palo",
-            "revivirMs": 8000
+            "revivirMs": 8000,
+            "marca": "corazon"
         },
         "9741": {
             "base": 505,
             "name": "Duende de la cueva",
-            "idBody": 75,
+            "idBody": 643,
             "hp": 120,
             "maxHp": 120,
             "minHit": 10,
@@ -137,12 +138,13 @@
             "movement": 1,
             "desc": "Empuja un rodillo de púas de punta a punta de la sala. Saltalo.",
             "rodillo": true,
-            "minijefe": true
+            "minijefe": true,
+            "idBody": 644
         },
         "9743": {
             "base": 541,
             "name": "Ciempiés Colosal",
-            "idBody": 0,
+            "idBody": 647,
             "idHead": 0,
             "hp": 4000,
             "maxHp": 4000,
@@ -153,11 +155,64 @@
             "desc": "Un ciempiés enorme que da vueltas sin parar. Solo siente los golpes en la cola.",
             "ciempies": true,
             "jefe": true
+        },
+        "9888": {
+            "base": 566,
+            "name": "Murciélago",
+            "idBody": 736
+        },
+        "9889": {
+            "base": 503,
+            "name": "Esqueleto",
+            "idBody": 586
         }
     },
     "graficos": {
-        "piso": 8151,
-        "pared": 7812
+        "piso": 47433,
+        "paredes": {
+            "arriba": {
+                "grh": 47449,
+                "ancho": 11,
+                "alto": 3
+            },
+            "abajo": {
+                "grh": 47482,
+                "ancho": 11,
+                "alto": 3
+            },
+            "izquierda": {
+                "grh": 47515,
+                "ancho": 3,
+                "alto": 10
+            },
+            "derecha": {
+                "grh": 47545,
+                "ancho": 3,
+                "alto": 10
+            },
+            "no": {
+                "grh": 47575,
+                "ancho": 6,
+                "alto": 6
+            },
+            "ne": {
+                "grh": 47611,
+                "ancho": 6,
+                "alto": 6
+            },
+            "so": {
+                "grh": 47647,
+                "ancho": 6,
+                "alto": 6
+            },
+            "se": {
+                "grh": 47683,
+                "ancho": 6,
+                "alto": 6
+            }
+        },
+        "pozo": 47719,
+        "muro": 47767
     },
     "portales": [
         "6"
@@ -169,5 +224,327 @@
     },
     "oro": 50,
     "oroGrande": 200,
-    "trampa": []
+    "trampa": [],
+    "piel": {
+        "objetos": {
+            "portal": {
+                "id": 1923,
+                "name": "Portal",
+                "grh": 44415
+            },
+            "portalAtajo": {
+                "id": 1924,
+                "name": "Portal",
+                "grh": 44424
+            },
+            "cofreJefe": {
+                "id": 1925,
+                "name": "Cofre del jefe",
+                "grh": 44302
+            },
+            "cofreJefeAbierto": {
+                "id": 1926,
+                "name": "Cofre del jefe abierto",
+                "grh": 44305
+            },
+            "puerta_abierta": {
+                "id": 1964,
+                "name": "Puerta de la madriguera",
+                "grh": 47815
+            },
+            "puerta_cerrada": {
+                "id": 1965,
+                "name": "Puerta de la madriguera",
+                "grh": 47816
+            },
+            "puerta_llave": {
+                "id": 1966,
+                "name": "Puerta de la madriguera",
+                "grh": 47817
+            },
+            "puerta_jefe": {
+                "id": 1967,
+                "name": "Puerta de la madriguera",
+                "grh": 47818
+            },
+            "puerta_reja": {
+                "id": 1968,
+                "name": "Puerta de la madriguera",
+                "grh": 47819
+            },
+            "puerta_unica": {
+                "id": 1969,
+                "name": "Puerta de la madriguera",
+                "grh": 47820
+            },
+            "lateral_abierta_izquierda": {
+                "id": 1970,
+                "name": "Puerta de la madriguera",
+                "grh": 47821
+            },
+            "lateral_abierta_derecha": {
+                "id": 1971,
+                "name": "Puerta de la madriguera",
+                "grh": 47822
+            },
+            "lateral_cerrada_izquierda": {
+                "id": 1972,
+                "name": "Puerta de la madriguera",
+                "grh": 47823
+            },
+            "lateral_cerrada_derecha": {
+                "id": 1973,
+                "name": "Puerta de la madriguera",
+                "grh": 47824
+            },
+            "lateral_llave_izquierda": {
+                "id": 1974,
+                "name": "Puerta de la madriguera",
+                "grh": 47825
+            },
+            "lateral_llave_derecha": {
+                "id": 1975,
+                "name": "Puerta de la madriguera",
+                "grh": 47826
+            },
+            "lateral_jefe_izquierda": {
+                "id": 1976,
+                "name": "Puerta de la madriguera",
+                "grh": 47827
+            },
+            "lateral_jefe_derecha": {
+                "id": 1977,
+                "name": "Puerta de la madriguera",
+                "grh": 47828
+            },
+            "lateral_reja_izquierda": {
+                "id": 1978,
+                "name": "Puerta de la madriguera",
+                "grh": 47829
+            },
+            "lateral_reja_derecha": {
+                "id": 1979,
+                "name": "Puerta de la madriguera",
+                "grh": 47830
+            },
+            "lateral_unica_izquierda": {
+                "id": 1980,
+                "name": "Puerta de la madriguera",
+                "grh": 47831
+            },
+            "lateral_unica_derecha": {
+                "id": 1981,
+                "name": "Puerta de la madriguera",
+                "grh": 47832
+            },
+            "escaleraBaja": {
+                "id": 1982,
+                "name": "Escalera de la madriguera",
+                "grh": 47833
+            },
+            "escaleraSube": {
+                "id": 1983,
+                "name": "Escalera de la madriguera",
+                "grh": 47834
+            },
+            "fina_fina_abierta": {
+                "id": 2084,
+                "name": "Puerta de la madriguera",
+                "grh": 50693
+            },
+            "fina_fina_cerrada": {
+                "id": 2085,
+                "name": "Puerta de la madriguera",
+                "grh": 50694
+            },
+            "fina_fina_llave": {
+                "id": 2086,
+                "name": "Puerta de la madriguera",
+                "grh": 50695
+            },
+            "fina_fina_jefe": {
+                "id": 2087,
+                "name": "Puerta de la madriguera",
+                "grh": 50696
+            },
+            "fina_fina_reja": {
+                "id": 2088,
+                "name": "Puerta de la madriguera",
+                "grh": 50697
+            },
+            "fina_fina_unica": {
+                "id": 2089,
+                "name": "Puerta de la madriguera",
+                "grh": 50698
+            },
+            "fina_fina_unica_sur": {
+                "id": 2090,
+                "name": "Puerta de la madriguera",
+                "grh": 50699
+            },
+            "fina_porton_abierta": {
+                "id": 2091,
+                "name": "Puerta de la madriguera",
+                "grh": 50700
+            },
+            "fina_porton_cerrada": {
+                "id": 2092,
+                "name": "Puerta de la madriguera",
+                "grh": 50701
+            },
+            "fina_porton_llave": {
+                "id": 2093,
+                "name": "Puerta de la madriguera",
+                "grh": 50702
+            },
+            "fina_porton_jefe": {
+                "id": 2094,
+                "name": "Puerta de la madriguera",
+                "grh": 50703
+            },
+            "fina_porton_reja": {
+                "id": 2095,
+                "name": "Puerta de la madriguera",
+                "grh": 50704
+            },
+            "fina_porton_unica_este": {
+                "id": 2096,
+                "name": "Puerta de la madriguera",
+                "grh": 50705
+            },
+            "fina_porton_unica_oeste": {
+                "id": 2097,
+                "name": "Puerta de la madriguera",
+                "grh": 50706
+            },
+            "fina_muro_rajado": {
+                "id": 2098,
+                "name": "Pared rajada",
+                "grh": 50707
+            },
+            "fina_muro_rajado_vertical": {
+                "id": 2099,
+                "name": "Pared rajada",
+                "grh": 50708
+            },
+            "fina_muro_volado": {
+                "id": 2100,
+                "name": "Pared rajada",
+                "grh": 50709
+            },
+            "fina_muro_volado_vertical": {
+                "id": 2101,
+                "name": "Pared rajada",
+                "grh": 50710
+            },
+            "bloqueCerradura": {
+                "id": 2102,
+                "name": "Bloque con cerradura",
+                "grh": 44307
+            }
+        },
+        "portal": "portal",
+        "portalAtajo": "portalAtajo",
+        "cofreJefe": {
+            "cerrado": "cofreJefe",
+            "abierto": "cofreJefeAbierto"
+        },
+        "puertas": {
+            "abierta": "puerta_abierta",
+            "sala": "puerta_cerrada",
+            "llave": "puerta_llave",
+            "jefe": "puerta_jefe",
+            "placa": "puerta_reja",
+            "tiempo": "puerta_reja",
+            "golpe": "puerta_reja",
+            "unica": "puerta_unica",
+            "bomba": "puerta_reja"
+        },
+        "puertasLaterales": {
+            "abierta": {
+                "izquierda": "lateral_abierta_izquierda",
+                "derecha": "lateral_abierta_derecha"
+            },
+            "cerrada": {
+                "izquierda": "lateral_cerrada_izquierda",
+                "derecha": "lateral_cerrada_derecha"
+            },
+            "porTipo": {
+                "llave": {
+                    "izquierda": "lateral_llave_izquierda",
+                    "derecha": "lateral_llave_derecha"
+                },
+                "jefe": {
+                    "izquierda": "lateral_jefe_izquierda",
+                    "derecha": "lateral_jefe_derecha"
+                },
+                "placa": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "tiempo": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "golpe": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "unica": {
+                    "izquierda": "lateral_unica_izquierda",
+                    "derecha": "lateral_unica_derecha"
+                },
+                "bomba": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                }
+            }
+        },
+        "escaleras": {
+            "baja": "escaleraBaja",
+            "sube": "escaleraSube"
+        },
+        "finas": {
+            "frente": {
+                "abierta": "fina_fina_abierta",
+                "sala": "fina_fina_cerrada",
+                "llave": "fina_fina_llave",
+                "jefe": "fina_fina_jefe",
+                "placa": "fina_fina_reja",
+                "tiempo": "fina_fina_reja",
+                "golpe": "fina_fina_reja",
+                "norte": "fina_fina_unica",
+                "sur": "fina_fina_unica_sur",
+                "bomba": "fina_muro_rajado",
+                "rota": "fina_muro_volado"
+            },
+            "costado": {
+                "abierta": "fina_porton_abierta",
+                "sala": "fina_porton_cerrada",
+                "llave": "fina_porton_llave",
+                "jefe": "fina_porton_jefe",
+                "placa": "fina_porton_reja",
+                "tiempo": "fina_porton_reja",
+                "golpe": "fina_porton_reja",
+                "este": "fina_porton_unica_este",
+                "oeste": "fina_porton_unica_oeste",
+                "bomba": "fina_muro_rajado_vertical",
+                "rota": "fina_muro_volado_vertical"
+            }
+        },
+        "bloque": "bloqueCerradura"
+    },
+    "adornos": {
+        "grh": [
+            45855,
+            45856,
+            45857,
+            45858,
+            45859,
+            45860,
+            45861,
+            45862
+        ],
+        "cada": 24
+    }
 }

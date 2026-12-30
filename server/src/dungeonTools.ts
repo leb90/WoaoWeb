@@ -1,6 +1,6 @@
 // Ítems de mazmorra que se tiran o se usan con las manos (docs/mazmorras/04-ROCA_DE_LA_TORTUGA.md, secciones 6 y
 // 6.2): el Polvo de Fuego (una llamarada que vuela), el Gancho (una cadena que engancha y arrastra, o aturde), el
-// Brazalete de Fuerza (levantar, llevar y tirar vasijas y piedras; el II también las pesadas) y el Campo de Protección (el
+// Brazalete del Titán (levantar, llevar y tirar vasijas y piedras; el II también las pesadas) y el Campo de Protección (el
 // Escudo Espejo de Zelda: frena lo que llega de frente y rebota los rayos, las bolas de fuego y las plumas). Además, los básicos que tiene todo el mundo desde la primera mazmorra: las Bombas (explotan
 // a los 2 s y abren paredes rajadas), el Arco y el Polvo mágico (enciende la antorcha de adelante). Solo funcionan adentro de una mazmorra. Ninguno toca los atributos ni
 // los hechizos del personaje: son mecánicas de mazmorra.
@@ -41,7 +41,7 @@ const ARROW_RANGE = 8;
 const ARROW_STEP_MS = 35;
 const ARROW_COOLDOWN_MS = 600;
 // La flecha común de los arqueros (objeto 480).
-const ARROW_GRH = 752;
+const ARROW_GRH = 53022;
 const POWDER_COOLDOWN_MS = 500;
 
 export const TOOL_SOUNDS = {
@@ -78,7 +78,7 @@ type ToolUser = RuntimeCharacter & {
     level?: number;
 };
 type Hit = "antorcha" | "hielo" | "criatura" | "engancha" | "pared" | null;
-// Una bomba puesta que todavía no explotó (las Serpientes Glotonas del Santuario del Rostro se la pueden tragar).
+// Una bomba puesta que todavía no explotó (las Serpientes Glotonas del Santuario de las Máscaras se la pueden tragar).
 type LiveBomb = { mapId: number; x: number; y: number; ownerId: string; placedAt: number; eaten: boolean };
 
 const liveBombs = new Set<LiveBomb>();
@@ -172,13 +172,13 @@ function damageNpc(user: ToolUser, npcId: EntityId, amount: number, source: stri
     }
     // Una flecha, una bomba o algo tirado a la botella con el Genio adentro también la aturde.
     if (require("./dungeonGrotto").onNpcStruck(npc)) return false;
-    // Una bomba o algo tirado mata a un hechicero de una (Santuario del Rostro).
+    // Una bomba o algo tirado mata a un hechicero de una (Santuario de las Máscaras).
     amount = require("./dungeonShrine").damageFor(npc, source, amount);
-    // Las Gohma (Fauces del Bagre): con el ojo abierto, una flecha saca un tercio y el Gancho, un sexto.
+    // Las Arañas Tuertas (Fosas de la Anguila): con el ojo abierto, una flecha saca un tercio y el Gancho, un sexto.
     amount = require("./dungeonMawBosses").damageFor(npc, source, amount);
-    // El Águila Malvada (Torre del Águila): una flecha, el Gancho o algo tirado, con ella baja, es un golpe.
+    // El Águila de la Tormenta (Torre de la Tormenta): una flecha, el Gancho o algo tirado, con ella baja, es un golpe.
     amount = require("./dungeonTowerBosses").damageFor(npc, source, amount);
-    // Las Máscaras de Hierro (Fauces del Bagre) se cubren de frente de todo menos de las bombas.
+    // Las Máscaras de Hierro (Fosas de la Anguila) se cubren de frente de todo menos de las bombas.
     const masked = require("./dungeonMaw").invulnerableReason(npc, user, source);
     if (masked) {
         tell(user.id, masked);
@@ -268,12 +268,12 @@ export function hookshot(sessionId: EntityId) {
     setTimeout(() => {
         const mover = vars.personajes?.[sessionId] as ToolUser | undefined;
         if (!mover || Number(mover.map) !== mapId) return;
-        // Las anclas que la cadena pasó por encima arman su puente (Fauces del Bagre).
+        // Las anclas que la cadena pasó por encima arman su puente (Fosas de la Anguila).
         require("./dungeonMaw").onHookPath(mapId, mover.pos, line.end ? [...line.path, line.end] : line.path);
         // A una Máscara de Hierro de frente, el Gancho le arranca la máscara en vez de aturdirla.
         const hooked = golpe === "criatura" && line.npcId ? vars.npcs?.[line.npcId] : null;
         if (hooked && require("./dungeonMaw").onHooked(hooked, mover)) return;
-        // A la Anguila Viscosa (Fauces del Bagre), el Gancho la saca de la pared.
+        // A la Anguila Voraz (Fosas de la Anguila), el Gancho la saca de la pared.
         if (hooked && require("./dungeonMawBosses").onHooked(hooked, mover)) return;
         if (golpe === "criatura" && line.npcId) stunNpc(mover, line.npcId);
         if (!pull.length) return;
@@ -311,7 +311,7 @@ function stunNpc(user: ToolUser, npcId: EntityId) {
     }, HOOK_STUN_MS);
 }
 
-// --- Brazalete de Fuerza ---
+// --- Brazalete del Titán ---
 
 // Levanta lo que hay adelante (con el II, también lo pesado) o tira lo que lleva.
 export function bracelet(sessionId: EntityId) {
@@ -319,7 +319,7 @@ export function bracelet(sessionId: EntityId) {
     if (!user) return;
     const dungeons = getDungeons();
     const strong = dungeons.characterHasDungeonItem(user, STRONG_BRACELET_ITEM);
-    if (!getMotion().canAct(sessionId, user, strong ? STRONG_BRACELET_ITEM : BRACELET_ITEM, "el Brazalete de Fuerza", true)) return;
+    if (!getMotion().canAct(sessionId, user, strong ? STRONG_BRACELET_ITEM : BRACELET_ITEM, "el Brazalete del Titán", true)) return;
     const now = Date.now();
     if (now < Number(user.nextLiftAt ?? 0)) return;
     user.nextLiftAt = now + LIFT_COOLDOWN_MS;
@@ -329,25 +329,25 @@ export function bracelet(sessionId: EntityId) {
     const from = { x: user.pos.x + dir.x, y: user.pos.y + dir.y };
     const kind = dungeons.liftableKindAt(Number(user.map), from.x, from.y);
     if ((kind === "pesada" || kind === "estatua") && !strong) {
-        return tell(sessionId, "Es demasiado pesada: hace falta el Brazalete de Fuerza nivel 2.");
+        return tell(sessionId, "Es demasiado pesada: hace falta el Brazalete del Titán nivel 2.");
     }
     // La cabeza de caballo cuenta para la sala de la que salió aunque la tiren a otra.
     const headRoom = kind === "cabeza" ? require("./dungeonShrine").headRoomAt(Number(user.map), from.x, from.y) : undefined;
-    // El Orbe de la Torre del Águila: se lleva y se tira contra los pilares.
+    // El Orbe de la Torre de la Tormenta: se lleva y se tira contra los pilares.
     if (require("./dungeonTower").liftOrb(user, from)) {
         const obj = dungeons.DUNGEON_OBJ.orbe;
         user.dungeonCarry = { tipo: "orbe", objIndex: obj, map: Number(user.map) };
         playSound(user, TOOL_SOUNDS.levantar);
         return broadcast(user, { id: Number(user.id), tipo: "levanta", heading, ms: 150, from, obj });
     }
-    // La bola de hierro del Machacador del Santuario del Rostro.
+    // La bola de hierro del Machacador del Santuario de las Máscaras.
     if (require("./dungeonShrineBosses").liftBall(user, from)) {
         const obj = dungeons.DUNGEON_OBJ.bolaDeHierro;
         user.dungeonCarry = { tipo: "bola", objIndex: obj, map: Number(user.map) };
         playSound(user, TOOL_SOUNDS.levantar);
         return broadcast(user, { id: Number(user.id), tipo: "levanta", heading, ms: 150, from, obj });
     }
-    // La botella aturdida del Genio de la Gruta de la Botella.
+    // La botella aturdida del Genio de la Gruta del Genio.
     if (require("./dungeonGrotto").liftBottle(user, from)) {
         const obj = dungeons.DUNGEON_OBJ.botellaGenio;
         user.dungeonCarry = { tipo: "botella", objIndex: obj, map: Number(user.map) };
@@ -377,14 +377,14 @@ function throwCarried(user: ToolUser) {
     const golpe: Hit = line.npcId ? "criatura" : line.target || line.blocked ? "pared" : null;
     const to = line.npcId ? line.end! : (line.end ?? { x: user.pos.x, y: user.pos.y });
     const distance = Math.max(1, Math.abs(to.x - user.pos.x) + Math.abs(to.y - user.pos.y));
-    // La cabeza de caballo del Santuario del Rostro no se rompe: cae en la última baldosa libre del vuelo.
+    // La cabeza de caballo del Santuario de las Máscaras no se rompe: cae en la última baldosa libre del vuelo.
     const head = carry.tipo === "cabeza";
     broadcast(user, { id: Number(user.id), tipo: "tira", heading, ms: THROW_STEP_MS, to, golpe, obj: carry.objIndex, ...(head ? { entera: true } : {}) });
     setTimeout(() => {
         playSoundAt(mapId, to, TOOL_SOUNDS.romper);
         const heavy = carry.tipo === "pesada" || carry.tipo === "estatua";
         if (line.npcId) damageNpc(user, line.npcId, heavy ? toolDamage(user, 30, 3) : toolDamage(user, 15, 2), "tiro");
-        // Lo tirado contra una persiana la abre; contra el cofre trabado, lo abre (Santuario del Rostro).
+        // Lo tirado contra una persiana la abre; contra el cofre trabado, lo abre (Santuario de las Máscaras).
         if (line.target && line.end) getDungeons().onThrowHit(user, mapId, line.end, line.target);
         if (head) {
             const landing = line.npcId || line.target ? (line.path.at(-1) ?? { x: user.pos.x, y: user.pos.y }) : to;
@@ -456,7 +456,7 @@ function explode(user: ToolUser, mapId: number, at: Pos) {
     const dungeons = getDungeons();
     dungeons.bombBlast(mapId, at.x, at.y);
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) dungeons.hitSwitch(mapId, at.x + dx, at.y + dy);
-    // La cara del Rostro de Piedra (Santuario del Rostro) y el Maestro Stalfos (Fauces del Bagre) los resuelven sus
+    // La cara del Rostro de Piedra (Santuario de las Máscaras) y el Capitán Osario (Fosas de la Anguila) los resuelven sus
     // módulos: solo les entran las bombas.
     const hit = require("./dungeonShrineBosses").onExplosion(user, mapId, at) as Set<string>;
     for (const id of require("./dungeonMawBosses").onExplosion(user, mapId, at) as Set<string>) hit.add(id);
@@ -578,7 +578,7 @@ export function mirrorReflects(user: RuntimeCharacter | undefined, dir: Pos, wha
     return true;
 }
 
-// Mientras un Tragón tiene el Campo comido, no se levanta (Torre del Águila).
+// Mientras un Tragón tiene el Campo comido, no se levanta (Torre de la Tormenta).
 export function eatField(user: RuntimeCharacter | undefined, ms: number): boolean {
     const victim = user as ToolUser | undefined;
     if (!victim || !isMirrorUp(victim)) return false;

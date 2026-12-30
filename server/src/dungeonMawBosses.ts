@@ -1,7 +1,7 @@
-// Los jefes de las Fauces del Bagre (docs/mazmorras/07-FAUCES_DEL_BAGRE.md, sección 5), sacados del código del original
+// Los jefes de las Fosas de la Anguila (docs/mazmorras/07-FAUCES_DEL_BAGRE.md, sección 5), sacados del código del original
 // (zladx/LADX-Disassembly):
 //
-// El Maestro Stalfos (07_master_stalfos.asm), cuatro encuentros en cuatro salas:
+// El Capitán Osario (07_master_stalfos.asm), cuatro encuentros en cuatro salas:
 // - cada uno aparece solo si huyó del anterior (si no, su sala queda vacía y abierta); el que sigue aparece cuando el
 //   anterior huye;
 // - camina hacia el jugador más cercano, salta hacia él si está lejos y tira un espadazo que el Campo de Protección no frena
@@ -10,11 +10,11 @@
 //   entran las bombas. Al rearmarse, si ya recibió sus bombazos (3, 2 y 2) huye; el cuarto muere al tercero y deja el
 //   cofre del Gancho.
 //
-// Las Gohma (05_ghoma.asm): caminan de lado a lado; si el jugador está en su fila, tiemblan y arremeten. Cada tanto
+// Las Arañas Tuertas (05_ghoma.asm): caminan de lado a lado; si el jugador está en su fila, tiemblan y arremeten. Cada tanto
 // abren el ojo (1,2 s; en el original 0,8) y escupen una bola de fuego: solo con el ojo abierto les entran las flechas
 // (3) y el Gancho (6).
 //
-// La Anguila Viscosa (05_slime_eel.asm): al entrar se rompe el piso (un pozo en el medio) y se abren cuatro agujeros en
+// La Anguila Voraz (05_slime_eel.asm): al entrar se rompe el piso (un pozo en el medio) y se abren cuatro agujeros en
 // las paredes de arriba y de abajo. Una cola gira desde el pozo barriendo la sala. La cabeza asoma por un agujero al
 // azar; entera, se la engancha (mirando hacia el agujero, en su columna) y el Gancho la saca de la pared: queda el
 // cuerpo afuera y el primer segmento detrás de la cabeza es el corazón, que se lastima con golpes (8, más con grupo).
@@ -29,7 +29,7 @@ export {};
 
 const vars = require("./vars");
 
-// Maestro Stalfos
+// Capitán Osario
 const MS_STEP_MS = 420;
 const MS_JUMP_FROM = 4;
 const MS_JUMP_MS = 450;
@@ -44,23 +44,23 @@ const MS_REASSEMBLE_MS = 800;
 const MS_INTRO_MS = 1_200;
 const MS_FLEE_MS = 1_000;
 
-// Gohma
-const GOHMA_STEP_MS = 300;
-const GOHMA_EYE_EVERY_MIN_MS = 2_600;
-const GOHMA_EYE_EVERY_MAX_MS = 4_200;
-const GOHMA_EYE_MS = 1_200;
+// Araña Tuerta
+const ARANA_STEP_MS = 300;
+const ARANA_EYE_EVERY_MIN_MS = 2_600;
+const ARANA_EYE_EVERY_MAX_MS = 4_200;
+const ARANA_EYE_MS = 1_200;
 // Con el ojo listo espera a pasar por la columna de un jugador para abrirlo; si nadie se pone, lo abre igual.
-const GOHMA_EYE_WAIT_MS = 2_500;
-const GOHMA_TREMBLE_MS = 800;
-const GOHMA_CHARGE_STEP_MS = 120;
-const GOHMA_CHARGE_COOLDOWN_MS = 3_000;
-const GOHMA_FIRE_TILE_MS = 110;
-const GOHMA_FIRE_DAMAGE = 0.08;
-const GOHMA_TOUCH_DAMAGE = 0.1;
-const GOHMA_ARROWS = 3;
-const GOHMA_HOOKS = 6;
+const ARANA_EYE_WAIT_MS = 2_500;
+const ARANA_TREMBLE_MS = 800;
+const ARANA_CHARGE_STEP_MS = 120;
+const ARANA_CHARGE_COOLDOWN_MS = 3_000;
+const ARANA_FIRE_TILE_MS = 110;
+const ARANA_FIRE_DAMAGE = 0.08;
+const ARANA_TOUCH_DAMAGE = 0.1;
+const ARANA_ARROWS = 3;
+const ARANA_HOOKS = 6;
 
-// Anguila Viscosa
+// Anguila Voraz
 const EEL_WAKE_MS = 2_000;
 const EEL_BREAK_MS = 2_200;
 const EEL_FIRST_HEAD_MS = 3_500;
@@ -90,7 +90,7 @@ const TOUCH_COOLDOWN_MS = 1_000;
 type Pos = { x: number; y: number };
 type Player = RuntimeCharacter & { dead?: boolean; heading?: number };
 
-type Stalfos = {
+type Osario = {
     npcId: string;
     mapId: number;
     room: number;
@@ -108,7 +108,7 @@ type Stalfos = {
 // Los encuentros que todavía no aparecieron, por corrida (mapa): dónde y con qué plantilla.
 type Pending = { mapId: number; room: number; at: Pos; npcIndex: number; encounter: number };
 
-type Gohma = {
+type Arana = {
     npcId: string;
     mapId: number;
     room: number;
@@ -156,10 +156,10 @@ type Eel = {
     nextSyncAt: number;
 };
 
-const stalfoses = new Map<string, Stalfos>();
+const osarios = new Map<string, Osario>();
 const pending: Pending[] = [];
 const fled = new Map<number, Set<number>>();
-const gohmas = new Map<string, Gohma>();
+const aranas = new Map<string, Arana>();
 const eels = new Map<string, Eel>();
 
 function getDungeons() {
@@ -192,7 +192,7 @@ const DIRS: Pos[] = [
     { x: 1, y: 0 },
 ];
 
-type Template = { maestroStalfos?: number; bombazos?: number; gohma?: boolean; anguila?: boolean; hp?: number };
+type Template = { capitanOsario?: number; bombazos?: number; arana?: boolean; anguila?: boolean; hp?: number };
 function templateOf(npc: { templateNpcIndex?: number } | undefined): Template {
     return (npc ? vars.datNpc?.[Number(npc.templateNpcIndex ?? 0)] : undefined) ?? {};
 }
@@ -266,7 +266,7 @@ function present(npc: any) {
 
 function face(npc: any, toward: Pos) {
     npc.heading = headingFrom(npc.pos, toward);
-    require("./npcs").npcToArea(npc.id, npc.heading);
+    getDungeons().turnNpc(npc);
 }
 
 function eachClientNear(mapId: number, pos: Pos, send: (client: RuntimeClient) => void) {
@@ -319,6 +319,8 @@ function hit(user: Player, travel: Pos, fraction: number, message: string, unblo
 
 // Le saca vida sin pasar por la invulnerabilidad; si muere, cuenta para el que lo hizo.
 function strike(npc: any, amount: number, killerId: string | null, room: number) {
+    // En grupo, un jefe sellado no la siente hasta que rompan el sello entre varios.
+    if (require("./dungeonGroup").golpe(npc, killerId ? { id: killerId } : null)) return;
     npc.hp = Math.max(0, Number(npc.hp ?? 0) - amount);
     const handleProtocol = getHandleProtocol();
     eachClientNear(Number(npc.map), npc.pos, (client) => handleProtocol.dialog(npc.id, `${amount}`, "", "red", 0, client));
@@ -345,7 +347,7 @@ function fromFront(npc: any, attacker: Pos): boolean {
 
 export function register(npc: any): boolean {
     const template = templateOf(npc);
-    if (!template.maestroStalfos && !template.gohma && !template.anguila) return false;
+    if (!template.capitanOsario && !template.arana && !template.anguila) return false;
     const mapId = Number(npc.map);
     const dungeons = getDungeons();
     const room = dungeons.roomAt(mapId, npc.pos.x, npc.pos.y);
@@ -353,15 +355,15 @@ export function register(npc: any): boolean {
     const id = String(npc.id);
     const now = Date.now();
     npc.customMotion = true;
-    if (template.maestroStalfos) {
-        const encounter = Number(template.maestroStalfos);
+    if (template.capitanOsario) {
+        const encounter = Number(template.capitanOsario);
         // Los encuentros que siguen se sacan: aparecen cuando el anterior huye.
         if (encounter > 1 && !fled.get(mapId)?.has(encounter - 1)) {
             pending.push({ mapId, room, at: { x: npc.pos.x, y: npc.pos.y }, npcIndex: Number(npc.templateNpcIndex), encounter });
             setImmediate(() => getDungeons().despawnRunNpc(npc));
             return true;
         }
-        stalfoses.set(id, {
+        osarios.set(id, {
             npcId: id,
             mapId,
             room,
@@ -378,8 +380,8 @@ export function register(npc: any): boolean {
         });
         return true;
     }
-    if (template.gohma) {
-        gohmas.set(id, {
+    if (template.arana) {
+        aranas.set(id, {
             npcId: id,
             mapId,
             room,
@@ -388,8 +390,8 @@ export function register(npc: any): boolean {
             mode: "camina",
             modeUntil: 0,
             nextAt: now,
-            nextEyeAt: now + randomBetween(GOHMA_EYE_EVERY_MIN_MS, GOHMA_EYE_EVERY_MAX_MS),
-            nextChargeAt: now + GOHMA_CHARGE_COOLDOWN_MS,
+            nextEyeAt: now + randomBetween(ARANA_EYE_EVERY_MIN_MS, ARANA_EYE_EVERY_MAX_MS),
+            nextChargeAt: now + ARANA_CHARGE_COOLDOWN_MS,
             fired: false,
             touchedAt: new Map(),
         });
@@ -441,54 +443,54 @@ export function register(npc: any): boolean {
 
 export function onNpcDied(npc: { id?: EntityId; pos?: Pos } | undefined) {
     const id = String(npc?.id ?? "");
-    const stalfos = stalfoses.get(id);
-    if (stalfos) {
-        stalfoses.delete(id);
+    const osario = osarios.get(id);
+    if (osario) {
+        osarios.delete(id);
         // El cuarto: aparece el cofre del Gancho.
-        getDungeons().revealBossChests(stalfos.mapId, stalfos.room);
-        tellRoom(stalfos.mapId, stalfos.room, "Maestro Stalfos: «¡No puede ser...! Llevate lo que había en el cofre...»", "#E8E0C8");
+        getDungeons().revealBossChests(osario.mapId, osario.room);
+        tellRoom(osario.mapId, osario.room, "Capitán Osario: «¡No puede ser...! Llevate lo que había en el cofre...»", "#E8E0C8");
     }
-    gohmas.delete(id);
+    aranas.delete(id);
     const eel = eels.get(id);
     if (eel) {
         unblockEel(eel);
         for (const tile of eel.pit) getDungeons().setBossPit(eel.mapId, tile.x, tile.y, false);
         bossPacket(eel.mapId, eel.center, { id: Number(id), tipo: "anguila", fin: true });
-        tellRoom(eel.mapId, eel.room, "Anguila Viscosa: «¡Tsss, tsss! No sabés qué clase de lugar es este... ¡qué tonto! ¡Ji, ji, ji!»", "#9FE0B0");
+        tellRoom(eel.mapId, eel.room, "Anguila Voraz: «¡Tsss, tsss! No sabés qué clase de lugar es este... ¡qué tonto! ¡Ji, ji, ji!»", "#9FE0B0");
         eels.delete(id);
     }
 }
 
 export function forgetMap(mapId: number) {
-    for (const [id, boss] of stalfoses) if (boss.mapId === mapId) stalfoses.delete(id);
+    for (const [id, boss] of osarios) if (boss.mapId === mapId) osarios.delete(id);
     for (let i = pending.length - 1; i >= 0; i--) if (pending[i].mapId === mapId) pending.splice(i, 1);
     fled.delete(mapId);
-    for (const [id, boss] of gohmas) if (boss.mapId === mapId) gohmas.delete(id);
+    for (const [id, boss] of aranas) if (boss.mapId === mapId) aranas.delete(id);
     for (const [id, boss] of eels) if (boss.mapId === mapId) eels.delete(id);
 }
 
-// --- El Maestro Stalfos ---
+// --- El Capitán Osario ---
 
-function stalfosPacket(boss: Stalfos, npc: any, estado: string, extra: Record<string, unknown> = {}) {
-    bossPacket(boss.mapId, npc.pos, { id: Number(boss.npcId), tipo: "stalfos", x: npc.pos.x, y: npc.pos.y, estado, ...extra });
+function osarioPacket(boss: Osario, npc: any, estado: string, extra: Record<string, unknown> = {}) {
+    bossPacket(boss.mapId, npc.pos, { id: Number(boss.npcId), tipo: "osario", x: npc.pos.x, y: npc.pos.y, estado, ...extra });
 }
 
-const STALFOS_GREETING: Record<number, string> = {
+const OSARIO_GREETING: Record<number, string> = {
     2: "¡Uy! ¡Me encontraste! Sos un pesado, ¿sabías?",
     3: "¡Uy! ¡Me encontraste! Sos un pesado, ¿sabías?",
     4: "¿¡Otra vez vos!? No parás nunca... ¡no te aguanto más! ¡Está bien, peleemos!",
 };
 
 // El espadazo: carga y tajo hacia adelante. El Campo de Protección no lo frena; saltando se lo esquiva.
-function slash(boss: Stalfos, npc: any, target: Player, now: number) {
+function slash(boss: Osario, npc: any, target: Player, now: number) {
     boss.mode = "carga";
     boss.modeUntil = now + MS_WINDUP_MS;
     boss.nextSlashAt = now + MS_WINDUP_MS + MS_SLASH_COOLDOWN_MS;
     face(npc, target.pos);
-    stalfosPacket(boss, npc, "tajo", { ms: MS_WINDUP_MS });
+    osarioPacket(boss, npc, "tajo", { ms: MS_WINDUP_MS });
     setTimeout(() => {
         const alive = vars.npcs?.[boss.npcId];
-        if (!alive || !stalfoses.has(boss.npcId) || boss.mode !== "carga") return;
+        if (!alive || !osarios.has(boss.npcId) || boss.mode !== "carga") return;
         boss.mode = "pelea";
         boss.openUntil = Date.now() + MS_OPEN_MS;
         boss.nextAt = boss.openUntil;
@@ -499,21 +501,21 @@ function slash(boss: Stalfos, npc: any, target: Player, now: number) {
             const dy = user.pos.y - alive.pos.y;
             const inArc = chebyshev(user.pos, alive.pos) === 1 && (ahead.x ? Math.sign(dx) === ahead.x : Math.sign(dy) === ahead.y);
             if (!inArc) continue;
-            if (hit(user, { x: dx, y: dy }, MS_SLASH_DAMAGE, "Te pegó el espadazo del Maestro Stalfos:", true) && !user.dead) {
+            if (hit(user, { x: dx, y: dy }, MS_SLASH_DAMAGE, "Te pegó el espadazo del Capitán Osario:", true) && !user.dead) {
                 getMotion().push(user, ahead, 1);
             }
         }
     }, MS_WINDUP_MS);
 }
 
-function tickStalfos(boss: Stalfos, npc: any, players: Player[], now: number) {
+function tickOsario(boss: Osario, npc: any, players: Player[], now: number) {
     if (boss.mode === "presenta") {
         if (!boss.introduced) {
             boss.introduced = true;
             boss.modeUntil = now + MS_INTRO_MS;
-            const greeting = STALFOS_GREETING[boss.encounter];
+            const greeting = OSARIO_GREETING[boss.encounter];
             if (greeting) say(npc, boss.mapId, greeting);
-            stalfosPacket(boss, npc, "aparece");
+            osarioPacket(boss, npc, "aparece");
         }
         if (now >= boss.modeUntil) boss.mode = "pelea";
         return;
@@ -523,14 +525,14 @@ function tickStalfos(boss: Stalfos, npc: any, players: Player[], now: number) {
         if (now >= boss.modeUntil) {
             boss.mode = "rearma";
             boss.modeUntil = now + MS_REASSEMBLE_MS;
-            stalfosPacket(boss, npc, "rearma", { ms: MS_REASSEMBLE_MS });
+            osarioPacket(boss, npc, "rearma", { ms: MS_REASSEMBLE_MS });
         }
         return;
     }
     if (boss.mode === "rearma") {
         if (now < boss.modeUntil) return;
         boss.mode = "pelea";
-        stalfosPacket(boss, npc, "armado");
+        osarioPacket(boss, npc, "armado");
         if (boss.encounter < 4 && boss.bombs >= boss.bombsToFlee) flee(boss, npc);
         return;
     }
@@ -570,17 +572,17 @@ function tickStalfos(boss: Stalfos, npc: any, players: Player[], now: number) {
 }
 
 // Huye: dice su frase, se va volando y aparece el que sigue (en su sala).
-function flee(boss: Stalfos, npc: any) {
+function flee(boss: Osario, npc: any) {
     boss.mode = "huye";
     say(npc, boss.mapId, "¡Arrgh! ¡No te puedo ganar! ¡Me voy de acá!");
-    tellRoom(boss.mapId, boss.room, "¡El Maestro Stalfos huyó!", "#E8E0C8");
-    stalfosPacket(boss, npc, "huye", { ms: MS_FLEE_MS });
+    tellRoom(boss.mapId, boss.room, "¡El Capitán Osario huyó!", "#E8E0C8");
+    osarioPacket(boss, npc, "huye", { ms: MS_FLEE_MS });
     const set = fled.get(boss.mapId) ?? new Set<number>();
     set.add(boss.encounter);
     fled.set(boss.mapId, set);
     setTimeout(() => {
         const alive = vars.npcs?.[boss.npcId];
-        stalfoses.delete(boss.npcId);
+        osarios.delete(boss.npcId);
         if (alive) getDungeons().despawnRunNpc(alive);
         getDungeons().releaseRoomIfEmpty(boss.mapId, boss.room);
         const next = pending.findIndex((p) => p.mapId === boss.mapId && p.encounter === boss.encounter + 1);
@@ -590,47 +592,47 @@ function flee(boss: Stalfos, npc: any) {
     }, MS_FLEE_MS);
 }
 
-// --- Las Gohma ---
+// --- Las Arañas Tuertas ---
 
-function gohmaPacket(boss: Gohma, npc: any, estado: string, ms = 0) {
-    bossPacket(boss.mapId, npc.pos, { id: Number(boss.npcId), tipo: "gohma", estado, ms });
+function aranaPacket(boss: Arana, npc: any, estado: string, ms = 0) {
+    bossPacket(boss.mapId, npc.pos, { id: Number(boss.npcId), tipo: "arana", estado, ms });
 }
 
-function gohmaTouch(boss: Gohma, npc: any, user: Player, dir: Pos, now: number) {
+function aranaTouch(boss: Arana, npc: any, user: Player, dir: Pos, now: number) {
     if (now < (boss.touchedAt.get(String(user.id)) ?? 0)) return;
     boss.touchedAt.set(String(user.id), now + TOUCH_COOLDOWN_MS);
     if (getTools().mirrorBlocksNpcHit(user, npc)) return;
-    hurt(user, GOHMA_TOUCH_DAMAGE, "Te embistió una Gohma:");
+    hurt(user, ARANA_TOUCH_DAMAGE, "Te embistió una Araña Tuerta:");
     if (!user.dead) getMotion().push(user, dir, 1);
 }
 
 // Una bola de fuego desde el ojo hacia donde está el jugador (la del Genio, en línea recta).
-function spit(boss: Gohma, npc: any, target: Player) {
+function spit(boss: Arana, npc: any, target: Player) {
     const from = { x: npc.pos.x, y: npc.pos.y - 0.3 };
     const to = { x: target.pos.x, y: target.pos.y };
-    const ms = Math.max(250, Math.round(Math.hypot(to.x - from.x, to.y - from.y) * GOHMA_FIRE_TILE_MS));
+    const ms = Math.max(250, Math.round(Math.hypot(to.x - from.x, to.y - from.y) * ARANA_FIRE_TILE_MS));
     bossPacket(boss.mapId, npc.pos, { id: Number(boss.npcId), tipo: "fuego", desde: from, hasta: to, ms, recto: true });
     sound(boss.mapId, npc.pos, getTools().TOOL_SOUNDS.fuego);
     setTimeout(() => {
-        if (!gohmas.has(boss.npcId)) return;
+        if (!aranas.has(boss.npcId)) return;
         for (const user of playersInRoom(boss.mapId, boss.room)) {
             if (Math.hypot(user.pos.x - to.x, user.pos.y - to.y) > 0.75) continue;
-            hit(user, { x: to.x - from.x, y: to.y - from.y }, GOHMA_FIRE_DAMAGE, "Te quemó la bola de fuego de una Gohma:");
+            hit(user, { x: to.x - from.x, y: to.y - from.y }, ARANA_FIRE_DAMAGE, "Te quemó la bola de fuego de una Araña Tuerta:");
         }
     }, ms);
 }
 
-function tickGohma(boss: Gohma, npc: any, players: Player[], now: number) {
+function tickArana(boss: Arana, npc: any, players: Player[], now: number) {
     if (boss.mode === "ojo") {
-        if (!boss.fired && now >= boss.modeUntil - GOHMA_EYE_MS / 2) {
+        if (!boss.fired && now >= boss.modeUntil - ARANA_EYE_MS / 2) {
             boss.fired = true;
             const target = nearest(players, npc.pos);
             if (target) spit(boss, npc, target);
         }
         if (now < boss.modeUntil) return;
         boss.mode = "camina";
-        boss.nextEyeAt = now + randomBetween(GOHMA_EYE_EVERY_MIN_MS, GOHMA_EYE_EVERY_MAX_MS);
-        gohmaPacket(boss, npc, "cierra");
+        boss.nextEyeAt = now + randomBetween(ARANA_EYE_EVERY_MIN_MS, ARANA_EYE_EVERY_MAX_MS);
+        aranaPacket(boss, npc, "cierra");
         return;
     }
     if (boss.mode === "tiembla") {
@@ -640,28 +642,28 @@ function tickGohma(boss: Gohma, npc: any, players: Player[], now: number) {
     }
     if (now < boss.nextAt) return;
     if (boss.mode === "arremete") {
-        boss.nextAt = now + GOHMA_CHARGE_STEP_MS;
+        boss.nextAt = now + ARANA_CHARGE_STEP_MS;
         const next = { x: npc.pos.x + boss.dir, y: npc.pos.y };
         const victim = players.find((user) => user.pos.x === next.x && user.pos.y === next.y);
-        if (victim) gohmaTouch(boss, npc, victim, { x: boss.dir, y: 0 }, now);
+        if (victim) aranaTouch(boss, npc, victim, { x: boss.dir, y: 0 }, now);
         if (victim || !canStand(boss.mapId, boss.room, next, boss.npcId)) {
             boss.mode = "camina";
             boss.dir = -boss.dir;
-            boss.nextChargeAt = now + GOHMA_CHARGE_COOLDOWN_MS;
+            boss.nextChargeAt = now + ARANA_CHARGE_COOLDOWN_MS;
             return;
         }
         moveNpc(npc, boss.mapId, next);
         return;
     }
-    boss.nextAt = now + GOHMA_STEP_MS;
+    boss.nextAt = now + ARANA_STEP_MS;
     // Abre el ojo: se frena, mira al jugador y a la mitad escupe fuego.
-    if (now >= boss.nextEyeAt && (players.some((user) => user.pos.x === npc.pos.x) || now >= boss.nextEyeAt + GOHMA_EYE_WAIT_MS)) {
+    if (now >= boss.nextEyeAt && (players.some((user) => user.pos.x === npc.pos.x) || now >= boss.nextEyeAt + ARANA_EYE_WAIT_MS)) {
         boss.mode = "ojo";
-        boss.modeUntil = now + GOHMA_EYE_MS;
+        boss.modeUntil = now + ARANA_EYE_MS;
         boss.fired = false;
         const target = nearest(players, npc.pos);
         if (target) face(npc, target.pos);
-        gohmaPacket(boss, npc, "ojo", GOHMA_EYE_MS);
+        aranaPacket(boss, npc, "ojo", ARANA_EYE_MS);
         return;
     }
     // Alguien en su fila: tiembla y arremete hacia él.
@@ -669,14 +671,14 @@ function tickGohma(boss: Gohma, npc: any, players: Player[], now: number) {
     if (lined && now >= boss.nextChargeAt) {
         boss.mode = "tiembla";
         boss.dir = Math.sign(lined.pos.x - npc.pos.x) || boss.dir;
-        boss.modeUntil = now + GOHMA_TREMBLE_MS;
-        gohmaPacket(boss, npc, "tiembla", GOHMA_TREMBLE_MS);
+        boss.modeUntil = now + ARANA_TREMBLE_MS;
+        aranaPacket(boss, npc, "tiembla", ARANA_TREMBLE_MS);
         return;
     }
     // Camina de lado a lado por su fila.
     const next = { x: npc.pos.x + boss.dir, y: boss.row };
     const victim = players.find((user) => user.pos.x === next.x && user.pos.y === next.y);
-    if (victim) return gohmaTouch(boss, npc, victim, { x: boss.dir, y: 0 }, now);
+    if (victim) return aranaTouch(boss, npc, victim, { x: boss.dir, y: 0 }, now);
     if (!canStand(boss.mapId, boss.room, next, boss.npcId)) {
         boss.dir = -boss.dir;
         return;
@@ -684,9 +686,9 @@ function tickGohma(boss: Gohma, npc: any, players: Player[], now: number) {
     moveNpc(npc, boss.mapId, next);
 }
 
-const gohmaOpen = (boss: Gohma | undefined) => Boolean(boss && boss.mode === "ojo");
+const aranaOpen = (boss: Arana | undefined) => Boolean(boss && boss.mode === "ojo");
 
-// --- La Anguila Viscosa ---
+// --- La Anguila Voraz ---
 
 function eelPacket(eel: Eel, extra: Record<string, unknown>) {
     bossPacket(eel.mapId, eel.center, { id: Number(eel.npcId), tipo: "anguila", ...extra });
@@ -753,7 +755,7 @@ function tickTail(eel: Eel, players: Player[], now: number) {
         if (!tiles.some((tile) => tile.x === user.pos.x && tile.y === user.pos.y)) continue;
         if (now < (eel.touchedAt.get(String(user.id)) ?? 0)) continue;
         eel.touchedAt.set(String(user.id), now + EEL_TAIL_COOLDOWN_MS);
-        hurt(user, EEL_TAIL_DAMAGE, "Te barrió la cola de la Anguila Viscosa:");
+        hurt(user, EEL_TAIL_DAMAGE, "Te barrió la cola de la Anguila Voraz:");
         if (!user.dead) motion.push(user, axisToward(eel.center, user.pos), 1);
     }
 }
@@ -832,7 +834,7 @@ function tickHead(eel: Eel, npc: any, players: Player[], now: number) {
         if (victim) {
             if (now >= (eel.touchedAt.get(String(victim.id)) ?? 0)) {
                 eel.touchedAt.set(String(victim.id), now + TOUCH_COOLDOWN_MS);
-                hurt(victim, EEL_LOOSE_DAMAGE, "Te chocó la Anguila Viscosa:");
+                hurt(victim, EEL_LOOSE_DAMAGE, "Te chocó la Anguila Voraz:");
             }
             head.dir = { x: -head.dir.x, y: -head.dir.y };
             return;
@@ -868,7 +870,7 @@ function explode(eel: Eel, npc: any, now: number) {
     eelPacket(eel, { explota: at });
     sound(eel.mapId, at, getTools().TOOL_SOUNDS.explosion);
     for (const user of playersInRoom(eel.mapId, eel.room)) {
-        if (chebyshev(user.pos, at) <= 1) hurt(user, EEL_BLAST_DAMAGE, "Te alcanzó la explosión de la Anguila Viscosa:");
+        if (chebyshev(user.pos, at) <= 1) hurt(user, EEL_BLAST_DAMAGE, "Te alcanzó la explosión de la Anguila Voraz:");
     }
     retreat(eel, npc, now);
 }
@@ -891,7 +893,7 @@ function tickEel(eel: Eel, npc: any, players: Player[], now: number) {
         if (now < eel.modeUntil) return;
         eel.mode = "rompe";
         eel.modeUntil = now + EEL_BREAK_MS;
-        tellRoom(eel.mapId, eel.room, "Anguila Viscosa: «Asssí que vos sssos el de afuera... ¡Ji, ji, ji! ¡Te voy a comer!»", "#9FE0B0");
+        tellRoom(eel.mapId, eel.room, "Anguila Voraz: «Asssí que vos sssos el de afuera... ¡Ji, ji, ji! ¡Te voy a comer!»", "#9FE0B0");
         sound(eel.mapId, eel.center, getDungeons().DUNGEON_SOUNDS.derrumbe);
         // El piso se rompe en el medio.
         for (const tile of eel.pit) getDungeons().setBossPit(eel.mapId, tile.x, tile.y, true);
@@ -945,27 +947,27 @@ function hookEel(eel: Eel, npc: any, user: Player): boolean {
 // El golpe cuerpo a cuerpo. Devuelve true si ya lo resolvió (no hace daño común).
 export function onNpcStruck(npc: any, attacker: RuntimeCharacter): boolean {
     const id = String(npc?.id ?? "");
-    const stalfos = stalfoses.get(id);
-    if (stalfos) {
-        if (stalfos.mode === "desarmado" || stalfos.mode === "rearma") {
+    const osario = osarios.get(id);
+    if (osario) {
+        if (osario.mode === "desarmado" || osario.mode === "rearma") {
             tell(attacker, "Desarmado no le entran los golpes: ¡ponele una bomba!");
             return true;
         }
-        if (stalfos.mode !== "pelea" && stalfos.mode !== "carga") return true;
-        if (fromFront(npc, attacker.pos) && Date.now() >= stalfos.openUntil) {
-            sound(stalfos.mapId, npc.pos, getTools().TOOL_SOUNDS.bloqueo);
-            tell(attacker, "El Maestro Stalfos frena el golpe con el escudo: pegale justo después de un espadazo, o de costado.");
+        if (osario.mode !== "pelea" && osario.mode !== "carga") return true;
+        if (fromFront(npc, attacker.pos) && Date.now() >= osario.openUntil) {
+            sound(osario.mapId, npc.pos, getTools().TOOL_SOUNDS.bloqueo);
+            tell(attacker, "El Capitán Osario frena el golpe con el escudo: pegale justo después de un espadazo, o de costado.");
             return true;
         }
-        stalfos.mode = "desarmado";
-        stalfos.modeUntil = Date.now() + MS_COLLAPSED_MS;
-        sound(stalfos.mapId, npc.pos, getTools().TOOL_SOUNDS.romper);
-        stalfosPacket(stalfos, npc, "desarmado", { ms: MS_COLLAPSED_MS });
-        tellRoom(stalfos.mapId, stalfos.room, "¡El Maestro Stalfos se desarmó! Rápido, una bomba.");
+        osario.mode = "desarmado";
+        osario.modeUntil = Date.now() + MS_COLLAPSED_MS;
+        sound(osario.mapId, npc.pos, getTools().TOOL_SOUNDS.romper);
+        osarioPacket(osario, npc, "desarmado", { ms: MS_COLLAPSED_MS });
+        tellRoom(osario.mapId, osario.room, "¡El Capitán Osario se desarmó! Rápido, una bomba.");
         return true;
     }
-    if (gohmas.has(id)) {
-        tell(attacker, "Los golpes no le hacen nada a la Gohma: con el ojo abierto, flechas o el Gancho.");
+    if (aranas.has(id)) {
+        tell(attacker, "Los golpes no le hacen nada a la Araña Tuerta: con el ojo abierto, flechas o el Gancho.");
         return true;
     }
     const eel = eels.get(id);
@@ -987,28 +989,28 @@ export function onNpcStruck(npc: any, attacker: RuntimeCharacter): boolean {
 
 export function invulnerableReason(npc: any, source?: string): string | null {
     const id = String(npc?.id ?? "");
-    if (stalfoses.has(id)) {
-        const boss = stalfoses.get(id)!;
+    if (osarios.has(id)) {
+        const boss = osarios.get(id)!;
         if (source === "bomba" && boss.mode === "desarmado") return null;
-        return source === "bomba" ? "Armado, las bombas no le hacen nada: primero desarmalo de un golpe." : "Al Maestro Stalfos hay que desarmarlo de un golpe y ponerle una bomba.";
+        return source === "bomba" ? "Armado, las bombas no le hacen nada: primero desarmalo de un golpe." : "Al Capitán Osario hay que desarmarlo de un golpe y ponerle una bomba.";
     }
-    const gohma = gohmas.get(id);
-    if (gohma) {
-        if (!gohmaOpen(gohma)) return "La Gohma tiene el ojo cerrado: esperá a que lo abra.";
-        if (source !== "flecha" && source !== "gancho" && source !== "bomba") return "A la Gohma solo le entran las flechas y el Gancho, con el ojo abierto.";
+    const arana = aranas.get(id);
+    if (arana) {
+        if (!aranaOpen(arana)) return "La Araña Tuerta tiene el ojo cerrado: esperá a que lo abra.";
+        if (source !== "flecha" && source !== "gancho" && source !== "bomba") return "A la Araña Tuerta solo le entran las flechas y el Gancho, con el ojo abierto.";
         return null;
     }
     if (eels.has(id)) return "La Anguila está en la pared: engánchala cuando asome entera y pegale al corazón.";
     return null;
 }
 
-// Cuánto le saca a una Gohma (con el ojo abierto): una flecha o una bomba, un tercio; el Gancho, un sexto.
+// Cuánto le saca a una Araña Tuerta (con el ojo abierto): una flecha o una bomba, un tercio; el Gancho, un sexto.
 export function damageFor(npc: any, source: string, amount: number): number {
-    const gohma = gohmas.get(String(npc?.id ?? ""));
-    if (!gohma || !gohmaOpen(gohma)) return amount;
+    const arana = aranas.get(String(npc?.id ?? ""));
+    if (!arana || !aranaOpen(arana)) return amount;
     const maxHp = Number(npc.maxHp ?? npc.hp ?? amount);
-    if (source === "flecha" || source === "bomba") return Math.ceil(maxHp / GOHMA_ARROWS);
-    if (source === "gancho") return Math.ceil(maxHp / GOHMA_HOOKS);
+    if (source === "flecha" || source === "bomba") return Math.ceil(maxHp / ARANA_ARROWS);
+    if (source === "gancho") return Math.ceil(maxHp / ARANA_HOOKS);
     return amount;
 }
 
@@ -1020,10 +1022,10 @@ export function onHooked(npc: any, user: RuntimeCharacter): boolean {
     return true;
 }
 
-// Una bomba explotó en (x, y): al Maestro Stalfos desarmado le cuenta un bombazo.
+// Una bomba explotó en (x, y): al Capitán Osario desarmado le cuenta un bombazo.
 export function onExplosion(user: RuntimeCharacter, mapId: number, at: Pos): Set<string> {
     const handled = new Set<string>();
-    for (const boss of stalfoses.values()) {
+    for (const boss of osarios.values()) {
         const npc = vars.npcs?.[boss.npcId];
         if (boss.mapId !== mapId || !npc || chebyshev(at, npc.pos) > 1) continue;
         handled.add(boss.npcId);
@@ -1034,34 +1036,34 @@ export function onExplosion(user: RuntimeCharacter, mapId: number, at: Pos): Set
         boss.bombs++;
         const finalOne = boss.encounter >= 4;
         const parts = finalOne ? boss.bombsToFlee : boss.bombsToFlee + 1;
-        tellRoom(boss.mapId, boss.room, `¡Bombazo al Maestro Stalfos! (${boss.bombs} de ${boss.bombsToFlee})`);
+        tellRoom(boss.mapId, boss.room, `¡Bombazo al Capitán Osario! (${boss.bombs} de ${boss.bombsToFlee})`);
         strike(npc, Math.max(1, Math.ceil(Number(npc.maxHp ?? npc.hp ?? 1) / parts)), String(user.id), boss.room);
-        if (stalfoses.has(boss.npcId) && !finalOne && boss.bombs >= boss.bombsToFlee) boss.modeUntil = Math.min(boss.modeUntil, Date.now() + 600);
+        if (osarios.has(boss.npcId) && !finalOne && boss.bombs >= boss.bombsToFlee) boss.modeUntil = Math.min(boss.modeUntil, Date.now() + 600);
     }
     return handled;
 }
 
 // Cada 50 ms, por mapa de la corrida.
 export function tick(mapId: number, now: number) {
-    for (const boss of stalfoses.values()) {
+    for (const boss of osarios.values()) {
         if (boss.mapId !== mapId) continue;
         const npc = vars.npcs?.[boss.npcId];
         if (!npc) {
-            stalfoses.delete(boss.npcId);
+            osarios.delete(boss.npcId);
             continue;
         }
         const players = playersInRoom(mapId, boss.room);
-        if (players.length || boss.mode === "huye") tickStalfos(boss, npc, players, now);
+        if (players.length || boss.mode === "huye") tickOsario(boss, npc, players, now);
     }
-    for (const boss of gohmas.values()) {
+    for (const boss of aranas.values()) {
         if (boss.mapId !== mapId) continue;
         const npc = vars.npcs?.[boss.npcId];
         if (!npc) {
-            gohmas.delete(boss.npcId);
+            aranas.delete(boss.npcId);
             continue;
         }
         const players = playersInRoom(mapId, boss.room);
-        if (players.length) tickGohma(boss, npc, players, now);
+        if (players.length) tickArana(boss, npc, players, now);
     }
     for (const eel of eels.values()) {
         if (eel.mapId !== mapId) continue;

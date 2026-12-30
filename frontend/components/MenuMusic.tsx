@@ -3,6 +3,7 @@
 import React from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import { MENU_MUSIC, MusicPlaylist } from "../lib/worldMusic";
+import { useVideoSound } from "../lib/videoSound";
 
 // La música de las páginas de afuera del juego: el inicio, la cuenta y la lista de personajes tienen un tema épico
 // (al estilo Baldur's Gate 3) y la creación de personaje uno de tienda de Zelda. Las demás páginas (wiki, ranking…)
@@ -10,9 +11,6 @@ import { MENU_MUSIC, MusicPlaylist } from "../lib/worldMusic";
 // aparte del volumen de música del juego (que arranca al 10%); el botón la silencia y se recuerda.
 
 const MUTED_STORAGE_KEY = "ao-menu-music-muted";
-// El inicio avisa con este evento (detail: true/false) cuando se abre y se cierra la ventana del video con sonido:
-// mientras tanto la música se pausa.
-export const HERO_VIDEO_SOUND_EVENT = "woao:hero-video-sound";
 const MENU_MUSIC_VOLUME = 0.3;
 const HOME_ROUTES = new Set(["/", "/login", "/register", "/characters"]);
 
@@ -25,15 +23,8 @@ export default function MenuMusic({ pathname }: { pathname: string }) {
     const playlistRef = React.useRef<MusicPlaylist | null>(null);
     const [muted, setMuted] = React.useState(false);
     const [unlocked, setUnlocked] = React.useState(false);
-    const [videoSound, setVideoSound] = React.useState(false);
+    const videoSound = useVideoSound();
     const kind = musicForPath(pathname);
-
-    React.useEffect(() => {
-        const onVideoSound = (event: Event) =>
-            setVideoSound(Boolean((event as CustomEvent<boolean>).detail));
-        window.addEventListener(HERO_VIDEO_SOUND_EVENT, onVideoSound);
-        return () => window.removeEventListener(HERO_VIDEO_SOUND_EVENT, onVideoSound);
-    }, []);
 
     React.useEffect(() => {
         try {

@@ -1,4 +1,4 @@
-// Los jefes de la Gruta de la Botella (docs/mazmorras/05-GRUTA_DE_LA_BOTELLA.md, secciones 5 y 6.1), sacados del
+// Los jefes de la Gruta del Genio (docs/mazmorras/05-GRUTA_DE_LA_BOTELLA.md, secciones 5 y 6.1), sacados del
 // código del original (zladx/LADX-Disassembly):
 //
 // El Cíclope, el minijefe (el Hinox, 06_hinox.asm):
@@ -8,7 +8,7 @@
 // - cada golpe que recibe lo frena y le tira una bomba al que tiene más cerca;
 // - al tocarlo caminando, pega y empuja.
 //
-// El Genio de la Botella, el jefe (el Genie, 04_genie.asm):
+// El Genio Cautivo, el jefe (el Genie, 04_genie.asm):
 // - fase 1: la botella salta, primero hacia el centro y después persiguiendo. A los 4 s el Genio sale en una nube de
 //   humo, flota y tira 8 bolas de fuego (una cada 0,8 s, alternando las manos), y vuelve a meterse. Mientras tenga la
 //   botella no se lo puede lastimar. Un golpe a la botella con el Genio adentro la aturde 3 s (tiembla al final): se la
@@ -212,7 +212,7 @@ function face(npc: any, toward: Pos) {
     const dir = axisToward(npc.pos, toward);
     const d = vars.direcciones;
     npc.heading = dir.x > 0 ? d.right : dir.x < 0 ? d.left : dir.y > 0 ? d.down : d.up;
-    require("./npcs").npcToArea(npc.id, npc.heading);
+    getDungeons().turnNpc(npc);
 }
 
 function eachClientNear(mapId: number, pos: Pos, send: (client: RuntimeClient) => void) {
@@ -324,6 +324,7 @@ function throwBomb(boss: Cyclops, npc: any, at: Pos) {
     const tools = getTools();
     const to = { x: at.x, y: at.y };
     face(npc, to);
+    getDungeons().posePacket(npc, "ciclopeBomba", FLINCH_MS);
     motionPacket(boss.mapId, npc.pos, { id: Number(npc.id), tipo: "bomba", ms: BOMB_FUSE_MS, to, from: { x: npc.pos.x, y: npc.pos.y } });
     sound(boss.mapId, npc.pos, tools.TOOL_SOUNDS.bomba);
     setTimeout(() => {
@@ -377,6 +378,7 @@ function chooseNext(boss: Cyclops, npc: any, players: Player[], now: number) {
         boss.dir = axisToward(npc.pos, target.pos);
         boss.steps = CHARGE_REACH + 4;
         face(npc, target.pos);
+        getDungeons().posePacket(npc, "ciclopeCarga", CHARGE_WINDUP_MS + boss.steps * CHARGE_STEP_MS);
         boss.nextAt = now + CHARGE_WINDUP_MS;
         return;
     }
@@ -406,15 +408,20 @@ function tickCyclops(boss: Cyclops, npc: any, players: Player[], now: number) {
     const to = { x: npc.pos.x + boss.dir.x, y: npc.pos.y + boss.dir.y };
     const victim = players.find((user) => user.pos.x === to.x && user.pos.y === to.y);
     if (victim) {
-        if (charging) grab(boss, npc, victim);
-        else touch(boss, victim, now);
+        if (charging) {
+            grab(boss, npc, victim);
+            getDungeons().posePacket(npc, "ciclopeAturdido", DAZED_MS);
+        } else touch(boss, victim, now);
         boss.mode = "pausa";
         boss.nextAt = now + (charging ? DAZED_MS : randomBetween(PAUSE_MIN_MS, PAUSE_MAX_MS));
         return;
     }
     if (!canStand(boss.mapId, boss.room, to, boss.npcId)) {
         // Contra la pared: la embestida lo deja un momento quieto.
-        if (charging) sound(boss.mapId, npc.pos, getDungeons().DUNGEON_SOUNDS.golpe);
+        if (charging) {
+            sound(boss.mapId, npc.pos, getDungeons().DUNGEON_SOUNDS.golpe);
+            getDungeons().posePacket(npc, "ciclopeAturdido", DAZED_MS);
+        }
         boss.mode = "pausa";
         boss.nextAt = now + (charging ? DAZED_MS : randomBetween(PAUSE_MIN_MS, PAUSE_MAX_MS));
         return;

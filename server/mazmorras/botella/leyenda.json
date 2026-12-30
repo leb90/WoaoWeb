@@ -33,7 +33,8 @@
             "poderAtaque": 45,
             "poderEvasion": 35,
             "attackable": 1,
-            "hostile": 1
+            "hostile": 1,
+            "idBody": 736
         },
         "9761": {
             "base": 508,
@@ -49,12 +50,13 @@
             "desc": "Un esqueleto con espada que cuida la gruta.",
             "def": 12,
             "poderAtaque": 60,
-            "poderEvasion": 40
+            "poderEvasion": 40,
+            "idBody": 586
         },
         "9762": {
             "base": 504,
             "name": "Chispa",
-            "idBody": 413,
+            "idBody": 638,
             "hp": 1,
             "maxHp": 1,
             "exp": 0,
@@ -69,7 +71,7 @@
         "9763": {
             "base": 504,
             "name": "Cuchilla",
-            "idBody": 244,
+            "idBody": 639,
             "hp": 1,
             "maxHp": 1,
             "exp": 0,
@@ -99,7 +101,8 @@
             "divide": {
                 "npc": 9765,
                 "cantidad": 2
-            }
+            },
+            "idBody": 650
         },
         "9765": {
             "base": 556,
@@ -117,7 +120,8 @@
             "poderAtaque": 40,
             "poderEvasion": 30,
             "attackable": 1,
-            "hostile": 1
+            "hostile": 1,
+            "idBody": 656
         },
         "9766": {
             "base": 505,
@@ -131,7 +135,7 @@
             "drop": [],
             "spells": [],
             "desc": "Un escarabajo cubierto de púas.",
-            "idBody": 51,
+            "idBody": 640,
             "def": 12,
             "poderAtaque": 65,
             "poderEvasion": 35
@@ -151,7 +155,8 @@
             "def": 10,
             "poderAtaque": 70,
             "poderEvasion": 45,
-            "imitador": true
+            "imitador": true,
+            "idBody": 651
         },
         "9768": {
             "base": 607,
@@ -169,7 +174,8 @@
             "poderAtaque": 60,
             "poderEvasion": 50,
             "aguaValida": 0,
-            "fantasma": true
+            "fantasma": true,
+            "idBody": 652
         },
         "9769": {
             "base": 505,
@@ -183,7 +189,7 @@
             "drop": [],
             "spells": [],
             "desc": "No le entran golpes ni hechizos: tirale algo (una vasija, una bomba o una flecha).",
-            "idBody": 577,
+            "idBody": 653,
             "def": 4,
             "poderAtaque": 50,
             "poderEvasion": 40,
@@ -201,12 +207,13 @@
             "drop": [],
             "spells": [],
             "desc": "Está preso en un corral. Es el primero de la sala.",
-            "idBody": 577,
+            "idBody": 654,
             "def": 4,
             "poderAtaque": 50,
             "poderEvasion": 40,
             "orejudo": true,
-            "orden": 1
+            "orden": 1,
+            "marca": "I"
         },
         "9771": {
             "base": 566,
@@ -225,7 +232,9 @@
             "poderEvasion": 35,
             "orden": 2,
             "attackable": 1,
-            "hostile": 1
+            "hostile": 1,
+            "idBody": 736,
+            "marca": "II"
         },
         "9772": {
             "base": 508,
@@ -242,7 +251,9 @@
             "def": 12,
             "poderAtaque": 60,
             "poderEvasion": 40,
-            "orden": 3
+            "orden": 3,
+            "idBody": 586,
+            "marca": "III"
         },
         "9773": {
             "base": 505,
@@ -256,7 +267,7 @@
             "drop": [],
             "spells": [],
             "desc": "No le hace nada ningún golpe: cada golpe lo corre. Empujalo a un pozo.",
-            "idBody": 74,
+            "idBody": 655,
             "def": 0,
             "poderAtaque": 50,
             "poderEvasion": 20,
@@ -280,11 +291,12 @@
             "poderEvasion": 30,
             "movement": 3,
             "minijefe": true,
-            "ciclope": true
+            "ciclope": true,
+            "idBody": 657
         },
         "9775": {
             "base": 130,
-            "name": "Genio de la Botella",
+            "name": "Genio Cautivo",
             "hp": 2400,
             "maxHp": 2400,
             "minHit": 35,
@@ -302,12 +314,56 @@
             "jefe": true,
             "attackable": 1,
             "hostile": 1,
-            "genio": true
+            "genio": true,
+            "idBody": 660
         }
     },
     "graficos": {
-        "piso": 33847,
-        "pared": 9683
+        "piso": 47835,
+        "paredes": {
+            "arriba": {
+                "grh": 47851,
+                "ancho": 11,
+                "alto": 3
+            },
+            "abajo": {
+                "grh": 47884,
+                "ancho": 11,
+                "alto": 3
+            },
+            "izquierda": {
+                "grh": 47917,
+                "ancho": 3,
+                "alto": 10
+            },
+            "derecha": {
+                "grh": 47947,
+                "ancho": 3,
+                "alto": 10
+            },
+            "no": {
+                "grh": 47977,
+                "ancho": 6,
+                "alto": 6
+            },
+            "ne": {
+                "grh": 48013,
+                "ancho": 6,
+                "alto": 6
+            },
+            "so": {
+                "grh": 48049,
+                "ancho": 6,
+                "alto": 6
+            },
+            "se": {
+                "grh": 48085,
+                "ancho": 6,
+                "alto": 6
+            }
+        },
+        "pozo": 48121,
+        "muro": 48169
     },
     "portales": [
         "8"
@@ -323,5 +379,327 @@
     },
     "oro": 50,
     "oroGrande": 200,
-    "trampa": []
+    "trampa": [],
+    "piel": {
+        "objetos": {
+            "portal": {
+                "id": 1923,
+                "name": "Portal",
+                "grh": 44415
+            },
+            "portalAtajo": {
+                "id": 1924,
+                "name": "Portal",
+                "grh": 44424
+            },
+            "cofreJefe": {
+                "id": 1925,
+                "name": "Cofre del jefe",
+                "grh": 44302
+            },
+            "cofreJefeAbierto": {
+                "id": 1926,
+                "name": "Cofre del jefe abierto",
+                "grh": 44305
+            },
+            "puerta_abierta": {
+                "id": 1984,
+                "name": "Puerta de la gruta",
+                "grh": 48217
+            },
+            "puerta_cerrada": {
+                "id": 1985,
+                "name": "Puerta de la gruta",
+                "grh": 48218
+            },
+            "puerta_llave": {
+                "id": 1986,
+                "name": "Puerta de la gruta",
+                "grh": 48219
+            },
+            "puerta_jefe": {
+                "id": 1987,
+                "name": "Puerta de la gruta",
+                "grh": 48220
+            },
+            "puerta_reja": {
+                "id": 1988,
+                "name": "Puerta de la gruta",
+                "grh": 48221
+            },
+            "puerta_unica": {
+                "id": 1989,
+                "name": "Puerta de la gruta",
+                "grh": 48222
+            },
+            "lateral_abierta_izquierda": {
+                "id": 1990,
+                "name": "Puerta de la gruta",
+                "grh": 48223
+            },
+            "lateral_abierta_derecha": {
+                "id": 1991,
+                "name": "Puerta de la gruta",
+                "grh": 48224
+            },
+            "lateral_cerrada_izquierda": {
+                "id": 1992,
+                "name": "Puerta de la gruta",
+                "grh": 48225
+            },
+            "lateral_cerrada_derecha": {
+                "id": 1993,
+                "name": "Puerta de la gruta",
+                "grh": 48226
+            },
+            "lateral_llave_izquierda": {
+                "id": 1994,
+                "name": "Puerta de la gruta",
+                "grh": 48227
+            },
+            "lateral_llave_derecha": {
+                "id": 1995,
+                "name": "Puerta de la gruta",
+                "grh": 48228
+            },
+            "lateral_jefe_izquierda": {
+                "id": 1996,
+                "name": "Puerta de la gruta",
+                "grh": 48229
+            },
+            "lateral_jefe_derecha": {
+                "id": 1997,
+                "name": "Puerta de la gruta",
+                "grh": 48230
+            },
+            "lateral_reja_izquierda": {
+                "id": 1998,
+                "name": "Puerta de la gruta",
+                "grh": 48231
+            },
+            "lateral_reja_derecha": {
+                "id": 1999,
+                "name": "Puerta de la gruta",
+                "grh": 48232
+            },
+            "lateral_unica_izquierda": {
+                "id": 2000,
+                "name": "Puerta de la gruta",
+                "grh": 48233
+            },
+            "lateral_unica_derecha": {
+                "id": 2001,
+                "name": "Puerta de la gruta",
+                "grh": 48234
+            },
+            "escaleraBaja": {
+                "id": 2002,
+                "name": "Escalera de la gruta",
+                "grh": 48235
+            },
+            "escaleraSube": {
+                "id": 2003,
+                "name": "Escalera de la gruta",
+                "grh": 48236
+            },
+            "fina_fina_abierta": {
+                "id": 2103,
+                "name": "Puerta de la gruta",
+                "grh": 50711
+            },
+            "fina_fina_cerrada": {
+                "id": 2104,
+                "name": "Puerta de la gruta",
+                "grh": 50712
+            },
+            "fina_fina_llave": {
+                "id": 2105,
+                "name": "Puerta de la gruta",
+                "grh": 50713
+            },
+            "fina_fina_jefe": {
+                "id": 2106,
+                "name": "Puerta de la gruta",
+                "grh": 50714
+            },
+            "fina_fina_reja": {
+                "id": 2107,
+                "name": "Puerta de la gruta",
+                "grh": 50715
+            },
+            "fina_fina_unica": {
+                "id": 2108,
+                "name": "Puerta de la gruta",
+                "grh": 50716
+            },
+            "fina_fina_unica_sur": {
+                "id": 2109,
+                "name": "Puerta de la gruta",
+                "grh": 50717
+            },
+            "fina_porton_abierta": {
+                "id": 2110,
+                "name": "Puerta de la gruta",
+                "grh": 50718
+            },
+            "fina_porton_cerrada": {
+                "id": 2111,
+                "name": "Puerta de la gruta",
+                "grh": 50719
+            },
+            "fina_porton_llave": {
+                "id": 2112,
+                "name": "Puerta de la gruta",
+                "grh": 50720
+            },
+            "fina_porton_jefe": {
+                "id": 2113,
+                "name": "Puerta de la gruta",
+                "grh": 50721
+            },
+            "fina_porton_reja": {
+                "id": 2114,
+                "name": "Puerta de la gruta",
+                "grh": 50722
+            },
+            "fina_porton_unica_este": {
+                "id": 2115,
+                "name": "Puerta de la gruta",
+                "grh": 50723
+            },
+            "fina_porton_unica_oeste": {
+                "id": 2116,
+                "name": "Puerta de la gruta",
+                "grh": 50724
+            },
+            "fina_muro_rajado": {
+                "id": 2117,
+                "name": "Pared rajada",
+                "grh": 50725
+            },
+            "fina_muro_rajado_vertical": {
+                "id": 2118,
+                "name": "Pared rajada",
+                "grh": 50726
+            },
+            "fina_muro_volado": {
+                "id": 2119,
+                "name": "Pared rajada",
+                "grh": 50727
+            },
+            "fina_muro_volado_vertical": {
+                "id": 2120,
+                "name": "Pared rajada",
+                "grh": 50728
+            },
+            "bloqueCerradura": {
+                "id": 2102,
+                "name": "Bloque con cerradura",
+                "grh": 44307
+            }
+        },
+        "portal": "portal",
+        "portalAtajo": "portalAtajo",
+        "cofreJefe": {
+            "cerrado": "cofreJefe",
+            "abierto": "cofreJefeAbierto"
+        },
+        "puertas": {
+            "abierta": "puerta_abierta",
+            "sala": "puerta_cerrada",
+            "llave": "puerta_llave",
+            "jefe": "puerta_jefe",
+            "placa": "puerta_reja",
+            "tiempo": "puerta_reja",
+            "golpe": "puerta_reja",
+            "unica": "puerta_unica",
+            "bomba": "puerta_reja"
+        },
+        "puertasLaterales": {
+            "abierta": {
+                "izquierda": "lateral_abierta_izquierda",
+                "derecha": "lateral_abierta_derecha"
+            },
+            "cerrada": {
+                "izquierda": "lateral_cerrada_izquierda",
+                "derecha": "lateral_cerrada_derecha"
+            },
+            "porTipo": {
+                "llave": {
+                    "izquierda": "lateral_llave_izquierda",
+                    "derecha": "lateral_llave_derecha"
+                },
+                "jefe": {
+                    "izquierda": "lateral_jefe_izquierda",
+                    "derecha": "lateral_jefe_derecha"
+                },
+                "placa": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "tiempo": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "golpe": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "unica": {
+                    "izquierda": "lateral_unica_izquierda",
+                    "derecha": "lateral_unica_derecha"
+                },
+                "bomba": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                }
+            }
+        },
+        "escaleras": {
+            "baja": "escaleraBaja",
+            "sube": "escaleraSube"
+        },
+        "finas": {
+            "frente": {
+                "abierta": "fina_fina_abierta",
+                "sala": "fina_fina_cerrada",
+                "llave": "fina_fina_llave",
+                "jefe": "fina_fina_jefe",
+                "placa": "fina_fina_reja",
+                "tiempo": "fina_fina_reja",
+                "golpe": "fina_fina_reja",
+                "norte": "fina_fina_unica",
+                "sur": "fina_fina_unica_sur",
+                "bomba": "fina_muro_rajado",
+                "rota": "fina_muro_volado"
+            },
+            "costado": {
+                "abierta": "fina_porton_abierta",
+                "sala": "fina_porton_cerrada",
+                "llave": "fina_porton_llave",
+                "jefe": "fina_porton_jefe",
+                "placa": "fina_porton_reja",
+                "tiempo": "fina_porton_reja",
+                "golpe": "fina_porton_reja",
+                "este": "fina_porton_unica_este",
+                "oeste": "fina_porton_unica_oeste",
+                "bomba": "fina_muro_rajado_vertical",
+                "rota": "fina_muro_volado_vertical"
+            }
+        },
+        "bloque": "bloqueCerradura"
+    },
+    "adornos": {
+        "grh": [
+            45863,
+            45864,
+            45865,
+            45866,
+            45867,
+            45868,
+            45869,
+            45870
+        ],
+        "cada": 24
+    }
 }

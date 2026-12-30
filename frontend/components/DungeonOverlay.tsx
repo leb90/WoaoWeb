@@ -3,6 +3,7 @@
 import React from "react";
 import { DoorOpen, Mountain, ScrollText, Users, X } from "lucide-react";
 import type { DungeonMinimapState, DungeonStatePayload } from "../lib/aowProtocol";
+import DungeonEntrancePanel from "./dungeons/DungeonEntrancePanel";
 
 // Mazmorras (server/src/dungeons.ts): el panel de la piedra de invocación, la invocación del líder con su cuenta
 // regresiva y, adentro, el cartel con la mazmorra, el botón para salir y el texto de las losas. Todo manda comandos
@@ -10,9 +11,10 @@ import type { DungeonMinimapState, DungeonStatePayload } from "../lib/aowProtoco
 type DungeonOverlayProps = {
     state?: DungeonStatePayload;
     onSendCommand?: (command: string) => void;
+    onOpenParty?: () => void;
 };
 
-export default function DungeonOverlay({ state, onSendCommand }: DungeonOverlayProps) {
+export default function DungeonOverlay({ state, onSendCommand, onOpenParty }: DungeonOverlayProps) {
     const [closedPanelSeq, setClosedPanelSeq] = React.useState(0);
     const [closedLosaSeq, setClosedLosaSeq] = React.useState(0);
     const [confirmLeave, setConfirmLeave] = React.useState(false);
@@ -48,7 +50,23 @@ export default function DungeonOverlay({ state, onSendCommand }: DungeonOverlayP
 
     return (
         <>
-            {panel ? (
+            {panel?.serie ? (
+                <DungeonEntrancePanel
+                    panel={{ ...panel, serie: panel.serie }}
+                    onEnter={(mode) => {
+                        send(`/mazmorra entrar ${mode}`);
+                        closePanel();
+                    }}
+                    onOpenParty={
+                        onOpenParty &&
+                        (() => {
+                            closePanel();
+                            onOpenParty();
+                        })
+                    }
+                    onClose={closePanel}
+                />
+            ) : panel ? (
                 <div className="fixed inset-0 z-[88] flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm" onClick={closePanel}>
                     <div
                         className="w-full max-w-md overflow-hidden rounded-[24px] border border-[#5f4630] bg-[linear-gradient(180deg,#2b1d13_0%,#18110c_100%)] text-stone-100 shadow-[0_32px_120px_rgba(0,0,0,0.55)]"
@@ -143,8 +161,8 @@ export default function DungeonOverlay({ state, onSendCommand }: DungeonOverlayP
                 <div className="fixed left-1/2 top-24 z-[87] w-[min(92vw,380px)] -translate-x-1/2 rounded-[20px] border border-amber-300/30 bg-[linear-gradient(180deg,#2b1d13_0%,#18110c_100%)] p-4 text-stone-100 shadow-[0_18px_60px_rgba(0,0,0,0.6)]">
                     <p className="text-[11px] uppercase tracking-[0.24em] text-amber-300/80">Invocación</p>
                     <p className="mt-1 text-sm">
-                        <span className="font-semibold text-amber-100">{invite.de}</span> te invoca a{" "}
-                        <span className="font-semibold text-stone-50">{invite.nombre}</span>.
+                        <span className="font-semibold text-amber-100">{invite.de}</span> te invoca{" "}
+                        <span className="font-semibold text-stone-50">{invite.aDonde ?? `a ${invite.nombre}`}</span>.
                     </p>
                     <div className="mt-3 flex items-center gap-2">
                         <button
@@ -170,7 +188,7 @@ export default function DungeonOverlay({ state, onSendCommand }: DungeonOverlayP
                     <Mountain className="h-4 w-4 text-amber-200" />
                     <span className="font-semibold">{inside.nombre}</span>
                     <span className="text-stone-400">
-                        · {inside.jugadores} {inside.jugadores === 1 ? "jugador" : "jugadores"}
+                        {inside.grupo ? `· en grupo (${inside.jugadores})` : "· solo"}
                     </span>
                     {confirmLeave ? (
                         <>

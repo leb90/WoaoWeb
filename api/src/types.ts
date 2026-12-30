@@ -325,6 +325,8 @@ export type AuthCharacterSummary = {
     map: number;
     className: string;
     raceName: string;
+    raceId: number;
+    genderId: number;
     isAdministrator: boolean;
     criminal: boolean;
     faction: CharacterFaction;

@@ -1344,6 +1344,7 @@ function sendEnvironmentUpdates() {
         }
 
         const payload = environment.getEnvironmentForMap(user.map);
+        require("./worldBosses").alCambiarDeMapa(user);
         const signature = `${payload.mapId}:${payload.season}:${payload.dayPhase}:${payload.weather}:${payload.temperatureC}`;
 
         // No mandamos el paquete si para este jugador no cambió nada desde la

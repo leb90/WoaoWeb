@@ -1,4 +1,4 @@
-// Torre del Águila (docs/mazmorras/08-TORRE_DEL_AGUILA.md): las mecánicas propias. Los jefes (el Flautista y el Águila
+// Torre de la Tormenta (docs/mazmorras/08-TORRE_DEL_AGUILA.md): las mecánicas propias. Los jefes (el Flautista y el Águila
 // Malvada) están en dungeonTowerBosses.ts.
 // - Los pilares y el Orbe: el Orbe se levanta con el Brazalete (como la bola del Machacador) y se tira; si le pega a un
 //   pilar, lo rompe. Con los cuatro rotos la torre tiembla: el piso de arriba se derrumba sobre este y aparecen las
@@ -333,6 +333,7 @@ function swallow(swallower: Swallower, npc: any, user: Player, now: number) {
     const tools = getTools();
     const ate = tools.eatField(user, FIELD_EATEN_MS);
     (user as Player).dungeonMotion = { tipo: "tragado", until: now + SWALLOW_MS };
+    getDungeons().posePacket(npc, "tragonLleno", SWALLOW_MS);
     packet(swallower.mapId, user.pos, { estado: "traga", id: Number(user.id), x: npc.pos.x, y: npc.pos.y, ms: SWALLOW_MS });
     sound(swallower.mapId, npc.pos, tools.TOOL_SOUNDS.levantar);
     getDungeons().hurtPlayer(user, SWALLOW_DAMAGE, "¡Te tragó un Tragón!");
@@ -344,6 +345,7 @@ function swallow(swallower: Swallower, npc: any, user: Player, now: number) {
         victim.dungeonMotion = null;
         packet(swallower.mapId, victim.pos, { estado: "escupe", id: Number(victim.id), ms: 300 });
         if (victim.dead || !alive) return;
+        getDungeons().posePacket(alive, "tragonEscupe", 330);
         const dx = Math.sign(victim.pos.x - alive.pos.x);
         const dy = Math.sign(victim.pos.y - alive.pos.y);
         const dir = Math.abs(victim.pos.x - alive.pos.x) >= Math.abs(victim.pos.y - alive.pos.y) ? { x: dx || 1, y: 0 } : { x: 0, y: dy || 1 };

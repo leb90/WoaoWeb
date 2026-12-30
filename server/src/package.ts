@@ -139,6 +139,8 @@ const clientPacketID = {
     targetState: 104,
     arenaState: 105,
     gmOnline: 106,
+    storyState: 107,
+    missionGuide: 108,
 } as const;
 
 const serverPacketID = {

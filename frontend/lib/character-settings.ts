@@ -91,11 +91,14 @@ export function normalizeCharacterSettings(
         return null;
     }
 
-    return {
-        characterId: value.characterId,
-        hotkeys: normalizeHotkeySettings(
-            value.hotkeys ?? DEFAULT_HOTKEY_SETTINGS,
-        ),
-        macros: normalizeMacros(value.macros),
-    };
+    const hotkeys = normalizeHotkeySettings(
+        value.hotkeys ?? DEFAULT_HOTKEY_SETTINGS,
+    );
+    const macros = normalizeMacros(value.macros);
+    // Lo mismo que en normalizeHotkeySettings, con los macros.
+    if (macros.some((macro) => macro?.keyCode === hotkeys.toggleMissions[0])) {
+        hotkeys.toggleMissions = [];
+    }
+
+    return { characterId: value.characterId, hotkeys, macros };
 }

@@ -10,6 +10,7 @@ type SourceGraphicData = {
     height?: number | string;
     frames?: Record<string, number | string>;
     speed?: number | string;
+    unaVez?: boolean | number;
     offset?: {
         x?: number | string;
         y?: number | string;
@@ -27,6 +28,8 @@ type CompactExtendedGraphic = {
     h?: number;
     r?: number[];
     s?: number;
+    // Se reproduce una sola vez y queda en el último cuadro.
+    u?: 1;
     o?: [x: number, y: number];
 };
 
@@ -140,6 +143,10 @@ function compactGraphicEntry(
 
     if (speed !== undefined) {
         compactGraphic.s = speed;
+    }
+
+    if (graphicData.unaVez) {
+        compactGraphic.u = 1;
     }
 
     if (offsetX !== 0 || offsetY !== 0) {

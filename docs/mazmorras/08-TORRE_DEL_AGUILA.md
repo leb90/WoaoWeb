@@ -1,18 +1,18 @@
-# Torre del Águila
+# Torre de la Tormenta
 
 Fecha: 2026-10-28. Estado: **hecha en un solo PR** (pedido de Leandro: la última mazmorra, entera de una). El sistema (instancias, grupo, ítems de mazmorra, mecánicas) está en [../MAZMORRAS.md](../MAZMORRAS.md); el patrón de la serie, en [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md).
 
 **Lugar en la serie: a definir.** En el original es la séptima.
 - **Ítem:** da el **Campo de Protección** (el *Espejito Rebotín* del pedido: el Escudo Espejo de Zelda). No es un escudo que se equipa, porque hay personajes que no usan escudo: es un ítem de mazmorra que se **usa** (3 s levantado) y **cualquier clase** lo puede usar. Ya existía como "Escudo Espejo" en `dungeonTools.ts`; esta mazmorra lo renombra, lo dibuja como un campo de energía y le suma el **rebote**.
-- **Para entrar:** pide la **Pluma** (los pozos), el **Brazalete de Fuerza** (el Orbe y las vasijas) y el **Gancho** (las cornisas y las Máscaras), como el original pide la Pluma, la Pulsera y el Gancho.
+- **Para entrar:** pide la **Pluma** (los pozos), el **Brazalete del Titán** (el Orbe y las vasijas) y el **Gancho** (las cornisas y las Máscaras), como el original pide la Pluma, la Pulsera y el Gancho.
 - **Básicos:** las **bombas** (dos paredes rajadas) y el **arco** (el Águila, opcional).
 
-Adaptación de la **Torre del Águila** (*Eagle's Tower*), el nivel 7 de *Link's Awakening*. No se copia baldosa por baldosa; se respeta la estructura jugable:
+Adaptación de la **Torre de la Tormenta** (*Eagle's Tower*), el nivel 7 de *Link's Awakening*. No se copia baldosa por baldosa; se respeta la estructura jugable:
 - **Una torre de cuatro pisos** más la terraza: la planta baja (16 salas), el primer piso (14), el segundo (12) y, arriba de todo, el piso que se derrumba y la terraza del Águila. Cada piso es un mapa, y los pozos de un piso te tiran al de abajo.
 - **El Campo de Protección se consigue temprano** (primer piso), como en el original, y desde ahí sirve para frenar y **rebotar**: los rayos de los ojos de piedra (y romperlos), las bolas de los hechiceros, el viento y las plumas del Águila.
 - **Los cuatro pilares y el Orbe:** en el primer piso hay cuatro pilares que sostienen el piso de arriba. Se levanta el Orbe con el Brazalete, se lo lleva y se lo tira contra cada pilar. Con los cuatro rotos, **la torre tiembla y el último piso se derrumba sobre el segundo**: ahí aparece la escalera a lo alto.
 - **Los minijefes:** el **Cíclope rojo** (el Hinox) en el primer piso (da una llave) y el **Flautista** (el Grim Creeper) en el segundo: no se lo puede lastimar; hay que vencer a sus murciélagos y huye.
-- **El jefe:** el **Águila Malvada** (el Evil Eagle), en la terraza, con el Flautista montado. Pasa bajo (ahí se la golpea), aletea para tirarte de la torre y tira plumas: con el Campo de frente el viento no empuja, y la pluma rebota, la lastima y la tira a la terraza.
+- **El jefe:** el **Águila de la Tormenta** (el Evil Eagle), en la terraza, con el Flautista montado. Pasa bajo (ahí se la golpea), aletea para tirarte de la torre y tira plumas: con el Campo de frente el viento no empuja, y la pluma rebota, la lastima y la tira a la terraza.
 
 ## 1. Cómo funciona el original
 
@@ -109,7 +109,7 @@ Celdas (columna, fila) de cada mapa, desde arriba a la izquierda. Entre corchete
 | Puerta del jefe [2D] | (0,1) | 11 | — | 4 hongos | — |
 | Escalera a la terraza [2E] | (1,1) | 11 | **Escalera 7** a la terraza. Acá cae el que se cae de la terraza. La persiana al norte se abre al vencer al Águila | — | — |
 | Sala del Órgano [2C] | (1,0) | 11 | El **cofre del jefe** (trofeo y oro, una vez por día) y el portal de salida | — | — |
-| Terraza | (3,0)-(4,1) | 11 | **Jefe: el Águila Malvada.** Una terraza de 13 × 7 rodeada de vacío | Águila Malvada (con el Flautista encima) | Vacío |
+| Terraza | (3,0)-(4,1) | 11 | **Jefe: el Águila de la Tormenta.** Una terraza de 13 × 7 rodeada de vacío | Águila de la Tormenta (con el Flautista encima) | Vacío |
 
 ## 4. Recorrido
 
@@ -120,7 +120,7 @@ Celdas (columna, fila) de cada mapa, desde arriba a la izquierda. Entre corchete
 5. **K3:** El Pico → escalera 3 → Chispas → **Cíclope rojo**: **K3**.
 6. **El segundo piso:** Máscaras → Serpiente → Abismo sur → **Ojos de piedra** (el Campo rebota los rayos) → Cerradura del norte (K3) → Abismo oeste → Sala del derrumbe: **escalera 6** (si ya cayeron los pilares).
 7. **La Llave del jefe:** Máscaras → Abismo este → **Flautista** → Llave de Pesadilla: **Llave del jefe**. El portal Ⅰ vuelve a la Entrada.
-8. **Lo alto:** Escombros → **puerta del jefe** → Puerta del jefe → Escalera a la terraza → **Águila Malvada** → Sala del Órgano: **trofeo**.
+8. **Lo alto:** Escombros → **puerta del jefe** → Puerta del jefe → Escalera a la terraza → **Águila de la Tormenta** → Sala del Órgano: **trofeo**.
 9. **Opcional:** la Caracola (Gancho), el Pico y las pistas de los búhos, la Brújula (Naipes) y el Mapa (cabezas), los cofres de oro.
 
 **No hay forma de trabarse:**
@@ -162,7 +162,7 @@ Cerraduras: la puerta de las Cuchillas (K1), el bloque de la Cerradura (K2), el 
 
 ### Minijefes
 
-**El Cíclope rojo** (Hinox, `05_hinox.asm`): el Cíclope de la Gruta de la Botella (`ciclope` en la plantilla), con el mismo cuerpo rojizo y más vida. Tira bombas y arremete. Al vencerlo aparece el cofre de la K3.
+**El Cíclope rojo** (Hinox, `05_hinox.asm`): el Cíclope de la Gruta del Genio (`ciclope` en la plantilla), con el mismo cuerpo rojizo y más vida. Tira bombas y arremete. Al vencerlo aparece el cofre de la K3.
 
 **El Flautista** (Grim Creeper, `grim_creeper.asm`). Cuerpo del Fantasma encapuchado de AO (251).
 - **No se lo lastima** nunca: se escurre entre sus murciélagos.
@@ -170,7 +170,7 @@ Cerraduras: la puerta de las Cuchillas (K1), el bloque de la Cerradura (K2), el 
 - **Vencidos los seis** dice "¡Mis murciélagos! ¡Me las vas a pagar!" y huye volando. La sala se abre y aparece el portal-atajo.
 - **Vuelve** montado en el Águila.
 
-### Jefe: el Águila Malvada (Evil Eagle, `evil_eagle.asm`)
+### Jefe: el Águila de la Tormenta (Evil Eagle, `evil_eagle.asm`)
 | En el original | En AO |
 |---|---|
 | Vuela fuera de alcance y pasa a baja altura por la pantalla: ahí se la golpea | Igual: cruza la terraza por la fila de alguien y lo atropella (12 %, empuja). Mientras vuela bajo le entran los golpes, las flechas y el Gancho |
@@ -188,8 +188,8 @@ Plantillas nuevas con cuerpos de AO, con los roles del original:
 - **Tragones** (Like Like): mocos grandes que se arrastran hacia vos y **te tragan** un momento (no podés moverte ni atacar, 6 %) y te escupen. **Si tenías el Campo levantado, se lo comen:** 15 s sin poder levantarlo. Custodian la K1 y aparecen en la planta baja.
 - **De presión:** momias (Gibdo), cuervos (Peahat, vuelan), hongos (Goomba), mini gusano (Mini-Moldorm), serpiente, esqueleto esquivo, mocos y mocos escondidos.
 - **Hechiceros** (Wizzrobe, el del Santuario): aparecen, tiran una bola y desaparecen. **Rebotada, la bola vuelve y les saca la mitad de la vida.**
-- **Naipes** (Three-of-a-Kind): tres que hay que vencer en orden (la mecánica "orden" de la Gruta de la Botella).
-- **Máscaras de Hierro** (las de las Fauces): el Gancho les arranca la máscara.
+- **Naipes** (Three-of-a-Kind): tres que hay que vencer en orden (la mecánica "orden" de la Gruta del Genio).
+- **Máscaras de Hierro** (las de las Fosas): el Gancho les arranca la máscara.
 - **Trampas:** chispas, cuchillas, ojos de piedra, lanzallamas, baldosas voladoras, cintas y piso flojo.
 
 ## 6. El ítem: el Campo de Protección
@@ -207,7 +207,7 @@ Lo que ya hacía (como Escudo Espejo): 3 s levantado delante del personaje, 1,5 
 | **Que te lo coman** | Un Tragón se lo come si te traga con el Campo levantado | Tragones (tres salas) |
 | **Frenar el lanzallamas** | De frente, la llamarada no entra | Lanzallamas, Cíclope |
 
-En la Mochila pasa a decir "Torre del Águila" y "rebota los rayos, las bolas de fuego y las plumas".
+En la Mochila pasa a decir "Torre de la Tormenta" y "rebota los rayos, las bolas de fuego y las plumas".
 
 ## 7. Qué cambia respecto del original
 
@@ -219,7 +219,7 @@ En la Mochila pasa a decir "Torre del Águila" y "rebota los rayos, las bolas de
 | Three-of-a-Kind (tres cartas iguales) | Tres Naipes que se vencen en orden |
 | La llave del este se alcanza cayendo de un agujero del F2 | Se alcanza con el Gancho |
 | El Escudo Espejo solo frena | El Campo frena y rebota |
-| El Hinox agarra y tira | El Cíclope de la Gruta de la Botella (bombas y embestidas) |
+| El Hinox agarra y tira | El Cíclope de la Gruta del Genio (bombas y embestidas) |
 | Medicina secreta | Un cofre de 200 |
 
 ## 8. Mecánicas que necesita
@@ -236,7 +236,7 @@ En la Mochila pasa a decir "Torre del Águila" y "rebota los rayos, las bolas de
 | Salas de ojos (`ojosAbrenPuertas`) | Persianas que abren los ojos rotos |
 | Tragones | Se comen el Campo |
 | El Flautista y sus murciélagos | Minijefe |
-| El Águila Malvada | Jefe: pasadas, viento, plumas, picada, posada |
+| El Águila de la Tormenta | Jefe: pasadas, viento, plumas, picada, posada |
 | Caerse de la terraza | Los pozos de un mapa que tiran al mismo mapa |
 
 ## 9. Los 11 sectores del pedido
@@ -260,26 +260,26 @@ En la Mochila pasa a decir "Torre del Águila" y "rebota los rayos, las bolas de
 Todo en un PR (pedido de Leandro):
 1. **Mecánicas y el Campo:** el rebote, los pilares y el Orbe, los Tragones, las salas de ojos, el derrumbe (**hecho**, ver [../MAZMORRAS.md](../MAZMORRAS.md), sección 23).
 2. **Mapas 580-583, criaturas y música:** cuatro temas libres (**hecho**, sección 24).
-3. **Jefes:** el Flautista y el Águila Malvada (**hecho**, sección 25).
+3. **Jefes:** el Flautista y el Águila de la Tormenta (**hecho**, sección 25).
 
 **Números:**
 - Mapas 580-583. Piedra de invocación: NPC 9727.
 - Plantillas de criaturas: desde 9822.
 - Objetos de mazmorra: 1891 (pilar), 1892 (pilar roto), 1893 (Orbe) y 1894 (ojo roto).
 - Gráficos: grh 42448-42483 y archivos 330037-330040. Cuerpos 584 (Águila en vuelo) y 585 (posada).
-- Va como `soloDesarrollo`. Pide la Pluma, el Brazalete de Fuerza y el Gancho.
+- Va como `soloDesarrollo`. Pide la Pluma, el Brazalete del Titán y el Gancho.
 
 ## 11. Para confirmar
 
 | Tema | Propuesta |
 |---|---|
-| Nombre | Torre del Águila |
+| Nombre | Torre de la Tormenta |
 | Ítem | Campo de Protección (renombra al Escudo Espejo, que ya existía sin mazmorra) |
-| Jefe | Águila Malvada (con el Flautista montado) |
+| Jefe | Águila de la Tormenta (con el Flautista montado) |
 | Minijefes | Cíclope rojo y el Flautista |
 | Trofeo | Garra del Águila |
 | El F4 | Solo caído, después del derrumbe |
-| Requisitos | Pluma, Brazalete de Fuerza y Gancho |
+| Requisitos | Pluma, Brazalete del Titán y Gancho |
 
 ## Fuentes
 - El mapa del pedido (VinnyVideo, 2008), con la leyenda de llaves, warps y objetos.

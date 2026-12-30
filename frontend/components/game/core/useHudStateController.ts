@@ -6,7 +6,6 @@ import {
     type RefObject,
     type SetStateAction,
 } from "react";
-import { OBJECT_TYPE } from "../../../lib/aowProtocol";
 import {
     getEquipmentKindForPacketObjectType,
     getInventoryItemEquipmentKind,
@@ -23,6 +22,7 @@ import type {
     SpellEntry,
     TradeState,
 } from "../../../lib/aowProtocol";
+import { applyHudToEngine } from "./engineHud";
 import type { Engine } from "../engine/Engine";
 import {
     CLAN_TAG_HIGHLIGHT_COLOR,
@@ -198,6 +198,18 @@ export function useHudStateController({
                       ...(!hud.dungeonState && previousHud?.dungeonState
                           ? { dungeonState: previousHud.dungeonState }
                           : {}),
+                      ...(!hud.dungeonEntrances && previousHud?.dungeonEntrances
+                          ? { dungeonEntrances: previousHud.dungeonEntrances }
+                          : {}),
+                      ...(!hud.storyState && previousHud?.storyState
+                          ? { storyState: previousHud.storyState }
+                          : {}),
+                      ...(!hud.questState && previousHud?.questState
+                          ? { questState: previousHud.questState }
+                          : {}),
+                      ...(!hud.missionGuide && previousHud?.missionGuide
+                          ? { missionGuide: previousHud.missionGuide }
+                          : {}),
                       ...(hud.bleedUntil === undefined && previousHud?.bleedUntil
                           ? { bleedUntil: previousHud.bleedUntil }
                           : {}),
@@ -228,17 +240,7 @@ export function useHudStateController({
             partyMemberIdsRef.current = nextPartyMemberIds;
             if (engineRef.current) {
                 engineRef.current.partyMemberIds = nextPartyMemberIds;
-                engineRef.current.canAutoEmbark = Boolean(
-                    nextHud?.inventory?.some(
-                        (item) =>
-                            item.objType === OBJECT_TYPE.barcos &&
-                            item.amount > 0 &&
-                            item.validForUser,
-                    ),
-                );
-                engineRef.current.inDungeon = Boolean(nextHud?.dungeonState?.enMazmorra);
-                engineRef.current.dungeonSwim = Boolean(nextHud?.dungeonState?.enMazmorra?.patas);
-                engineRef.current.dungeonDarkRooms = nextHud?.dungeonState?.enMazmorra?.oscuras ?? [];
+                applyHudToEngine(engineRef.current, nextHud);
                 if (engineRef.current.user) {
                     engineRef.current.user.zonaSegura = nextHud?.zonaSegura;
                 }

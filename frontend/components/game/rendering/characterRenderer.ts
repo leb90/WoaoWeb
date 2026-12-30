@@ -1085,7 +1085,7 @@ export async function renderRemoteCharacter(
         });
     }
 
-    const bodyGraphicId = bodyData[direction as keyof typeof bodyData];
+    const bodyGraphicId = bodyData[direction as "1" | "2" | "3" | "4"];
     const bodyGraphicData = engine.graphicsDB[bodyGraphicId.toString()];
     if (!bodyGraphicData) return;
 
@@ -1283,7 +1283,7 @@ export async function renderRemoteCharacter(
     );
     attachWalkFrameMs(bodySprite, walkGraphicData);
     setLayoutBodyData(container, entity.idBody, layoutBodyData);
-    const bodyPosition = getBodySpritePosition(bodyTextures[0]);
+    const bodyPosition = getBodySpritePosition(bodyTextures[0], layoutBodyData);
     bodySprite.x = bodyPosition.x;
     bodySprite.y = bodyPosition.y;
     bodySprite.zIndex = 0.2;
@@ -1659,7 +1659,7 @@ export async function renderLocalPlayer(
         });
     }
 
-    const bodyGraphicId = bodyData[direction as keyof typeof bodyData];
+    const bodyGraphicId = bodyData[direction as "1" | "2" | "3" | "4"];
     const bodyGraphicData = engine.graphicsDB[bodyGraphicId.toString()];
 
     if (!bodyGraphicData) {
@@ -1847,7 +1847,7 @@ export async function renderLocalPlayer(
     );
     attachWalkFrameMs(bodySprite, walkGraphicData);
     setLayoutBodyData(container, engine.user.idBody, layoutBodyData);
-    const bodyPosition = getBodySpritePosition(bodyTextures[0]);
+    const bodyPosition = getBodySpritePosition(bodyTextures[0], layoutBodyData);
     bodySprite.x = bodyPosition.x;
     bodySprite.y = bodyPosition.y;
     bodySprite.zIndex = 0.2;

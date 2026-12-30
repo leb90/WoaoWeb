@@ -188,3 +188,32 @@ test("delete-character rejects banned characters", async () => {
         "No se puede borrar un personaje baneado",
     );
 });
+
+test("change look only takes faces of the character's race and gender", async () => {
+    const owner = await createCharacterFixture({ namePrefix: "Look" });
+    const changeLook = (sessionToken: string, headId: number) =>
+        requestJson<SessionPayload | { error: string }>(`/auth/characters/${owner.id}/look`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${sessionToken}` },
+            body: JSON.stringify({ headId }),
+        });
+
+    const changed = await changeLook(owner.sessionToken, 1004);
+    assert.equal(changed.status, 200);
+    const character = expectSuccessPayload<SessionPayload>(changed.data).characters.find((item) => item._id === owner.id);
+    assert.equal(character?.id_head, 1004);
+    assert.equal(character?.id_body, 751, "con la ropa de principiante puesta");
+
+    // Otra raza, una mujer y una cara de las de antes.
+    for (const headId of [1020, 1010, 3]) {
+        assert.equal((await changeLook(owner.sessionToken, headId)).status, 400, String(headId));
+    }
+
+    const stranger = await createAccountFixture();
+    assert.equal((await changeLook(stranger.session.sessionToken, 1002)).status, 400);
+    assert.equal((await changeLook("nada", 1002)).status, 401);
+
+    await connectCharacter(owner.id);
+    assert.equal((await changeLook(owner.sessionToken, 1002)).status, 409);
+    await disconnectCharacter(owner.id);
+});

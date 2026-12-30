@@ -6,7 +6,7 @@ import {
 } from "./repositories/gameBalance";
 import { getGameObjectById, upsertGameObject } from "./repositories/gameObjects";
 import { getGameNpcById, upsertGameNpc } from "./repositories/gameNpcs";
-import { loadSeedNpcsJson } from "./lib/gameData";
+import { loadSeedNpcsJson, loadSeedObjectsJson } from "./lib/gameData";
 
 // Cambios de datos que tienen que llegar una sola vez a la base de producción: el deploy no corre importGameData y
 // `game_balance` solo se siembra con la tabla vacía. Corren en `migrate` (al arrancar la api) y quedan anotados en
@@ -112,6 +112,24 @@ const DATA_MIGRATIONS: DataMigration[] = [
             for (const id of [9794, 9795, 9799, 9841, 9842, 9843, 9844]) {
                 const data = seed.get(id);
                 if (data) await upsertGameNpc(id, data);
+            }
+        },
+    },
+    {
+        // Las mazmorras con su arte propio: las criaturas y los objetos que ya estaban en la base pasan a los dibujos y los
+        // nombres nuevos. Los que se agregan (criaturas 9850 en adelante, objetos 1923 en adelante) entran solos.
+        id: "2026-12-29-mazmorras-arte-propio",
+        run: async () => {
+            const npcRanges = [
+                [9721, 9743],
+                [9760, 9786],
+                [9803, 9834],
+            ];
+            for (const { id, data } of loadSeedNpcsJson()) {
+                if (npcRanges.some(([from, to]) => id >= from && id <= to)) await upsertGameNpc(id, data);
+            }
+            for (const { id, data } of loadSeedObjectsJson()) {
+                if (id >= 1832 && id <= 1894) await upsertGameObject(id, data);
             }
         },
     },

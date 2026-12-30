@@ -94,8 +94,9 @@ test("la plantilla lleva el equipo puesto, pociones y una cabeza de la raza", ()
         items.some((item) => item.idItem === 37),
         "un mago lleva Poción Azul",
     );
-    assert.equal(mage.idHead, 3);
-    assert.equal(buildArenaTemplate(1, () => 0.999)?.idHead, 53);
+    assert.equal(mage.idHead, 1000);
+    assert.equal(mage.idBody, 750);
+    assert.equal(buildArenaTemplate(1, () => 0.999)?.idHead, 1005);
 
     const warrior = buildArenaTemplate(3);
     assert.ok(warrior);

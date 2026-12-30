@@ -1,22 +1,25 @@
-import { Assets, Container, Graphics, Rectangle, Sprite, Texture } from "pixi.js";
+import { type Container, Graphics, type Sprite, type Texture } from "pixi.js";
 import type { DungeonBossPayload } from "../../../lib/aowProtocol";
 import { syncDisplayObjectToEntityFXRow } from "../rendering/rowLayerContainers";
+import { art, artFrame, artSprite, playArt, pose, POSE, scatterArt, showFrame } from "./dungeonArt";
+import type { DungeonArtKey } from "./dungeonArtSheets";
 import type { Engine } from "./Engine";
 
-// El Genio de la Botella de la Gruta de la Botella (server/src/dungeonGrotto.ts), como el Genie de Link's Awakening:
+// El Genio Cautivo de la Gruta del Genio (server/src/dungeonGrotto.ts), como el Genie de Link's Awakening:
 // - la botella salta de baldosa en baldosa en arco, con su sombra en el piso;
 // - el Genio sale y vuelve a meterse en una nube de humo; adentro no se lo ve, afuera flota;
 // - aturdida, la botella queda torcida y al final tiembla; levantada, la lleva el personaje (dungeonTools.ts);
 // - al romperse quedan los pedazos un momento;
 // - las bolas de fuego vuelan en arco desde las manos del Genio.
-// Sprite de la botella: un ánfora de "Free ceramic jars" de Clodo (CC-BY 4.0), pasada a violeta (graphics/330012.png).
 
-const SHEET_URL = "/graphics/330012.png";
 const TILE = 32;
 const HOP_HEIGHT = 26;
 const STALE_MS = 3_000;
 const BROKEN_MS = 2_500;
-const SMOKE_MS = 750;
+// Los cuadros de la botella: entera, torcida y rota.
+const WHOLE = 0;
+const TILTED = 1;
+const BROKEN = 2;
 const FLOAT_PX = 6;
 
 type Tile = { x: number; y: number };
@@ -43,28 +46,10 @@ const bottles = new Map<number, BottleView>();
 // Los Genios que flotan (afuera de la botella o ya sin ella), para mecerlos.
 const floating = new Map<number, number>();
 const effects: Effect[] = [];
-let textures: { whole: Texture; broken: Texture } | null = null;
-let loading = false;
-
-function loadTextures() {
-    if (textures || loading) return;
-    loading = true;
-    Assets.load(SHEET_URL)
-        .then((base: Texture) => {
-            textures = {
-                whole: new Texture({ source: base.source, frame: new Rectangle(0, 0, 56, 48) }),
-                broken: new Texture({ source: base.source, frame: new Rectangle(56, 0, 56, 48) }),
-            };
-        })
-        .catch(() => {
-            loading = false;
-        });
-}
 
 // La botella entera, para dibujarla en las manos del que la levanta aunque el gráfico del objeto no esté en el caché.
 export function genieBottleTexture(): Texture | null {
-    loadTextures();
-    return textures?.whole ?? null;
+    return art("GB-21_botella")?.[0][WHOLE] ?? null;
 }
 
 // Abajo al centro de una baldosa (con decimales), en coordenadas del mundo.
@@ -85,9 +70,8 @@ function destroyBottle(engine: Engine, view: BottleView) {
 }
 
 export function handleGrottoBoss(engine: Engine, payload: DungeonBossPayload) {
-    loadTextures();
     const now = engine.timestamp();
-    if (payload.tipo === "humo") return smoke(engine, { x: payload.x ?? 0, y: payload.y ?? 0 });
+    if (payload.tipo === "humo") return smoke(engine, payload);
     if (payload.tipo === "fuego") return fireball(engine, payload);
     if (payload.tipo !== "botella") return;
     let view = bottles.get(payload.id);
@@ -123,6 +107,7 @@ export function handleGrottoBoss(engine: Engine, payload: DungeonBossPayload) {
         view.carried = false;
         view.inside = false;
         floating.set(payload.id, now);
+        scatterArt(engine, "GB-22_botella", groundOf(engine, view.map, tile), 10);
         return;
     }
     if (payload.salto) {
@@ -138,34 +123,17 @@ export function handleGrottoBoss(engine: Engine, payload: DungeonBossPayload) {
     else floating.set(payload.id, now);
 }
 
-// Una nube de humo violácea que se abre y sube.
-function smoke(engine: Engine, tile: Tile) {
-    const map = engine.mapNumber;
-    const at = groundOf(engine, map, tile);
-    const start = engine.timestamp();
-    const puffs = Array.from({ length: 8 }, (_, i) => {
-        const puff = new Graphics().circle(0, 0, 9).fill({ color: i % 2 ? 0xd9d2ea : 0xb7aed0 });
-        const angle = (i / 8) * Math.PI * 2 + Math.random() * 0.4;
-        return { puff, dx: Math.cos(angle) * (10 + Math.random() * 8), dy: Math.sin(angle) * 6 - 10 };
-    });
-    effects.push((now) => {
-        const t = (now - start) / SMOKE_MS;
-        if (t >= 1 || engine.mapNumber !== map) {
-            for (const p of puffs) p.puff.destroy();
-            return false;
-        }
-        for (const p of puffs) {
-            p.puff.x = at.x + p.dx * (0.4 + t);
-            p.puff.y = at.y - 18 + p.dy * (0.4 + t) - t * 22;
-            p.puff.scale.set(0.5 + t * 1.2);
-            p.puff.alpha = 0.85 * (1 - t);
-            syncDisplayObjectToEntityFXRow(engine, at.y + 2, p.puff);
-        }
-        return true;
-    });
+// El humo: el del Genio sale de la botella en una columna; el de los hechiceros y los ojos que se rompen es una nube.
+function smoke(engine: Engine, payload: DungeonBossPayload) {
+    const at = groundOf(engine, engine.mapNumber, { x: payload.x ?? 0, y: payload.y ?? 0 });
+    if (bottles.has(payload.id)) playArt(engine, "GB-21_humo", { x: at.x, y: at.y + 4 }, { anchorY: 0.94, depth: at.y + 2 });
+    else playArt(engine, "GB-21_nube", { x: at.x, y: at.y - 16 }, { depth: at.y + 2 });
 }
 
-// Una bola de fuego en arco, con una estela; al llegar, chispas.
+const SPIDERS = new Set<number>([686, POSE.aranaOjo, POSE.aranaTiembla]);
+const GENIE = 660;
+
+// Una bola de fuego en arco, con una estela; al llegar, revienta.
 function fireball(engine: Engine, payload: DungeonBossPayload) {
     if (!payload.desde || !payload.hasta) return;
     const map = engine.mapNumber;
@@ -173,62 +141,37 @@ function fireball(engine: Engine, payload: DungeonBossPayload) {
     const to = { x: engine.tileToWorldX(payload.hasta.x, map) + TILE / 2, y: engine.tileToWorldY(payload.hasta.y, map) + TILE / 2 };
     const ms = Math.max(1, payload.ms ?? 400);
     const start = engine.timestamp();
-    const ball = new Graphics();
+    const thrower = engine.personajes[payload.id]?.idBody ?? 0;
+    if (thrower === GENIE) pose(engine, payload.id, POSE.genioFuego, 360);
     // Las del Genio van en arco; las de los lanzallamas y los hechiceros, derecho. Las de los hechiceros son de magia.
     const arc = payload.recto ? 0 : 18;
     const magic = payload.color === "magia";
-    const colors = magic ? { glow: 0x7a3cff, core: 0xb48cff, inner: 0xf0e6ff, trail: 0x9a6bff } : { glow: 0xff5a14, core: 0xffa233, inner: 0xfff0a0, trail: 0xff7a1a };
+    const key: DungeonArtKey = magic ? "SR-25_magia" : SPIDERS.has(thrower) ? "FB-26_bola" : payload.recto ? "SR-25_fuego" : "GB-21_bola";
     const pointAt = (t: number) => ({ x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t - Math.sin(Math.PI * t) * arc });
+    // La bola y, atrás, dos más chicas y más transparentes.
+    const balls = [
+        { lag: 0.1, scale: 0.5, alpha: 0.25 },
+        { lag: 0.05, scale: 0.75, alpha: 0.5 },
+        { lag: 0, scale: 1.15, alpha: 1 },
+    ].map((part) => ({ ...part, node: artSprite(key) }));
     effects.push((now) => {
         const t = (now - start) / ms;
-        if (engine.mapNumber !== map) {
-            ball.destroy();
+        const lost = engine.mapNumber !== map || balls[0].node.destroyed;
+        if (t >= 1 || lost) {
+            for (const ball of balls) ball.node.destroy();
+            if (lost) return false;
+            if (magic || SPIDERS.has(thrower)) playArt(engine, "GB-21_nube", to, { scale: 0.6, ms: 320, depth: to.y + TILE });
+            else playArt(engine, "CO-28_estallido", to, { depth: to.y + TILE });
             return false;
         }
-        if (t >= 1) {
-            ball.destroy();
-            sparks(engine, to);
-            return false;
-        }
-        ball.clear();
-        // La estela: dos círculos atrás, más chicos y más transparentes.
-        for (const [lag, radius, alpha] of [
-            [0.1, 4, 0.25],
-            [0.05, 5.5, 0.45],
-        ] as const) {
-            const p = pointAt(Math.max(0, t - lag));
-            const here = pointAt(t);
-            ball.circle(p.x - here.x, p.y - here.y, radius).fill({ color: colors.trail, alpha });
-        }
-        ball.circle(0, 0, 9).fill({ color: colors.glow, alpha: 0.45 });
-        ball.circle(0, 0, 6).fill({ color: colors.core });
-        ball.circle(0, 0, 3).fill({ color: colors.inner });
-        const here = pointAt(t);
-        ball.x = here.x;
-        ball.y = here.y;
-        syncDisplayObjectToEntityFXRow(engine, here.y + TILE, ball);
-        return true;
-    });
-}
-
-function sparks(engine: Engine, at: { x: number; y: number }) {
-    const map = engine.mapNumber;
-    const start = engine.timestamp();
-    const bits = Array.from({ length: 8 }, (_, i) => {
-        const angle = (i / 8) * Math.PI * 2;
-        return { g: new Graphics().circle(0, 0, 2.5).fill({ color: i % 2 ? 0xffd25a : 0xff6a1a }), vx: Math.cos(angle), vy: Math.sin(angle) };
-    });
-    effects.push((now) => {
-        const t = (now - start) / 350;
-        if (t >= 1 || engine.mapNumber !== map) {
-            for (const b of bits) b.g.destroy();
-            return false;
-        }
-        for (const b of bits) {
-            b.g.x = at.x + b.vx * 16 * t;
-            b.g.y = at.y + b.vy * 10 * t;
-            b.g.alpha = 1 - t;
-            syncDisplayObjectToEntityFXRow(engine, at.y + TILE, b.g);
+        for (const { node, lag, scale, alpha } of balls) {
+            const at = pointAt(Math.max(0, t - lag));
+            showFrame(node, artFrame(key, now - start));
+            node.x = at.x;
+            node.y = at.y;
+            node.scale.set(scale);
+            node.alpha = alpha;
+            syncDisplayObjectToEntityFXRow(engine, at.y + TILE, node);
         }
         return true;
     });
@@ -246,7 +189,7 @@ export function updateDungeonGrotto(engine: Engine, now: number) {
         genie.visible = true;
         genie.pivot.y = FLOAT_PX + Math.sin(now / 260 + id) * 3;
     }
-    if (!bottles.size || !textures) return;
+    if (!bottles.size) return;
     for (const view of [...bottles.values()]) {
         if (view.map !== engine.mapNumber || (view.brokenAt === null && now - view.lastSeenAt > STALE_MS)) {
             destroyBottle(engine, view);
@@ -258,9 +201,8 @@ export function updateDungeonGrotto(engine: Engine, now: number) {
             genie.visible = false;
             genie.pivot.y = 0;
         }
-        if (!view.sprite) {
-            view.sprite = new Sprite(textures.whole);
-            view.sprite.anchor.set(0.5, 1);
+        if (!view.sprite || view.sprite.destroyed) {
+            view.sprite = artSprite("GB-21_botella", 0.5, 0.96);
         }
         const sprite = view.sprite;
         if (view.brokenAt !== null) {
@@ -269,7 +211,7 @@ export function updateDungeonGrotto(engine: Engine, now: number) {
                 destroyBottle(engine, view);
                 continue;
             }
-            sprite.texture = textures.broken;
+            showFrame(sprite, art("GB-21_botella")?.[0][BROKEN] ?? null);
             sprite.rotation = 0;
             const at = groundOf(engine, view.map, view.tile);
             sprite.x = at.x;
@@ -296,11 +238,11 @@ export function updateDungeonGrotto(engine: Engine, now: number) {
             }
         }
         const shake = view.shaking ? Math.sin(now / 22) * 2.5 : 0;
-        sprite.texture = textures.whole;
+        showFrame(sprite, art("GB-21_botella")?.[0][view.stunned ? TILTED : WHOLE] ?? null);
         sprite.x = ground.x + shake;
         sprite.y = ground.y - lift;
-        // Aturdida queda torcida; al saltar se estira un poco al subir y se aplasta al caer.
-        sprite.rotation = view.stunned ? 0.22 : 0;
+        // Al saltar se estira un poco al subir y se aplasta al caer.
+        sprite.rotation = 0;
         const squash = view.hop ? 1 + Math.cos(Math.PI * Math.min(1, (now - view.hop.start) / view.hop.ms)) * -0.06 : 1;
         sprite.scale.set(1 / squash, squash);
         sprite.alpha = 1;

@@ -1,4 +1,4 @@
-nombre: Fauces del Bagre (pasajes)
+nombre: Fosas de la Anguila (pasajes)
 musica: 15
 restringir: GM
 origen: 18,20

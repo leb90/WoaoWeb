@@ -1,22 +1,18 @@
-import { Assets, Container, Graphics, Rectangle, Sprite, Texture } from "pixi.js";
+import { Graphics, type Sprite, type Texture } from "pixi.js";
 import type { DungeonBossPayload } from "../../../lib/aowProtocol";
 import { syncDisplayObjectToEntityFXRow } from "../rendering/rowLayerContainers";
+import { art, artFrame, artProgress, artSprite, isPosing, playArt, pose, POSE, putOnFloor, showFrame } from "./dungeonArt";
 import type { Engine } from "./Engine";
 
-// Los jefes del Santuario del Rostro (server/src/dungeonShrineBosses.ts):
+// Los jefes del Santuario de las Máscaras (server/src/dungeonShrineBosses.ts):
 // - la bola de hierro del Machacador: en el piso con su sombra, arriba de la cabeza del Machacador o volando en arco
 //   (en las manos de un jugador la dibuja dungeonTools.ts);
-// - las Serpientes Glotonas titilan al tragarse una bomba, se inflan cuando les explota adentro y eructan humo;
+// - las Serpientes Glotonas se tragan la bomba, se inflan cuando les explota adentro y eructan humo;
 // - el Rostro de Piedra es una cara en el piso (la criatura de AO no se dibuja): aparece de a poco, a veces abre la
 //   boca, se enoja con cada bomba y se esconde un rato;
 // - sus pozos: el piso se raja, se abre un agujero que gira y se vuelve a cerrar.
-// Sprites: la cara son tres cabezas de "[LPC] Jungle Ruins" de bluecarrot16 (CC-BY 3.0+, graphics/330021.png); la
-// bola de hierro está dibujada para el juego (graphics/330022.png).
 
-const FACE_URL = "/graphics/330021.png";
-const BALL_URL = "/graphics/330022.png";
 const TILE = 32;
-const FACE_SIZE = 96;
 const HELD_Y = -58;
 const BALL_ARC = 22;
 const STALE_MS = 3_000;
@@ -37,7 +33,7 @@ type BallView = {
     estado: string;
     flight: { from: Tile; to: Tile; start: number; ms: number; high: boolean } | null;
     lastSeenAt: number;
-    sprite: Sprite | Graphics;
+    sprite: Sprite;
     shadow: Graphics;
 };
 type FaceView = {
@@ -57,51 +53,16 @@ const balls = new Map<number, BallView>();
 const faces = new Map<number, FaceView>();
 const snakeFx = new Map<number, SnakeFx>();
 const effects: Effect[] = [];
-let faceFrames: Texture[] | null = null;
-let ballTexture: Texture | null = null;
-let loading = false;
-
-function loadTextures() {
-    if (loading) return;
-    loading = true;
-    Assets.load([FACE_URL, BALL_URL])
-        .then((loaded: Record<string, Texture>) => {
-            const sheet = loaded[FACE_URL];
-            faceFrames = [0, 1, 2].map((i) => new Texture({ source: sheet.source, frame: new Rectangle(i * FACE_SIZE, 0, FACE_SIZE, FACE_SIZE) }));
-            ballTexture = loaded[BALL_URL];
-        })
-        .catch(() => {
-            loading = false;
-        });
-}
 
 // La bola, para dibujarla en las manos del que la levanta (dungeonTools.ts).
 export function ironBallTexture(): Texture | null {
-    loadTextures();
-    return ballTexture;
-}
-
-function ballNode(): Sprite | Graphics {
-    if (ballTexture) {
-        const sprite = new Sprite(ballTexture);
-        sprite.anchor.set(0.5, 1);
-        return sprite;
-    }
-    return new Graphics().circle(0, -13, 12).fill({ color: 0x4a4e57 }).circle(-4, -17, 3).fill({ color: 0xc9ccd4 });
+    return art("BOLA_hierro")?.[0][0] ?? null;
 }
 
 const groundOf = (engine: Engine, map: number, tile: Tile) => ({ x: engine.tileToWorldX(tile.x, map) + TILE / 2, y: engine.tileToWorldY(tile.y, map) + TILE - 2 });
 const centerOf = (engine: Engine, map: number, tile: Tile) => ({ x: engine.tileToWorldX(tile.x, map) + TILE / 2, y: engine.tileToWorldY(tile.y, map) + TILE / 2 });
 
-// Lo que va pegado al piso (la cara y los pozos): arriba de las baldosas y debajo de los objetos y los personajes.
-function putOnFloor(engine: Engine, node: Container) {
-    const floor = engine.belowLayerContainer ?? engine.mapContainer;
-    if (!floor) return;
-    if (node.parent !== floor || floor.children[floor.children.length - 1] !== node) floor.addChild(node);
-}
-
 export function handleShrineBoss(engine: Engine, payload: DungeonBossPayload) {
-    loadTextures();
     if (payload.tipo === "bola") return ballPacket(engine, payload);
     if (payload.tipo === "rostro") return facePacket(engine, payload);
     if (payload.tipo === "pozo") return pit(engine, payload);
@@ -109,6 +70,8 @@ export function handleShrineBoss(engine: Engine, payload: DungeonBossPayload) {
 }
 
 // --- La bola del Machacador ---
+
+const ballShadow = () => new Graphics().ellipse(0, 0, 12, 4).fill({ color: 0x000000, alpha: 0.35 });
 
 function destroyBall(view: BallView) {
     view.sprite.destroy();
@@ -132,15 +95,10 @@ function ballPacket(engine: Engine, payload: DungeonBossPayload) {
             estado: payload.estado ?? "piso",
             flight: null,
             lastSeenAt: now,
-            sprite: ballNode(),
-            shadow: new Graphics().ellipse(0, 0, 12, 4).fill({ color: 0x000000, alpha: 0.35 }),
+            sprite: artSprite("BOLA_hierro", 0.5, 0.96),
+            shadow: ballShadow(),
         };
         balls.set(payload.id, view);
-    }
-    // Si se creó antes de que cargara la textura, se cambia el dibujo por el sprite.
-    if (!(view.sprite instanceof Sprite) && ballTexture) {
-        view.sprite.destroy();
-        view.sprite = ballNode();
     }
     view.lastSeenAt = now;
     view.estado = payload.estado ?? view.estado;
@@ -159,13 +117,18 @@ function updateBalls(engine: Engine, now: number) {
             destroyBall(view);
             continue;
         }
+        // En la mano del jefe cuelga de su dibujo: si él salió de la vista, se fue con él.
+        if (view.sprite.destroyed) view.sprite = artSprite("BOLA_hierro", 0.5, 0.96);
+        if (view.shadow.destroyed) view.shadow = ballShadow();
         const { sprite, shadow } = view;
         if (view.estado === "jugador") {
             sprite.visible = false;
             shadow.visible = false;
             continue;
         }
-        sprite.visible = true;
+        // Volando gira; quieta, un solo cuadro. Mientras la levanta, la bola ya está en el dibujo del Machacador.
+        showFrame(sprite, artFrame("BOLA_hierro", view.flight ? now : 0));
+        sprite.visible = view.estado !== "jefe" || !isPosing(view.id);
         if (view.estado === "jefe") {
             // Arriba de la cabeza del Machacador.
             shadow.visible = false;
@@ -173,6 +136,7 @@ function updateBalls(engine: Engine, now: number) {
             if (!boss) continue;
             if (sprite.parent !== boss) boss.addChild(sprite);
             sprite.x = TILE / 2;
+            sprite.rotation = 0;
             sprite.y = HELD_Y + Math.sin(now / 140) * 1.5;
             continue;
         }
@@ -191,7 +155,6 @@ function updateBalls(engine: Engine, now: number) {
         shadow.visible = true;
         sprite.x = ground.x;
         sprite.y = ground.y - lift;
-        sprite.rotation = view.flight ? (now / 90) % (Math.PI * 2) : 0;
         shadow.x = ground.x;
         shadow.y = ground.y - 1;
         shadow.scale.set(1 - Math.min(0.5, lift / 80));
@@ -227,22 +190,30 @@ function facePacket(engine: Engine, payload: DungeonBossPayload) {
     view.ms = payload.ms ?? 0;
 }
 
-function faceLook(view: FaceView, now: number): { frame: number; alpha: number; shake: number } {
+// Qué dibujo toca (y en qué cuadro), cuánto se ve y cuánto tiembla.
+type FaceLook = { texture: Texture | null; alpha: number; shake: number };
+const HIDE_MS = 480;
+
+function faceLook(view: FaceView, now: number): FaceLook {
     const t = now - view.since;
-    if (view.estado === "oculta") return { frame: 0, alpha: 0, shake: 0 };
-    if (view.estado === "aparece") return { frame: 0, alpha: Math.min(1, t / Math.max(1, view.ms)), shake: 0 };
+    const calm = artFrame("SR-20", 0);
+    // Se hunde en el piso (y al revés, sale) con sus cuatro cuadros.
+    const sinking = (k: number): FaceLook => ({ texture: artProgress("SR-20_esconde", k), alpha: 1, shake: 1 });
+    const gone: FaceLook = { texture: calm, alpha: 0, shake: 0 };
+    if (view.estado === "oculta") return gone;
+    if (view.estado === "aparece") return t < HIDE_MS ? sinking(1 - t / HIDE_MS) : { texture: calm, alpha: 1, shake: 0 };
     if (view.estado === "golpe" && t < view.ms) {
-        // Enojada y temblando, se hunde en el piso y vuelve a aparecer.
-        if (t < FACE_ANGRY_MS) return { frame: 2, alpha: 1, shake: 2.5 };
-        if (t < FACE_ANGRY_MS + FACE_FADE_MS) return { frame: 2, alpha: 1 - (t - FACE_ANGRY_MS) / FACE_FADE_MS, shake: 1 };
-        if (t > view.ms - FACE_FADE_MS) return { frame: 0, alpha: 1 - (view.ms - t) / FACE_FADE_MS, shake: 0 };
-        return { frame: 0, alpha: 0, shake: 0 };
+        if (t < FACE_ANGRY_MS) return { texture: artFrame("SR-20_enojada", t), alpha: 1, shake: 2.5 };
+        if (t < FACE_ANGRY_MS + HIDE_MS) return sinking((t - FACE_ANGRY_MS) / HIDE_MS);
+        if (t > view.ms - HIDE_MS) return sinking((view.ms - t) / HIDE_MS);
+        return gone;
     }
-    if (view.estado === "muere") return { frame: 2, alpha: Math.max(0, 1 - t / FACE_DEATH_MS), shake: 3 * (1 - t / FACE_DEATH_MS) };
+    if (view.estado === "muere") return { texture: artFrame("SR-20_enojada", t), alpha: Math.max(0, 1 - t / FACE_DEATH_MS), shake: 3 * (1 - t / FACE_DEATH_MS) };
     // Peleando: cada tanto abre la boca, como el original que parpadea.
     const bucket = Math.floor(now / MOUTH_EVERY_MS);
-    const open = (bucket * 7919) % 11 < 5 && now % MOUTH_EVERY_MS < MOUTH_MS;
-    return { frame: open ? 1 : 0, alpha: 1, shake: 0 };
+    const inMouth = now % MOUTH_EVERY_MS;
+    const open = (bucket * 7919) % 11 < 5 && inMouth < MOUTH_MS;
+    return { texture: open ? artProgress("SR-20_boca", inMouth / MOUTH_MS) : calm, alpha: 1, shake: 0 };
 }
 
 function updateFaces(engine: Engine, now: number) {
@@ -256,14 +227,10 @@ function updateFaces(engine: Engine, now: number) {
             faces.delete(view.id);
             continue;
         }
-        if (!faceFrames) continue;
-        if (!view.sprite) {
-            view.sprite = new Sprite(faceFrames[0]);
-            view.sprite.anchor.set(0.5);
-        }
+        if (!view.sprite || view.sprite.destroyed) view.sprite = artSprite("SR-20");
         const look = faceLook(view, now);
         const at = centerOf(engine, view.map, view.tile);
-        view.sprite.texture = faceFrames[look.frame];
+        showFrame(view.sprite, look.texture);
         view.sprite.alpha = look.alpha;
         view.sprite.visible = look.alpha > 0.01;
         view.sprite.x = at.x + (look.shake ? Math.sin(now / 18) * look.shake : 0);
@@ -274,62 +241,42 @@ function updateFaces(engine: Engine, now: number) {
 
 // --- Los pozos del Rostro ---
 
+// Se raja el piso, se abre el agujero, queda abierto un rato y se vuelve a cerrar.
 function pit(engine: Engine, payload: DungeonBossPayload) {
     const fases = payload.fases;
     if (!fases) return;
     const map = engine.mapNumber;
     const at = centerOf(engine, map, { x: payload.x ?? 0, y: payload.y ?? 0 });
     const start = engine.timestamp();
-    const node = new Graphics();
+    const node = artSprite("SR-20_pozo");
     node.label = "pozo-rostro";
-    node.x = at.x;
-    node.y = at.y;
-    const total = fases.aviso + fases.abre + fases.abierto + fases.cierra;
-    // Las rajaduras: cinco líneas quebradas desde el centro.
-    const cracks = Array.from({ length: 5 }, (_, i) => {
-        const angle = (i / 5) * Math.PI * 2 + 0.4;
-        return { angle, bend: (i % 2 ? 1 : -1) * 0.35 };
-    });
+    const swirl = artSprite("CO-10");
+    const opened = fases.aviso + fases.abre;
+    const total = opened + fases.abierto + fases.cierra;
     effects.push((now) => {
         const t = now - start;
-        if (t >= total || engine.mapNumber !== map) {
+        if (t >= total || engine.mapNumber !== map || node.destroyed) {
             node.destroy();
+            swirl.destroy();
             return false;
         }
-        node.clear();
-        let radius = 0;
-        if (t < fases.aviso) {
-            const k = t / fases.aviso;
-            for (const crack of cracks) {
-                const length = 6 + 9 * k;
-                const mid = { x: Math.cos(crack.angle) * length * 0.5, y: Math.sin(crack.angle) * length * 0.35 };
-                const end = { x: Math.cos(crack.angle + crack.bend) * length, y: Math.sin(crack.angle + crack.bend) * length * 0.7 };
-                node.moveTo(0, 0).lineTo(mid.x, mid.y).lineTo(end.x, end.y).stroke({ color: 0x1d1813, width: 1.5, alpha: 0.4 + 0.6 * k });
-            }
-            node.x = at.x + (k > 0.6 ? Math.sin(now / 20) : 0);
-        } else if (t < fases.aviso + fases.abre) {
-            radius = (t - fases.aviso) / fases.abre;
-        } else if (t < fases.aviso + fases.abre + fases.abierto) {
-            radius = 1;
-        } else {
-            radius = 1 - (t - fases.aviso - fases.abre - fases.abierto) / fases.cierra;
-        }
-        if (radius > 0) {
-            node.x = at.x;
-            node.ellipse(0, 0, 15 * radius, 11 * radius).fill({ color: 0x3a2f24 });
-            node.ellipse(0, 1, 12.5 * radius, 9 * radius).fill({ color: 0x050403 });
-            // El remolino que chupa: dos arcos que giran.
-            if (radius >= 1) {
-                const spin = now / 160;
-                for (let i = 0; i < 2; i++) {
-                    const a = spin + i * Math.PI;
-                    node.moveTo(Math.cos(a) * 9, Math.sin(a) * 6.5)
-                        .bezierCurveTo(Math.cos(a + 1) * 7, Math.sin(a + 1) * 5, Math.cos(a + 2) * 4, Math.sin(a + 2) * 3, 0, 0)
-                        .stroke({ color: 0x4a3c2e, width: 1.5, alpha: 0.8 });
-                }
-            }
-        }
+        const open = t >= opened && t < opened + fases.abierto;
+        const k = t < fases.aviso ? (t / fases.aviso) * 0.25 : t < opened ? 0.25 + ((t - fases.aviso) / fases.abre) * 0.74 : open ? 0.99 : 0.99 * (1 - (t - opened - fases.abierto) / fases.cierra);
+        showFrame(node, artProgress("SR-20_pozo", k));
+        node.x = at.x + (t < fases.aviso && t > fases.aviso * 0.6 ? Math.sin(now / 20) : 0);
+        node.y = at.y;
+        node.scale.set(1.15);
         putOnFloor(engine, node);
+        // Abierto, chupa: un remolino que gira.
+        swirl.visible = open;
+        if (open) {
+            showFrame(swirl, artFrame("CO-10", now));
+            swirl.x = at.x;
+            swirl.y = at.y;
+            swirl.scale.set(0.62, 0.5);
+            swirl.alpha = 0.7;
+            putOnFloor(engine, swirl);
+        }
         return true;
     });
 }
@@ -340,21 +287,25 @@ function snakePacket(engine: Engine, payload: DungeonBossPayload) {
     const now = engine.timestamp();
     const estado = payload.estado ?? "";
     snakeFx.set(payload.id, { kind: estado, start: now });
+    if (estado === "come") pose(engine, payload.id, POSE.glotonaTraga, 700);
+    if (estado === "infla") pose(engine, payload.id, POSE.glotonaInflada, 800);
+    if (estado === "revienta") pose(engine, payload.id, POSE.glotonaInflada, 1_200);
     if (estado === "eructa" || estado === "revienta") {
         const entity = engine.personajes[payload.id];
         const tile = entity ? { x: entity.pos.x, y: entity.pos.y } : { x: payload.x ?? 0, y: payload.y ?? 0 };
-        puff(engine, tile, estado === "revienta");
+        const at = groundOf(engine, engine.mapNumber, tile);
+        if (estado === "revienta") playArt(engine, "CO-25", { x: at.x, y: at.y - 14 }, { depth: at.y + 2, delay: 420 });
+        else playArt(engine, "SR-19_eructo", { x: at.x, y: at.y - 26 }, { depth: at.y + 2, vy: -0.03 });
     }
 }
 
 // Cuánto se infla (1 = normal) y si titila, según lo que le está pasando.
 function snakeLook(fx: SnakeFx, now: number): { scale: number; blink: boolean; done: boolean } {
     const t = now - fx.start;
-    if (fx.kind === "come") return { scale: 1, blink: Math.floor(t / 60) % 2 === 0, done: t > 360 };
     if (fx.kind === "infla") {
         if (t > 800) return { scale: 1, blink: false, done: true };
         const grow = t < 200 ? t / 200 : t > 600 ? 1 - (t - 600) / 200 : 1;
-        return { scale: 1 + 0.32 * grow + Math.sin(t / 40) * 0.03 * grow, blink: false, done: false };
+        return { scale: 1 + 0.12 * grow + Math.sin(t / 40) * 0.03 * grow, blink: false, done: false };
     }
     if (fx.kind === "revienta") return { scale: 1 + 0.5 * Math.min(1, t / 400), blink: Math.floor(t / 50) % 2 === 0, done: t > 1_200 };
     return { scale: 1, blink: false, done: true };
@@ -378,36 +329,6 @@ function updateSnakes(engine: Engine, now: number) {
         entity.pivot.set(TILE / 2 - TILE / 2 / look.scale, TILE - TILE / look.scale);
         entity.alpha = look.blink ? 0.45 : 1;
     }
-}
-
-// Humo (el eructo) o una explosión de humo y fuego (al reventar).
-function puff(engine: Engine, tile: Tile, big: boolean) {
-    const map = engine.mapNumber;
-    const at = groundOf(engine, map, tile);
-    const start = engine.timestamp();
-    const count = big ? 12 : 6;
-    const life = big ? 900 : 650;
-    const puffs = Array.from({ length: count }, (_, i) => {
-        const colors = big ? [0xff8c1a, 0x9a9a9a, 0xffd25a, 0x6b6b6b] : [0xc9c9c9, 0xa8a8a8];
-        const node = new Graphics().circle(0, 0, big ? 9 : 6).fill({ color: colors[i % colors.length] });
-        const angle = (i / count) * Math.PI * 2 + Math.random() * 0.5;
-        return { node, dx: Math.cos(angle) * (big ? 22 : 10), dy: Math.sin(angle) * (big ? 12 : 6) - 8 };
-    });
-    effects.push((now) => {
-        const t = (now - start) / life;
-        if (t >= 1 || engine.mapNumber !== map) {
-            for (const p of puffs) p.node.destroy();
-            return false;
-        }
-        for (const p of puffs) {
-            p.node.x = at.x + p.dx * (0.3 + t);
-            p.node.y = at.y - 14 + p.dy * (0.3 + t) - t * 16;
-            p.node.scale.set(0.6 + t);
-            p.node.alpha = 0.85 * (1 - t);
-            syncDisplayObjectToEntityFXRow(engine, at.y + 2, p.node);
-        }
-        return true;
-    });
 }
 
 export function updateDungeonShrineBosses(engine: Engine, now: number) {

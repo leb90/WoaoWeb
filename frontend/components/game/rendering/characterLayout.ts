@@ -7,13 +7,17 @@ export type BodyRenderMetrics = {
     height: number;
 };
 
-export function getBodySpritePosition(texture: Texture): {
+// "baja" (bodies.json): cuántos píxeles se corre hacia abajo una hoja con aire o sombra debajo de los pies.
+export function getBodySpritePosition(
+    texture: Texture,
+    bodyData?: { baja?: number },
+): {
     x: number;
     y: number;
 } {
     return {
         x: 16 - Math.floor((texture.width * 16) / 32),
-        y: 32 - Math.floor((texture.height * 32) / 32),
+        y: 32 - Math.floor((texture.height * 32) / 32) + Number(bodyData?.baja ?? 0),
     };
 }
 

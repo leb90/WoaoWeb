@@ -18,9 +18,12 @@ export type AggroEntry = {
     maxHp: number;
     body: number;
     head: number;
+    // Para que suene su música (frontend/lib/combatMusic.ts).
+    jefeDeMundo?: true;
 };
 
 type NpcLike = {
+    jefeDeMundo?: string;
     id?: EntityId;
     nameCharacter?: string;
     name?: string;
@@ -58,6 +61,7 @@ function buildAggroLists(): Map<string, AggroEntry[]> {
             maxHp: Math.max(1, Math.floor(Number(npc.maxHp ?? npc.hp ?? 1))),
             body: Number(npc.idBody ?? 0),
             head: Number(npc.idHead ?? 0),
+            ...(npc.jefeDeMundo ? { jefeDeMundo: true as const } : {}),
         };
         if (!lists.has(targetId)) lists.set(targetId, []);
         lists.get(targetId)!.push(entry);

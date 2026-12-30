@@ -15,6 +15,7 @@ const game = require("./game");
 // Cuerpos "desnudos" de elfo y gnomo heredados del AO original que en este juego son otros gráficos.
 const LEGACY_WRONG_NAKED_BODIES = new Set([210, 259, 222, 260]);
 const itemRarity = require("./itemRarity") as typeof import("./itemRarity");
+const raceLooks = require("./raceLooks") as typeof import("./raceLooks");
 const itemKinds = require("./itemKinds") as {
     getEquipObjectType: (obj: { objType?: number; subtipo?: number } | null | undefined) => number;
 };
@@ -114,7 +115,7 @@ function hydrateEquipmentState(character: StoredCharacter): void {
         const equipType = itemKinds.getEquipObjectType(object);
         if (equipType === vars.objType.armaduras) {
             if (!character.navegando) {
-                character.idBody = object.anim;
+                character.idBody = raceLooks.clothedBody(character, object);
             }
             character.idItemBody = Number(idPos);
         } else if (equipType === vars.objType.armas) {
@@ -1142,6 +1143,7 @@ function Login(this: LoginApi) {
                     void require("./rankedArena").sendRankedState(String(ws.id));
                     require("./bossEvents").sendState(ws);
                     require("./dungeons").sendLoginState(String(ws.id));
+                    require("./story").onLogin(String(ws.id));
                     sendWelcomeConsoleMessage(ws);
                     require("./skills").sendSkillsState(personajeWS);
                     const initialEnvironment = require("./environment").getEnvironmentForMap(personajeWS.map);

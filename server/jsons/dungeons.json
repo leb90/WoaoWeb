@@ -41,17 +41,26 @@
                 "/music/mazmorras/prueba/2.mp3",
                 "/music/mazmorras/prueba/3.mp3"
             ],
+            "pelea": "/music/combate/sala-agua.mp3",
             "combate": "/music/mazmorras/prueba/combate.mp3"
-        }
+        },
+        "soloDesarrollo": true
     },
     {
         "id": "caverna",
-        "nombre": "Caverna de las Llaves",
-        "descripcion": "Una caverna de mil cerraduras, guardada por un ojo que flota en la oscuridad. Hace falta la Pluma de Roc.",
+        "nombre": "Caverna de los Cerrojos",
+        "descripcion": "Una caverna de mil cerraduras, guardada por un ojo que flota en la oscuridad. Hace falta la Pluma de Viento.",
+        "orden": 3,
+        "nivelEntrada": 15,
+        "sube": 20,
+        "puerta": {
+            "map": 8,
+            "x": 79,
+            "y": 50,
+            "donde": "la costa al oeste de Ullathorpe"
+        },
         "nivelMinimo": 20,
         "maxJugadores": 5,
-        "soloDesarrollo": true,
-        "piedraNpc": 9721,
         "mapas": [
             520,
             521,
@@ -75,46 +84,50 @@
             }
         ],
         "regreso": {
-            "map": 34,
-            "x": 50,
-            "y": 49
-        },
-        "escalado": {
-            "vidaPorJugador": 0.7,
-            "danoPorJugador": 0.15
+            "map": 8,
+            "x": 79,
+            "y": 52
         },
         "requiere": [
             {
                 "id": "pluma",
-                "nombre": "la Pluma de Roc"
+                "nombre": "la Pluma de Viento"
             }
         ],
         "itemMazmorra": {
             "id": "botas_de_pegaso",
-            "nombre": "Botas de Pegaso"
+            "nombre": "Botas del Vendaval"
         },
         "trofeo": {
             "id": "iris_del_ojo",
             "nombre": "el Iris del Ojo"
         },
-        "oroJefe": 1000,
+        "oroJefe": 650,
         "musica": {
             "pistas": [
                 "/music/mazmorras/caverna/1.mp3",
                 "/music/mazmorras/caverna/2.mp3",
                 "/music/mazmorras/caverna/3.mp3"
             ],
+            "pelea": "/music/combate/sala-cueva.mp3",
             "combate": "/music/mazmorras/caverna/combate.mp3"
         }
     },
     {
         "id": "cueva",
-        "nombre": "Cueva de la Cola",
+        "nombre": "Madriguera del Ciempiés",
         "descripcion": "Una cueva de túneles y pozos. Al fondo, algo enorme da vueltas sin parar. Dicen que guarda una pluma que te deja saltar.",
+        "orden": 1,
+        "nivelEntrada": 5,
+        "sube": 10,
+        "puerta": {
+            "map": 2,
+            "x": 51,
+            "y": 41,
+            "donde": "el bosque al sur de Ullathorpe"
+        },
         "nivelMinimo": 15,
         "maxJugadores": 5,
-        "soloDesarrollo": true,
-        "piedraNpc": 9722,
         "mapas": [
             530,
             531,
@@ -138,40 +151,44 @@
             }
         ],
         "regreso": {
-            "map": 34,
-            "x": 50,
-            "y": 49
-        },
-        "escalado": {
-            "vidaPorJugador": 0.7,
-            "danoPorJugador": 0.15
+            "map": 2,
+            "x": 51,
+            "y": 43
         },
         "itemMazmorra": {
             "id": "pluma",
-            "nombre": "la Pluma de Roc"
+            "nombre": "la Pluma de Viento"
         },
         "trofeo": {
             "id": "aguijon_del_ciempies",
             "nombre": "el Aguijón del Ciempiés"
         },
-        "oroJefe": 600,
+        "oroJefe": 300,
         "musica": {
             "pistas": [
                 "/music/mazmorras/cueva/1.mp3",
                 "/music/mazmorras/cueva/2.mp3",
                 "/music/mazmorras/cueva/3.mp3"
             ],
+            "pelea": "/music/combate/sala-cueva.mp3",
             "combate": "/music/mazmorras/cueva/combate.mp3"
         }
     },
     {
         "id": "botella",
-        "nombre": "Gruta de la Botella",
+        "nombre": "Gruta del Genio",
         "descripcion": "Una gruta húmeda y oscura, llena de vasijas y antorchas apagadas. Al fondo, una botella salta sola. Dicen que guarda un brazalete que da fuerza para levantar lo que sea.",
+        "orden": 2,
+        "nivelEntrada": 10,
+        "sube": 15,
+        "puerta": {
+            "map": 53,
+            "x": 65,
+            "y": 30,
+            "donde": "el bosque al norte de Ullathorpe"
+        },
         "nivelMinimo": 20,
         "maxJugadores": 5,
-        "soloDesarrollo": true,
-        "piedraNpc": 9724,
         "mapas": [
             550,
             551,
@@ -195,46 +212,50 @@
             }
         ],
         "regreso": {
-            "map": 34,
-            "x": 50,
-            "y": 52
+            "map": 53,
+            "x": 65,
+            "y": 32
         },
         "requiere": [
             {
                 "id": "pluma",
-                "nombre": "la Pluma de Roc"
+                "nombre": "la Pluma de Viento"
             }
         ],
-        "escalado": {
-            "vidaPorJugador": 0.7,
-            "danoPorJugador": 0.15
-        },
         "itemMazmorra": {
             "id": "pulsera",
-            "nombre": "el Brazalete de Fuerza"
+            "nombre": "el Brazalete del Titán"
         },
         "trofeo": {
             "id": "lampara_del_genio",
             "nombre": "la Lámpara del Genio"
         },
-        "oroJefe": 700,
+        "oroJefe": 500,
         "musica": {
             "pistas": [
                 "/music/mazmorras/botella/1.mp3",
                 "/music/mazmorras/botella/2.mp3",
                 "/music/mazmorras/botella/3.mp3"
             ],
+            "pelea": "/music/combate/sala-ruinas.mp3",
             "combate": "/music/mazmorras/botella/combate.mp3"
         }
     },
     {
         "id": "rostro",
-        "nombre": "Santuario del Rostro",
+        "nombre": "Santuario de las Máscaras",
         "descripcion": "Un santuario de piedra tallado con caras. Las estatuas son demasiado pesadas, las baldosas no se quedan quietas y en el fondo una cara enorme mira desde el piso. Dicen que guarda un brazalete que levanta hasta las estatuas.",
+        "orden": 6,
+        "nivelEntrada": 28,
+        "sube": 32,
+        "puerta": {
+            "map": 16,
+            "x": 49,
+            "y": 52,
+            "donde": "el desierto, al sur de las Pirámides"
+        },
         "nivelMinimo": 25,
         "maxJugadores": 5,
-        "soloDesarrollo": true,
-        "piedraNpc": 9725,
         "mapas": [
             560,
             561,
@@ -258,35 +279,31 @@
             }
         ],
         "regreso": {
-            "map": 34,
-            "x": 50,
-            "y": 52
+            "map": 16,
+            "x": 49,
+            "y": 54
         },
         "requiere": [
             {
                 "id": "pulsera",
-                "nombre": "el Brazalete de Fuerza"
+                "nombre": "el Brazalete del Titán"
             },
             {
                 "id": "pluma",
-                "nombre": "la Pluma de Roc"
+                "nombre": "la Pluma de Viento"
             },
             {
                 "id": "botas_de_pegaso",
-                "nombre": "las Botas de Pegaso"
+                "nombre": "las Botas del Vendaval"
             },
             {
                 "id": "gancho",
                 "nombre": "el Gancho"
             }
         ],
-        "escalado": {
-            "vidaPorJugador": 0.7,
-            "danoPorJugador": 0.15
-        },
         "itemMazmorra": {
             "id": "pulsera_poderosa",
-            "nombre": "el Brazalete de Fuerza nivel 2"
+            "nombre": "el Brazalete del Titán nivel 2"
         },
         "trofeo": {
             "id": "mascara_de_piedra",
@@ -299,17 +316,25 @@
                 "/music/mazmorras/rostro/2.mp3",
                 "/music/mazmorras/rostro/3.mp3"
             ],
+            "pelea": "/music/combate/sala-ruinas.mp3",
             "combate": "/music/mazmorras/rostro/combate.mp3"
         }
     },
     {
         "id": "fauces",
-        "nombre": "Fauces del Bagre",
-        "descripcion": "Una cueva marina con forma de bagre, en la bahía. Adentro hay agua, cornisas y pozos, y un esqueleto espadachín que se lleva lo que encontrás. Dicen que al fondo vive una anguila que asoma por las paredes.",
+        "nombre": "Fosas de la Anguila",
+        "descripcion": "Una cueva marina de pozos hondos, en la bahía. Adentro hay agua, cornisas y pozos, y un esqueleto espadachín que se lleva lo que encontrás. Dicen que al fondo vive una anguila que asoma por las paredes.",
+        "orden": 5,
+        "nivelEntrada": 24,
+        "sube": 28,
+        "puerta": {
+            "map": 63,
+            "x": 43,
+            "y": 52,
+            "donde": "la bahía de Lindos"
+        },
         "nivelMinimo": 25,
         "maxJugadores": 5,
-        "soloDesarrollo": true,
-        "piedraNpc": 9726,
         "mapas": [
             570,
             571,
@@ -333,9 +358,9 @@
             }
         ],
         "regreso": {
-            "map": 34,
-            "x": 50,
-            "y": 52
+            "map": 63,
+            "x": 43,
+            "y": 54
         },
         "requiere": [
             {
@@ -344,17 +369,13 @@
             },
             {
                 "id": "pluma",
-                "nombre": "la Pluma de Roc"
+                "nombre": "la Pluma de Viento"
             },
             {
                 "id": "pulsera",
-                "nombre": "el Brazalete de Fuerza"
+                "nombre": "el Brazalete del Titán"
             }
         ],
-        "escalado": {
-            "vidaPorJugador": 0.7,
-            "danoPorJugador": 0.15
-        },
         "itemMazmorra": {
             "id": "gancho",
             "nombre": "el Gancho"
@@ -370,17 +391,25 @@
                 "/music/mazmorras/fauces/2.mp3",
                 "/music/mazmorras/fauces/3.mp3"
             ],
+            "pelea": "/music/combate/sala-agua.mp3",
             "combate": "/music/mazmorras/fauces/combate.mp3"
         }
     },
     {
         "id": "torre",
-        "nombre": "Torre del Águila",
+        "nombre": "Torre de la Tormenta",
         "descripcion": "Una torre de piedra de cuatro pisos, con un águila gigante en lo más alto. Adentro hay cornisas sobre el vacío, pilares que sostienen el piso de arriba y un flautista que llama a sus murciélagos. Dicen que el escudo que se guarda ahí rebota lo que le tiran.",
+        "orden": 7,
+        "nivelEntrada": 31,
+        "sube": 36,
+        "puerta": {
+            "map": 17,
+            "x": 49,
+            "y": 52,
+            "donde": "el desierto, camino a Lindos"
+        },
         "nivelMinimo": 25,
         "maxJugadores": 5,
-        "soloDesarrollo": true,
-        "piedraNpc": 9727,
         "mapas": [
             580,
             581,
@@ -405,28 +434,24 @@
             }
         ],
         "regreso": {
-            "map": 34,
-            "x": 50,
-            "y": 52
+            "map": 17,
+            "x": 49,
+            "y": 54
         },
         "requiere": [
             {
                 "id": "pluma",
-                "nombre": "la Pluma de Roc"
+                "nombre": "la Pluma de Viento"
             },
             {
                 "id": "pulsera",
-                "nombre": "el Brazalete de Fuerza"
+                "nombre": "el Brazalete del Titán"
             },
             {
                 "id": "gancho",
                 "nombre": "el Gancho"
             }
         ],
-        "escalado": {
-            "vidaPorJugador": 0.7,
-            "danoPorJugador": 0.15
-        },
         "itemMazmorra": {
             "id": "campo_de_proteccion",
             "nombre": "el Campo de Protección"
@@ -442,7 +467,143 @@
                 "/music/mazmorras/torre/2.mp3",
                 "/music/mazmorras/torre/3.mp3"
             ],
+            "pelea": "/music/combate/sala-torre.mp3",
             "combate": "/music/mazmorras/torre/combate.mp3"
+        }
+    },
+    {
+        "id": "montana",
+        "nombre": "Montaña de Ceniza",
+        "descripcion": "Un volcán que nunca se apaga, con cara de pocos amigos. Adentro hay lagunas de lava, rocas que ruedan y viejos conocidos con ganas de revancha. Dicen que guarda un polvo que prende fuego lo que toca.",
+        "orden": 8,
+        "nivelEntrada": 35,
+        "sube": 38,
+        "puerta": {
+            "map": 21,
+            "x": 74,
+            "y": 58,
+            "donde": "el desierto, al sudeste de la Pirámide"
+        },
+        "nivelMinimo": 35,
+        "maxJugadores": 5,
+        "mapas": [
+            540,
+            541,
+            542
+        ],
+        "entrada": {
+            "map": 540,
+            "x": 43,
+            "y": 91
+        },
+        "salidas": [
+            {
+                "map": 540,
+                "x": 41,
+                "y": 93
+            },
+            {
+                "map": 542,
+                "x": 53,
+                "y": 13
+            }
+        ],
+        "regreso": {
+            "map": 21,
+            "x": 74,
+            "y": 60
+        },
+        "requiere": [
+            {
+                "id": "pluma",
+                "nombre": "la Pluma de Viento"
+            },
+            {
+                "id": "pulsera",
+                "nombre": "el Brazalete del Titán"
+            },
+            {
+                "id": "gancho",
+                "nombre": "el Gancho"
+            }
+        ],
+        "itemMazmorra": {
+            "id": "polvo_de_fuego",
+            "nombre": "el Polvo de Fuego"
+        },
+        "trofeo": {
+            "id": "corazon_de_magma",
+            "nombre": "el Corazón de Magma"
+        },
+        "oroJefe": 1000,
+        "musica": {
+            "pistas": [
+                "/music/mazmorras/montana/1.mp3",
+                "/music/mazmorras/montana/2.mp3",
+                "/music/mazmorras/montana/3.mp3"
+            ],
+            "pelea": "/music/combate/sala-cueva.mp3",
+            "combate": "/music/mazmorras/montana/combate.mp3"
+        }
+    },
+    {
+        "id": "gruta",
+        "nombre": "Gruta del Abisal",
+        "descripcion": "Una gruta inundada. Lo que vive en el fondo embiste contra las paredes y hace caer el techo. Dicen que alguien dejó unas Patas de rana para poder volver.",
+        "orden": 4,
+        "nivelEntrada": 20,
+        "sube": 25,
+        "puerta": {
+            "map": 61,
+            "x": 31,
+            "y": 81,
+            "donde": "la costa del puerto de Banderbill"
+        },
+        "nivelMinimo": 20,
+        "maxJugadores": 5,
+        "mapas": [
+            510,
+            511
+        ],
+        "entrada": {
+            "map": 510,
+            "x": 50,
+            "y": 64
+        },
+        "salidas": [
+            {
+                "map": 510,
+                "x": 55,
+                "y": 64
+            },
+            {
+                "map": 511,
+                "x": 50,
+                "y": 31
+            }
+        ],
+        "regreso": {
+            "map": 61,
+            "x": 31,
+            "y": 83
+        },
+        "itemMazmorra": {
+            "id": "patas_de_rana",
+            "nombre": "Patas de rana"
+        },
+        "trofeo": {
+            "id": "escama_del_abisal",
+            "nombre": "la Escama del Abisal"
+        },
+        "oroJefe": 750,
+        "musica": {
+            "pistas": [
+                "/music/mazmorras/prueba/1.mp3",
+                "/music/mazmorras/prueba/2.mp3",
+                "/music/mazmorras/prueba/3.mp3"
+            ],
+            "pelea": "/music/combate/sala-agua.mp3",
+            "combate": "/music/mazmorras/prueba/combate.mp3"
         }
     }
 ]

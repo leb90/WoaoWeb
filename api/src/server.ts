@@ -64,6 +64,7 @@ import {
     consumeGameTicket,
     createCharacterForSession,
     createGameTicket,
+    changeCharacterLookForSession,
     deleteCharacterForSession,
     getPasswordResetStatus,
     getPublicSessionByToken,
@@ -1514,6 +1515,26 @@ app.delete("/auth/characters/:characterId", async (request, response) => {
                   : message === "No se puede borrar un personaje baneado"
                     ? 403
                     : 500;
+        response.status(status).json({ error: message });
+    }
+});
+
+app.post("/auth/characters/:characterId/look", async (request, response) => {
+    try {
+        const token = getBearerToken(request);
+        const session = token
+            ? await changeCharacterLookForSession(token, String(request.params.characterId ?? ""), request.body)
+            : null;
+
+        if (!session) {
+            response.status(401).json({ error: "Unauthorized" });
+            return;
+        }
+
+        response.json(session);
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unexpected error";
+        const status = message.includes("conectado") ? 409 : message === "Personaje invalido" || message.startsWith("Esa cara") ? 400 : 500;
         response.status(status).json({ error: message });
     }
 });

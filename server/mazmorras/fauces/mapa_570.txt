@@ -1,4 +1,4 @@
-nombre: Fauces del Bagre
+nombre: Fosas de la Anguila
 musica: 15
 restringir: GM
 origen: 11,12

@@ -1,4 +1,4 @@
-nombre: Cueva de la Cola (galerías)
+nombre: Madriguera del Ciempiés (galerías)
 musica: 15
 restringir: GM
 origen: 10,10

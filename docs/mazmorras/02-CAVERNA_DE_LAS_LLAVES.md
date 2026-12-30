@@ -1,17 +1,17 @@
-# Caverna de las Llaves
+# Caverna de los Cerrojos
 
 Fecha: 2026-10-26. Estado: **hecha, en desarrollo** hasta que exista la mazmorra de la pluma (cómo quedó: [../MAZMORRAS.md](../MAZMORRAS.md), sección 8). El sistema (instancias, grupo, ítems de mazmorra, mecánicas) está en [../MAZMORRAS.md](../MAZMORRAS.md); la mazmorra 1, en [01-GRUTA_DEL_ABISAL.md](01-GRUTA_DEL_ABISAL.md).
 
-**Lugar en la serie:** es la cuarta, después de la mazmorra de la pluma, como en el original (ver [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md)). Adentro hace falta saltar con la pluma. Hasta que exista la mazmorra que la da, la Caverna queda en desarrollo: entra un GM, y la pluma se da a mano para probar.
+**Lugar en la serie:** es la tercera, después de la Gruta del Genio, como en el original (ver [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md)). Adentro hace falta saltar con la pluma. Hasta que exista la mazmorra que la da, la Caverna queda en desarrollo: entra un GM, y la pluma se da a mano para probar.
 
 Adaptación de la **Cueva de las Llaves** (*Key Cavern*) de *Link's Awakening*. No se copia baldosa por baldosa: se respeta la estructura jugable, que es esta:
 - muchas llaves chicas, que obligan a recorrer todo;
 - el minijefe abre el camino al ítem;
-- el ítem (las Botas de Pegaso del original) da velocidad;
+- el ítem (las Botas del Vendaval del original) da velocidad;
 - con la velocidad se abre la segunda mitad: lo que caminando no se alcanza, se rompe o se cruza a tiempo;
 - las escaleras con letra funcionan como atajos entre las dos mitades.
 
-![Plano de la Caverna de las Llaves](02-caverna-de-las-llaves.png)
+![Plano de la Caverna de los Cerrojos](02-caverna-de-las-llaves.png)
 
 ## 1. Cómo funciona el original
 
@@ -38,7 +38,7 @@ Lo leímos sala por sala en el mapa del pedido.
 
 | Mapa | Nombre | Qué entra |
 |---|---|---|
-| **520** | Caverna de las Llaves | El ala oeste: una cuadrícula de 4 × 8 salas de 16 × 12 baldosas (64 × 96). En el lado libre (unas 30 columnas) va el Pasaje del aplastador (C → D). |
+| **520** | Caverna de los Cerrojos | El ala oeste: una cuadrícula de 4 × 8 salas de 16 × 12 baldosas (64 × 96). En el lado libre (unas 30 columnas) va el Pasaje del aplastador (C → D). |
 | **521** | Ala del Ojo | El ala este: 3 × 4 salas de 16 × 12 (48 × 48). |
 | **522** | Cámara del Ojo | La arena del jefe (unas 32 × 26), la sala del trofeo y el portal de salida. Va aparte, como la Guarida de la Gruta, porque es una sala con evento y combate de hasta 5 jugadores. |
 
@@ -72,7 +72,7 @@ Celda = (columna, fila); la fila 0 es la de arriba. Los números de sector son l
 | Pilares | (2,0) | 3 | — | De presión | Pasillos entre pilares |
 | Noreste | (3,0) | 3 | Cofre de 50 de oro | — | — |
 | Serpientes | (2,1) | 10 | **Minijefe: Serpientes Gemelas** | Minijefe | Se cierra al entrar |
-| Botas | (3,1) | 5 | Altar: **Botas de Pegaso** (ítem de mazmorra); la salida está tapada por cristales | — | Bloques de cristal |
+| Botas | (3,1) | 5 | Altar: **Botas del Vendaval** (ítem de mazmorra); la salida está tapada por cristales | — | Bloques de cristal |
 | Pasaje del aplastador | lado libre | 11 | **Escalera C** → **escalera D** | — | Aplastadores, piso que se desmorona, pinchos |
 
 ### Mapa 521 (este)
@@ -99,8 +99,8 @@ Celda = (columna, fila); la fila 0 es la de arriba. Los números de sector son l
    - **L2** (Sala A → Gran sala): **brújula**. La Llave del jefe se ve pero no se alcanza.
    - Al norte, el Mapa (**mapa**) y la rama superior: Estatuas, Nido, Llave alta (**K3**), Pilares y Noreste (oro).
 2. **Minijefe y botas:**
-   - **L3** (Mapa → Serpientes): la sala se cierra. Las **Serpientes Gemelas** pelean de a dos: si una queda sola, se enfurece y la otra revive a los 15 s, así que hay que bajarlas juntas.
-   - Al este, el altar con las **Botas de Pegaso**. La salida está tapada por cristales: el primer uso de la Carrera es para salir.
+   - **L3** (Mapa → Serpientes): la sala se cierra. Las **Serpientes Gemelas** se tragan lo que encuentran: solo caen tragando tres bombas cada una.
+   - Al este, el altar con las **Botas del Vendaval**. La salida está tapada por cristales: el primer uso de la Carrera es para salir.
 3. **Con las botas** (en cualquier orden):
    - Llave del jefe: se aprieta la placa y, corriendo, se cruza el puente que se desmorona antes de que se cierre la reja: **llave del jefe**.
    - Escalera A → ala este: Cristal (romper los cristales: **K4**) y Abismo (correr y saltar al llegar al borde: **K5**).
@@ -137,7 +137,7 @@ Cualquier llave chica abre cualquier puerta con llave. Antes de las botas hay 3 
 Además hay atajos de un solo sentido: Oeste → Pasillo largo → Entrada, Sala B → Sala A y Antesala → Agujeros. También hay un portal de salida en la Entrada y otro después del jefe.
 
 ### Recompensas
-- **Principal: Botas de Pegaso** (sección 6), en el altar después del minijefe.
+- **Principal: Botas del Vendaval** (sección 6), en el altar después del minijefe.
 - **Secundarias:**
   - el mapa, la brújula y la losa;
   - 200 de oro en Los 200 (puzzle de placa);
@@ -146,19 +146,20 @@ Además hay atajos de un solo sentido: Oeste → Pasillo largo → Entrada, Sala
 
 ### Minijefe y jefe
 
-| Jefe: Ojo Viscoso (cuerpo del Beholder) | Minijefe: Serpientes Gemelas (cuerpo de la Serpiente) |
+| Jefe: Ojo Vigía (cuerpo del Beholder) | Minijefe: Serpientes Gemelas (cuerpo de la Serpiente) |
 |---|---|
-| ![Ojo Viscoso](jefes/ojo-viscoso.png) | ![Serpientes Gemelas](jefes/serpientes-gemelas.png) |
+| ![Ojo Vigía](jefes/ojo-viscoso.png) | ![Serpientes Gemelas](jefes/serpientes-gemelas.png) |
 
 Son capturas del juego, con las criaturas de AO de las que toman el cuerpo; las plantillas con nombre, vida y fases propias se hacen al armar la mazmorra.
 
 - **Minijefe: Serpientes Gemelas**, en la sala de las Serpientes (520).
-  - Son las serpientes del original, con el cuerpo de la Serpiente de AO.
-  - Pelean de a dos. Si una muere, la otra se enfurece (más rápida) y la muerta revive a los 15 s, salvo que la otra caiga antes. Para un grupo es coordinar el daño; jugando solo, bajarlas parejas.
+  - Son las Dodongo Snakes del original: gordas, con la boca enorme. Los golpes no les hacen nada.
+  - Se tragan la bomba que les queda adelante de la boca y se hinchan. Con tres cada una, revientan.
   - La sala se cierra hasta vencerlas.
-- **Jefe: Ojo Viscoso**, en la Cámara del Ojo (522), con el cuerpo del Beholder.
-  - **Fase 1:** flota en el centro, no se le puede pegar y tira rayos a distancia. La arena tiene 4 paredes resquebrajadas: el que se estrella contra una con la Carrera la hace temblar, y el ojo cae y queda aturdido 6 s. Ahí se le pega.
-  - **Fase 2 (al 50 %):** se parte en dos ojos más chicos y rápidos. Si uno muere y el otro sigue vivo 10 s después, el muerto vuelve. Igual que con las serpientes, hay que bajarlos juntos.
+- **Jefe: Ojo Vigía**, en la Cámara del Ojo (522), con el cuerpo del Beholder.
+  - Es el Slime Eye del original. Cuelga del techo y gotea mocos; el que se estrella contra una pared con la Carrera lo hace caer.
+  - En el piso los golpes no lo lastiman: lo estiran. Bien estirado, hay que pasarle por el medio con la Carrera, y se parte en dos.
+  - Los dos Ojos Menores saltan por la sala y de vez en cuando caen desde arriba. Al vencer a los dos se abre la sala.
   - Es la pista de la losa: "El ojo no baja por las buenas. Despertalo con el estruendo de una carrera contra sus paredes."
 
 ### Trampas
@@ -183,7 +184,7 @@ Son plantillas nuevas con cuerpos que ya existen en AO. Hay cuatro roles, como e
 
 Pasean en 3 × 3 cuando no persiguen a nadie, como en la mazmorra de prueba. La dificultad escala con el tamaño del grupo (ver [../MAZMORRAS.md](../MAZMORRAS.md), 3.3).
 
-## 6. El ítem: Botas de Pegaso
+## 6. El ítem: Botas del Vendaval
 
 **Nombre:** propuesta. Como en la Gruta (las Aletas del original pasaron a ser Patas de rana), se puede cambiar.
 
@@ -216,7 +217,7 @@ Andaba bien. Lo que le faltaba era el aspecto de Zelda, y es lo que se suma ahor
 ## 7. La pluma (salto)
 
 La da la mazmorra 1 del original. Acá se usa, así que el salto queda programado con esta mazmorra. Cuando se haga la mazmorra que la entrega, se le pasa.
-- **Nombre:** Pluma de Roc (propuesta). Es un ítem de mazmorra y solo funciona adentro.
+- **Nombre:** Pluma de Viento (propuesta). Es un ítem de mazmorra y solo funciona adentro.
 - **Qué hace:** salta en la dirección en la que mira, en arco, con la sombra en el piso.
   - **Parado o caminando:** cae 2 baldosas adelante, así que pasa por encima de 1 baldosa de pozo, lava, pinchos o piso que se desmorona.
   - **Corriendo con las botas:** cae 3 baldosas adelante, por encima de 2 (el salto largo del original).
@@ -261,10 +262,10 @@ Las de la mazmorra 1 (llaves, salas que se cierran, pozos, placas, bloques, losa
 
 | Tema | Propuesta |
 |---|---|
-| Nombre de la mazmorra | Caverna de las Llaves |
-| Ítem | Botas de Pegaso, con la Carrera de la sección 6 |
-| Minijefe y jefe | Serpientes Gemelas (Serpiente) y Ojo Viscoso (Beholder) |
+| Nombre de la mazmorra | Caverna de los Cerrojos |
+| Ítem | Botas del Vendaval, con la Carrera de la sección 6 |
+| Minijefe y jefe | Serpientes Gemelas (Serpiente) y Ojo Vigía (Beholder) |
 | Trofeo | Iris del Ojo |
 | Gráficos | Piso de tierra y paredes de roca de las cuevas de AO |
-| Pluma | Pluma de Roc, con el salto de la sección 7 |
-| Orden en la serie | Cuarta, después de la mazmorra de la pluma (ver [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md)) |
+| Pluma | Pluma de Viento, con el salto de la sección 7 |
+| Orden en la serie | Tercera, como en el original (ver [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md)) |

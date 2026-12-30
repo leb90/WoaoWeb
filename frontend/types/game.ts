@@ -81,6 +81,12 @@ export interface BodyData {
     "4": number; // South direction
     headOffsetX: number;
     headOffsetY: number;
+    // Píxeles que se corre hacia abajo (hojas con aire debajo de los pies).
+    baja?: number;
+    // Se mueve aunque la criatura esté quieta (lo que vuela, lo que arde, las poses).
+    vivo?: number;
+    // Con qué cuerpo sigue cuando se mueve por primera vez (el murciélago dormido en su estatua).
+    alMover?: number;
 }
 
 // Head data structure from heads.json

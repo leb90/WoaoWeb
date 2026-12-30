@@ -1,13 +1,14 @@
 {
     "criaturas": {
-        "m": 566,
-        "s": 504,
-        "b": 505,
-        "k": 508,
-        "d": 567,
+        "m": 9888,
+        "s": 9890,
+        "b": 9891,
+        "k": 9892,
+        "d": 9893,
         "e": 9730,
         "g": 9731,
-        "o": 9732
+        "o": 9732,
+        "h": 9911
     },
     "plantillas": {
         "9730": {
@@ -25,7 +26,8 @@
             "gold": 15,
             "drop": [],
             "desc": "Una estatua de piedra. Parece que te mira.",
-            "despierta": 2
+            "despierta": 2,
+            "idBody": 635
         },
         "9731": {
             "base": 504,
@@ -40,14 +42,14 @@
             "exp": 1600,
             "gold": 120,
             "drop": [],
-            "desc": "Nunca se la ve sola.",
-            "pareja": "serpientes",
-            "revivirMs": 15000,
-            "minijefe": true
+            "desc": "Se traga las bombas que le pongan cerca. Los golpes no le hacen nada.",
+            "minijefe": true,
+            "idBody": 667,
+            "glotona": true
         },
         "9732": {
             "base": 537,
-            "name": "Ojo Viscoso",
+            "name": "Ojo Vigía",
             "hp": 4000,
             "maxHp": 4000,
             "minHit": 35,
@@ -55,13 +57,10 @@
             "exp": 6000,
             "gold": 400,
             "drop": [],
-            "desc": "Un ojo enorme que flota en la oscuridad de la caverna.",
-            "flota": true,
-            "divide": {
-                "npc": 9733,
-                "cantidad": 2
-            },
-            "jefe": true
+            "desc": "Un ojo enorme que cuelga del techo de la caverna.",
+            "jefe": true,
+            "idBody": 669,
+            "historiaJefe": "ojo"
         },
         "9733": {
             "base": 537,
@@ -70,24 +69,458 @@
             "maxHp": 1000,
             "minHit": 20,
             "maxHit": 55,
-            "exp": 1500,
-            "gold": 100,
+            "exp": 3000,
+            "gold": 200,
             "drop": [],
             "desc": "La mitad de un ojo, y furioso.",
-            "pareja": "ojos",
-            "revivirMs": 10000,
-            "jefe": true
+            "jefe": true,
+            "idBody": 737
+        },
+        "9890": {
+            "base": 504,
+            "name": "Serpiente",
+            "idBody": 663
+        },
+        "9891": {
+            "base": 505,
+            "name": "Goblin",
+            "idBody": 664
+        },
+        "9892": {
+            "base": 508,
+            "name": "Esqueleto Guerrero",
+            "idBody": 665
+        },
+        "9893": {
+            "base": 567,
+            "name": "Duende Mágico",
+            "idBody": 666
+        },
+        "9911": {
+            "base": 504,
+            "name": "Serpiente Gemela",
+            "hp": 900,
+            "maxHp": 900,
+            "minHit": 18,
+            "maxHit": 40,
+            "def": 8,
+            "poderAtaque": 70,
+            "poderEvasion": 40,
+            "exp": 1600,
+            "gold": 120,
+            "drop": [],
+            "desc": "Se traga las bombas que le pongan cerca. Los golpes no le hacen nada.",
+            "minijefe": true,
+            "idBody": 667,
+            "glotona": true
         }
     },
     "losas": {
         "520": [
-            "El ojo no baja por las buenas. Despertalo con el estruendo de una carrera contra sus paredes."
+            "El ojo cuelga donde no llegás. Sacudile el techo con una carrera contra la pared; en el piso estiralo a golpes, y cuando esté finito, pasale por el medio."
         ]
     },
     "oro": 50,
     "oroGrande": 200,
     "trampa": [
-        508,
-        508
-    ]
+        9892,
+        9892
+    ],
+    "graficos": {
+        "piso": 48237,
+        "paredes": {
+            "arriba": {
+                "grh": 48253,
+                "ancho": 11,
+                "alto": 3
+            },
+            "abajo": {
+                "grh": 48286,
+                "ancho": 11,
+                "alto": 3
+            },
+            "izquierda": {
+                "grh": 48319,
+                "ancho": 3,
+                "alto": 10
+            },
+            "derecha": {
+                "grh": 48349,
+                "ancho": 3,
+                "alto": 10
+            },
+            "no": {
+                "grh": 48379,
+                "ancho": 6,
+                "alto": 6
+            },
+            "ne": {
+                "grh": 48415,
+                "ancho": 6,
+                "alto": 6
+            },
+            "so": {
+                "grh": 48451,
+                "ancho": 6,
+                "alto": 6
+            },
+            "se": {
+                "grh": 48487,
+                "ancho": 6,
+                "alto": 6
+            }
+        },
+        "pozo": 48523,
+        "muro": 48571,
+        "agua": 43873,
+        "aguaOrilla": 44016
+    },
+    "piel": {
+        "objetos": {
+            "portal": {
+                "id": 1923,
+                "name": "Portal",
+                "grh": 44415
+            },
+            "portalAtajo": {
+                "id": 1924,
+                "name": "Portal",
+                "grh": 44424
+            },
+            "cofreJefe": {
+                "id": 1925,
+                "name": "Cofre del jefe",
+                "grh": 44302
+            },
+            "cofreJefeAbierto": {
+                "id": 1926,
+                "name": "Cofre del jefe abierto",
+                "grh": 44305
+            },
+            "puerta_abierta": {
+                "id": 2004,
+                "name": "Puerta de los cerrojos",
+                "grh": 48875
+            },
+            "puerta_cerrada": {
+                "id": 2005,
+                "name": "Puerta de los cerrojos",
+                "grh": 48876
+            },
+            "puerta_llave": {
+                "id": 2006,
+                "name": "Puerta de los cerrojos",
+                "grh": 48877
+            },
+            "puerta_jefe": {
+                "id": 2007,
+                "name": "Puerta de los cerrojos",
+                "grh": 48878
+            },
+            "puerta_reja": {
+                "id": 2008,
+                "name": "Puerta de los cerrojos",
+                "grh": 48879
+            },
+            "puerta_unica": {
+                "id": 2009,
+                "name": "Puerta de los cerrojos",
+                "grh": 48880
+            },
+            "lateral_abierta_izquierda": {
+                "id": 2010,
+                "name": "Puerta de los cerrojos",
+                "grh": 48881
+            },
+            "lateral_abierta_derecha": {
+                "id": 2011,
+                "name": "Puerta de los cerrojos",
+                "grh": 48882
+            },
+            "lateral_cerrada_izquierda": {
+                "id": 2012,
+                "name": "Puerta de los cerrojos",
+                "grh": 48883
+            },
+            "lateral_cerrada_derecha": {
+                "id": 2013,
+                "name": "Puerta de los cerrojos",
+                "grh": 48884
+            },
+            "lateral_llave_izquierda": {
+                "id": 2014,
+                "name": "Puerta de los cerrojos",
+                "grh": 48885
+            },
+            "lateral_llave_derecha": {
+                "id": 2015,
+                "name": "Puerta de los cerrojos",
+                "grh": 48886
+            },
+            "lateral_jefe_izquierda": {
+                "id": 2016,
+                "name": "Puerta de los cerrojos",
+                "grh": 48887
+            },
+            "lateral_jefe_derecha": {
+                "id": 2017,
+                "name": "Puerta de los cerrojos",
+                "grh": 48888
+            },
+            "lateral_reja_izquierda": {
+                "id": 2018,
+                "name": "Puerta de los cerrojos",
+                "grh": 48889
+            },
+            "lateral_reja_derecha": {
+                "id": 2019,
+                "name": "Puerta de los cerrojos",
+                "grh": 48890
+            },
+            "lateral_unica_izquierda": {
+                "id": 2020,
+                "name": "Puerta de los cerrojos",
+                "grh": 48891
+            },
+            "lateral_unica_derecha": {
+                "id": 2021,
+                "name": "Puerta de los cerrojos",
+                "grh": 48892
+            },
+            "rajada_arriba": {
+                "id": 2193,
+                "name": "Pared rajada",
+                "grh": 53023
+            },
+            "rajada_abajo": {
+                "id": 2194,
+                "name": "Pared rajada",
+                "grh": 53024
+            },
+            "rajada_izquierda": {
+                "id": 2195,
+                "name": "Pared rajada",
+                "grh": 53025
+            },
+            "rajada_derecha": {
+                "id": 2196,
+                "name": "Pared rajada",
+                "grh": 53026
+            },
+            "escaleraBaja": {
+                "id": 2022,
+                "name": "Escalera de los cerrojos",
+                "grh": 48893
+            },
+            "escaleraSube": {
+                "id": 2023,
+                "name": "Escalera de los cerrojos",
+                "grh": 48894
+            },
+            "fina_fina_abierta": {
+                "id": 2121,
+                "name": "Puerta de los cerrojos",
+                "grh": 50729
+            },
+            "fina_fina_cerrada": {
+                "id": 2122,
+                "name": "Puerta de los cerrojos",
+                "grh": 50730
+            },
+            "fina_fina_llave": {
+                "id": 2123,
+                "name": "Puerta de los cerrojos",
+                "grh": 50731
+            },
+            "fina_fina_jefe": {
+                "id": 2124,
+                "name": "Puerta de los cerrojos",
+                "grh": 50732
+            },
+            "fina_fina_reja": {
+                "id": 2125,
+                "name": "Puerta de los cerrojos",
+                "grh": 50733
+            },
+            "fina_fina_unica": {
+                "id": 2126,
+                "name": "Puerta de los cerrojos",
+                "grh": 50734
+            },
+            "fina_fina_unica_sur": {
+                "id": 2127,
+                "name": "Puerta de los cerrojos",
+                "grh": 50735
+            },
+            "fina_porton_abierta": {
+                "id": 2128,
+                "name": "Puerta de los cerrojos",
+                "grh": 50736
+            },
+            "fina_porton_cerrada": {
+                "id": 2129,
+                "name": "Puerta de los cerrojos",
+                "grh": 50737
+            },
+            "fina_porton_llave": {
+                "id": 2130,
+                "name": "Puerta de los cerrojos",
+                "grh": 50738
+            },
+            "fina_porton_jefe": {
+                "id": 2131,
+                "name": "Puerta de los cerrojos",
+                "grh": 50739
+            },
+            "fina_porton_reja": {
+                "id": 2132,
+                "name": "Puerta de los cerrojos",
+                "grh": 50740
+            },
+            "fina_porton_unica_este": {
+                "id": 2133,
+                "name": "Puerta de los cerrojos",
+                "grh": 50741
+            },
+            "fina_porton_unica_oeste": {
+                "id": 2134,
+                "name": "Puerta de los cerrojos",
+                "grh": 50742
+            },
+            "fina_muro_rajado": {
+                "id": 2135,
+                "name": "Pared rajada",
+                "grh": 50743
+            },
+            "fina_muro_rajado_vertical": {
+                "id": 2136,
+                "name": "Pared rajada",
+                "grh": 50744
+            },
+            "fina_muro_volado": {
+                "id": 2137,
+                "name": "Pared rajada",
+                "grh": 50745
+            },
+            "fina_muro_volado_vertical": {
+                "id": 2138,
+                "name": "Pared rajada",
+                "grh": 50746
+            },
+            "bloqueCerradura": {
+                "id": 2102,
+                "name": "Bloque con cerradura",
+                "grh": 44307
+            }
+        },
+        "portal": "portal",
+        "portalAtajo": "portalAtajo",
+        "cofreJefe": {
+            "cerrado": "cofreJefe",
+            "abierto": "cofreJefeAbierto"
+        },
+        "puertas": {
+            "abierta": "puerta_abierta",
+            "sala": "puerta_cerrada",
+            "llave": "puerta_llave",
+            "jefe": "puerta_jefe",
+            "placa": "puerta_reja",
+            "tiempo": "puerta_reja",
+            "golpe": "puerta_reja",
+            "unica": "puerta_unica",
+            "bomba": "puerta_reja"
+        },
+        "puertasLaterales": {
+            "abierta": {
+                "izquierda": "lateral_abierta_izquierda",
+                "derecha": "lateral_abierta_derecha"
+            },
+            "cerrada": {
+                "izquierda": "lateral_cerrada_izquierda",
+                "derecha": "lateral_cerrada_derecha"
+            },
+            "porTipo": {
+                "llave": {
+                    "izquierda": "lateral_llave_izquierda",
+                    "derecha": "lateral_llave_derecha"
+                },
+                "jefe": {
+                    "izquierda": "lateral_jefe_izquierda",
+                    "derecha": "lateral_jefe_derecha"
+                },
+                "placa": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "tiempo": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "golpe": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "unica": {
+                    "izquierda": "lateral_unica_izquierda",
+                    "derecha": "lateral_unica_derecha"
+                },
+                "bomba": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                }
+            }
+        },
+        "rajada": {
+            "arriba": "rajada_arriba",
+            "abajo": "rajada_abajo",
+            "izquierda": "rajada_izquierda",
+            "derecha": "rajada_derecha"
+        },
+        "escaleras": {
+            "baja": "escaleraBaja",
+            "sube": "escaleraSube"
+        },
+        "finas": {
+            "frente": {
+                "abierta": "fina_fina_abierta",
+                "sala": "fina_fina_cerrada",
+                "llave": "fina_fina_llave",
+                "jefe": "fina_fina_jefe",
+                "placa": "fina_fina_reja",
+                "tiempo": "fina_fina_reja",
+                "golpe": "fina_fina_reja",
+                "norte": "fina_fina_unica",
+                "sur": "fina_fina_unica_sur",
+                "bomba": "fina_muro_rajado",
+                "rota": "fina_muro_volado"
+            },
+            "costado": {
+                "abierta": "fina_porton_abierta",
+                "sala": "fina_porton_cerrada",
+                "llave": "fina_porton_llave",
+                "jefe": "fina_porton_jefe",
+                "placa": "fina_porton_reja",
+                "tiempo": "fina_porton_reja",
+                "golpe": "fina_porton_reja",
+                "este": "fina_porton_unica_este",
+                "oeste": "fina_porton_unica_oeste",
+                "bomba": "fina_muro_rajado_vertical",
+                "rota": "fina_muro_volado_vertical"
+            }
+        },
+        "bloque": "bloqueCerradura"
+    },
+    "adornos": {
+        "grh": [
+            45871,
+            45872,
+            45873,
+            45874,
+            45875,
+            45876,
+            45877,
+            45878
+        ],
+        "cada": 24
+    }
 }

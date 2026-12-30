@@ -45,6 +45,9 @@ import {
     type DungeonParticle,
 } from "./dungeonMotion";
 import { updateDungeonBosses } from "./dungeonBoss";
+import { updateDungeonArt, wakeSleepingBody } from "./dungeonArt";
+import { entranceBlocks, updateDungeonEntrances } from "./dungeonEntrances";
+import { updateDungeonSeal } from "./dungeonSeal";
 import { isCreatureAttacking, startCreatureAttack, updateCreatureAttack } from "./creatureAttack";
 import { updateDungeonGrotto } from "./dungeonGrotto";
 import { updateDungeonShrine } from "./dungeonShrine";
@@ -52,14 +55,19 @@ import { updateDungeonShrineBosses } from "./dungeonShrineBosses";
 import { updateDungeonMaw } from "./dungeonMaw";
 import { updateDungeonMawBosses } from "./dungeonMawBosses";
 import { updateDungeonTower } from "./dungeonTower";
+import { updateDungeonAsh } from "./dungeonAsh";
 import { updateDungeonDarkness } from "./dungeonDarkness";
 import { updateDungeonTools } from "./dungeonTools";
+import { updateStory } from "./story";
+import { updateStoryBosses } from "./storyBosses";
 import {
     CHARACTER_SWING_BODY,
     CHARACTER_SWING_SHIELD,
     CHARACTER_SWING_WEAPON,
     type CharacterSnapshot,
     type DungeonDarkRoom,
+    type DungeonEntrance,
+    type StoryStatePayload,
     type EnvironmentState,
 } from "../../../lib/aowProtocol";
 import {
@@ -257,6 +265,7 @@ export interface Character {
     isClanMember?: boolean;
     color?: string;
     clan?: string;
+    titulo?: string;
     zonaSegura?: number;
     navegando?: boolean;
     stateVersion?: number;
@@ -553,6 +562,28 @@ function formatCharacterAnimationDebugLabel(character: Character): string {
     ].join("\n");
 }
 
+// Lo que se dibuja encima del mapa en cada cuadro: mazmorras y Modo Historia.
+type Decoration = (engine: Engine, now: number) => void;
+const DECORATIONS: Decoration[] = [
+    updateDungeonEntrances,
+    updateDungeonParticles,
+    updateDungeonArt,
+    updateDungeonBosses,
+    updateDungeonGrotto,
+    updateDungeonShrine,
+    updateDungeonShrineBosses,
+    updateDungeonMaw,
+    updateDungeonMawBosses,
+    updateDungeonTower,
+    updateDungeonAsh,
+    updateDungeonTools,
+    updateStoryBosses,
+    updateDungeonSeal,
+    updateStory,
+    updateDungeonDarkness,
+];
+const brokenDecorations = new Set<Decoration>();
+
 export class Engine {
     // Configuration
     engineBaseSpeed = 0.018;
@@ -615,15 +646,20 @@ export class Engine {
     dungeonSwim = false;
     // La Carrera o el salto del propio personaje (engine/dungeonMotion.ts): mientras dura no se camina ni se ataca.
     dungeonMotionUntil = 0;
+    // Está guiando la roca de la Montaña de Ceniza: las flechas la mueven a ella (engine/dungeonAsh.ts).
+    dungeonSteering = false;
     dungeonParticles: DungeonParticle[] = [];
     // El Polvo de Fuego, el Gancho y la Pulsera (engine/dungeonTools.ts): efectos en curso y lo que lleva cada uno.
     dungeonToolEffects: Array<(now: number) => boolean> = [];
-    // Temblor de la cámara (el derrumbe de la Torre del Águila): hasta cuándo y cuánto, en píxeles.
+    // Temblor de la cámara (el derrumbe de la Torre de la Tormenta): hasta cuándo y cuánto, en píxeles.
     cameraShake: { until: number; amplitude: number } | null = null;
     dungeonCarried: Map<number, Container> = new Map();
     // Las salas a oscuras del piso (engine/dungeonDarkness.ts): las manda el estado de la mazmorra.
     dungeonDarkRooms: DungeonDarkRoom[] = [];
-    dungeonDarknessLayer: Graphics | null = null;
+    // Las entradas de las mazmorras en el mundo (dungeonEntrances.ts).
+    entradas: DungeonEntrance[] = [];
+    // Modo Historia (engine/story.ts): las marcas del objetivo y cómo se ve el lugar.
+    story: StoryStatePayload | null = null;
     healthBarEntityIds: Set<number> = new Set();
     remoteEntities: Map<number, Container> = new Map();
     worldName = "";
@@ -800,6 +836,7 @@ export class Engine {
             etiqueta: snapshot.etiqueta,
             color: snapshot.color,
             clan: snapshot.clan,
+            titulo: snapshot.titulo,
             zonaSegura: snapshot.zonaSegura,
             navegando: Boolean(snapshot.navegando),
             stateVersion: snapshot.stateVersion,
@@ -902,6 +939,7 @@ export class Engine {
         }
         character.color = snapshot.color;
         character.clan = snapshot.clan;
+        character.titulo = snapshot.titulo;
         character.zonaSegura = snapshot.zonaSegura;
         character.navegando = Boolean(snapshot.navegando);
         character.stateVersion = snapshot.stateVersion;
@@ -991,8 +1029,15 @@ export class Engine {
             (layer1 >= 1505 && layer1 <= 1520) ||
             (layer1 >= 5665 && layer1 <= 5680) ||
             (layer1 >= 13547 && layer1 <= 13562) ||
-            (layer1 >= 36563 && layer1 <= 36578)
+            (layer1 >= 36563 && layer1 <= 36578) ||
+            // El agua de cada mazmorra (server/src/waterTiles.ts).
+            (layer1 >= 43857 && layer1 <= 43968)
         );
+    }
+
+    // Las orillas de esas aguas van en la capa 2 y la baldosa sigue siendo agua.
+    private isShoreGraphic(layer2: number): boolean {
+        return (layer2 >= 43969 && layer2 <= 44297) || (layer2 >= 56919 && layer2 <= 56965);
     }
 
     /**
@@ -1064,7 +1109,7 @@ export class Engine {
         const layer1 = tile?.graphics?.["1"];
         const layer2 = tile?.graphics?.["2"];
 
-        return Boolean(layer1 && this.isWaterGraphic(layer1) && !layer2);
+        return Boolean(layer1 && this.isWaterGraphic(layer1) && (!layer2 || this.isShoreGraphic(Number(layer2))));
     }
 
     // Para los reflejos (rendering/waterReflections.ts) alcanza con el agua de la capa 1, aunque la orilla tenga
@@ -1072,7 +1117,8 @@ export class Engine {
     isWaterSurfaceTile(tX: number, tY: number): boolean {
         if (!this.mapData) return false;
         const layer1 = this.getWalkTileData(tX, tY)?.graphics?.["1"];
-        return Boolean(layer1 && this.isWaterGraphic(layer1));
+        // El agua baja de la Gruta del Abisal se camina, pero también refleja.
+        return Boolean(layer1 && (this.isWaterGraphic(layer1) || (layer1 >= 56454 && layer1 <= 56469)));
     }
 
     // Get timestamp (like engine.js timestamp)
@@ -1094,6 +1140,7 @@ export class Engine {
     // Al terminar la Carrera o el salto, sigue caminando si quedó una tecla apretada.
     resumeMovementInput(): void {
         this.dungeonMotionUntil = 0;
+        this.dungeonSteering = false;
         if (this.hasQueuedMovementInput()) {
             this.scheduleMovementCheck(0);
         }
@@ -1192,6 +1239,8 @@ export class Engine {
             Math.max(0, now - character.bodyAnimationStartedAt) / speed,
         );
 
+        // Las que se hacen una vez (tirar algo, desarmarse) se quedan en el último cuadro.
+        if (bodyGraphicData.unaVez) return Math.min(elapsedFrames, frameCount - 1) + 1;
         return (elapsedFrames % frameCount) + 1;
     }
 
@@ -1556,7 +1605,7 @@ export class Engine {
         }
 
         const resolvedTile = this.resolveWalkTile(tX, tY);
-        if (!resolvedTile) {
+        if (!resolvedTile || entranceBlocks(this, resolvedTile)) {
             return false;
         }
 
@@ -1593,6 +1642,8 @@ export class Engine {
         if (!this.inDungeon || !character || character.navegando) {
             return 1;
         }
+        // Los que viven en el agua (El Abisal) se dibujan enteros.
+        if ((this.bodiesDB?.[String(character.idBody)] as { nada?: number } | undefined)?.nada) return 1;
         return this.isWaterTile(character.pos.x, character.pos.y) ? 0.55 : 1;
     }
 
@@ -2103,11 +2154,22 @@ export class Engine {
         }
     }
 
+    // La flecha apretada va al server como un giro: él decide si la roca puede ir para ese lado.
+    private steerRock(direccion: number, now: number): void {
+        const waitMs = 110 - (now - this.timeWalk);
+        if (waitMs <= 0) {
+            this.timeWalk = now;
+            this.sendHeadingPacket?.(direccion);
+        }
+        this.scheduleMovementCheck(waitMs > 0 ? waitMs : 110);
+    }
+
     // Move to (like engine.js moveTo)
     moveTo(userId: number, direccion: number): void {
         const currentTime = this.timestamp();
 
         if (this.dungeonMotionUntil > currentTime) {
+            if (this.dungeonSteering) this.steerRock(direccion, currentTime);
             return;
         }
 
@@ -2268,16 +2330,15 @@ export class Engine {
         this.timerTicksPerFrame = this.delta * this.engineBaseSpeed;
         this.showNextFrame(now);
         this.updateRemoteEntityMovement(now);
-        updateDungeonParticles(this, now);
-        updateDungeonBosses(this, now);
-        updateDungeonGrotto(this, now);
-        updateDungeonShrine(this, now);
-        updateDungeonShrineBosses(this, now);
-        updateDungeonMaw(this, now);
-        updateDungeonMawBosses(this, now);
-        updateDungeonTower(this, now);
-        updateDungeonTools(this, now);
-        updateDungeonDarkness(this);
+        for (const update of DECORATIONS) {
+            // Un adorno que falla no puede frenar el juego.
+            try {
+                update(this, now);
+            } catch (error) {
+                if (!brokenDecorations.has(update)) console.error("Falló un efecto de mazmorra o de historia.", error);
+                brokenDecorations.add(update);
+            }
+        }
     }
 
     updateRemoteEntityMovement(now: number): void {
@@ -2321,6 +2382,7 @@ export class Engine {
 
             syncCharacterContainerToRenderRow(this, entity, container);
             updateCreatureAttack(this, entity, now);
+            if (entity.moving) wakeSleepingBody(this, entity);
 
             const direction = entity.heading.toString();
             const bodyData = getLayoutBodyData(
@@ -2352,7 +2414,7 @@ export class Engine {
 
             if (bodyGraphicData && this.delta > 0) {
                 const shouldAnimateBody =
-                    entity.moving || isDungeonCharging(entity, now) || isCreatureAttacking(entity, now);
+                    entity.moving || Boolean(bodyData?.vivo) || isDungeonCharging(entity, now) || isCreatureAttacking(entity, now);
 
                 if (shouldAnimateBody) {
                     entity.frameCounter = this.getBodyAnimationFrameCounter(
@@ -2432,7 +2494,13 @@ export class Engine {
                     now,
                 );
                 const previousBodyFrame = bodySprite.currentFrame;
-                syncCharacterLayerPlayback(bodySprite, shouldAnimateBody);
+                if (bodyData?.vivo) {
+                    // Los cuerpos que se mueven aunque estén quietos (y las poses de los jefes) siguen su propia cuenta.
+                    const frame = Math.max(0, Math.min((entity.frameCounter || 1) - 1, bodySprite.textures.length - 1));
+                    if (bodySprite.playing || bodySprite.currentFrame !== frame) bodySprite.gotoAndStop(frame);
+                } else {
+                    syncCharacterLayerPlayback(bodySprite, shouldAnimateBody);
+                }
                 this.syncEquipmentLayer(
                     weaponSprite,
                     entity,

@@ -1,6 +1,7 @@
 import { Container, Graphics, Sprite, Texture } from "pixi.js";
 import { DAY_PHASE, WEATHER, type EnvironmentState } from "../../../lib/aowProtocol";
 import type { Engine } from "../engine/Engine";
+import { storyTint } from "../engine/story";
 
 // Efectos visuales de clima y día/noche, como en el cliente viejo (_React-Argentum,
 // engine/legacy/getEngine/environment.js): el tinte de cada momento del día, la lluvia, la nieve, la niebla y los
@@ -407,7 +408,8 @@ export function updateWeatherFx(engine: Engine, deltaMs: number): void {
     const dayPhase = environment?.dayPhase ?? DAY_PHASE.mediodia;
     const now = Date.now();
 
-    const tint = DAY_TINT_BY_PHASE[dayPhase] ?? DAY_TINT_BY_PHASE[DAY_PHASE.mediodia];
+    // En la Historia manda el lugar (engine/story.ts): Ullathorpe siempre de noche, Xin siempre del otro lado.
+    const tint = storyTint(engine.story) ?? DAY_TINT_BY_PHASE[dayPhase] ?? DAY_TINT_BY_PHASE[DAY_PHASE.mediodia];
     state.dayTintLayer.tint = tint.color;
     state.dayTintLayer.alpha = tint.alpha;
 

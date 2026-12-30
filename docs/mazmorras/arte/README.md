@@ -2,19 +2,21 @@
 
 Hoy las mazmorras mezclan gráficos de Argentum Online, paquetes libres de otros estilos (LPC, Kenney, 0x72) y cosas que el cliente dibuja con formas (la Anguila, el Campo de Protección, los rayos). Estos documentos listan **todo** lo que se ve en cada mazmorra (baldosas, puertas, botones, cofres, criaturas, jefes y efectos) con el gráfico actual de ejemplo, qué hace y qué hay que entregar para rehacerlo de forma profesional y coherente. Cada uno termina con el prompt completo para que Claude Opus 5.5 lo haga.
 
+> **Estado al 30/12/2026:** está dibujado todo lo de la lista y las ocho mazmorras usan el arte nuevo en el juego. Las imágenes y los números de estos documentos son de antes del cambio: sirven para saber qué es cada pieza, no cómo se ve hoy.
+
 ## Los documentos
 
 | # | Documento | Ítem | Estado | Baldosas | Puertas y mecánicas | Criaturas | Jefes | Efectos | Piezas propias |
 |---|---|---|---|---|---|---|---|---|---|
 | — | [Lo común a todas](00-COMUNES.md) | — | — | — | 24 | — | — | 10 | **51** (con los íconos) |
 | 1 | [Gruta del Abisal](01-GRUTA_DEL_ABISAL.md) | Patas de rana | banco de pruebas | 4 | 11 | 5 | 2 | 2 | **17** |
-| 2 | [Cueva de la Cola](02-CUEVA_DE_LA_COLA.md) | Pluma de Roc | hecha | 3 | 10 | 11 | 2 | 1 | **21** |
-| 3 | [Gruta de la Botella](03-GRUTA_DE_LA_BOTELLA.md) | Brazalete de Fuerza | hecha | 3 | 15 | 12 | 2 | 5 | **26** |
-| 4 | [Caverna de las Llaves](04-CAVERNA_DE_LAS_LLAVES.md) | Botas de Pegaso | hecha | 4 | 14 | 6 | 2 | 3 | **20** |
-| 5 | [Fauces del Bagre](05-FAUCES_DEL_BAGRE.md) | Gancho | hecha | 5 | 18 | 13 | 3 | 5 | **32** |
-| 6 | [Santuario del Rostro](06-SANTUARIO_DEL_ROSTRO.md) | Brazalete de Fuerza nivel 2 | hecha | 4 | 22 | 8 | 3 | 5 | **25** |
-| 7 | [Torre del Águila](07-TORRE_DEL_AGUILA.md) | Campo de Protección | hecha | 4 | 25 | 15 | 3 | 6 | **34** |
-| 8 | [Roca de la Tortuga](08-ROCA_DE_LA_TORTUGA.md) | Polvo de Fuego | diseñada | 4 | 22 | 8 | 4 | 4 | **27** |
+| 2 | [Madriguera del Ciempiés](02-CUEVA_DE_LA_COLA.md) | Pluma de Viento | hecha | 3 | 10 | 11 | 2 | 1 | **21** |
+| 3 | [Gruta del Genio](03-GRUTA_DE_LA_BOTELLA.md) | Brazalete del Titán | hecha | 3 | 15 | 12 | 2 | 5 | **26** |
+| 4 | [Caverna de los Cerrojos](04-CAVERNA_DE_LAS_LLAVES.md) | Botas del Vendaval | hecha | 4 | 14 | 6 | 2 | 3 | **20** |
+| 5 | [Fosas de la Anguila](05-FAUCES_DEL_BAGRE.md) | Gancho | hecha | 5 | 18 | 13 | 3 | 5 | **32** |
+| 6 | [Santuario de las Máscaras](06-SANTUARIO_DEL_ROSTRO.md) | Brazalete del Titán nivel 2 | hecha | 4 | 22 | 8 | 3 | 5 | **25** |
+| 7 | [Torre de la Tormenta](07-TORRE_DEL_AGUILA.md) | Campo de Protección | hecha | 4 | 25 | 15 | 3 | 6 | **34** |
+| 8 | [Montaña de Ceniza](08-ROCA_DE_LA_TORTUGA.md) | Polvo de Fuego | hecha | 4 | 22 | 8 | 4 | 4 | **27** |
 
 **Cómo se leen:**
 - **Cada fila es una pieza:** tiene un código (por ejemplo `TA-12` o `CO-03`), la imagen actual, qué hace en el juego, los estados o animaciones que necesita, la medida de hoy y la que se pide.
@@ -76,4 +78,4 @@ Los generó un script a partir de los datos reales del juego:
 - **Los índices de gráficos:** de ahí salen las imágenes actuales (`graficos.json`, `bodies.json` y `objs.json`).
 - **Los módulos de dibujo del cliente:** lo que no es un gráfico indexado (`frontend/components/game/engine/`).
 
-La Gruta del Abisal y la Roca de la Tortuga no están construidas como mapas definitivos: su lista sale de sus diseños ([01-GRUTA_DEL_ABISAL.md](../01-GRUTA_DEL_ABISAL.md) y [04-ROCA_DE_LA_TORTUGA.md](../04-ROCA_DE_LA_TORTUGA.md)).
+La Gruta del Abisal y la Montaña de Ceniza no están construidas como mapas definitivos: su lista sale de sus diseños ([01-GRUTA_DEL_ABISAL.md](../01-GRUTA_DEL_ABISAL.md) y [04-ROCA_DE_LA_TORTUGA.md](../04-ROCA_DE_LA_TORTUGA.md)).

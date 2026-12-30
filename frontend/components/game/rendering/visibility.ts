@@ -114,7 +114,7 @@ export function getCharacterNameLabel(
 export function getCharacterClanLabel(
     character: Character | null | undefined,
 ): string | null {
-    return character?.clan ?? null;
+    return [character?.clan, character?.titulo].filter(Boolean).join(" · ") || null;
 }
 
 export function shouldHighlightClanTag(

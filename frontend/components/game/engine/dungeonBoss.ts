@@ -1,40 +1,22 @@
-import { Assets, Rectangle, Sprite, Texture } from "pixi.js";
+import type { Sprite } from "pixi.js";
 import type { DungeonBossPayload } from "../../../lib/aowProtocol";
 import { syncDisplayObjectToEntityFXRow } from "../rendering/rowLayerContainers";
+import { art, artSprite, rowToward, showFrame } from "./dungeonArt";
 import type { Engine } from "./Engine";
 
-// El Ciempiés Colosal de la Cueva de la Cola (server/src/dungeonBoss.ts), que se mueve como el Moldorm de Zelda. El
+// El Ciempiés Colosal de la Madriguera del Ciempiés (server/src/dungeonBoss.ts), que se mueve como el Moldorm de Zelda. El
 // server manda unas 10 veces por segundo dónde está la cabeza, hacia dónde va y qué tan rápido; acá se interpola, se
 // guarda el rastro de la cabeza y se dibujan la cabeza, dos segmentos y la cola sobre ese rastro, cada parte girada
 // hacia donde avanza. La criatura de AO (nombre y barra de vida) es la cola, sin cuerpo propio.
-// Sprite: "[LPC] Centipede" de FiveBrosStopMosYT (OGA-BY 3.0), docs/CREDITOS_GRAFICOS.md.
 
-const SHEET_URL = "/sprites/ciempies.png";
-const FRAME = 128;
-// Cuadros de la caminata mirando hacia arriba (fila, columna).
-const WALK_FRAMES: Array<[number, number]> = [
-    [1, 1],
-    [1, 2],
-    [1, 3],
-    [1, 4],
-    [2, 0],
-    [2, 1],
-];
-// Cortes de cada parte en el cuadro: la cabeza con las tenazas, dos segmentos y la cola.
-const PART_X = 40;
-const PART_WIDTH = 50;
-const PARTS = [
-    { y0: 32, y1: 60 },
-    { y0: 59, y1: 81 },
-    { y0: 80, y1: 101 },
-    { y0: 100, y1: 120 },
-];
-const SCALE = 1.6;
+// La cabeza con las tenazas, dos segmentos y la cola.
+const PARTS = ["CC-20_cabeza", "CC-20_segmento", "CC-20_segmento", "CC-20_cola"] as const;
+const WALK_FRAMES = 2;
 const TILE = 32;
 // Se dibuja un poco atrás en el tiempo para tener siempre dos muestras entre las que interpolar.
 const DELAY_MS = 110;
 const MAX_EXTRAPOLATE_MS = 150;
-const LEG_FRAME_MS = 80;
+const LEG_FRAME_MS = 130;
 const STALE_MS = 2_000;
 const FADE_MS = 600;
 const TRAIL_STEP_PX = 2;
@@ -56,28 +38,6 @@ type BossView = {
 };
 
 const views = new Map<number, BossView>();
-let partTextures: Texture[][] | null = null;
-let loading = false;
-
-function loadTextures() {
-    if (partTextures || loading) return;
-    loading = true;
-    Assets.load(SHEET_URL)
-        .then((base: Texture) => {
-            partTextures = WALK_FRAMES.map(([row, col]) =>
-                PARTS.map(
-                    (part) =>
-                        new Texture({
-                            source: base.source,
-                            frame: new Rectangle(col * FRAME + PART_X, row * FRAME + part.y0, PART_WIDTH, part.y1 - part.y0),
-                        }),
-                ),
-            );
-        })
-        .catch(() => {
-            loading = false;
-        });
-}
 
 function destroyView(view: BossView) {
     for (const sprite of view.sprites) if (!sprite.destroyed) sprite.destroy();
@@ -85,7 +45,6 @@ function destroyView(view: BossView) {
 }
 
 export function handleDungeonBoss(engine: Engine, payload: DungeonBossPayload) {
-    loadTextures();
     const now = engine.timestamp();
     let view = views.get(payload.id);
     if (payload.fin) {
@@ -162,7 +121,10 @@ export function updateDungeonBosses(engine: Engine, now: number) {
             continue;
         }
         const head = headAt(view, now - DELAY_MS);
-        if (!head || !partTextures) continue;
+        if (!head) continue;
+        // La criatura de abajo es solo a la que se le pega: el cuerpo entero se dibuja acá.
+        const body = (engine.remoteEntities.get(view.id) as { bodySprite?: Sprite } | undefined)?.bodySprite;
+        if (body) body.renderable = false;
         const world = {
             x: engine.tileToWorldX(head.x, view.map) + TILE / 2,
             y: engine.tileToWorldY(head.y, view.map) + TILE / 2,
@@ -173,17 +135,12 @@ export function updateDungeonBosses(engine: Engine, now: number) {
             if (view.trail.length > TRAIL_MAX) view.trail.shift();
         }
         if (head.v > 0 && now >= view.nextFrameAt) {
-            view.frame = (view.frame + 1) % WALK_FRAMES.length;
+            view.frame = (view.frame + 1) % WALK_FRAMES;
             // Con el doble de velocidad, las patas también van al doble.
             view.nextFrameAt = now + LEG_FRAME_MS * (3 / Math.max(1, head.v));
         }
-        if (!view.sprites.length) {
-            view.sprites = PARTS.map(() => {
-                const sprite = new Sprite(partTextures![0][0]);
-                sprite.anchor.set(0.5);
-                sprite.scale.set(SCALE);
-                return sprite;
-            });
+        if (!view.sprites.length || view.sprites[0].destroyed) {
+            view.sprites = PARTS.map((key) => artSprite(key));
         }
         // De la cola a la cabeza, así la cabeza queda arriba.
         const distances = [0, ...view.segments.map((tiles) => tiles * TILE)];
@@ -195,11 +152,12 @@ export function updateDungeonBosses(engine: Engine, now: number) {
             const back = pointBehind(view.trail, distance + 6);
             const heading =
                 Math.hypot(front.x - back.x, front.y - back.y) > 0.5 ? Math.atan2(front.y - back.y, front.x - back.x) : (head.a * Math.PI) / 8;
-            sprite.texture = partTextures[view.frame][part];
+            // Se usa la fila que más se acerca al rumbo y se gira lo que falta, así la luz le da siempre de arriba.
+            const { row, rest } = rowToward(heading);
+            showFrame(sprite, art(PARTS[part])?.[row][(view.frame + part) % WALK_FRAMES] ?? null);
             sprite.x = at.x;
             sprite.y = at.y;
-            // El sprite mira hacia arriba: girarlo un cuarto de vuelta más que el ángulo del movimiento.
-            sprite.rotation = heading + Math.PI / 2;
+            sprite.rotation = rest;
             sprite.alpha = fade;
             syncDisplayObjectToEntityFXRow(engine, at.y + TILE / 2 + (PARTS.length - part), sprite);
         }

@@ -394,6 +394,8 @@ function toAuthCharacterSummary(
         className:
             classNameById[character.idClase] ?? `Clase ${character.idClase}`,
         raceName: raceNameById[character.idRaza] ?? `Raza ${character.idRaza}`,
+        raceId: character.idRaza,
+        genderId: character.idGenero,
         isAdministrator: character.privileges === 1,
         criminal: character.criminal,
         faction: character.faction,
@@ -692,7 +694,7 @@ export async function createCharacterForSession(
                 characterName,
                 idClase,
                 parsed.headId,
-                appearance.bodyId,
+                appearance.clothedBodyId,
                 baseStats.hp,
                 baseStats.mana,
                 idRaza,
@@ -1050,6 +1052,102 @@ export async function getPublicSessionByToken(
     const characters = await getCharactersByAccountId(account.id);
 
     return toPublicSession(account, characters, session.selected_character_id);
+}
+
+// Las ropas de principiante: con ellas puestas se ve el segundo cuerpo de la raza (server/src/raceLooks.ts).
+const STARTER_CLOTHES = [45, 463, 464, 465, 466, 736, 737];
+// Los cuerpos sin ropa: los de antes y los de las caras nuevas (750 a 797).
+const NAKED_BODIES = [
+    0, 21, 32, 39, 40, 53, 60, 178, 212, 215, 217, 486, 488, 526, 527, 528, 529, 530, 531,
+    ...Array.from({ length: 48 }, (_, index) => 750 + index),
+];
+
+/** Cambia la cara de un personaje por otra de su raza y su género; el cuerpo va con la cara. */
+export async function changeCharacterLookForSession(
+    token: string,
+    characterId: string,
+    payload: unknown,
+): Promise<PublicAuthSessionWithSelection | null> {
+    const parsedCharacterId = z.string().uuid().safeParse(characterId.trim());
+    const parsedLook = z.object({ headId: z.number().int().positive() }).safeParse(payload);
+
+    if (!parsedCharacterId.success || !parsedLook.success) {
+        throw new Error("Personaje invalido");
+    }
+
+    const session = await getSessionRecord(token);
+
+    if (!session) {
+        return null;
+    }
+
+    const { headId } = parsedLook.data;
+    const client = await pool.connect();
+
+    try {
+        await client.query("BEGIN");
+
+        const characterResult = await client.query<{ connected: boolean; id_raza: number; id_genero: number }>(
+            `
+        SELECT connected, id_raza, id_genero
+        FROM characters
+        WHERE id = $1
+          AND account_id = $2
+          AND deleted_at IS NULL
+        FOR UPDATE
+      `,
+            [parsedCharacterId.data, session.account_id],
+        );
+        const character = characterResult.rows[0];
+
+        if (!character) {
+            throw new Error("Personaje invalido");
+        }
+
+        // Conectado, el server guardaría encima la cara que tiene en memoria.
+        if (character.connected) {
+            throw new Error("No se puede cambiar el aspecto de un personaje conectado");
+        }
+
+        const race = CHARACTER_RACES.find((key) => RACE_ID_MAP[key] === Number(character.id_raza));
+        const gender = CHARACTER_GENDERS.find((key) => GENDER_ID_MAP[key] === Number(character.id_genero));
+
+        if (!race || !gender || !isValidHeadId(race, gender, headId)) {
+            throw new Error("Esa cara no corresponde a la raza y el genero del personaje");
+        }
+
+        // Muerto (500) o navegando (0) la cara propia es la última: la que se ve en ese momento no se toca.
+        const appearance = getAllowedAppearance(race, gender);
+        await client.query(
+            `
+        UPDATE characters
+        SET id_last_head = $2,
+            id_head = CASE WHEN id_head IN (0, 500) THEN id_head ELSE $2 END,
+            id_last_body = CASE WHEN id_last_body = ANY($3::int[]) THEN $4 ELSE id_last_body END,
+            id_body = CASE
+                WHEN dead OR navegando THEN id_body
+                WHEN EXISTS (
+                    SELECT 1 FROM character_items
+                    WHERE character_id = $1 AND equipped AND id_item = ANY($5::int[])
+                ) THEN $6
+                WHEN id_body = ANY($3::int[]) THEN $4
+                ELSE id_body
+            END,
+            updated_at = NOW()
+        WHERE id = $1
+      `,
+            [parsedCharacterId.data, headId, NAKED_BODIES, appearance.bodyId, STARTER_CLOTHES, appearance.clothedBodyId],
+        );
+
+        await client.query("COMMIT");
+    } catch (error) {
+        await client.query("ROLLBACK");
+        throw error;
+    } finally {
+        client.release();
+    }
+
+    return getPublicSessionByToken(token);
 }
 
 export async function deleteCharacterForSession(

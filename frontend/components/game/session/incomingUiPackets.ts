@@ -1,4 +1,8 @@
 import { handleDungeonBoss } from "../engine/dungeonBoss";
+import { handleDungeonPose } from "../engine/dungeonArt";
+import { handleRollingRock } from "../engine/dungeonAsh";
+import { handleDungeonSeal } from "../engine/dungeonSeal";
+import { handleStoryBoss, type StoryBossPayload } from "../engine/storyBosses";
 import { rememberEnvironment } from "../rendering/weatherFx";
 import { handleGrottoBoss } from "../engine/dungeonGrotto";
 import { handleShrineEffect } from "../engine/dungeonShrine";
@@ -298,7 +302,15 @@ export async function handleIncomingUiPacket({
             return true;
 
         case "dungeonState":
-            ctx.mergeHud({ dungeonState: packet.payload });
+            ctx.mergeHud({ dungeonState: packet.payload, ...(packet.payload.entradas ? { dungeonEntrances: packet.payload.entradas } : {}) });
+            return true;
+
+        case "storyState":
+            ctx.mergeHud({ storyState: packet.payload });
+            return true;
+
+        case "missionGuide":
+            ctx.mergeHud({ missionGuide: packet.payload });
             return true;
 
         case "dungeonMotion":
@@ -310,10 +322,14 @@ export async function handleIncomingUiPacket({
         case "dungeonBoss":
             if (engine) {
                 const tipo = packet.payload.tipo;
-                if (tipo === "oculto" || tipo === "baldosa" || tipo === "rayo") handleShrineEffect(engine, packet.payload);
+                if (tipo === "pose") handleDungeonPose(engine, packet.payload);
+                else if (tipo === "sello") handleDungeonSeal(engine, packet.payload);
+                else if (tipo === "roca") handleRollingRock(engine, packet.payload);
+                else if (tipo === "historia") handleStoryBoss(engine, packet.payload as unknown as StoryBossPayload);
+                else if (tipo === "oculto" || tipo === "baldosa" || tipo === "rayo") handleShrineEffect(engine, packet.payload);
                 else if (tipo === "bola" || tipo === "rostro" || tipo === "pozo" || tipo === "glotona") handleShrineBoss(engine, packet.payload);
                 else if (tipo === "salto" || tipo === "hueso" || tipo === "pez" || tipo === "mascara") handleMawEffect(engine, packet.payload);
-                else if (tipo === "stalfos" || tipo === "gohma" || tipo === "anguila") handleMawBoss(engine, packet.payload);
+                else if (tipo === "osario" || tipo === "arana" || tipo === "anguila") handleMawBoss(engine, packet.payload);
                 else if (tipo === "torre" || tipo === "flautista" || tipo === "aguila") handleTowerEffect(engine, packet.payload);
                 else if (tipo) handleGrottoBoss(engine, packet.payload);
                 else handleDungeonBoss(engine, packet.payload);

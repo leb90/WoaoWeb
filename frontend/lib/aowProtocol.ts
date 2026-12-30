@@ -104,6 +104,8 @@ export const CLIENT_PACKET_ID = {
     targetState: 104,
     arenaState: 105,
     gmOnline: 106,
+    storyState: 107,
+    missionGuide: 108,
 } as const;
 
 export const CHARACTER_SWING_WEAPON = 1;
@@ -302,6 +304,7 @@ export interface CharacterSnapshot {
     isHostileNpc?: boolean;
     color?: string;
     clan?: string;
+    titulo?: string;
     inmovilizado?: number;
     tInmo?: number;
     crowdControlRemainingMs?: number;
@@ -371,6 +374,8 @@ export type QuestEntryState = {
     requiredLevel: number;
     objectives: QuestObjectiveProgress[];
     rewards: QuestRewardEntry[];
+    // Se muestra en pantalla (solo en las aceptadas).
+    siguiendo?: boolean;
 };
 
 export type QuestStatePayload = {
@@ -535,11 +540,46 @@ export type DungeonStonePanel = {
     puedeSolo: boolean;
     puedeGrupo: boolean;
     motivo: string | null;
+    // Las mazmorras de la serie (server/src/dungeonSerie.ts): en orden, cada una destraba la siguiente.
+    serie?: {
+        orden: number;
+        estado: DungeonEntrance["estado"];
+        // Hasta qué nivel sube la primera vez, y hasta cuál llegan todas.
+        sube: number;
+        nivelTope: number;
+        nivel: number;
+        motivoGrupo: string | null;
+        // Su grupo ya está adentro: entra con ellos.
+        sumarse: boolean;
+        miembros: Array<{ nombre: string; nivel: number; vos: boolean; listo: boolean; motivo: string | null }>;
+        // La pelea final de la Historia.
+        final: boolean;
+    };
+};
+// Una entrada en el mundo (server/src/dungeonEntrances.ts), como la ve este personaje.
+export type DungeonEntrance = {
+    id: string;
+    orden: number;
+    nombre: string;
+    descripcion: string;
+    donde: string;
+    map: number;
+    x: number;
+    y: number;
+    // Lo que tapa la fachada, en baldosas.
+    huella: { x1: number; y1: number; x2: number; y2: number };
+    nivel: number;
+    sube: number;
+    premio: string | null;
+    estado: "cerrada" | "abierta" | "completada";
+    motivo: string | null;
+    seguida: boolean;
 };
 export type DungeonStatePayload = {
     panelSeq: number;
     panel: DungeonStonePanel | null;
-    invitacion: { dungeonId: string; nombre: string; de: string; expiraEnMs: number } | null;
+    // aDonde: el nombre con su artículo ("a la Gruta del Abisal").
+    invitacion: { dungeonId: string; nombre: string; aDonde?: string; de: string; expiraEnMs: number } | null;
     enMazmorra: {
         dungeonId: string;
         nombre: string;
@@ -566,10 +606,14 @@ export type DungeonStatePayload = {
         // Los tres temas que suenan en bucle y el de la pelea con un jefe o un minijefe.
         musica?: { pistas: string[]; combate?: string } | null;
         combate?: boolean;
+        // Hay criaturas cerca en la sala.
+        pelea?: boolean;
         // El pico de piedra (los búhos hablan) y las salas a oscuras del piso: luz de 0 a 1 y las antorchas encendidas.
         pico?: boolean;
         oscuras?: DungeonDarkRoom[];
     } | null;
+    // Las entradas del mundo; null adentro de una mazmorra (quedan las que ya se tenían, en PlayerHudState).
+    entradas?: DungeonEntrance[] | null;
     // Texto de una losa (o de un búho, con su título) que se acaba de leer (seq cambia en cada lectura).
     losa: { seq: number; texto: string; titulo?: string | null } | null;
 };
@@ -578,7 +622,7 @@ export type DungeonDarkRoom = { x1: number; y1: number; x2: number; y2: number; 
 // los mismos datos llegan el Polvo de Fuego, el Gancho y la Pulsera (server/src/dungeonTools.ts).
 export type DungeonMotionPayload = {
     id: number;
-    tipo: "carga" | "carrera" | "salto" | "empujon" | "fuego" | "gancho" | "levanta" | "tira" | "suelta" | "bomba" | "escudo" | "rebote" | "polvo";
+    tipo: "carga" | "carrera" | "salto" | "empujon" | "fuego" | "gancho" | "levanta" | "tira" | "suelta" | "bomba" | "escudo" | "rebote" | "polvo" | "roca" | "rocaFin" | "mareado";
     heading?: number;
     ms: number;
     path?: Array<{ x: number; y: number }>;
@@ -594,7 +638,60 @@ export type DungeonMotionPayload = {
     // Bomba: una Serpiente Glotona se la tragó (no explota).
     comida?: boolean;
 };
-// El Ciempiés de la Cueva de la Cola (server/src/dungeonBoss.ts): la cabeza (en baldosas, con decimales), la
+// Modo Historia (server/src/story.ts): el objetivo, el diálogo o la cinemática que espera respuesta y las marcas del mapa.
+export type StoryLine = { quien: string; vos: boolean; retrato: { cuerpo: number; cabeza: number }; texto: string };
+// Cómo se llega a lo que pide una misión (server/src/missionGuide.ts).
+export type MissionWayPayload = {
+    // Cuántos mapas hay que cruzar (0: es en este; null: no se llega caminando ni navegando).
+    mapas: number | null;
+    barco?: true;
+    lugar: string;
+    map: number;
+    // El mapa donde estaba el jugador al calcularlo, y a qué baldosa de ese mapa ir: el lugar o la salida.
+    desde: number;
+    x: number;
+    y: number;
+    npc?: string;
+    que: string;
+    // Todavía no está ahí: cuándo o cómo aparece.
+    nota?: string;
+};
+export type MissionGuidePayload = {
+    historia: MissionWayPayload | null;
+    misiones: Record<string, MissionWayPayload>;
+    // La entrada de mazmorra que eligió seguir.
+    mazmorra?: MissionWayPayload | null;
+};
+
+export type StoryStatePayload = {
+    // Muestra el objetivo en pantalla.
+    activa: boolean;
+    // Está en su copia (una pelea, una mazmorra, Xin) y no en el mundo con los demás.
+    adentro: boolean;
+    empezada: boolean;
+    terminada: boolean;
+    acto: number;
+    actoNombre: string;
+    objetivo: string;
+    avance: { hechos: number; total: number } | null;
+    anclas: Array<{ id: string; nombre: string; tiene: boolean }>;
+    anclasEntregadas: boolean;
+    lugar: { id: string; nombre: string; ambiente: "noche" | "grieta" | "reverso" | "arena" | null; pueblo: boolean } | null;
+    donde: string;
+    // En el mundo: el mapa donde sigue la Historia (0: en una copia, se entra con el botón).
+    sigue: { map: number } | null;
+    // Quien lleva hasta el principio, si está en este mapa.
+    oferta: { map: number; donde: string; objetivo: string } | null;
+    marcas: Array<{ map: number; x: number; y: number; tipo: "hablar" | "ir" | "pelear"; npc?: string }>;
+    // Personajes de las ciudades que este jugador no ve todavía (o ya no).
+    ocultos: string[];
+    cinematicasVistas: string[];
+    dialogo: { seq: number; lineas: StoryLine[]; opciones: Array<{ id: string; texto: string }> } | null;
+    cinematica: { seq: number; id: string } | null;
+    tarjeta: { seq: number; acto: number; nombre: string; bajada: string } | null;
+};
+
+// El Ciempiés de la Madriguera del Ciempiés (server/src/dungeonBoss.ts): la cabeza (en baldosas, con decimales), la
 // dirección (0-15, de a 22,5°), la velocidad (baldosas por segundo) y a qué distancia van las partes; fin al morir.
 export type DungeonBossPayload = {
     id: number;
@@ -604,9 +701,14 @@ export type DungeonBossPayload = {
     v?: number;
     s?: number[];
     fin?: boolean;
-    // Gruta de la Botella (server/src/dungeonGrotto.ts): la botella del Genio (dónde está, si salta, si el Genio está
+    // Gruta del Genio (server/src/dungeonGrotto.ts): la botella del Genio (dónde está, si salta, si el Genio está
     // adentro, si está aturdida, tiembla, la llevan o se rompió), el humo y las bolas de fuego.
-    tipo?: "botella" | "humo" | "fuego" | "oculto" | "baldosa" | "rayo" | "bola" | "rostro" | "pozo" | "glotona" | "salto" | "hueso" | "pez" | "mascara" | "stalfos" | "gohma" | "anguila" | "torre" | "flautista" | "aguila";
+    tipo?: "botella" | "humo" | "fuego" | "oculto" | "baldosa" | "rayo" | "bola" | "rostro" | "pozo" | "glotona" | "salto" | "hueso" | "pez" | "mascara" | "osario" | "arana" | "anguila" | "torre" | "flautista" | "aguila" | "historia" | "pose" | "sello" | "roca";
+    // La roca de la Montaña de Ceniza (server/src/dungeonAsh.ts) se deshace sin ruido: nadie llegó a moverla.
+    callada?: boolean;
+    // Sello de un jefe en grupo (server/src/dungeonGroup.ts): cuántos le pegaron y cuántos hacen falta.
+    van?: number;
+    total?: number;
     dentro?: boolean;
     estado?: string;
     tiembla?: boolean;
@@ -616,7 +718,7 @@ export type DungeonBossPayload = {
     desde?: { x: number; y: number };
     hasta?: { x: number; y: number };
     ms?: number;
-    // Santuario del Rostro (server/src/dungeonShrine.ts): las criaturas escondidas, las baldosas voladoras ("sube" o
+    // Santuario de las Máscaras (server/src/dungeonShrine.ts): las criaturas escondidas, las baldosas voladoras ("sube" o
     // "vuela"), el rayo del ojo (con su aviso) y el fuego recto de los lanzallamas y los hechiceros ("magia").
     oculto?: boolean;
     fase?: "sube" | "vuela";
@@ -631,12 +733,12 @@ export type DungeonBossPayload = {
     alto?: boolean;
     sync?: boolean;
     fases?: { aviso: number; abre: number; abierto: number; cierra: number };
-    // Fauces del Bagre (server/src/dungeonMaw.ts): el salto de un esqueleto, el hueso, el pez y la máscara arrancada.
+    // Fosas de la Anguila (server/src/dungeonMaw.ts): el salto de un esqueleto, el hueso, el pez y la máscara arrancada.
     puesta?: boolean;
-    // Los jefes de las Fauces (server/src/dungeonMawBosses.ts): de la Anguila, los agujeros, el pozo, la cola (centro,
+    // Los jefes de las Fosas (server/src/dungeonMawBosses.ts): de la Anguila, los agujeros, el pozo, la cola (centro,
     // ángulo y velocidad en radianes por ms, con la hora del server `t`), la cabeza, cuándo se rompe el piso y dónde
     // explota.
-    // Torre del Águila (server/src/dungeonTower.ts y dungeonTowerBosses.ts): qué pasa (`estado`), si el Águila vuela
+    // Torre de la Tormenta (server/src/dungeonTower.ts y dungeonTowerBosses.ts): qué pasa (`estado`), si el Águila vuela
     // alto (`alto`, el mismo campo de la bola del Machacador), hacia dónde sopla el viento y si la pluma vuelve rebotada.
     dir?: number;
     rebote?: boolean;
@@ -684,6 +786,8 @@ export type AggroEntry = {
     maxHp: number;
     body: number;
     head: number;
+    // Es un jefe de mundo (server/src/worldBosses.ts): tiene su propia música.
+    jefeDeMundo?: true;
 };
 
 export type AggroStatePayload = {
@@ -1053,6 +1157,9 @@ export interface PlayerHudState {
     shopState?: ShopStatePayload;
     aggroState?: AggroStatePayload;
     dungeonState?: DungeonStatePayload;
+    dungeonEntrances?: DungeonEntrance[];
+    storyState?: StoryStatePayload;
+    missionGuide?: MissionGuidePayload;
     // Hasta cuándo dura el desangrado (Date.now() del cliente; 0 o ausente = no sangra).
     bleedUntil?: number;
     // Hasta cuándo dura la parálisis o la inmovilización, según el server (Date.now() del cliente; 0 = sin dato).
@@ -1423,8 +1530,18 @@ export interface BossEventStateEntry {
     map: number;
 }
 
+// Los jefes de mundo (server/src/worldBosses.ts): viven en los dungeons de siempre, donde están todos juntos.
+export interface WorldBossDungeon {
+    id: string;
+    nombre: string;
+    // Adónde viaja el comando /dungeon, si se puede.
+    viaje: string | null;
+    jefes: Array<{ clave: string; nombre: string; nivel: number; mapa: number; vivo: boolean; vuelve: number | null }>;
+}
+
 export interface BossEventStatePayload {
     events: BossEventStateEntry[];
+    dungeons?: WorldBossDungeon[];
 }
 
 export interface LevelUpNoticePayload {
@@ -1692,6 +1809,8 @@ export type ParsedServerPacket =
     | { type: "elementalState"; payload: ElementalStatePayload }
     | { type: "areaSpellFx"; payload: AreaSpellFxPayload }
     | { type: "dungeonState"; payload: DungeonStatePayload }
+    | { type: "storyState"; payload: StoryStatePayload }
+    | { type: "missionGuide"; payload: MissionGuidePayload }
     | { type: "dungeonMotion"; payload: DungeonMotionPayload }
     | { type: "dungeonBoss"; payload: DungeonBossPayload }
     | { type: "castleState"; payload: CastleStatePayload }
@@ -2003,7 +2122,7 @@ function parseCharacter(
         snapshot.seguroActivado = reader.getByte() === 1;
         snapshot.seguroClanActivado = reader.getByte() === 1;
         snapshot.color = reader.getString();
-        snapshot.clan = reader.getString();
+        [snapshot.clan, snapshot.titulo] = reader.getString().split("\n");
         snapshot.dead = reader.getByte() === 1;
         snapshot.deadWorldActive = reader.getByte() === 1;
         snapshot.invisibleAdmin = reader.getByte() === 1;
@@ -2055,7 +2174,7 @@ function parseCharacter(
         snapshot.privileges = reader.getByte();
         snapshot.heading = reader.getByte();
         snapshot.color = reader.getString();
-        snapshot.clan = reader.getString();
+        [snapshot.clan, snapshot.titulo] = reader.getString().split("\n");
         snapshot.dead = reader.getByte() === 1;
         snapshot.invisibleSpell = reader.getByte() === 1;
         snapshot.hiddenSkill = reader.getByte() === 1;
@@ -2965,6 +3084,30 @@ function parseServerPacketById(
                 return {
                     type: "dungeonState",
                     payload: JSON.parse(rawPayload) as DungeonStatePayload,
+                };
+            } catch {
+                return { type: "unknown", payload: { packetId } };
+            }
+        }
+        case CLIENT_PACKET_ID.storyState: {
+            const rawPayload = reader.getString();
+
+            try {
+                return {
+                    type: "storyState",
+                    payload: JSON.parse(rawPayload) as StoryStatePayload,
+                };
+            } catch {
+                return { type: "unknown", payload: { packetId } };
+            }
+        }
+        case CLIENT_PACKET_ID.missionGuide: {
+            const rawPayload = reader.getString();
+
+            try {
+                return {
+                    type: "missionGuide",
+                    payload: JSON.parse(rawPayload) as MissionGuidePayload,
                 };
             } catch {
                 return { type: "unknown", payload: { packetId } };

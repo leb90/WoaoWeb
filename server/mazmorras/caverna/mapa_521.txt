@@ -1,4 +1,4 @@
-nombre: Caverna de las Llaves (ala del ojo)
+nombre: Caverna de los Cerrojos (ala del ojo)
 musica: 15
 restringir: GM
 origen: 10,10

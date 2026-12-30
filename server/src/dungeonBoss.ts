@@ -1,4 +1,4 @@
-// El Ciempiés Colosal de la Cueva de la Cola, que se mueve como el Moldorm de Link's Awakening
+// El Ciempiés Colosal de la Madriguera del Ciempiés, que se mueve como el Moldorm de Link's Awakening
 // (docs/mazmorras/03-CUEVA_DE_LA_COLA.md, sección 6.1; código del original en zladx/LADX-Disassembly,
 // 04_moldorm.asm y 04_minimoldorm.asm):
 // - la cabeza va en una de 16 direcciones (de a 22,5°) a velocidad constante y gira una dirección por vez (en el
@@ -202,10 +202,16 @@ function moveTail(boss: Boss, npc: any) {
     const point = pointBehind(boss.history, TAIL);
     const to = { x: Math.round(point.x), y: Math.round(point.y) };
     if (to.x === npc.pos.x && to.y === npc.pos.y) return;
-    // De a una baldosa por eje, así los que miran lo reciben como un paso.
-    const step = { x: npc.pos.x + Math.sign(to.x - npc.pos.x), y: npc.pos.y };
-    if (step.x === npc.pos.x) step.y = npc.pos.y + Math.sign(to.y - npc.pos.y);
-    if (vars.mapData[boss.mapId]?.[step.y]?.[step.x]?.id) return;
+    // De a una baldosa por eje, así los que miran lo reciben como un paso. Si hay un jugador en el medio pasa por el otro
+    // eje, y si se atrasó va directo: la cola no se puede quedar trabada lejos del cuerpo.
+    const dx = Math.sign(to.x - npc.pos.x);
+    const dy = Math.sign(to.y - npc.pos.y);
+    const options = [];
+    if (dx) options.push({ x: npc.pos.x + dx, y: npc.pos.y });
+    if (dy) options.push({ x: npc.pos.x, y: npc.pos.y + dy });
+    options.push(to);
+    const step = options.find((tile) => !vars.mapData[boss.mapId]?.[tile.y]?.[tile.x]?.id);
+    if (!step) return;
     const cell = vars.mapData[boss.mapId]?.[npc.pos.y]?.[npc.pos.x];
     if (cell && String(cell.id) === String(npc.id)) cell.id = 0;
     // Un clic en la baldosa que la cola acaba de dejar igual le apunta (la ayuda para apuntar del juego).

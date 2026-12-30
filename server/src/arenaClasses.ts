@@ -3,7 +3,7 @@
 // son razas bajas y no pueden ponerse las túnicas, armaduras ni escudos de tier, así que mago y clérigo van
 // con Humano, la siguiente de la tabla.
 //   npx tsx --test src/arenaClasses.test.ts
-export {};
+import { nakedBodyOfHead, raceFaces } from "./raceLooks";
 
 type InventoryItem = { idItem: number; cant: number; equipped: number };
 
@@ -11,9 +11,6 @@ export type ArenaClass = {
     idClase: number;
     nombre: string;
     idRaza: number;
-    /** Cabezas de hombre de la raza (characterCreation.ts) y cuerpo desnudo. */
-    cabezas: [number, number];
-    cuerpo: number;
     /** Arma, armadura, casco, escudo y, si corresponde, anillo y flechas: todo equipado. */
     equipo: number[];
     /**
@@ -52,8 +49,6 @@ export const ARENA_CLASSES: ArenaClass[] = [
         idClase: 1,
         nombre: "Mago",
         idRaza: 1,
-        cabezas: [3, 53],
-        cuerpo: 21,
         // Set Arcano y Anillo de Energía.
         equipo: [1750, 1752, 1749, 1751, 1221],
         // Ceguera, Estupidez, Fuerza II, Celeridad II, Invisibilidad, Implosión, Lluvia Arcana, Apocalipsis |
@@ -65,8 +60,6 @@ export const ARENA_CLASSES: ArenaClass[] = [
         idClase: 2,
         nombre: "Clérigo",
         idRaza: 1,
-        cabezas: [3, 53],
-        cuerpo: 21,
         // Set Templario.
         equipo: [1758, 1760, 1757, 1759],
         // Ceguera, Estupidez, Fuerza II, Celeridad II, Invisibilidad, Curación Milagrosa, Apocalipsis |
@@ -78,8 +71,6 @@ export const ARENA_CLASSES: ArenaClass[] = [
         idClase: 3,
         nombre: "Guerrero",
         idRaza: 11,
-        cabezas: [900, 903],
-        cuerpo: 531,
         // Set del Verdugo.
         equipo: [1770, 1772, 1769, 1771],
         hechizos: [],
@@ -89,8 +80,6 @@ export const ARENA_CLASSES: ArenaClass[] = [
         idClase: 4,
         nombre: "Asesino",
         idRaza: 1,
-        cabezas: [3, 53],
-        cuerpo: 21,
         // Set del Umbral.
         equipo: [1778, 1780, 1777, 1779],
         // Fuerza II, Celeridad II, Invisibilidad, Inmovilizar |
@@ -102,8 +91,6 @@ export const ARENA_CLASSES: ArenaClass[] = [
         idClase: 6,
         nombre: "Bardo",
         idRaza: 2,
-        cabezas: [101, 119],
-        cuerpo: 21,
         // Set Bardo.
         equipo: [1766, 1768, 1765, 1767],
         // Ceguera, Estupidez, Fuerza II, Celeridad II, Invisibilidad, Inmovilizar |
@@ -115,8 +102,6 @@ export const ARENA_CLASSES: ArenaClass[] = [
         idClase: 7,
         nombre: "Druida",
         idRaza: 2,
-        cabezas: [101, 119],
-        cuerpo: 21,
         // Set Silvestre y Anillo de Energía.
         equipo: [1754, 1756, 1753, 1755, 1221],
         // Fuerza II, Celeridad II, Invisibilidad, Implosión, Apocalipsis, Enredar |
@@ -128,8 +113,6 @@ export const ARENA_CLASSES: ArenaClass[] = [
         idClase: 8,
         nombre: "Paladín",
         idRaza: 1,
-        cabezas: [3, 53],
-        cuerpo: 21,
         // Set Paladín.
         equipo: [1762, 1764, 1761, 1763],
         // Fuerza II, Celeridad II, Invisibilidad, Inmovilizar |
@@ -141,8 +124,6 @@ export const ARENA_CLASSES: ArenaClass[] = [
         idClase: 9,
         nombre: "Cazador",
         idRaza: 6,
-        cabezas: [601, 606],
-        cuerpo: 215,
         // No tiene set: Arco Desterrado, Placas Doradas, Casco y Escudo del Caído (legendarios) y Flecha Del Diablo.
         equipo: [1518, 729, 1493, 1469, 606],
         hechizos: [],
@@ -152,8 +133,6 @@ export const ARENA_CLASSES: ArenaClass[] = [
         idClase: 18,
         nombre: "Pirata",
         idRaza: 3,
-        cabezas: [202, 216],
-        cuerpo: 32,
         // No tiene set: Espada, Casco y Escudo del Caído (legendarios) y Placas Azules.
         equipo: [1503, 705, 1490, 1466],
         // Bomba de Humo, Disparo Tóxico | Restauración, Disparo Certero, Disparo de Conmoción (paraliza).
@@ -165,8 +144,6 @@ export const ARENA_CLASSES: ArenaClass[] = [
         idClase: 20,
         nombre: "Arquero",
         idRaza: 6,
-        cabezas: [601, 606],
-        cuerpo: 215,
         // Set Silvano y Flecha De Los Dioses.
         equipo: [1774, 1776, 1773, 1775, 607],
         hechizos: [],
@@ -176,8 +153,6 @@ export const ARENA_CLASSES: ArenaClass[] = [
         idClase: 22,
         nombre: "Chamán",
         idRaza: 2,
-        cabezas: [101, 119],
-        cuerpo: 21,
         // Set Elemental y Anillo de Energía.
         equipo: [1818, 1820, 1817, 1819, 1221],
         // Curar efectos, Invisibilidad, Evasión de viento, Escudo de energía, Escudo físico, Escudo mágico,
@@ -229,7 +204,7 @@ export function buildArenaTemplate(idClase: number, random: () => number = Math.
         spells[String(firstSlot + index)] = { idSpell };
     });
 
-    const [minHead, maxHead] = arenaClass.cabezas;
+    const [minHead, maxHead] = raceFaces(arenaClass.idRaza);
     const idHead = minHead + Math.floor(random() * (maxHead - minHead + 1));
 
     return {
@@ -237,7 +212,7 @@ export function buildArenaTemplate(idClase: number, random: () => number = Math.
         idClase: arenaClass.idClase,
         idRaza: arenaClass.idRaza,
         idHead,
-        idBody: arenaClass.cuerpo,
+        idBody: nakedBodyOfHead(idHead) ?? 0,
         idHelmet: 0,
         idWeapon: 0,
         idShield: 0,

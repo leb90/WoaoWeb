@@ -303,3 +303,9 @@ export function getDebugSnapshot() {
             })),
     };
 }
+
+// Para la guía de misiones: dónde se invoca al demonio y cómo.
+export function lugarDe(npcIndex: number) {
+    if (npcIndex !== DEMON_NPC_INDEX) return null;
+    return { map: SUMMON_ROOM_MAP, x: 24, y: 20, nota: "Se lo invoca entre cuatro, uno parado en cada marca" };
+}

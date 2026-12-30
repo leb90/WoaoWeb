@@ -1,4 +1,4 @@
-nombre: Gruta de la Botella
+nombre: Gruta del Genio
 musica: 15
 restringir: GM
 origen: 5,3

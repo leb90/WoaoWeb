@@ -318,3 +318,26 @@ html.cursor-dibujado
         transition: none;
     }
 }
+
+/* Modo Historia: los textos de las cinemáticas y las tarjetas de acto aparecen de a poco. */
+@keyframes story-fade {
+    from {
+        opacity: 0;
+    }
+}
+.story-fade {
+    animation: story-fade 700ms ease-out;
+}
+
+/* El destello de las transformaciones del final. */
+@keyframes story-flash {
+    from {
+        opacity: 0.92;
+    }
+    to {
+        opacity: 0;
+    }
+}
+.story-flash {
+    animation: story-flash 900ms ease-out forwards;
+}

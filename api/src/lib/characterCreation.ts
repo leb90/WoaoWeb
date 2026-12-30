@@ -39,7 +39,10 @@ export type RaceKey = (typeof CHARACTER_RACES)[number];
 export type GenderKey = (typeof CHARACTER_GENDERS)[number];
 
 type RaceGenderConfig = {
+    /** Cuerpo sin ropa. */
     bodyId: number;
+    /** Cuerpo con la ropa de principiante: así se empieza. */
+    clothedBodyId: number;
     startHeadId: number;
     endHeadId: number;
 };
@@ -257,105 +260,79 @@ export function getMaxManaForLevel(
     return Math.max(0, Math.round(total));
 }
 
+// Seis caras y dos cuerpos por raza y género. La cuenta es la misma que en server/src/raceLooks.ts, que es donde está
+// explicada, y frontend/lib/raceLooks.ts.
+function raceLooks(raceId: number): Record<GenderKey, RaceGenderConfig> {
+    const look = (place: number): RaceGenderConfig => ({
+        bodyId: 750 + place * 2,
+        clothedBodyId: 751 + place * 2,
+        startHeadId: 1000 + place * 10,
+        endHeadId: 1005 + place * 10,
+    });
+    const place = (raceId - 1) * 2;
+    return { male: look(place), female: look(place + 1) };
+}
+
 const raceOptions: Record<RaceKey, RaceOption> = {
     humano: {
         key: "humano",
         baseStats: statsFromBonus({ fuerza: 1, agilidad: 1, inteligencia: 2, carisma: 0, constitucion: 2 }),
-        genders: {
-            male: { bodyId: 21, startHeadId: 3, endHeadId: 53 },
-            female: { bodyId: 39, startHeadId: 70, endHeadId: 82 },
-        },
+        genders: raceLooks(1),
     },
     elfo: {
         key: "elfo",
         baseStats: statsFromBonus({ fuerza: 0, agilidad: 2, inteligencia: 3, carisma: 0, constitucion: 1 }),
-        genders: {
-            male: { bodyId: 21, startHeadId: 101, endHeadId: 119 },
-            female: { bodyId: 39, startHeadId: 170, endHeadId: 180 },
-        },
+        genders: raceLooks(2),
     },
     elfoDrow: {
         key: "elfoDrow",
         baseStats: statsFromBonus({ fuerza: 1, agilidad: 2, inteligencia: 1, carisma: 0, constitucion: 1 }),
-        genders: {
-            // La 201 es una cabeza de elfo común (piel clara): el elfo oscuro arranca en la 202.
-            male: { bodyId: 32, startHeadId: 202, endHeadId: 216 },
-            female: { bodyId: 40, startHeadId: 270, endHeadId: 277 },
-        },
+        genders: raceLooks(3),
     },
     enano: {
         key: "enano",
         baseStats: statsFromBonus({ fuerza: 2, agilidad: 1, inteligencia: 0, carisma: 0, constitucion: 2 }),
-        genders: {
-            // Cabezas de enano (barbudos) 301-315 y 370-373, como en el AO clásico; el CharInfo.dat del cliente viejo
-            // las tenía cruzadas con las de gnomo (401-411 y 470-476).
-            male: { bodyId: 53, startHeadId: 301, endHeadId: 315 },
-            female: { bodyId: 60, startHeadId: 370, endHeadId: 373 },
-        },
+        genders: raceLooks(4),
     },
     gnomo: {
         key: "gnomo",
         baseStats: statsFromBonus({ fuerza: -1, agilidad: 1, inteligencia: 4, carisma: 0, constitucion: 0 }),
-        genders: {
-            male: { bodyId: 53, startHeadId: 401, endHeadId: 411 },
-            female: { bodyId: 60, startHeadId: 470, endHeadId: 476 },
-        },
+        genders: raceLooks(5),
     },
     orco: {
         key: "orco",
         baseStats: statsFromBonus({ fuerza: 2, agilidad: 1, inteligencia: 0, carisma: 0, constitucion: 2 }),
-        genders: {
-            male: { bodyId: 215, startHeadId: 601, endHeadId: 606 },
-            female: { bodyId: 217, startHeadId: 607, endHeadId: 609 },
-        },
+        genders: raceLooks(6),
     },
     vampiro: {
         key: "vampiro",
         baseStats: statsFromBonus({ fuerza: 0, agilidad: 2, inteligencia: 3, carisma: 0, constitucion: 1 }),
-        genders: {
-            male: { bodyId: 32, startHeadId: 505, endHeadId: 512 },
-            female: { bodyId: 40, startHeadId: 501, endHeadId: 503 },
-        },
+        genders: raceLooks(7),
     },
     abisario: {
         key: "abisario",
         baseStats: statsFromBonus({ fuerza: 2, agilidad: 2, inteligencia: -1, carisma: 0, constitucion: 1 }),
-        genders: {
-            male: { bodyId: 488, startHeadId: 801, endHeadId: 804 },
-            female: { bodyId: 486, startHeadId: 851, endHeadId: 853 },
-        },
+        genders: raceLooks(8),
     },
     goblin: {
         key: "goblin",
         baseStats: statsFromBonus({ fuerza: -1, agilidad: 1, inteligencia: 4, carisma: 0, constitucion: 0 }),
-        genders: {
-            male: { bodyId: 178, startHeadId: 705, endHeadId: 712 },
-            female: { bodyId: 212, startHeadId: 701, endHeadId: 704 },
-        },
+        genders: raceLooks(9),
     },
     tauros: {
         key: "tauros",
         baseStats: statsFromBonus({ fuerza: 1, agilidad: 2, inteligencia: 1, carisma: 0, constitucion: 1 }),
-        genders: {
-            male: { bodyId: 529, startHeadId: 920, endHeadId: 923 },
-            female: { bodyId: 528, startHeadId: 910, endHeadId: 913 },
-        },
+        genders: raceLooks(10),
     },
     licantropo: {
         key: "licantropo",
         baseStats: statsFromBonus({ fuerza: 2, agilidad: 2, inteligencia: -1, carisma: 0, constitucion: 1 }),
-        genders: {
-            male: { bodyId: 531, startHeadId: 900, endHeadId: 903 },
-            female: { bodyId: 530, startHeadId: 890, endHeadId: 893 },
-        },
+        genders: raceLooks(11),
     },
     nomuerto: {
         key: "nomuerto",
         baseStats: statsFromBonus({ fuerza: 1, agilidad: 1, inteligencia: 2, carisma: 0, constitucion: 2 }),
-        genders: {
-            male: { bodyId: 527, startHeadId: 860, endHeadId: 863 },
-            female: { bodyId: 526, startHeadId: 880, endHeadId: 883 },
-        },
+        genders: raceLooks(12),
     },
 };
 

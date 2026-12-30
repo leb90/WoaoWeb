@@ -1,4 +1,4 @@
-nombre: Torre del Águila (segundo piso)
+nombre: Torre de la Tormenta (segundo piso)
 musica: 15
 restringir: GM
 origen: 28,30

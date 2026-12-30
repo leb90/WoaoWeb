@@ -2310,6 +2310,7 @@ export default function MapRenderer({
         >
             <div
                 ref={rendererRootRef}
+                data-game-viewport=""
                 className="relative overflow-hidden rounded-none bg-black"
                 style={{
                     width: canvasDisplaySize.width,

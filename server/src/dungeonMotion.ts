@@ -1,5 +1,5 @@
 // Ítems de mazmorra que mueven al personaje (docs/mazmorras/02-CAVERNA_DE_LAS_LLAVES.md, secciones 6 y 7): la
-// Carrera de las Botas de Pegaso y el salto de la Pluma. Solo funcionan adentro de una mazmorra.
+// Carrera de las Botas del Vendaval y el salto de la Pluma. Solo funcionan adentro de una mazmorra.
 //
 // El server decide el movimiento entero y se lo manda de una vez a los que miran (paquete dungeonMotion): cada
 // cliente lo anima (la carga previa, la corrida con su estela, el arco del salto). Después el server mueve al
@@ -27,10 +27,10 @@ const JUMP_GAP = 1;
 const LONG_JUMP_GAP = 2;
 const PUSH_STEP_MS = 70;
 
-type Motion = { tipo: "carga" | "carrera" | "salto" | "empujon" | "gancho" | "tragado"; until: number };
+type Motion = { tipo: "carga" | "carrera" | "salto" | "empujon" | "gancho" | "tragado" | "roca" | "mareado"; until: number };
 type MotionUser = RuntimeCharacter & {
     dungeonMotion?: Motion | null;
-    // Lo que lleva sobre la cabeza con el Brazalete de Fuerza (dungeonTools.ts).
+    // Lo que lleva sobre la cabeza con el Brazalete del Titán (dungeonTools.ts).
     dungeonCarry?: { tipo: string; objIndex: number; map: number } | null;
     nextDashAt?: number;
     nextJumpAt?: number;
@@ -97,7 +97,7 @@ export function isAirborne(user: RuntimeCharacter | undefined): boolean {
 }
 
 // Mientras carga, corre, salta, lo empujan o lo arrastra el Gancho no se ataca ni se lanzan hechizos; tampoco con
-// algo levantado con el Brazalete de Fuerza.
+// algo levantado con el Brazalete del Titán.
 export function getMotionBlockReason(user: RuntimeCharacter | undefined): string | null {
     const mover = user as MotionUser | undefined;
     const motion = mover?.dungeonMotion;
@@ -105,6 +105,8 @@ export function getMotionBlockReason(user: RuntimeCharacter | undefined): string
     if (motion.tipo === "salto") return "No podés atacar en el aire.";
     if (motion.tipo === "tragado") return "¡Te tragó un Tragón!";
     if (motion.tipo === "gancho") return "No podés atacar colgado del gancho.";
+    if (motion.tipo === "roca") return "Estás guiando la roca.";
+    if (motion.tipo === "mareado") return "Estás mareado.";
     return motion.tipo === "empujon" ? "No podés atacar mientras te empujan." : "No podés atacar mientras corrés.";
 }
 
@@ -156,6 +158,8 @@ type DashPlan = {
     impact: Pos | null;
     npcId: EntityId | null;
     crystals: Pos[];
+    // Una criatura a la que se puede cruzar por acá (el Ojo Vigía bien estirado).
+    cruza: { npcId: EntityId; at: Pos } | null;
     salto: { from: Pos; to: Pos } | null;
 };
 
@@ -164,7 +168,7 @@ export function planDash(user: RuntimeCharacter, canJump: boolean): DashPlan {
     const game = getGame();
     const mapId = Number(user.map);
     const dir = headingOffset(Number((user as MotionUser).heading ?? vars.direcciones.down));
-    const plan: DashPlan = { path: [], golpe: null, impact: null, npcId: null, crystals: [], salto: null };
+    const plan: DashPlan = { path: [], golpe: null, impact: null, npcId: null, crystals: [], cruza: null, salto: null };
     let current = { x: user.pos.x, y: user.pos.y };
     for (let i = 0; i < DASH_MAX_TILES; i++) {
         const next = { x: current.x + dir.x, y: current.y + dir.y };
@@ -183,7 +187,10 @@ export function planDash(user: RuntimeCharacter, canJump: boolean): DashPlan {
             break;
         }
         const occupantId = vars.mapData[mapId]?.[next.y]?.[next.x]?.id;
-        if (occupantId && String(occupantId) !== String(user.id)) {
+        const crossed = occupantId ? vars.npcs?.[occupantId] : undefined;
+        if (crossed && (plan.cruza?.npcId === crossed.id || require("./storyBosses").dashPasses(crossed, next, dir))) {
+            plan.cruza ??= { npcId: crossed.id, at: next };
+        } else if (occupantId && String(occupantId) !== String(user.id)) {
             const npc = vars.npcs?.[occupantId];
             plan.golpe = npc ? "criatura" : "obstaculo";
             plan.impact = next;
@@ -211,7 +218,7 @@ export function planDash(user: RuntimeCharacter, canJump: boolean): DashPlan {
 export function startDash(sessionId: EntityId) {
     const user = vars.personajes?.[sessionId] as MotionUser | undefined;
     const ws = vars.clients?.[sessionId] as RuntimeClient | undefined;
-    if (!user || !ws || !canAct(sessionId, user, DASH_ITEM, "las Botas de Pegaso")) return;
+    if (!user || !ws || !canAct(sessionId, user, DASH_ITEM, "las Botas del Vendaval")) return;
     const now = Date.now();
     if (now < Number(user.nextDashAt ?? 0)) return;
     const heading = Number(user.heading ?? vars.direcciones.down);
@@ -255,6 +262,7 @@ function runDash(sessionId: EntityId, heading: number) {
         setTimeout(() => {
             const mover = vars.personajes?.[sessionId] as MotionUser | undefined;
             if (!mover || mover.map !== mapId) return;
+            if (plan.cruza && plan.cruza.at.x === tile.x && plan.cruza.at.y === tile.y) require("./storyBosses").onDashThrough(vars.npcs?.[plan.cruza.npcId], mover);
             protocol.moveUserByServer(ws, tile.x, tile.y, heading);
             dungeons.afterStep(ws, mover);
         }, (index + 1) * DASH_STEP_MS);
@@ -269,11 +277,19 @@ function runDash(sessionId: EntityId, heading: number) {
             setTimeout(() => landJump(sessionId, to, heading), JUMP_MS);
             return;
         }
-        if (plan.golpe === "criatura" && plan.npcId) hitNpc(ws, mover, plan.npcId, heading);
-        if (plan.golpe === "pared" && plan.impact) dungeons.onDashImpact(ws, mover, plan.impact.x, plan.impact.y);
-        if (plan.golpe === "obstaculo") dungeons.playDungeonSound(mapId, mover.pos, "golpe");
+        const storyBosses = require("./storyBosses");
+        const bounce: string | null = plan.golpe === "criatura" && plan.npcId ? storyBosses.onDashHit(vars.npcs?.[plan.npcId], mover) : null;
+        if (plan.golpe === "criatura" && plan.npcId && !bounce) hitNpc(ws, mover, plan.npcId, heading);
+        if (plan.golpe === "pared" || plan.golpe === "obstaculo") dungeons.playDungeonSound(mapId, plan.impact ?? mover.pos, "golpe");
+        // Estrellarse contra una pared de la sala la hace temblar (chocar contra otro jugador, no).
+        if (plan.impact && (plan.golpe === "pared" || vars.mapa[mapId]?.[plan.impact.y]?.[plan.impact.x]?.blocked)) storyBosses.onDashCrash(mover, plan.impact);
         mover.dungeonMotion = null;
         getProtocol().syncOwnPosition(ws);
+        if (bounce) {
+            tell(sessionId, bounce);
+            const back = headingOffset(heading);
+            push(mover, { x: -back.x, y: -back.y }, 2);
+        }
     }, dashMs + 10);
 }
 
@@ -303,6 +319,19 @@ function hitNpc(ws: RuntimeClient, user: RuntimeCharacter, npcId: EntityId, head
     }
 }
 
+// Un golpe que marea: no camina ni ataca hasta que se le pasa.
+export function daze(user: RuntimeCharacter, ms: number) {
+    const mover = user as MotionUser;
+    if (mover.dead || !vars.clients?.[user.id]) return;
+    const until = Date.now() + ms;
+    mover.dungeonMotion = { tipo: "mareado", until };
+    broadcast(user, { id: Number(user.id), tipo: "mareado", heading: Number(mover.heading ?? vars.direcciones.down), ms });
+    setTimeout(() => {
+        const dazed = vars.personajes?.[user.id] as MotionUser | undefined;
+        if (dazed?.dungeonMotion?.tipo === "mareado" && dazed.dungeonMotion.until <= until) dazed.dungeonMotion = null;
+    }, ms);
+}
+
 // --- Empujón ---
 
 // Un golpe que empuja (escarabajos, chispas, cuchillas, el rodillo y el Ciempiés): corre al personaje hasta `tiles`
@@ -322,7 +351,8 @@ export function push(user: RuntimeCharacter, dir: Pos, tiles: number) {
         if (!dungeons.canPassOneWay(mapId, current, next)) break;
         const occupantId = vars.mapData[mapId]?.[next.y]?.[next.x]?.id;
         if (occupantId && String(occupantId) !== String(user.id)) break;
-        if (vars.mapa[mapId]?.[next.y]?.[next.x]?.blocked || game.hayAgua(mapId, next)) break;
+        // Al agua no se lo empuja, salvo que ya esté nadando.
+        if (vars.mapa[mapId]?.[next.y]?.[next.x]?.blocked || (game.hayAgua(mapId, next) && !game.hayAgua(mapId, user.pos))) break;
         path.push(next);
         current = next;
         if (dungeons.isHazard(mapId, next.x, next.y)) break;
@@ -393,6 +423,7 @@ module.exports = {
     getMotionBlockReason,
     canAct,
     push,
+    daze,
     findLanding,
     planDash,
     startDash,

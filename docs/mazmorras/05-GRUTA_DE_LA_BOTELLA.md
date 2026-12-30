@@ -1,23 +1,23 @@
-# Gruta de la Botella
+# Gruta del Genio
 
-Fecha: 2026-10-27. Estado: **diseño aprobado** (Leandro aprobó todo, también el Polvo mágico como tercer básico); en construcción. Listas: las mecánicas compartidas con la Roca de la Tortuga (sección 13 de MAZMORRAS.md) y las propias (fantasmas, orejudos, escarabajo, matar en orden, bloques que abren la escalera y placa de peso; sección 14) y los mapas, las criaturas y la música (sección 15). Y los jefes, el Cíclope y el Genio de la Botella (sección 16). **La mazmorra está completa.** El sistema (instancias, grupo, ítems de mazmorra, mecánicas) está en [../MAZMORRAS.md](../MAZMORRAS.md); el patrón de la serie, en [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md).
+Fecha: 2026-10-27. Estado: **diseño aprobado** (Leandro aprobó todo, también el Polvo mágico como tercer básico); en construcción. Listas: las mecánicas compartidas con la Montaña de Ceniza (sección 13 de MAZMORRAS.md) y las propias (fantasmas, orejudos, escarabajo, matar en orden, bloques que abren la escalera y placa de peso; sección 14) y los mapas, las criaturas y la música (sección 15). Y los jefes, el Cíclope y el Genio Cautivo (sección 16). **La mazmorra está completa.** El sistema (instancias, grupo, ítems de mazmorra, mecánicas) está en [../MAZMORRAS.md](../MAZMORRAS.md); el patrón de la serie, en [00-PATRON_LINKS_AWAKENING.md](00-PATRON_LINKS_AWAKENING.md).
 
-**Lugar en la serie: a definir.** Leandro pasa las mazmorras sin orden y el orden se decide cuando estén todas. Esta da el **Brazalete de Fuerza** (la *Power Bracelet*), que ya está hecho; la Roca de la Tortuga lo pide. Usa la **Pluma de Roc** (Cueva de la Cola), las bombas y el arco (los básicos) y, como en el original, el **Polvo mágico** para las antorchas (sección 6.2). En el original es la segunda.
+**Lugar en la serie: a definir.** Leandro pasa las mazmorras sin orden y el orden se decide cuando estén todas. Esta da el **Brazalete del Titán** (la *Power Bracelet*), que ya está hecho; la Montaña de Ceniza lo pide. Usa la **Pluma de Viento** (Madriguera del Ciempiés), las bombas y el arco (los básicos) y, como en el original, el **Polvo mágico** para las antorchas (sección 6.2). En el original es la segunda.
 
-Adaptación de la **Gruta de la Botella** (*Bottle Grotto*), el nivel 2 de *Link's Awakening*. No se copia baldosa por baldosa; se respeta la estructura jugable:
+Adaptación de la **Gruta del Genio** (*Bottle Grotto*), el nivel 2 de *Link's Awakening*. No se copia baldosa por baldosa; se respeta la estructura jugable:
 - **Arranque:** dos antorchas que se encienden con el polvo abren el camino.
 - **Primera parte, sin el ítem:** cuatro llaves chicas, la brújula y el pico de piedra, entre esqueletos, imitadores y cristales que suben y bajan bloques azules en toda la mazmorra.
 - **Hacia el ítem:**
   - un pasaje lleva al **Cíclope** (el Hinox), que abre un portal a la entrada;
-  - de ahí se sube a la fila de arriba y, en una sala oscura, dos fantasmas guardan el **Brazalete de Fuerza**.
+  - de ahí se sube a la fila de arriba y, en una sala oscura, dos fantasmas guardan el **Brazalete del Titán**.
 - **Con el Brazalete:**
   - se levantan las vasijas que tapan pasillos y escaleras;
   - se mata a los orejudos a vasijazos;
   - se baja una plataforma cargando algo;
   - se llega a la **llave del jefe** matando en orden;
-  - y se pelea con el **Genio de la Botella**: su botella se levanta y se estrella contra la pared.
+  - y se pelea con el **Genio Cautivo**: su botella se levanta y se estrella contra la pared.
 
-![Plano de la Gruta de la Botella](05-gruta-de-la-botella.png)
+![Plano de la Gruta del Genio](05-gruta-de-la-botella.png)
 
 ## 1. Cómo funciona el original
 
@@ -54,11 +54,11 @@ Lo leímos con el mapa del pedido y lo cruzamos con el código del juego (el des
 
 | Mapa | Nombre | Qué entra |
 |---|---|---|
-| **550** | Gruta de la Botella | La grilla del original en un mapa: 6 × 7 celdas de 16 × 12 baldosas (91 × 78), con 24 salas. Las celdas vacías, las de los pasajes y las del jefe son roca |
+| **550** | Gruta del Genio | La grilla del original en un mapa: 6 × 7 celdas de 16 × 12 baldosas (91 × 78), con 24 salas. Las celdas vacías, las de los pasajes y las del jefe son roca |
 | **551** | Pasajes | Los 3 pasajes de costado, como túneles vistos desde arriba |
 | **552** | Guarida del Genio | La sala del jefe y la del trofeo. Va aparte por el combate de hasta 5 jugadores |
 
-- **Salas de 16 × 12,** como en la Cueva de la Cola: la grilla entra en un mapa y el mapa grande de la Mochila la muestra entera.
+- **Salas de 16 × 12,** como en la Madriguera del Ciempiés: la grilla entra en un mapa y el mapa grande de la Mochila la muestra entera.
 - **Gráficos (propuesta):** piso de baldosas claras y paredes de piedra con musgo, para diferenciarla de las otras cuatro. Las vasijas, los cristales, los bloques azules y las antorchas son los objetos de mazmorra que ya existen o que se suman en el PR de mecánicas.
 
 ## 3. Salas
@@ -91,7 +91,7 @@ Celdas (columna, fila) desde arriba a la izquierda, de 0 a 5 y de 0 a 6. El núm
 | Estatuas | (1,2) | 8 | Búho ("primero, el orejudo preso; al final, el esqueleto"), entre pozos; **escalera C** rodeada de vasijas (Brazalete) | 2 murciélagos | Pozos (pluma) |
 | Mapa y remolino | (1,1) | 9 | **Mapa**; **remolino** que te lleva a la Entrada | 3 murciélagos | Pozos |
 | Vasijas y pozos | (1,0) | 5 | Cofre de **200 de oro**. Al este, cuatro vasijas tapan el pasillo (Brazalete). Puerta con llave al oeste | 2 murciélagos | Pozos |
-| Fantasmas | (0,0) | 4 | **Brazalete de Fuerza**: el cofre aparece al vencer a los dos fantasmas, que no reciben daño mientras la sala esté a oscuras. Hay que encender una antorcha (polvo, Polvo de Fuego o una flecha) | 2 fantasmas | Oscura |
+| Fantasmas | (0,0) | 4 | **Brazalete del Titán**: el cofre aparece al vencer a los dos fantasmas, que no reciben daño mientras la sala esté a oscuras. Hay que encender una antorcha (polvo, Polvo de Fuego o una flecha) | 2 fantasmas | Oscura |
 
 **Arriba y el final** (con el Brazalete)
 | Sala | Celda | Sector | Contenido | Criaturas | Trampas |
@@ -113,7 +113,7 @@ Celdas (columna, fila) desde arriba a la izquierda, de 0 a 5 y de 0 a 6. El núm
 ### Mapa 552 (Guarida del Genio)
 | Sala | Sector | Contenido |
 |---|---|---|
-| Guarida | 11 | Sala de unas 20 × 15. **Jefe: Genio de la Botella** (sección 6.1) |
+| Guarida | 11 | Sala de unas 20 × 15. **Jefe: Genio Cautivo** (sección 6.1) |
 | Sala del trofeo | 11 | Cofre del jefe (trofeo y oro, una vez por día) y portal de salida |
 
 ## 4. Recorrido
@@ -125,7 +125,7 @@ Celdas (columna, fila) desde arriba a la izquierda, de 0 a 5 y de 0 a 6. El núm
    - Escarabajos → Bloques (**L**: juntar los bloques, **escalera A**).
 2. **El Cíclope y el camino al Brazalete:**
    - Escalera A → pasaje → Isla oscura → (un solo sentido) **Cíclope**. Al vencerlo queda el portal-atajo a la Entrada.
-   - Estatuas → (saltando) Mapa y remolino (**mapa**) → Vasijas y pozos (**200 de oro**) → Fantasmas (**L**: encender una antorcha y vencerlos) → **Brazalete de Fuerza**.
+   - Estatuas → (saltando) Mapa y remolino (**mapa**) → Vasijas y pozos (**200 de oro**) → Fantasmas (**L**: encender una antorcha y vencerlos) → **Brazalete del Titán**.
 3. **Con el Brazalete** (K5 y llave del jefe):
    - Vasijas y pozos: levantar las vasijas → Cristal norte (**K5**) → Pozos azules → Cristal del nicho → Veinte vasijas (**L**: vasijazos a los orejudos, **escalera E**).
    - Cristal del nicho → Matar en orden: el orejudo, el murciélago y el esqueleto → **llave del jefe**. La escalera D y las vasijas de las Estatuas (C) son el atajo de vuelta.
@@ -162,7 +162,7 @@ Cerraduras: Esqueletos → Brújula, Antorchas → Cuchillas, Escarabajos → Bl
 | Remolino | Mapa y remolino → Entrada | Atajo de un solo sentido |
 
 ### Recompensas
-- **Principal: Brazalete de Fuerza** (sección 6), en Fantasmas.
+- **Principal: Brazalete del Titán** (sección 6), en Fantasmas.
 - **Secundarias:**
   - mapa, brújula y pico de piedra;
   - **200 de oro** (Vasijas y pozos) y **50 de oro** (la Entrada, detrás de las vasijas);
@@ -175,12 +175,12 @@ Cerraduras: Esqueletos → Brújula, Antorchas → Cuchillas, Escarabajos → Bl
 
 No hace falta ningún sprite nuevo de jefe: AO tiene un **Genio azul** (NPC 130) casi igual al de Zelda. Falta solo la **botella**, que se busca o se indexa al armar al jefe.
 
-- **Minijefe: Cíclope** (el Hinox), en Cíclope, con el cuerpo del Cíclope de AO (582). Es el mismo Cíclope de la revancha en la Roca de la Tortuga. Sale del código del original (`06_hinox.asm`):
+- **Minijefe: Cíclope** (el Hinox), en Cíclope, con el cuerpo del Cíclope de AO (582). Es el mismo Cíclope de la revancha en la Montaña de Ceniza. Sale del código del original (`06_hinox.asm`):
   - **Movimiento:** camina en direcciones al azar (una de cada cuatro, hacia vos), se para y, de vez en cuando, **embiste**.
   - **Agarre:** si la embestida te alcanza, te **levanta**, te **tira** contra el centro de la sala y te deja aturdido un momento.
   - **Represalia:** cada vez que recibe un golpe, se frena y **te tira una bomba**.
   - **Al vencerlo:** se abre el paso a las Estatuas y aparece el portal-atajo.
-- **Jefe: Genio de la Botella**, en la Guarida (552), con el cuerpo del Genio (130). Cómo se pelea, en la sección 6.1.
+- **Jefe: Genio Cautivo**, en la Guarida (552), con el cuerpo del Genio (130). Cómo se pelea, en la sección 6.1.
 
 ### Trampas
 | Tipo | Dónde | Rol (igual que en Zelda) |
@@ -199,18 +199,18 @@ No hace falta ningún sprite nuevo de jefe: AO tiene un **Genio azul** (NPC 130)
 ### Criaturas
 Plantillas nuevas con cuerpos de AO, con los roles del original:
 - **De presión:** murciélagos, chispas, babosas que se parten y escarabajos de púas.
-- **Guardianes:** esqueletos (dos con espada) e **imitadores**, que se mueven al revés que vos (los mismos de la Roca de la Tortuga).
+- **Guardianes:** esqueletos (dos con espada) e **imitadores**, que se mueven al revés que vos (los mismos de la Montaña de Ceniza).
 - **Fantasmas** (los Boo Buddies, cuerpo del Fantasma 607): no reciben daño mientras la sala está a oscuras; con una antorcha encendida se vuelven débiles y escapan.
 - **Orejudos** (los Pols Voice): no les entran golpes ni hechizos; mueren con algo tirado con el Brazalete, con bombas o con flechas.
 - **Escarabajo que se empuja:** no se lo puede matar; cada golpe lo corre una baldosa, y en un pozo, cae.
 
 Pasean en 3 × 3 cuando no persiguen a nadie, y la dificultad escala con el tamaño del grupo, como en las otras.
 
-## 6. El ítem: Brazalete de Fuerza
+## 6. El ítem: Brazalete del Titán
 
 **Ya está hecho** (PR del Brazalete y el Campo de Protección): es la Pulsera de Zelda.
 - **Qué hace:** levanta lo que tiene adelante (vasijas y piedras), lo lleva sobre la cabeza y lo tira hasta 4 baldosas. Lo que tapaba queda a la vista.
-- **No toca la fuerza del personaje:** el hechizo Fuerza es parte del meta de AO (pedido de Leandro). El Brazalete de Fuerza II, de otra mazmorra, además levanta las piedras pesadas.
+- **No toca la fuerza del personaje:** el hechizo Fuerza es parte del meta de AO (pedido de Leandro). El Brazalete del Titán II, de otra mazmorra, además levanta las piedras pesadas.
 - **Usos en esta mazmorra:**
   - **Abrir paso:** las vasijas de Vasijas y pozos (la fila de arriba), las de las Estatuas (la escalera C) y la columna de Veinte vasijas.
   - **Matar a los orejudos:** solo mueren con algo tirado o con bombas o flechas. Los de Veinte vasijas abren la escalera E y el de Matar en orden la llave del jefe.
@@ -219,7 +219,7 @@ Pasean en 3 × 3 cuando no persiguen a nadie, y la dificultad escala con el tama
   - **Recompensas:** el cofre de 50 de oro de la Entrada y las vasijas con vida.
 - **Uso real:** sin el Brazalete no se llega a la llave del jefe, al jefe ni a la segunda mitad.
 
-### 6.1 Cómo se pelea el Genio de la Botella (Genie)
+### 6.1 Cómo se pelea el Genio Cautivo (Genie)
 
 Lo sacamos del código del original (`04_genie.asm`):
 
@@ -239,11 +239,11 @@ Lo sacamos del código del original (`04_genie.asm`):
 
 ### 6.2 El Polvo mágico (propuesta de un tercer básico)
 
-En el original la segunda sala pide **encender dos antorchas con el polvo mágico**, que en Zelda se consigue afuera, como las bombas. Acá el fuego es el **Polvo de Fuego**, pero lo da la Roca de la Tortuga, y la Roca pide el Brazalete que da esta mazmorra: si las antorchas pidieran el Polvo de Fuego, ninguna de las dos se podría terminar.
+En el original la segunda sala pide **encender dos antorchas con el polvo mágico**, que en Zelda se consigue afuera, como las bombas. Acá el fuego es el **Polvo de Fuego**, pero lo da la Montaña de Ceniza, y la Roca pide el Brazalete que da esta mazmorra: si las antorchas pidieran el Polvo de Fuego, ninguna de las dos se podría terminar.
 
 **Propuesta: el Polvo mágico como tercer básico,** que tiene todo el mundo desde la primera mazmorra, como las bombas y el arco:
 - **Qué hace:** espolvorea la baldosa de adelante, con alcance 1. Enciende antorchas y le saca un poco a la criatura que toque.
-- **El Polvo de Fuego** de la Roca sigue siendo el fuerte: llamarada a distancia, derrite hielo y es la única forma de apagar a la Cabeza Ardiente.
+- **El Polvo de Fuego** de la Roca sigue siendo el fuerte: llamarada a distancia, derrite hielo y es la única forma de apagar a la Caldera Viva.
 
 ## 7. Qué cambia respecto del original
 
@@ -251,11 +251,11 @@ En el original la segunda sala pide **encender dos antorchas con el polvo mágic
 |---|---|
 | Polvo mágico | Un básico nuevo (sección 6.2) |
 | Espada | Cualquier golpe o hechizo (los cristales, la botella del Genio) |
-| Estatuas búho y pico de piedra | Igual: los búhos de la Roca de la Tortuga |
+| Estatuas búho y pico de piedra | Igual: los búhos de la Montaña de Ceniza |
 | Corazones flotantes | Vida que se agarra saltando |
 | Plataformas móviles de los pasajes | Islas y saltos con la pluma |
 | Teletransportador del Hinox | El portal-atajo de la Cueva |
-| Aspiradora | El remolino de la Roca de la Tortuga |
+| Aspiradora | El remolino de la Montaña de Ceniza |
 
 ## 8. Mecánicas que necesita
 
@@ -264,7 +264,7 @@ En el original la segunda sala pide **encender dos antorchas con el polvo mágic
 - chispas, cuchillas, criaturas que se parten y losas;
 - el salto, las bombas, el arco y el Brazalete.
 
-**Compartidas con la Roca de la Tortuga** (van en el mismo PR de mecánicas):
+**Compartidas con la Montaña de Ceniza** (van en el mismo PR de mecánicas):
 
 | Mecánica | Para qué |
 |---|---|
@@ -286,7 +286,7 @@ En el original la segunda sala pide **encender dos antorchas con el polvo mágic
 | Bloques que abren una escalera | Dos bloques sobre baldosas marcadas hacen aparecer la escalera A |
 | Placa de peso | Solo se aprieta si el que la pisa carga algo con el Brazalete |
 | Cíclope | Embestida, agarre y tiro al centro, bombas al recibir golpes |
-| Genio de la Botella | La botella que salta, se aturde, se levanta y se estrella; las dos fases |
+| Genio Cautivo | La botella que salta, se aturde, se levanta y se estrella; las dos fases |
 
 ## 9. Los 11 sectores del pedido
 
@@ -306,7 +306,7 @@ En el original la segunda sala pide **encender dos antorchas con el polvo mágic
 
 ## 10. Cómo se construye
 
-Muchas mecánicas son las mismas que pide la Roca de la Tortuga, así que se arman juntas:
+Muchas mecánicas son las mismas que pide la Montaña de Ceniza, así que se arman juntas:
 1. **Mecánicas compartidas** (un PR para las dos mazmorras; **hecho**, ver [../MAZMORRAS.md](../MAZMORRAS.md), sección 13):
    - salas oscuras y antorchas;
    - cristales y bloques de color;
@@ -314,7 +314,7 @@ Muchas mecánicas son las mismas que pide la Roca de la Tortuga, así que se arm
    - el Polvo mágico.
 2. **Mecánicas propias de esta mazmorra** (**hecho**, ver [../MAZMORRAS.md](../MAZMORRAS.md), sección 14): fantasmas, orejudos, escarabajo que se empuja, matar en orden, bloques que abren una escalera y placa de peso. La placa de peso también baja con un bloque corrido encima.
 3. **Mapas 550-552, criaturas y música** (**hecho**, ver [../MAZMORRAS.md](../MAZMORRAS.md), sección 15, con lo que cambió respecto de este diseño).
-4. **Jefes** (**hecho**, ver [../MAZMORRAS.md](../MAZMORRAS.md), sección 16): el Cíclope y el Genio de la Botella, con la botella.
+4. **Jefes** (**hecho**, ver [../MAZMORRAS.md](../MAZMORRAS.md), sección 16): el Cíclope y el Genio Cautivo, con la botella.
 
 **Números:**
 - Mapas 550-552.
@@ -326,8 +326,8 @@ Muchas mecánicas son las mismas que pide la Roca de la Tortuga, así que se arm
 
 | Tema | Propuesta |
 |---|---|
-| Nombre de la mazmorra | Gruta de la Botella |
-| Jefe | Genio de la Botella, con el cuerpo del Genio de AO |
+| Nombre de la mazmorra | Gruta del Genio |
+| Jefe | Genio Cautivo, con el cuerpo del Genio de AO |
 | Minijefe | Cíclope, el mismo de la revancha de la Roca |
 | Trofeo | Lámpara del Genio |
 | Polvo mágico | Tercer básico, de corto alcance, para las antorchas (sección 6.2) |

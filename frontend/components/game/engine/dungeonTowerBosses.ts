@@ -1,21 +1,25 @@
-import { Graphics } from "pixi.js";
+import type { Sprite } from "pixi.js";
 import type { DungeonBossPayload } from "../../../lib/aowProtocol";
 import { syncDisplayObjectToEntityFXRow } from "../rendering/rowLayerContainers";
+import { artFrame, artProgress, artSprite, endPose, playArt, pose, POSE, putOnFloor, showFrame } from "./dungeonArt";
+import type { DungeonArtKey } from "./dungeonArtSheets";
 import type { Engine } from "./Engine";
 
-// Los jefes de la Torre del Águila (server/src/dungeonTowerBosses.ts):
+// Los jefes de la Torre de la Tormenta (server/src/dungeonTowerBosses.ts):
 // - el Flautista: las notas de la flauta cuando toca y la huida (sube y se desvanece);
-// - el Águila Malvada: vuela alto (el dibujo se levanta y deja una sombra en el piso) o bajo; la pasada deja una estela;
+// - el Águila de la Tormenta: vuela alto (el dibujo se levanta y deja una sombra en el piso) o bajo; la pasada deja una estela;
 //   el viento son rachas que cruzan la terraza; las plumas vuelan rectas (y rebotadas vuelven); la picada es una sombra
-//   que crece debajo del blanco; al morir cae girando y suelta plumas. Mientras vive, el Flautista va montado encima.
-// Todo se dibuja con formas; el cuerpo del Águila es el sprite 584 (en vuelo) o el 585 (posada).
+//   que crece debajo del blanco; al morir se desploma y suelta plumas. Mientras vuela, el Flautista va montado encima
+//   (está en su dibujo: el cuerpo 728; posada, el 732).
 
 const TILE = 32;
 const HIGH_PX = 46;
 const LOW_PX = 10;
+// Posada: baja hasta apoyar las patas en su baldosa.
+const PERCHED_PX = -12;
 
 type Effect = (now: number) => boolean;
-type EagleView = { id: number; map: number; high: boolean; lift: number; shadow: Graphics; rider: Graphics; dying: number; diveAt: { x: number; y: number } | null; diveUntil: number };
+type EagleView = { id: number; map: number; high: boolean; perched: boolean; lift: number; shadow: Sprite; diveAt: { x: number; y: number } | null; diveUntil: number };
 
 const effects: Effect[] = [];
 const eagles = new Map<number, EagleView>();
@@ -46,13 +50,13 @@ function notes(engine: Engine, id: number, ms: number) {
         nextAt = now + 220;
         const at = entityCenter(engine, id);
         if (!at) return true;
-        const node = new Graphics();
+        const node = artSprite("TA-27_notas");
+        showFrame(node, artFrame("TA-27_notas", Math.random() * 1_000));
         const side = Math.random() < 0.5 ? -1 : 1;
         const born = now;
-        node.circle(0, 0, 2.5).fill({ color: 0xfff1a8 }).moveTo(2.5, 0).lineTo(2.5, -9).stroke({ color: 0xfff1a8, width: 1.5 }).moveTo(2.5, -9).lineTo(7, -7).stroke({ color: 0xfff1a8, width: 1.5 });
         effects.push((t) => {
             const k = (t - born) / 900;
-            if (k >= 1 || engine.mapNumber !== map) {
+            if (k >= 1 || engine.mapNumber !== map || node.destroyed) {
                 node.destroy();
                 return false;
             }
@@ -68,25 +72,30 @@ function notes(engine: Engine, id: number, ms: number) {
 
 function piper(engine: Engine, payload: DungeonBossPayload) {
     const estado = payload.estado ?? "";
-    if (estado === "toca") return notes(engine, payload.id, Math.max(1, payload.ms ?? 1_500));
-    if (estado === "huye") fleeing.set(payload.id, { start: engine.timestamp(), ms: Math.max(1, payload.ms ?? 1_000) });
+    if (estado === "toca") {
+        const ms = Math.max(1, payload.ms ?? 1_500);
+        pose(engine, payload.id, POSE.flautistaToca, ms);
+        return notes(engine, payload.id, ms);
+    }
+    if (estado === "huye") {
+        const ms = Math.max(1, payload.ms ?? 1_000);
+        fleeing.set(payload.id, { start: engine.timestamp(), ms });
+        pose(engine, payload.id, POSE.flautistaHuye, ms + 500);
+    }
 }
 
-// --- El Águila Malvada ---
+// --- El Águila de la Tormenta ---
 
 function viewOf(engine: Engine, id: number): EagleView {
     let view = eagles.get(id);
     if (!view) {
-        view = { id, map: engine.mapNumber, high: true, lift: HIGH_PX, shadow: new Graphics(), rider: new Graphics(), dying: 0, diveAt: null, diveUntil: 0 };
-        // El Flautista montado: una capucha oscura con dos ojos.
-        view.rider.moveTo(-6, 4).lineTo(0, -10).lineTo(6, 4).closePath().fill({ color: 0x2a2433 });
-        view.rider.circle(-2, -1, 1.2).circle(2, -1, 1.2).fill({ color: 0xffd34a });
+        view = { id, map: engine.mapNumber, high: true, perched: false, lift: HIGH_PX, shadow: artSprite("TA-28_sombra"), diveAt: null, diveUntil: 0 };
         eagles.set(id, view);
     }
     return view;
 }
 
-// La pluma: una línea blanca con punta, que vuela recta (rebotada, celeste).
+// La pluma, que vuela recta con la punta para adelante (rebotada, celeste).
 function feather(engine: Engine, payload: DungeonBossPayload) {
     if (!payload.desde || !payload.hasta) return;
     const map = engine.mapNumber;
@@ -94,24 +103,25 @@ function feather(engine: Engine, payload: DungeonBossPayload) {
     const to = centerOf(engine, map, payload.hasta);
     const ms = Math.max(1, payload.ms ?? 300);
     const start = engine.timestamp();
-    const color = payload.rebote ? 0x9feaff : 0xf4f0e6;
-    const node = new Graphics();
+    const node = artSprite("TA-28_pluma");
+    if (payload.rebote) node.tint = 0x9feaff;
     const angle = Math.atan2(to.y - from.y, to.x - from.x);
-    node.moveTo(-9, 0).lineTo(7, 0).stroke({ color, width: 3 }).moveTo(7, 0).lineTo(11, 0).stroke({ color: 0x3a3230, width: 2 });
-    node.moveTo(-6, -3).lineTo(2, -1).moveTo(-6, 3).lineTo(2, 1).stroke({ color, width: 1, alpha: 0.7 });
-    node.rotation = angle;
+    node.rotation = angle + Math.PI / 2;
     effects.push((now) => {
         const t = (now - start) / ms;
-        if (t >= 1 || engine.mapNumber !== map) {
+        if (t >= 1 || engine.mapNumber !== map || node.destroyed) {
             node.destroy();
             return false;
         }
+        showFrame(node, artFrame("TA-28_pluma", now - start));
         node.x = from.x + (to.x - from.x) * t;
         node.y = from.y + (to.y - from.y) * t - 12 + Math.sin(t * 20) * 1.5;
         syncDisplayObjectToEntityFXRow(engine, node.y + TILE, node);
         return true;
     });
 }
+
+const WIND_KEYS: DungeonArtKey[] = ["TA-34_1", "TA-34_2", "TA-34_3"];
 
 // El viento: rachas blancas que cruzan la terraza hacia `dir` mientras dura.
 function wind(engine: Engine, payload: DungeonBossPayload) {
@@ -128,20 +138,19 @@ function wind(engine: Engine, payload: DungeonBossPayload) {
         if (!me) return true;
         const tile = { x: me.x - dir * (6 + Math.random() * 6), y: me.y + Math.round((Math.random() - 0.5) * 12) };
         const at = centerOf(engine, map, tile);
-        const node = new Graphics();
-        const length = 18 + Math.random() * 22;
-        node.moveTo(0, 0).lineTo(length * dir, 0).stroke({ color: 0xffffff, width: 1.5, alpha: 0.55 });
+        const node = artSprite(WIND_KEYS[Math.floor(Math.random() * WIND_KEYS.length)]);
+        node.scale.set((0.8 + Math.random() * 0.7) * dir, 1);
         const born = now;
         const speed = 0.55 + Math.random() * 0.3;
         effects.push((t) => {
             const k = (t - born) / 700;
-            if (k >= 1 || engine.mapNumber !== map) {
+            if (k >= 1 || engine.mapNumber !== map || node.destroyed) {
                 node.destroy();
                 return false;
             }
             node.x = at.x + dir * (t - born) * speed;
             node.y = at.y - 8 + Math.sin(k * 6) * 2;
-            node.alpha = Math.sin(Math.PI * k);
+            node.alpha = Math.sin(Math.PI * k) * 0.8;
             syncDisplayObjectToEntityFXRow(engine, at.y + TILE, node);
             return true;
         });
@@ -154,20 +163,20 @@ function looseFeathers(engine: Engine, at: { x: number; y: number }, count: numb
     const map = engine.mapNumber;
     const start = engine.timestamp();
     for (let i = 0; i < count; i++) {
-        const node = new Graphics();
-        node.ellipse(0, 0, 6, 2).fill({ color: i % 3 ? 0xe9e2d2 : 0x6b4a2a });
+        const node = artSprite("TA-28_pluma");
+        node.scale.set(0.6);
         const vx = (Math.random() - 0.5) * 1.2;
         const phase = Math.random() * 6;
         const life = 900 + Math.random() * 700;
         effects.push((now) => {
             const t = (now - start) / life;
-            if (t >= 1 || engine.mapNumber !== map) {
+            if (t >= 1 || engine.mapNumber !== map || node.destroyed) {
                 node.destroy();
                 return false;
             }
             node.x = at.x + vx * (now - start) * 0.06 + Math.sin(t * 8 + phase) * 8;
             node.y = at.y - 30 + t * 60;
-            node.rotation = Math.sin(t * 8 + phase) * 0.8;
+            node.rotation = Math.PI / 2 + Math.sin(t * 8 + phase) * 0.8;
             node.alpha = 1 - t * t;
             syncDisplayObjectToEntityFXRow(engine, at.y + TILE, node);
             return true;
@@ -175,27 +184,41 @@ function looseFeathers(engine: Engine, at: { x: number; y: number }, count: numb
     }
 }
 
-function dust(engine: Engine, at: { x: number; y: number }) {
+// La caída: el server saca a la criatura en el momento en que muere, así que se dibuja aparte, desde donde volaba hasta el piso.
+function fallDown(engine: Engine, at: { x: number; y: number }, lift: number, ms: number) {
     const map = engine.mapNumber;
     const start = engine.timestamp();
-    const node = new Graphics();
+    const node = artSprite("TA-28_derrota", 0.5, 0.7);
+    let landed = false;
     effects.push((now) => {
-        const t = (now - start) / 500;
-        if (t >= 1 || engine.mapNumber !== map) {
-            node.destroy();
+        const t = (now - start) / ms;
+        if (t >= 1 || engine.mapNumber !== map || node.destroyed) {
+            if (!node.destroyed) node.destroy();
             return false;
         }
-        node.clear();
-        node.ellipse(at.x, at.y + 4, 10 + t * 22, 4 + t * 7).stroke({ color: 0xd8d0ba, width: 2, alpha: 0.6 * (1 - t) });
+        const fall = Math.min(1, t / 0.45);
+        showFrame(node, artProgress("TA-28_derrota", fall * 0.99));
+        node.x = at.x;
+        node.y = at.y + 8 - lift * (1 - fall * fall);
+        node.alpha = t < 0.75 ? 1 : (1 - t) / 0.25;
         syncDisplayObjectToEntityFXRow(engine, at.y + TILE, node);
+        if (fall >= 1 && !landed) {
+            landed = true;
+            dust(engine, at);
+        }
         return true;
     });
+}
+
+function dust(engine: Engine, at: { x: number; y: number }) {
+    playArt(engine, "TA-30_polvo", { x: at.x, y: at.y + 12 }, { anchorY: 0.9, scale: 1.8, depth: at.y + TILE });
 }
 
 function eagle(engine: Engine, payload: DungeonBossPayload) {
     const now = engine.timestamp();
     const view = viewOf(engine, payload.id);
     const estado = payload.estado ?? "";
+    if (estado !== "pluma") view.perched = estado === "posada";
     if (estado === "pluma") return feather(engine, payload);
     if (estado === "viento") {
         view.high = true;
@@ -203,6 +226,7 @@ function eagle(engine: Engine, payload: DungeonBossPayload) {
     }
     if (estado === "picada") {
         view.high = true;
+        pose(engine, payload.id, POSE.aguilaPicada);
         view.diveAt = { x: payload.x ?? 0, y: payload.y ?? 0 };
         view.diveUntil = now + Math.max(1, payload.ms ?? 800);
         return;
@@ -210,6 +234,7 @@ function eagle(engine: Engine, payload: DungeonBossPayload) {
     if (estado === "cae") {
         view.high = false;
         view.diveAt = null;
+        endPose(engine, payload.id);
         const at = entityCenter(engine, payload.id);
         if (at) dust(engine, at);
         return;
@@ -228,12 +253,14 @@ function eagle(engine: Engine, payload: DungeonBossPayload) {
         return;
     }
     if (estado === "muere") {
-        view.dying = now + Math.max(1, payload.ms ?? 1_600);
-        const at = entityCenter(engine, payload.id);
-        if (at) looseFeathers(engine, at, 14);
+        const at = centerOf(engine, engine.mapNumber, { x: payload.x ?? 0, y: payload.y ?? 0 });
+        fallDown(engine, at, Math.max(0, view.lift), Math.max(1, payload.ms ?? 1_600));
+        looseFeathers(engine, at, 14);
+        view.shadow.visible = false;
         return;
     }
     // ronda y presenta: alto.
+    endPose(engine, payload.id);
     view.high = Boolean(payload.alto ?? true);
 }
 
@@ -263,39 +290,27 @@ export function updateDungeonTowerBosses(engine: Engine, now: number) {
         if (!entity || engine.mapNumber !== view.map) {
             if (!engine.personajes[id] || engine.mapNumber !== view.map) {
                 view.shadow.destroy();
-                view.rider.destroy();
                 eagles.delete(id);
             }
             continue;
         }
-        if (view.dying) {
-            const t = Math.min(1, 1 - (view.dying - now) / 1_600);
-            entity.rotation = t * 7;
-            entity.pivot.y = view.lift - t * 60;
-            entity.alpha = 1 - t * t;
-            if (t >= 1) {
-                view.shadow.destroy();
-                view.rider.destroy();
-                eagles.delete(id);
-            }
-            continue;
-        }
+        if (view.shadow.destroyed) view.shadow = artSprite("TA-28_sombra");
         // Sube o baja de a poco; el aleteo mece el dibujo.
-        const target = view.high ? HIGH_PX : LOW_PX;
+        const target = view.perched ? PERCHED_PX : view.high ? HIGH_PX : LOW_PX;
         view.lift += (target - view.lift) * 0.12;
-        entity.pivot.y = view.lift + Math.sin(now / 160) * (view.high ? 3 : 1.5);
-        // El Flautista montado.
-        if (view.rider.parent !== entity) entity.addChild(view.rider);
-        view.rider.x = TILE / 2;
-        view.rider.y = -34;
-        view.rider.visible = true;
+        entity.pivot.y = view.lift + (view.perched ? 0 : Math.sin(now / 160) * (view.high ? 3 : 1.5));
+        // Posada, la sombra ya está en su dibujo.
+        view.shadow.visible = !view.perched;
         // La sombra en el piso: más chica y tenue cuanto más alto vuela; en la picada, crece sobre el blanco.
         const center = { x: entity.x + TILE / 2, y: entity.y + TILE / 2 };
         const shadowAt = view.diveAt && now < view.diveUntil ? centerOf(engine, view.map, view.diveAt) : center;
         const k = view.diveAt && now < view.diveUntil ? 1 - (view.diveUntil - now) / 800 : 0;
         const scale = view.high ? 0.55 + k * 0.6 : 1;
-        view.shadow.clear();
-        view.shadow.ellipse(shadowAt.x, shadowAt.y + 6, 22 * scale, 8 * scale).fill({ color: 0x000000, alpha: (view.high ? 0.22 : 0.35) + k * 0.25 });
-        syncDisplayObjectToEntityFXRow(engine, shadowAt.y - TILE, view.shadow);
+        showFrame(view.shadow, artFrame("TA-28_sombra", 0));
+        view.shadow.x = shadowAt.x;
+        view.shadow.y = shadowAt.y + 6;
+        view.shadow.scale.set(0.6 * scale);
+        view.shadow.alpha = Math.min(1, (view.high ? 0.5 : 0.8) + k * 0.5);
+        putOnFloor(engine, view.shadow);
     }
 }

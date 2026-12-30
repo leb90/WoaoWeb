@@ -1,12 +1,12 @@
-# Arte: Santuario del Rostro
+# Arte: Santuario de las Máscaras
 
-Inventario de todos los gráficos de la mazmorra **Santuario del Rostro** para rehacerlos de cero. Cada fila tiene el gráfico actual (de ejemplo), qué hace en el juego y qué hay que entregar. Al final está el prompt completo para Claude Opus 5.5. El índice y la dirección de arte común están en [README.md](README.md).
+Inventario de todos los gráficos de la mazmorra **Santuario de las Máscaras** para rehacerlos de cero. Cada fila tiene el gráfico actual (de ejemplo), qué hace en el juego y qué hay que entregar. Al final está el prompt completo para Claude Opus 5.5. El índice y la dirección de arte común están en [README.md](README.md).
 
 | | |
 |---|---|
 | **Mazmorra** | 6 de 8 de la serie |
 | **Estado** | Hecho (mapas 560-562). |
-| **Ítem que da** | Brazalete de Fuerza nivel 2 |
+| **Ítem que da** | Brazalete del Titán nivel 2 |
 | **Mapas** | 560, 561, 562 |
 | **Tema** | Un templo de la selva: piedra tallada con caras, musgo y raíces, estatuas de caballos y braseros. Solemne y antiguo. |
 | **Paleta** | verde jade, piedra arenisca, dorado gastado y musgo |
@@ -97,7 +97,7 @@ Copiar entero y pegarlo en una sesión nueva de Claude Code abierta en el repo. 
 ```text
 Sos un artista técnico de videojuegos y trabajás en el repo de WoAO (/Users/leandrobisceglie/AoWeb/aoweb): un MMORPG web (Next.js + PixiJS) basado en Argentum Online. Tiene una serie de 8 mazmorras PvE con la estructura de las de *The Legend of Zelda: Link's Awakening* (llaves, puertas que se cierran, puzzles, un ítem por mazmorra, minijefe y jefe).
 
-Tu trabajo: rehacer de cero TODOS los gráficos de la mazmorra "Santuario del Rostro" (6 de 8; ítem: Brazalete de Fuerza nivel 2), para que se vea profesional y coherente. Hoy es una mezcla de gráficos de AO, paquetes libres de otros estilos y cosas dibujadas con formas por código. El inventario completo, con la imagen actual de cada cosa, está en docs/mazmorras/arte/06-SANTUARIO_DEL_ROSTRO.md. Leelo entero antes de empezar y mirá cada imagen de referencia.
+Tu trabajo: rehacer de cero TODOS los gráficos de la mazmorra "Santuario de las Máscaras" (6 de 8; ítem: Brazalete del Titán nivel 2), para que se vea profesional y coherente. Hoy es una mezcla de gráficos de AO, paquetes libres de otros estilos y cosas dibujadas con formas por código. El inventario completo, con la imagen actual de cada cosa, está en docs/mazmorras/arte/06-SANTUARIO_DEL_ROSTRO.md. Leelo entero antes de empezar y mirá cada imagen de referencia.
 
 TEMA DE ESTA MAZMORRA
 Un templo de la selva: piedra tallada con caras, musgo y raíces, estatuas de caballos y braseros. Solemne y antiguo.

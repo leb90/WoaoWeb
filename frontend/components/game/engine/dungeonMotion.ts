@@ -1,10 +1,12 @@
-import { Container, Graphics, Sprite, Text } from "pixi.js";
+import { Container, Sprite, Text } from "pixi.js";
 import type { DungeonMotionPayload } from "../../../lib/aowProtocol";
 import { syncDisplayObjectToEntityFXRow } from "../rendering/rowLayerContainers";
 import { isDungeonToolMotion, playDungeonTool } from "./dungeonTools";
+import { art, artSprite, playArt, showFrame } from "./dungeonArt";
 import type { Character, Engine } from "./Engine";
+import { dizzy } from "./storyBosses";
 
-// Mazmorras: la Carrera de las Botas de Pegaso y el salto de la Pluma (server/src/dungeonMotion.ts). El server manda
+// Mazmorras: la Carrera de las Botas del Vendaval y el salto de la Pluma (server/src/dungeonMotion.ts). El server manda
 // el movimiento entero y acá se anima como en Zelda:
 // - carga: el personaje patalea en el lugar (las piernas al doble) y levanta polvo;
 // - carrera: corre en línea recta, con una estela del personaje que se desvanece y polvo en cada baldosa;
@@ -33,7 +35,7 @@ export type DungeonParticle = {
 export type DungeonMotionCharacter = Character & {
     dungeonChargeUntil?: number;
     dungeonJump?: { startedAt: number; durationMs: number; height: number };
-    dungeonShadow?: Graphics;
+    dungeonShadow?: Sprite;
     dungeonBumpUntil?: number;
 };
 
@@ -51,19 +53,14 @@ function addParticle(engine: Engine, node: Container, worldY: number, particle: 
 export function spawnDust(engine: Engine, id: number, count: number) {
     const container = containerOf(engine, id);
     if (!container) return;
-    const feetX = container.x + TILE / 2;
-    const feetY = container.y + TILE - 4;
+    const feet = { x: container.x + TILE / 2, y: container.y + TILE };
     for (let i = 0; i < count; i++) {
-        const puff = new Graphics();
-        const radius = 2.5 + Math.random() * 2.5;
-        puff.circle(0, 0, radius).fill({ color: 0xd8cdb4, alpha: 0.75 });
-        puff.x = feetX + (Math.random() - 0.5) * 18;
-        puff.y = feetY + (Math.random() - 0.5) * 6;
-        addParticle(engine, puff, puff.y, {
-            life: 380 + Math.random() * 160,
-            vx: (Math.random() - 0.5) * 0.03,
-            vy: -0.02 - Math.random() * 0.02,
-            grow: 0.0025,
+        playArt(engine, "CO-31_polvo", { x: feet.x + (Math.random() - 0.5) * 18, y: feet.y + (Math.random() - 0.5) * 6 }, {
+            anchorY: 0.9,
+            flip: Math.random() < 0.5,
+            scale: 0.6 + Math.random() * 0.4,
+            delay: i * 25,
+            depth: container.y + TILE - 4,
         });
     }
 }
@@ -100,6 +97,12 @@ function stepDash(engine: Engine, id: number, tile: { x: number; y: number }, he
     spawnDust(engine, id, 1);
     const dx = tile.x - entity.pos.x;
     const dy = tile.y - entity.pos.y;
+    // Las rayas de la velocidad, atrás del que corre.
+    const container = containerOf(engine, id);
+    if (container) {
+        const at = { x: container.x + TILE / 2 - dx * 14, y: container.y + 12 - dy * 14 };
+        playArt(engine, "CO-31_estela", at, { rotation: Math.atan2(dy, dx), depth: container.y + TILE - 1, alpha: 0.8 });
+    }
     if (Math.abs(dx) + Math.abs(dy) !== 1) {
         engine.snapCharacter(id, tile.x, tile.y, heading);
         return;
@@ -144,20 +147,28 @@ function startJump(engine: Engine, id: number, to: { x: number; y: number }, ms:
     if (engine.user?.id === id) engine.onPlayerPositionChange?.({ x: to.x, y: to.y });
     const container = containerOf(engine, id);
     if (container && !entity.dungeonShadow) {
-        const shadow = new Graphics();
-        shadow.ellipse(0, 0, 11, 4).fill({ color: 0x000000, alpha: 0.35 });
+        const shadow = artSprite("CO-31_sombra");
         shadow.x = TILE / 2;
         shadow.y = TILE - 2;
         container.addChildAt(shadow, 0);
         entity.dungeonShadow = shadow;
     }
-    window.setTimeout(() => spawnDust(engine, id, 4), ms);
+    window.setTimeout(() => {
+        const landed = containerOf(engine, id);
+        if (landed) playArt(engine, "CO-31_caida", { x: landed.x + TILE / 2, y: landed.y + TILE }, { anchorY: 0.9, depth: landed.y + TILE - 1 });
+    }, ms);
 }
+
+const HEADING_STEP: Record<number, { x: number; y: number }> = { 1: { x: 0, y: -1 }, 2: { x: 0, y: 1 }, 3: { x: 1, y: 0 }, 4: { x: -1, y: 0 } };
 
 function bump(engine: Engine, id: number) {
     const entity = engine.personajes[id] as DungeonMotionCharacter | undefined;
     if (!entity) return;
     entity.dungeonBumpUntil = engine.timestamp() + BUMP_MS;
+    // El golpe contra la pared, adelante de la cara.
+    const container = containerOf(engine, id);
+    const ahead = HEADING_STEP[entity.heading];
+    if (container && ahead) playArt(engine, "CO-31_choque", { x: container.x + TILE / 2 + ahead.x * 16, y: container.y + 10 + ahead.y * 16 }, { depth: container.y + TILE });
     spawnDust(engine, id, 5);
 }
 
@@ -213,6 +224,27 @@ export function playDungeonMotion(engine: Engine, payload: DungeonMotionPayload)
         return;
     }
 
+    // Guía una roca de la Montaña de Ceniza: no camina, pero las flechas siguen andando.
+    if (payload.tipo === "roca") {
+        if (!isSelf) return;
+        engine.dungeonMotionUntil = now + 600_000;
+        engine.dungeonSteering = true;
+        engine.scheduleMovementCheck(0);
+        return;
+    }
+    if (payload.tipo === "rocaFin") {
+        if (isSelf) engine.resumeMovementInput();
+        return;
+    }
+    if (payload.tipo === "mareado") {
+        dizzy(engine, entity.id, payload.ms);
+        bump(engine, entity.id);
+        if (!isSelf) return;
+        engine.dungeonMotionUntil = now + payload.ms;
+        window.setTimeout(() => engine.resumeMovementInput(), payload.ms + 20);
+        return;
+    }
+
     if (payload.tipo === "salto" && payload.to) {
         if (isSelf) engine.dungeonMotionUntil = now + payload.ms + 120;
         startJump(engine, entity.id, payload.to, payload.ms);
@@ -238,7 +270,7 @@ export function getDungeonLift(engine: Engine, character: Character, now: number
     // La sombra queda en el piso: baja lo que sube el personaje, y se achica en lo alto.
     if (entity.dungeonShadow) {
         entity.dungeonShadow.y = TILE - 2 + lift;
-        entity.dungeonShadow.scale.set(1 - (lift / jump.height) * 0.35);
+        showFrame(entity.dungeonShadow, art("CO-31_sombra")?.[0][lift > jump.height * 0.6 ? 1 : 0] ?? null);
     }
     void engine;
     return lift;

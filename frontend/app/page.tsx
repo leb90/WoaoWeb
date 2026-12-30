@@ -5,9 +5,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MessageCircle, Play, Sparkles, Swords, Users, X as XIcon } from "lucide-react";
-import { HERO_VIDEO_SOUND_EVENT } from "../components/MenuMusic";
 import { useAuthRedirect } from "../hooks/useAuthRedirect";
 import { warmGameCursors } from "../lib/gameCursors";
+import { announceVideoSound } from "../lib/videoSound";
 
 // Logo del inicio ya achicado al doble de su ancho máximo en pantalla (672 px): el PNG original pesa 2,4 MB y tardaba
 // en aparecer. Se precarga desde que llega la página, mientras se chequea la sesión, y entra con un fundido.
@@ -21,7 +21,7 @@ const heroLogoPreload = (
 // queda debajo: el video aparece recién cuando se reproduce. Con conexión mala o ahorro de datos no se baja, y si no
 // arranca en unos segundos (navegadores sin navigator.connection, autoplay bloqueado) se corta la descarga. En todos
 // esos casos queda la imagen. "Ver video" lo abre entero, con sonido y controles, en una ventana; mientras está
-// abierta se pausan el fondo y la música del inicio (HERO_VIDEO_SOUND_EVENT de MenuMusic).
+// abierta se pausan el fondo y la música del inicio (lib/videoSound.ts).
 const HERO_BACKGROUND_IMAGE = "/static/imgs/background.jpg";
 const HERO_BACKGROUND_VIDEO = "/static/video/background-loop.mp4";
 const HERO_VIDEO_START_TIMEOUT_MS = 8000;
@@ -47,10 +47,6 @@ function canPlayHeroVideo() {
     }
 
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function announceHeroVideoSound(on: boolean) {
-    window.dispatchEvent(new CustomEvent(HERO_VIDEO_SOUND_EVENT, { detail: on }));
 }
 
 // Fondo del hero; `paused` lo frena mientras está abierta la ventana del video.
@@ -126,8 +122,7 @@ function HeroVideoModal({ onClose }: { onClose: () => void }) {
 
     // Mientras está abierta, la música del inicio se pausa; al cerrarla (o al irse del inicio) vuelve.
     useEffect(() => {
-        announceHeroVideoSound(true);
-        return () => announceHeroVideoSound(false);
+        return announceVideoSound();
     }, []);
 
     useEffect(() => {

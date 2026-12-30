@@ -184,8 +184,13 @@ class LoadMaps {
 
         console.log("Mapas Cargados.");
 
+        // Antes que las criaturas: que ninguna nazca adentro de una fachada.
+        require("./dungeonEntrances").ponerEntradas();
+        require("./worldBosses").nombrarMapas();
         const LoadNpcs = new loadNpcs();
         await LoadNpcs.initialize();
+        require("./story").ponerPersonajesDelMundo();
+        require("./missionGuide").iniciar();
     }
 
     readMap(mapNum: number) {

@@ -299,7 +299,7 @@ export async function createCharacter(
                 class: "guerrero",
                 race: "humano",
                 gender: "male",
-                headId: 3,
+                headId: 1000,
             }),
         },
     );

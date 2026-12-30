@@ -30,7 +30,8 @@
             "def": 8,
             "poderAtaque": 70,
             "poderEvasion": 45,
-            "hechicero": true
+            "hechicero": true,
+            "idBody": 698
         },
         "9777": {
             "drop": [],
@@ -39,7 +40,7 @@
             "hostile": 1,
             "base": 768,
             "name": "Moco escondido",
-            "idBody": 146,
+            "idBody": 680,
             "hp": 220,
             "maxHp": 220,
             "minHit": 12,
@@ -59,7 +60,7 @@
             "hostile": 1,
             "base": 684,
             "name": "Estrella",
-            "idBody": 578,
+            "idBody": 700,
             "hp": 140,
             "maxHp": 140,
             "minHit": 10,
@@ -75,7 +76,7 @@
         "9779": {
             "base": 504,
             "name": "Chispa",
-            "idBody": 413,
+            "idBody": 638,
             "hp": 1,
             "maxHp": 1,
             "exp": 0,
@@ -90,7 +91,7 @@
         "9780": {
             "base": 504,
             "name": "Cuchilla",
-            "idBody": 244,
+            "idBody": 639,
             "hp": 1,
             "maxHp": 1,
             "exp": 0,
@@ -109,7 +110,7 @@
             "hostile": 1,
             "base": 505,
             "name": "Gusano",
-            "idBody": 375,
+            "idBody": 701,
             "hp": 200,
             "maxHp": 200,
             "minHit": 12,
@@ -138,7 +139,8 @@
             "poderEvasion": 45,
             "imitador": true,
             "attackable": 1,
-            "hostile": 1
+            "hostile": 1,
+            "idBody": 651
         },
         "9783": {
             "base": 505,
@@ -152,7 +154,7 @@
             "drop": [],
             "spells": [],
             "desc": "No le entran golpes ni hechizos: tirale algo (una vasija, una bomba o una flecha).",
-            "idBody": 577,
+            "idBody": 702,
             "def": 4,
             "poderAtaque": 50,
             "poderEvasion": 40,
@@ -167,7 +169,7 @@
             "hostile": 1,
             "base": 505,
             "name": "Machacador",
-            "idBody": 159,
+            "idBody": 703,
             "hp": 3200,
             "maxHp": 3200,
             "minHit": 30,
@@ -180,7 +182,7 @@
             "poderEvasion": 30,
             "movement": 3,
             "minijefe": true,
-   "machacador": true
+            "machacador": true
         },
         "9785": {
             "drop": [],
@@ -189,7 +191,7 @@
             "hostile": 1,
             "base": 504,
             "name": "Serpiente Glotona",
-            "idBody": 13,
+            "idBody": 705,
             "hp": 1400,
             "maxHp": 1400,
             "minHit": 20,
@@ -202,7 +204,7 @@
             "poderEvasion": 30,
             "movement": 3,
             "minijefe": true,
-   "glotona": true
+            "glotona": true
         },
         "9786": {
             "drop": [],
@@ -211,7 +213,7 @@
             "hostile": 1,
             "base": 552,
             "name": "Rostro de Piedra",
-            "idBody": 141,
+            "idBody": 707,
             "hp": 3000,
             "maxHp": 3000,
             "minHit": 35,
@@ -224,12 +226,57 @@
             "poderEvasion": 40,
             "movement": 3,
             "jefe": true,
-   "rostro": true
+            "rostro": true
         }
     },
     "graficos": {
-        "piso": 9667,
-        "pared": 9699
+        "piso": 49633,
+        "paredes": {
+            "arriba": {
+                "grh": 49649,
+                "ancho": 11,
+                "alto": 3
+            },
+            "abajo": {
+                "grh": 49682,
+                "ancho": 11,
+                "alto": 3
+            },
+            "izquierda": {
+                "grh": 49715,
+                "ancho": 3,
+                "alto": 10
+            },
+            "derecha": {
+                "grh": 49745,
+                "ancho": 3,
+                "alto": 10
+            },
+            "no": {
+                "grh": 49775,
+                "ancho": 6,
+                "alto": 6
+            },
+            "ne": {
+                "grh": 49811,
+                "ancho": 6,
+                "alto": 6
+            },
+            "so": {
+                "grh": 49847,
+                "ancho": 6,
+                "alto": 6
+            },
+            "se": {
+                "grh": 49883,
+                "ancho": 6,
+                "alto": 6
+            }
+        },
+        "pozo": 49919,
+        "muro": 49967,
+        "agua": 43905,
+        "aguaOrilla": 44110
     },
     "portales": [
         "8"
@@ -247,5 +294,327 @@
     },
     "oro": 60,
     "oroGrande": 250,
-    "trampa": []
+    "trampa": [],
+    "piel": {
+        "objetos": {
+            "portal": {
+                "id": 1923,
+                "name": "Portal",
+                "grh": 44415
+            },
+            "portalAtajo": {
+                "id": 1924,
+                "name": "Portal",
+                "grh": 44424
+            },
+            "cofreJefe": {
+                "id": 1925,
+                "name": "Cofre del jefe",
+                "grh": 44302
+            },
+            "cofreJefeAbierto": {
+                "id": 1926,
+                "name": "Cofre del jefe abierto",
+                "grh": 44305
+            },
+            "puerta_abierta": {
+                "id": 2044,
+                "name": "Puerta de las máscaras",
+                "grh": 50271
+            },
+            "puerta_cerrada": {
+                "id": 2045,
+                "name": "Puerta de las máscaras",
+                "grh": 50272
+            },
+            "puerta_llave": {
+                "id": 2046,
+                "name": "Puerta de las máscaras",
+                "grh": 50273
+            },
+            "puerta_jefe": {
+                "id": 2047,
+                "name": "Puerta de las máscaras",
+                "grh": 50274
+            },
+            "puerta_reja": {
+                "id": 2048,
+                "name": "Puerta de las máscaras",
+                "grh": 50275
+            },
+            "puerta_unica": {
+                "id": 2049,
+                "name": "Puerta de las máscaras",
+                "grh": 50276
+            },
+            "lateral_abierta_izquierda": {
+                "id": 2050,
+                "name": "Puerta de las máscaras",
+                "grh": 50277
+            },
+            "lateral_abierta_derecha": {
+                "id": 2051,
+                "name": "Puerta de las máscaras",
+                "grh": 50278
+            },
+            "lateral_cerrada_izquierda": {
+                "id": 2052,
+                "name": "Puerta de las máscaras",
+                "grh": 50279
+            },
+            "lateral_cerrada_derecha": {
+                "id": 2053,
+                "name": "Puerta de las máscaras",
+                "grh": 50280
+            },
+            "lateral_llave_izquierda": {
+                "id": 2054,
+                "name": "Puerta de las máscaras",
+                "grh": 50281
+            },
+            "lateral_llave_derecha": {
+                "id": 2055,
+                "name": "Puerta de las máscaras",
+                "grh": 50282
+            },
+            "lateral_jefe_izquierda": {
+                "id": 2056,
+                "name": "Puerta de las máscaras",
+                "grh": 50283
+            },
+            "lateral_jefe_derecha": {
+                "id": 2057,
+                "name": "Puerta de las máscaras",
+                "grh": 50284
+            },
+            "lateral_reja_izquierda": {
+                "id": 2058,
+                "name": "Puerta de las máscaras",
+                "grh": 50285
+            },
+            "lateral_reja_derecha": {
+                "id": 2059,
+                "name": "Puerta de las máscaras",
+                "grh": 50286
+            },
+            "lateral_unica_izquierda": {
+                "id": 2060,
+                "name": "Puerta de las máscaras",
+                "grh": 50287
+            },
+            "lateral_unica_derecha": {
+                "id": 2061,
+                "name": "Puerta de las máscaras",
+                "grh": 50288
+            },
+            "escaleraBaja": {
+                "id": 2062,
+                "name": "Escalera de las máscaras",
+                "grh": 50289
+            },
+            "escaleraSube": {
+                "id": 2063,
+                "name": "Escalera de las máscaras",
+                "grh": 50290
+            },
+            "fina_fina_abierta": {
+                "id": 2157,
+                "name": "Puerta de las máscaras",
+                "grh": 50765
+            },
+            "fina_fina_cerrada": {
+                "id": 2158,
+                "name": "Puerta de las máscaras",
+                "grh": 50766
+            },
+            "fina_fina_llave": {
+                "id": 2159,
+                "name": "Puerta de las máscaras",
+                "grh": 50767
+            },
+            "fina_fina_jefe": {
+                "id": 2160,
+                "name": "Puerta de las máscaras",
+                "grh": 50768
+            },
+            "fina_fina_reja": {
+                "id": 2161,
+                "name": "Puerta de las máscaras",
+                "grh": 50769
+            },
+            "fina_fina_unica": {
+                "id": 2162,
+                "name": "Puerta de las máscaras",
+                "grh": 50770
+            },
+            "fina_fina_unica_sur": {
+                "id": 2163,
+                "name": "Puerta de las máscaras",
+                "grh": 50771
+            },
+            "fina_porton_abierta": {
+                "id": 2164,
+                "name": "Puerta de las máscaras",
+                "grh": 50772
+            },
+            "fina_porton_cerrada": {
+                "id": 2165,
+                "name": "Puerta de las máscaras",
+                "grh": 50773
+            },
+            "fina_porton_llave": {
+                "id": 2166,
+                "name": "Puerta de las máscaras",
+                "grh": 50774
+            },
+            "fina_porton_jefe": {
+                "id": 2167,
+                "name": "Puerta de las máscaras",
+                "grh": 50775
+            },
+            "fina_porton_reja": {
+                "id": 2168,
+                "name": "Puerta de las máscaras",
+                "grh": 50776
+            },
+            "fina_porton_unica_este": {
+                "id": 2169,
+                "name": "Puerta de las máscaras",
+                "grh": 50777
+            },
+            "fina_porton_unica_oeste": {
+                "id": 2170,
+                "name": "Puerta de las máscaras",
+                "grh": 50778
+            },
+            "fina_muro_rajado": {
+                "id": 2171,
+                "name": "Pared rajada",
+                "grh": 50779
+            },
+            "fina_muro_rajado_vertical": {
+                "id": 2172,
+                "name": "Pared rajada",
+                "grh": 50780
+            },
+            "fina_muro_volado": {
+                "id": 2173,
+                "name": "Pared rajada",
+                "grh": 50781
+            },
+            "fina_muro_volado_vertical": {
+                "id": 2174,
+                "name": "Pared rajada",
+                "grh": 50782
+            },
+            "bloqueCerradura": {
+                "id": 2102,
+                "name": "Bloque con cerradura",
+                "grh": 44307
+            }
+        },
+        "portal": "portal",
+        "portalAtajo": "portalAtajo",
+        "cofreJefe": {
+            "cerrado": "cofreJefe",
+            "abierto": "cofreJefeAbierto"
+        },
+        "puertas": {
+            "abierta": "puerta_abierta",
+            "sala": "puerta_cerrada",
+            "llave": "puerta_llave",
+            "jefe": "puerta_jefe",
+            "placa": "puerta_reja",
+            "tiempo": "puerta_reja",
+            "golpe": "puerta_reja",
+            "unica": "puerta_unica",
+            "bomba": "puerta_reja"
+        },
+        "puertasLaterales": {
+            "abierta": {
+                "izquierda": "lateral_abierta_izquierda",
+                "derecha": "lateral_abierta_derecha"
+            },
+            "cerrada": {
+                "izquierda": "lateral_cerrada_izquierda",
+                "derecha": "lateral_cerrada_derecha"
+            },
+            "porTipo": {
+                "llave": {
+                    "izquierda": "lateral_llave_izquierda",
+                    "derecha": "lateral_llave_derecha"
+                },
+                "jefe": {
+                    "izquierda": "lateral_jefe_izquierda",
+                    "derecha": "lateral_jefe_derecha"
+                },
+                "placa": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "tiempo": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "golpe": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                },
+                "unica": {
+                    "izquierda": "lateral_unica_izquierda",
+                    "derecha": "lateral_unica_derecha"
+                },
+                "bomba": {
+                    "izquierda": "lateral_reja_izquierda",
+                    "derecha": "lateral_reja_derecha"
+                }
+            }
+        },
+        "escaleras": {
+            "baja": "escaleraBaja",
+            "sube": "escaleraSube"
+        },
+        "finas": {
+            "frente": {
+                "abierta": "fina_fina_abierta",
+                "sala": "fina_fina_cerrada",
+                "llave": "fina_fina_llave",
+                "jefe": "fina_fina_jefe",
+                "placa": "fina_fina_reja",
+                "tiempo": "fina_fina_reja",
+                "golpe": "fina_fina_reja",
+                "norte": "fina_fina_unica",
+                "sur": "fina_fina_unica_sur",
+                "bomba": "fina_muro_rajado",
+                "rota": "fina_muro_volado"
+            },
+            "costado": {
+                "abierta": "fina_porton_abierta",
+                "sala": "fina_porton_cerrada",
+                "llave": "fina_porton_llave",
+                "jefe": "fina_porton_jefe",
+                "placa": "fina_porton_reja",
+                "tiempo": "fina_porton_reja",
+                "golpe": "fina_porton_reja",
+                "este": "fina_porton_unica_este",
+                "oeste": "fina_porton_unica_oeste",
+                "bomba": "fina_muro_rajado_vertical",
+                "rota": "fina_muro_volado_vertical"
+            }
+        },
+        "bloque": "bloqueCerradura"
+    },
+    "adornos": {
+        "grh": [
+            45887,
+            45888,
+            45889,
+            45890,
+            45891,
+            45892,
+            45893,
+            45894
+        ],
+        "cada": 24
+    }
 }

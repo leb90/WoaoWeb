@@ -8,6 +8,7 @@ const HOTKEY_ACTIONS = [
   "moveDown",
   "moveRight",
   "toggleWorldMap",
+  "toggleMissions",
   "toggleSeguro",
   "toggleClanSeguro",
   "toggleHiddenSkill",
@@ -49,6 +50,7 @@ const DEFAULT_HOTKEY_SETTINGS: HotkeySettings = {
   moveDown: ["KeyS"],
   moveRight: ["KeyD"],
   toggleWorldMap: ["KeyM"],
+  toggleMissions: ["KeyL"],
   toggleSeguro: ["KeyK"],
   toggleClanSeguro: ["KeyJ"],
   toggleHiddenSkill: ["KeyO"],
@@ -101,7 +103,8 @@ const hotkeySettingsSchema = z.object(
   Object.fromEntries(
     HOTKEY_ACTIONS.map((action) => [action, hotkeyCodesSchema]),
   ) as Record<HotkeyAction, typeof hotkeyCodesSchema>,
-);
+  // Una página abierta de antes no manda las acciones nuevas.
+).partial();
 
 const characterSettingsSchema = z.object({
   hotkeys: hotkeySettingsSchema,

@@ -7,7 +7,7 @@ import { getTexturePath, loadBodiesDB, loadGraphicsDB, loadHeadsDB } from "@/uti
 let dataPromise: Promise<[GraphicsDB, BodiesDB, HeadsDB]> | null = null;
 const imagePromises = new Map<string, Promise<HTMLImageElement>>();
 
-function loadSpriteData(): Promise<[GraphicsDB, BodiesDB, HeadsDB]> {
+export function loadSpriteData(): Promise<[GraphicsDB, BodiesDB, HeadsDB]> {
     dataPromise ??= Promise.all([loadGraphicsDB(), loadBodiesDB(), loadHeadsDB()]);
     return dataPromise;
 }
@@ -36,7 +36,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 
 type Layer = { graphic: GraphicData; x: number; y: number; image: HTMLImageElement };
 
-async function buildLayers(graphics: GraphicsDB, bodies: BodiesDB, heads: HeadsDB, bodyId: number, headId: number): Promise<Layer[]> {
+export async function buildLayers(graphics: GraphicsDB, bodies: BodiesDB, heads: HeadsDB, bodyId: number, headId: number): Promise<Layer[]> {
     const body = bodies[String(bodyId)];
     if (!body) return [];
     const bodyGraphic = resolveFrame(graphics, Number(body["2"]));

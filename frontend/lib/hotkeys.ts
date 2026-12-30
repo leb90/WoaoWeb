@@ -6,6 +6,7 @@ export type HotkeyAction =
     | "moveDown"
     | "moveRight"
     | "toggleWorldMap"
+    | "toggleMissions"
     | "toggleSeguro"
     | "toggleClanSeguro"
     | "toggleHiddenSkill"
@@ -26,6 +27,7 @@ export const DEFAULT_HOTKEY_SETTINGS: HotkeySettings = {
     moveDown: ["KeyS"],
     moveRight: ["KeyD"],
     toggleWorldMap: ["KeyM"],
+    toggleMissions: ["KeyL"],
     toggleSeguro: ["KeyK"],
     toggleClanSeguro: ["KeyJ"],
     toggleHiddenSkill: ["KeyO"],
@@ -88,6 +90,17 @@ export function normalizeHotkeySettings(value: unknown): HotkeySettings {
         )
     ) {
         nextSettings.meditate = [];
+    }
+
+    // La tecla de Misiones es nueva: si alguien ya usaba la L para otra cosa, gana la suya.
+    if (
+        HOTKEY_ACTIONS.some(
+            (action) =>
+                action !== "toggleMissions" &&
+                nextSettings[action].includes(nextSettings.toggleMissions[0]),
+        )
+    ) {
+        nextSettings.toggleMissions = [];
     }
 
     return nextSettings;

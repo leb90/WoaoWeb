@@ -1,6 +1,6 @@
 # Mazmorras (PvE instanciado)
 
-Fecha: 2026-10-25. Estado: **etapa 1 (motor) hecha**; faltan las mecánicas, la Gruta y el balance (sección 4). La primera mazmorra está en [mazmorras/01-GRUTA_DEL_ABISAL.md](mazmorras/01-GRUTA_DEL_ABISAL.md).
+Fecha: 2026-10-25. Estado: **etapa 1 (motor) hecha**; faltan las mecánicas, la Gruta y el balance (sección 4). La primera que se diseñó (cuarta de la serie) está en [mazmorras/01-GRUTA_DEL_ABISAL.md](mazmorras/01-GRUTA_DEL_ABISAL.md).
 
 Una serie de mazmorras al estilo Zelda para el PvE del juego: puzzle, exploración, llaves y un jefe. Cada una da un **ítem de mazmorra** que se usa en las siguientes.
 
@@ -113,29 +113,29 @@ Todas por datos del mapa, para que las mazmorras siguientes se armen sin código
    - Un generador de mapas desde un plano en texto, con gráficos de AO, así las salas se editan fácil.
    - Los mapas 510-512, criaturas por sala, minijefe, jefe con fases, Patas de rana y recompensas.
 4. **Prueba y balance.** En vivo solo y en grupo de 5, ajuste de números y página de la wiki.
-5. **Caverna de las Llaves. [hecha, en desarrollo hasta que exista la mazmorra de la pluma]** Ver la sección 8. (Cuarta de la serie; el orden está en [mazmorras/00-PATRON_LINKS_AWAKENING.md](mazmorras/00-PATRON_LINKS_AWAKENING.md)). Diseño en [mazmorras/02-CAVERNA_DE_LAS_LLAVES.md](mazmorras/02-CAVERNA_DE_LAS_LLAVES.md).
+5. **Caverna de los Cerrojos. [hecha, en desarrollo hasta que exista la mazmorra de la pluma]** Ver la sección 8. (Tercera de la serie; el orden está en [mazmorras/00-PATRON_LINKS_AWAKENING.md](mazmorras/00-PATRON_LINKS_AWAKENING.md)). Diseño en [mazmorras/02-CAVERNA_DE_LAS_LLAVES.md](mazmorras/02-CAVERNA_DE_LAS_LLAVES.md).
    - Primero, los ítems y las mecánicas nuevas:
-     - la Carrera (Botas de Pegaso) y el salto (Pluma, que va a dar la mazmorra anterior);
+     - la Carrera (Botas del Vendaval) y el salto (Pluma, que va a dar la mazmorra anterior);
      - cristales, piso que se desmorona, placa con tiempo, paredes resquebrajadas, aplastadores, puertas de un solo sentido y estatuas que despiertan.
    - Después, los mapas 520-522, el minijefe, el jefe y las recompensas.
-6. **Cueva de la Cola. [hecha, en desarrollo hasta probarla en producción]** Ver la sección 9. Segunda de la serie: da la Pluma de Roc, que pide la Caverna. Diseño en [mazmorras/03-CUEVA_DE_LA_COLA.md](mazmorras/03-CUEVA_DE_LA_COLA.md).
+6. **Madriguera del Ciempiés. [hecha, en desarrollo hasta probarla en producción]** Ver la sección 9. Primera de la serie: da la Pluma de Viento, que pide la Caverna. Diseño en [mazmorras/03-CUEVA_DE_LA_COLA.md](mazmorras/03-CUEVA_DE_LA_COLA.md).
    - Primero, las mecánicas nuevas: chispas, cuchillas, empujón, rodillo de púas, escalera y portal que aparecen, pozos con destino, cola débil, bloque con cerradura y placa que hace aparecer un cofre.
    - Después, los mapas 530-532, el jefe con su sprite nuevo, el minijefe y las recompensas. Con esto, la Caverna puede salir de desarrollo.
-7. **Roca de la Tortuga. [diseñada]** Adapta la Roca Tortuga (nivel 8 de Link's Awakening) y da el **Polvo de Fuego**. Diseño en [mazmorras/04-ROCA_DE_LA_TORTUGA.md](mazmorras/04-ROCA_DE_LA_TORTUGA.md). El orden de la serie se define al final; esta pide la pluma, el gancho y el brazalete.
-   - Es la más grande: la grilla de 8 × 8 salas en un mapa (540), los 6 pasajes y el Afuera (541) y la Guarida de la Cabeza Ardiente (542).
-   - Se construye en cuatro PR: los tres ítems (Polvo de Fuego, Gancho y Brazalete de Fuerza); las mecánicas de recorrido; los mapas, las criaturas, las revanchas y la música; y los jefes.
-8. **Gruta de la Botella. [diseño para confirmar]** Adapta la Gruta de la Botella (nivel 2 de Link's Awakening) y da el **Brazalete de Fuerza** (ya hecho). Diseño en [mazmorras/05-GRUTA_DE_LA_BOTELLA.md](mazmorras/05-GRUTA_DE_LA_BOTELLA.md).
+7. **Montaña de Ceniza. [diseñada]** Adapta la Roca Tortuga (nivel 8 de Link's Awakening) y da el **Polvo de Fuego**. Diseño en [mazmorras/04-ROCA_DE_LA_TORTUGA.md](mazmorras/04-ROCA_DE_LA_TORTUGA.md). El orden de la serie se define al final; esta pide la pluma, el gancho y el brazalete.
+   - Es la más grande: la grilla de 8 × 8 salas en un mapa (540), los 6 pasajes y el Afuera (541) y la Guarida de la Caldera Viva (542).
+   - Se construye en cuatro PR: los tres ítems (Polvo de Fuego, Gancho y Brazalete del Titán); las mecánicas de recorrido; los mapas, las criaturas, las revanchas y la música; y los jefes.
+8. **Gruta del Genio. [diseño para confirmar]** Adapta la Gruta del Genio (nivel 2 de Link's Awakening) y da el **Brazalete del Titán** (ya hecho). Diseño en [mazmorras/05-GRUTA_DE_LA_BOTELLA.md](mazmorras/05-GRUTA_DE_LA_BOTELLA.md).
    - La grilla de 6 × 7 salas en un mapa (550), los 3 pasajes (551) y la Guarida del Genio (552).
-   - Comparte con la Roca de la Tortuga las salas oscuras, las antorchas, los cristales, el remolino, los imitadores y los búhos: esas mecánicas se arman juntas, en un PR para las dos.
+   - Comparte con la Montaña de Ceniza las salas oscuras, las antorchas, los cristales, el remolino, los imitadores y los búhos: esas mecánicas se arman juntas, en un PR para las dos.
    - Propone el **Polvo mágico** como tercer básico (para las antorchas), para que no quede un círculo con la Roca.
-9. **Santuario del Rostro. [hecho, en desarrollo hasta probarlo en producción]** Adapta el Santuario del Rostro (nivel 6 de Link's Awakening) y da el **Brazalete de Fuerza nivel 2**. Diseño en [mazmorras/06-SANTUARIO_DEL_ROSTRO.md](mazmorras/06-SANTUARIO_DEL_ROSTRO.md).
+9. **Santuario de las Máscaras. [hecho, en desarrollo hasta probarlo en producción]** Adapta el Santuario de las Máscaras (nivel 6 de Link's Awakening) y da el **Brazalete del Titán nivel 2**. Diseño en [mazmorras/06-SANTUARIO_DEL_ROSTRO.md](mazmorras/06-SANTUARIO_DEL_ROSTRO.md).
    - La grilla de 8 × 7 salas en un mapa (560), los 3 pasajes (561) y la Guarida del Rostro (562).
    - Las mecánicas están en la sección 17; los mapas, las criaturas y la música, en la 18; los jefes, en la 19.
    - Se construyó en tres PR: las mecánicas; los mapas, las criaturas y la música; y los jefes.
-10. **Fauces del Bagre. [hecha, en desarrollo hasta probarla en producción: secciones 20, 21 y 22]** Adapta las Fauces del Bagre (nivel 5 de Link's Awakening) y da el **Gancho** (ya hecho; esta mazmorra le suma el puente del ancla, arrancar máscaras y sacar al jefe de la pared). Diseño en [mazmorras/07-FAUCES_DEL_BAGRE.md](mazmorras/07-FAUCES_DEL_BAGRE.md).
-11. **Torre del Águila. [hecha en un solo PR, en desarrollo hasta probarla en producción: secciones 23, 24 y 25]** Adapta la Torre del Águila (nivel 7 de Link's Awakening) y da el **Campo de Protección** (el Escudo Espejo, que ya existía sin mazmorra; esta lo renombra, lo dibuja como un campo y le suma el rebote). La última de la serie. Diseño en [mazmorras/08-TORRE_DEL_AGUILA.md](mazmorras/08-TORRE_DEL_AGUILA.md).
+10. **Fosas de la Anguila. [hecha, en desarrollo hasta probarla en producción: secciones 20, 21 y 22]** Adapta las Fosas de la Anguila (nivel 5 de Link's Awakening) y da el **Gancho** (ya hecho; esta mazmorra le suma el puente del ancla, arrancar máscaras y sacar al jefe de la pared). Diseño en [mazmorras/07-FAUCES_DEL_BAGRE.md](mazmorras/07-FAUCES_DEL_BAGRE.md).
+11. **Torre de la Tormenta. [hecha en un solo PR, en desarrollo hasta probarla en producción: secciones 23, 24 y 25]** Adapta la Torre de la Tormenta (nivel 7 de Link's Awakening) y da el **Campo de Protección** (el Escudo Espejo, que ya existía sin mazmorra; esta lo renombra, lo dibuja como un campo y le suma el rebote). La última de la serie. Diseño en [mazmorras/08-TORRE_DEL_AGUILA.md](mazmorras/08-TORRE_DEL_AGUILA.md).
    - La grilla de 7 × 8 salas en un mapa (570), los 4 pasajes (571) y la Guarida de la Anguila (572).
-   - El Maestro Stalfos aparece cuatro veces y la cuarta suelta el Gancho; el minijefe son las dos Gohma y el jefe, la Anguila Viscosa.
+   - El Capitán Osario aparece cuatro veces y la cuarta suelta el Gancho; el minijefe son las dos Arañas Tuertas y el jefe, la Anguila Voraz.
    - Se construye en tres PR, como el Santuario: mecánicas y criaturas; mapas y música; jefes.
 
 ## 5. Decisiones
@@ -288,14 +288,14 @@ Recorre todas las mecánicas en dos mapas:
   - `InventoryFloatingPanel.tsx`: dónde van la franja y la niebla.
 - `server/src/dungeons.test.ts` suma los objetos de mazmorra y que las mecánicas de cada mapa estén bien armadas: puertas con su objeto, cofres ocultos solo en salas que se cierran, llaves suficientes, llave del jefe si hay puerta del jefe y criaturas que no pisan pozos, lava ni puertas. También el traspaso de llaves al que sigue adentro.
 
-## 8. Caverna de las Llaves: la Carrera, el salto y las mecánicas nuevas
+## 8. Caverna de los Cerrojos: la Carrera, el salto y las mecánicas nuevas
 
-El diseño está en [mazmorras/02-CAVERNA_DE_LAS_LLAVES.md](mazmorras/02-CAVERNA_DE_LAS_LLAVES.md). Es la cuarta de la serie y pide la Pluma, que va a dar la mazmorra anterior. Mientras tanto, está marcada `soloDesarrollo` (en producción entra un GM), y un GM se puede dar la Pluma con `/mazmorra item pluma`.
+El diseño está en [mazmorras/02-CAVERNA_DE_LAS_LLAVES.md](mazmorras/02-CAVERNA_DE_LAS_LLAVES.md). Es la tercera de la serie y pide la Pluma, que da la Madriguera del Ciempiés. Mientras tanto, está marcada `soloDesarrollo` (en producción entra un GM), y un GM se puede dar la Pluma con `/mazmorra item pluma`.
 
 ### La Carrera y el salto
 Los dos son ítems del inventario de mazmorra y solo funcionan adentro. Se usan con su tecla (configurable en las teclas del juego) o con un clic en la franja, también en el celular.
 
-| | Carrera (Botas de Pegaso) | Salto (Pluma de Roc) |
+| | Carrera (Botas del Vendaval) | Salto (Pluma de Viento) |
 |---|---|---|
 | Tecla | La de objeto que se le asigne en la Mochila (Z o X; ver la sección 10) | La de objeto que se le asigne en la Mochila |
 | Qué hace | Medio segundo de carga, pataleando en el lugar con polvo, y corre en línea recta hasta 8 baldosas (55 ms cada una), con una estela del personaje | Salta en arco, con la sombra en el piso: cae 2 baldosas adelante (por encima de 1 de pozo, lava, pinchos o piso que se desmorona) |
@@ -325,7 +325,7 @@ Se arman en `leyenda.json` ("plantillas"), sobre una criatura de AO, con marcas 
 - `pareja` y `revivirMs`: si muere una del grupo y otra sigue viva, la revive a ese tiempo; la que queda se enfurece (piensa más rápido). Hay que bajarlas juntas.
 - `flota` y `divide`: el jefe que flota no recibe daño (ni de hechizos de área) hasta que alguien se estrella corriendo contra una pared rajada (cae aturdido 6 s). A la mitad de la vida se parte en `divide.cantidad` criaturas `divide.npc`. Si un golpe lo baja de más de la mitad a cero, igual se parte.
 
-En la Caverna: Estatua guardiana (9730), Serpiente Gemela (9731), Ojo Viscoso (9732) y Ojo Menor (9733).
+En la Caverna: Estatua guardiana (9730), Serpiente Gemela (9731), Ojo Vigía (9732) y Ojo Menor (9733).
 
 ### Sonidos nuevos
 Cristal (216), derrumbe (217), golpe (218), Carrera (219), salto (220) y aplastador (221). Están en `docs/CREDITOS_SONIDOS.md`.
@@ -355,9 +355,9 @@ La prueba en vivo de punta a punta recorre la Caverna entera con un personaje co
   - `DungeonOverlay.tsx`: la franja con el inventario de mazmorra.
 
 
-## 9. Cueva de la Cola: el Ciempiés, las trampas que se mueven y lo que aparece
+## 9. Madriguera del Ciempiés: el Ciempiés, las trampas que se mueven y lo que aparece
 
-El diseño está en [mazmorras/03-CUEVA_DE_LA_COLA.md](mazmorras/03-CUEVA_DE_LA_COLA.md). Es la segunda de la serie y da la Pluma de Roc. Está marcada `soloDesarrollo` hasta probarla en producción; después se abre para todos y, con ella, la Caverna.
+El diseño está en [mazmorras/03-CUEVA_DE_LA_COLA.md](mazmorras/03-CUEVA_DE_LA_COLA.md). Es la segunda de la serie y da la Pluma de Viento. Está marcada `soloDesarrollo` hasta probarla en producción; después se abre para todos y, con ella, la Caverna.
 
 ### El Ciempiés Colosal (como Moldorm)
 Sale del código del original (sección 6.1 del diseño). El server lo simula cada 50 ms en `dungeonBoss.ts`:
@@ -407,7 +407,7 @@ La prueba en vivo de punta a punta recorre la Cueva entera con un personaje com�
 - `server/src/dungeons.ts`: placas por sala, escaleras que aparecen, pozos con destino, bloque con cerradura, Caracola, la sala que se abre si quedó vacía, el tic de 50 ms y las ayudas para los módulos nuevos.
 - `server/src/scripts/buildDungeonMaps.ts`: los símbolos y opciones nuevos.
 - `server/mazmorras/cueva/`: los planos de los mapas 530-532 y la leyenda.
-- Cliente: `engine/dungeonBoss.ts` (el Ciempiés), `engine/dungeonMotion.ts` (el empujón), `public/sprites/ciempies.png`.
+- Cliente: `engine/dungeonBoss.ts` (el Ciempiés), `engine/dungeonMotion.ts` (el empujón), `public/sprites/mazmorras/CC-20_*.png`.
 
 ## 10. La Mochila, las teclas de objeto, el mapa grande y la música (todas las mazmorras)
 
@@ -442,9 +442,9 @@ Hay una pestaña por piso, y el jugador parpadea donde está. La brújula ademá
 ### La música (`lib/dungeonMusic.ts`)
 Cada mazmorra tiene en `jsons/dungeons.json` ("musica") tres temas que suenan uno detrás del otro y vuelven a empezar, y uno de combate. El combate suena mientras el jugador está en una sala cerrada con un jefe o un minijefe vivo (`jefe` y `minijefe` en las plantillas). Al terminar, sigue con el próximo tema. No tiene un botón propio para silenciarla: sigue al volumen general del juego. Los archivos están en `frontend/public/music/mazmorras/<mazmorra>/` y los créditos, en `docs/CREDITOS_SONIDOS.md`.
 
-## 11. Polvo de Fuego, Gancho y Brazalete de Fuerza (Roca de la Tortuga)
+## 11. Polvo de Fuego, Gancho y Brazalete del Titán (Montaña de Ceniza)
 
-El diseño está en [mazmorras/04-ROCA_DE_LA_TORTUGA.md](mazmorras/04-ROCA_DE_LA_TORTUGA.md), secciones 6 y 6.2. La Roca de la Tortuga da el Polvo de Fuego y, como en el original, usa el Gancho y el Brazalete de Fuerza. Leandro pidió hacer los dos ahora para que queden listos para las mazmorras que los den. Hasta entonces, un GM los da con `/mazmorra item polvo_de_fuego|gancho|pulsera`.
+El diseño está en [mazmorras/04-ROCA_DE_LA_TORTUGA.md](mazmorras/04-ROCA_DE_LA_TORTUGA.md), secciones 6 y 6.2. La Montaña de Ceniza da el Polvo de Fuego y, como en el original, usa el Gancho y el Brazalete del Titán. Leandro pidió hacer los dos ahora para que queden listos para las mazmorras que los den. Hasta entonces, un GM los da con `/mazmorra item polvo_de_fuego|gancho|pulsera`.
 
 Son ítems de mazmorra como la Pluma y las Botas: se ponen en las teclas Z o X desde la Mochila y solo funcionan adentro.
 
@@ -454,13 +454,13 @@ Son ítems de mazmorra como la Pluma y las Botas: se ponen en las teclas Z o X d
 |---|---|---|
 | **Polvo de Fuego** (`fuego`) | Llamarada en línea recta hasta 6 baldosas. Al llegar: enciende una antorcha, derrite un bloque de hielo o quema a una criatura; las plantillas con `debilFuego` se queman el doble. El dibujo es el proyectil de los hechizos en colores de fuego, con chispas al llegar | 45 ms por baldosa, 0,7 s entre usos. Daño: 20 + 3 por nivel (±10 %) |
 | **Gancho** (`gancho`) | Cadena hasta 7 baldosas. Si engancha algo firme (cofre, bloque, vasija, piedra, estatua, antorcha, hielo, cristal o puerta), arrastra al personaje hasta al lado, por encima de pozos y lava. En una criatura, la aturde 1,5 s y le saca un poco. Contra la pared o sin nada, vuelve. No atraviesa a otros personajes | 40 ms por baldosa de ida, 50 por baldosa de arrastre, 0,9 s entre usos. Daño: 5 + 1 por nivel |
-| **Brazalete de Fuerza** (`pulsera`) | Levanta la vasija o la piedra que hay adelante y la lleva sobre la cabeza: se camina, pero no se ataca ni se usan otros ítems. Apretando otra vez la tira hasta 4 baldosas; se rompe al caer y lastima a la criatura que toque. Lo que tapaba queda a la vista (un botón). Al morir, salir o cambiar de mapa se suelta | 70 ms por baldosa del tiro. Daño: 15 + 2 por nivel |
-| **Brazalete de Fuerza II** (`pulsera_poderosa`, la misma acción) | Todo lo del Brazalete y además las **piedras pesadas** (`]` en el plano). Con el Brazalete común la piedra pesada no se mueve: "Es demasiado pesada" | Daño de la piedra pesada tirada: 30 + 3 por nivel |
+| **Brazalete del Titán** (`pulsera`) | Levanta la vasija o la piedra que hay adelante y la lleva sobre la cabeza: se camina, pero no se ataca ni se usan otros ítems. Apretando otra vez la tira hasta 4 baldosas; se rompe al caer y lastima a la criatura que toque. Lo que tapaba queda a la vista (un botón). Al morir, salir o cambiar de mapa se suelta | 70 ms por baldosa del tiro. Daño: 15 + 2 por nivel |
+| **Brazalete del Titán II** (`pulsera_poderosa`, la misma acción) | Todo lo del Brazalete y además las **piedras pesadas** (`]` en el plano). Con el Brazalete común la piedra pesada no se mueve: "Es demasiado pesada" | Daño de la piedra pesada tirada: 30 + 3 por nivel |
 | **Campo de Protección** (`escudo`) | Lo levanta 3 s delante del personaje: un arco de energía celeste que late (antes era el Escudo de Diamantes del juego; se cambió porque hay personajes que no usan escudos y el ítem no es uno). Lo que llega de frente no entra: los golpes de las criaturas, con aviso. Las trampas que tiran rayos o bolas de fuego lo consultan con `mirrorBlocks`; las que rebotan, con `mirrorReflects` (ver la sección 23) | 3 s levantado y 1,5 s de espera |
 
 Mientras arrastra el Gancho, el personaje cuenta como en el aire, igual que saltando: la lava, el rodillo y el Ciempiés no lo tocan.
 
-| Las antorchas encendidas y el cofre que aparece | La vasija levantada con el Brazalete de Fuerza | El Gancho cruzando la lava |
+| Las antorchas encendidas y el cofre que aparece | La vasija levantada con el Brazalete del Titán | El Gancho cruzando la lava |
 |---|---|---|
 | ![Antorchas](mazmorras/herramientas/antorchas.png) | ![Vasija](mazmorras/herramientas/vasija.png) | ![Gancho](mazmorras/herramientas/gancho.png) |
 
@@ -475,7 +475,7 @@ Mientras arrastra el Gancho, el personaje cuenta como en el aire, igual que salt
 | `I` | Bloque de hielo: lo derrite el Polvo |
 | `U` / `V` | Vasija / vasija sobre una placa (la placa cuenta para las puertas `=`) |
 | `;` | Piedra suelta |
-| `]` | Piedra pesada: solo el Brazalete de Fuerza II |
+| `]` | Piedra pesada: solo el Brazalete del Titán II |
 | `H` | Estatua para engancharse |
 
 Objetos 1852-1857 y gráficos 38215-38229 (créditos en [CREDITOS_GRAFICOS.md](CREDITOS_GRAFICOS.md)). Sonidos 222-225 (créditos en [CREDITOS_SONIDOS.md](CREDITOS_SONIDOS.md)).
@@ -525,7 +525,7 @@ Es una puerta más (tipo `bomba`):
 - **Al explotar una bomba al lado:** se abre (queda el arco abierto, o nada), suena el secreto y avisa al grupo.
 - **En el minimapa:** se ve como pared, para no delatar el pasaje.
 
-En la Roca de la Tortuga, además, las Serpientes Gemelas se tragan las bombas y la estatua-ojo se baja con una flecha, como en el original (se arman con la mazmorra).
+En la Montaña de Ceniza, además, las Serpientes Gemelas se tragan las bombas y la estatua-ojo se baja con una flecha, como en el original (se arman con la mazmorra).
 
 ### Para probarlos
 En el mapa 591 de la mazmorra de prueba, la sala de las antorchas tiene una pared rajada horizontal hacia la de abajo, y esa, una vertical hacia la de la lava. La prueba en vivo es `pw/run-bombas.mjs`.
@@ -535,13 +535,13 @@ En el mapa 591 de la mazmorra de prueba, la sala de las antorchas tiene una pare
 - `server/src/dungeons.ts`: los básicos en `DEFAULT_DUNGEON_ITEMS`, la puerta `bomba` y `bombBlast`.
 - `server/src/scripts/buildDungeonMaps.ts`: el símbolo `@` y los objetos 1858 y 1859 (gráficos 38230 y 38231).
 - Cliente:
-  - `engine/dungeonTools.ts`: la bomba y la explosión, con planillas sueltas en `public/sprites/bomba.png` y `explosion.png`;
+  - `engine/dungeonTools.ts`: la bomba y la explosión, con las planillas de `public/sprites/mazmorras/`;
   - `DungeonBackpack.tsx`: la fila de básicos.
 - Sonidos 226-228. Los créditos de gráficos y sonidos están en [CREDITOS_GRAFICOS.md](CREDITOS_GRAFICOS.md) y [CREDITOS_SONIDOS.md](CREDITOS_SONIDOS.md).
 
 ## 13. Mecánicas compartidas: Polvo mágico, salas oscuras, cristales, remolino, imitadores y búhos
 
-Las pide tanto la Roca de la Tortuga como la Gruta de la Botella ([mazmorras/04-ROCA_DE_LA_TORTUGA.md](mazmorras/04-ROCA_DE_LA_TORTUGA.md) y [mazmorras/05-GRUTA_DE_LA_BOTELLA.md](mazmorras/05-GRUTA_DE_LA_BOTELLA.md)). Leandro aprobó el Polvo mágico como tercer básico.
+Las pide tanto la Montaña de Ceniza como la Gruta del Genio ([mazmorras/04-ROCA_DE_LA_TORTUGA.md](mazmorras/04-ROCA_DE_LA_TORTUGA.md) y [mazmorras/05-GRUTA_DE_LA_BOTELLA.md](mazmorras/05-GRUTA_DE_LA_BOTELLA.md)). Leandro aprobó el Polvo mágico como tercer básico.
 
 | Mecánica | Cómo funciona | Plano |
 |---|---|---|
@@ -576,9 +576,9 @@ La prueba en vivo es `pw/run-compartidas.mjs`.
   - `engine/dungeonTools.ts`: el polvo;
   - la Mochila, con el Polvo mágico en los básicos y el pico.
 
-## 14. Mecánicas de la Gruta de la Botella: fantasmas, orejudos, escarabajo, matar en orden y placa de peso
+## 14. Mecánicas de la Gruta del Genio: fantasmas, orejudos, escarabajo, matar en orden y placa de peso
 
-Son las que pide solo la Gruta de la Botella ([mazmorras/05-GRUTA_DE_LA_BOTELLA.md](mazmorras/05-GRUTA_DE_LA_BOTELLA.md)). Ninguna toca atributos ni hechizos del personaje: son reglas de las criaturas y de las salas.
+Son las que pide solo la Gruta del Genio ([mazmorras/05-GRUTA_DE_LA_BOTELLA.md](mazmorras/05-GRUTA_DE_LA_BOTELLA.md)). Ninguna toca atributos ni hechizos del personaje: son reglas de las criaturas y de las salas.
 
 | Mecánica | Cómo funciona | Plano |
 |---|---|---|
@@ -623,11 +623,11 @@ La prueba en vivo es `pw/run-gruta.mjs`.
 - `server/src/dungeonTools.ts`: cada ítem le dice a `damageNpc` con qué pega (`fuego`, `gancho`, `tiro`, `bomba`, `flecha`, `polvo`).
 - `server/src/scripts/buildDungeonMaps.ts`: el símbolo `-`, los cofres ocultos de las salas de orden y las escaleras ocultas de las salas con placas.
 
-## 15. Gruta de la Botella: los mapas, las criaturas y la música
+## 15. Gruta del Genio: los mapas, las criaturas y la música
 
-El diseño está en [mazmorras/05-GRUTA_DE_LA_BOTELLA.md](mazmorras/05-GRUTA_DE_LA_BOTELLA.md). Da el Brazalete de Fuerza, pide la Pluma de Roc y está marcada `soloDesarrollo`. La piedra es el NPC 9724.
+El diseño está en [mazmorras/05-GRUTA_DE_LA_BOTELLA.md](mazmorras/05-GRUTA_DE_LA_BOTELLA.md). Da el Brazalete del Titán, pide la Pluma de Viento y está marcada `soloDesarrollo`. La piedra es el NPC 9724.
 
-Los jefes (el Cíclope y el Genio de la Botella) están en la sección 16.
+Los jefes (el Cíclope y el Genio Cautivo) están en la sección 16.
 
 ### Mapas
 | Mapa | Qué tiene |
@@ -682,7 +682,7 @@ Los jefes (el Cíclope y el Genio de la Botella) están en la sección 16.
 | 9772 | Esqueleto (orden 3) | El de AO |
 | 9773 | Escarabajo de casco | La tortuga de la Cueva |
 | 9774 | Cíclope (minijefe) | El de AO |
-| 9775 | Genio de la Botella (jefe) | El de AO |
+| 9775 | Genio Cautivo (jefe) | El de AO |
 
 Todas pisan los hechizos y las estadísticas de su base, porque algunas bases no sirven tal cual:
 - el Cíclope de AO pega 400-600;
@@ -712,7 +712,7 @@ Con un GM:
 
 La prueba en vivo es `pw/run-botella.mjs` (72 controles). Recorre la Gruta por el camino del diseño, de la Entrada al trofeo.
 
-## 16. Gruta de la Botella: el Cíclope y el Genio de la Botella
+## 16. Gruta del Genio: el Cíclope y el Genio Cautivo
 
 Los dos salen del código del original (zladx/LADX-Disassembly) y los mueve el server (`server/src/dungeonGrotto.ts`, con `customMotion`), como el Ciempiés. En la plantilla se marcan con `ciclope` y `genio`.
 
@@ -725,7 +725,7 @@ Los dos salen del código del original (zladx/LADX-Disassembly) y los mueve el s
 | Represalia | Cada golpe que recibe lo frena y le tira una bomba en arco al que tiene más cerca: explota a los 1,5 s en 3 × 3 (12 %). Hay que moverse |
 | Pisotón | Si camina contra alguien, le pega (8 %) y lo empuja |
 
-### El Genio de la Botella (jefe; el Genie, `04_genie.asm`)
+### El Genio Cautivo (jefe; el Genie, `04_genie.asm`)
 **Fase 1, con la botella:**
 - **La botella:** salta de baldosa en baldosa, en arco y con su sombra. Primero va hacia el centro y después persigue. Al lado de alguien se queda quieta: es cuando se le puede pegar.
 - **El Genio sale y vuelve:** a los 4 s sale en una nube de humo, flota y tira **8 bolas de fuego** (una cada 0,8 s, alternando las manos). Las bolas van en arco hacia donde estaba el jugador y queman el 10 %; el Campo de Protección las frena de frente. Después vuelve a la botella en otra nube. Afuera, la botella vacía queda sólida en su lugar.
@@ -758,13 +758,13 @@ La prueba en vivo es `pw/run-botella-jefes.mjs`. Prueba lo siguiente:
 
 El recorrido completo, `pw/run-botella.mjs`, también pelea con los dos.
 
-## 17. Santuario del Rostro: las mecánicas propias
+## 17. Santuario de las Máscaras: las mecánicas propias
 
 El diseño está en [mazmorras/06-SANTUARIO_DEL_ROSTRO.md](mazmorras/06-SANTUARIO_DEL_ROSTRO.md). Como el resto, salen del original. Las nuevas están en `server/src/dungeonShrine.ts`. Lo que toca a los objetos que se levantan, a las puertas y a los cofres está en `dungeons.ts` y `dungeonTools.ts`.
 
 | Mecánica | Cómo funciona | Plano |
 |---|---|---|
-| **Estatua pesada** | Se levanta solo con el Brazalete de Fuerza nivel 2; tirada, pega como la piedra pesada | `♜` |
+| **Estatua pesada** | Se levanta solo con el Brazalete del Titán nivel 2; tirada, pega como la piedra pesada | `♜` |
 | **Persiana** | Una puerta sin cerradura que se abre cuando le pega algo tirado con el Brazalete (una estatua o una vasija) | `[` |
 | **Cofre trabado** | El de la llave del jefe: con un clic no se abre, tirándole algo sí (se lo lleva el que tiró) | `Ñ` |
 | **Cabezas de caballo** | Se levantan con el nivel 1 y se tiran; no se rompen y caen paradas o acostadas (mitad y mitad), en la última baldosa libre del vuelo. Con todas las de su sala paradas, la sala se resuelve: se abren sus puertas `=` | `♞` |
@@ -800,13 +800,13 @@ En el mapa 591 de la mazmorra de prueba, a la derecha, hay seis salas sueltas (s
 La prueba en vivo es `pw/run-santuario.mjs`.
 
 
-## 18. Santuario del Rostro: los mapas, las criaturas y la música
+## 18. Santuario de las Máscaras: los mapas, las criaturas y la música
 
-El diseño está en [mazmorras/06-SANTUARIO_DEL_ROSTRO.md](mazmorras/06-SANTUARIO_DEL_ROSTRO.md). Da el **Brazalete de Fuerza nivel 2**, pide el Brazalete de Fuerza, la Pluma de Roc, las Botas de Pegaso y el Gancho, y está marcada `soloDesarrollo`. La piedra es el NPC 9725.
+El diseño está en [mazmorras/06-SANTUARIO_DEL_ROSTRO.md](mazmorras/06-SANTUARIO_DEL_ROSTRO.md). Da el **Brazalete del Titán nivel 2**, pide el Brazalete del Titán, la Pluma de Viento, las Botas del Vendaval y el Gancho, y está marcada `soloDesarrollo`. La piedra es el NPC 9725.
 
 Los jefes (el Machacador, las Serpientes Glotonas y el Rostro de Piedra) van en el PR que sigue. Por ahora son criaturas comunes con su plantilla, su sala y su música de combate.
 
-![El Santuario del Rostro entero (mapa 560)](mazmorras/rostro/vista-santuario.png)
+![El Santuario de las Máscaras entero (mapa 560)](mazmorras/rostro/vista-santuario.png)
 
 ### Mapas
 | Mapa | Qué tiene |
@@ -871,7 +871,7 @@ Son cuatro temas de Kevin MacLeod (CC-BY 4.0), igualados a −18 LUFS:
 Los créditos están en [CREDITOS_SONIDOS.md](CREDITOS_SONIDOS.md).
 
 ### Cómo se ve
-| La Entrada, con la Mochila y la música | El Brazalete de Fuerza nivel 2 | Con el nivel 2 se levanta la estatua |
+| La Entrada, con la Mochila y la música | El Brazalete del Titán nivel 2 | Con el nivel 2 se levanta la estatua |
 |---|---|---|
 | ![Entrada](mazmorras/rostro/01-entrada-ui.png) | ![Brazalete](mazmorras/rostro/02-brazalete.png) | ![Estatua](mazmorras/rostro/03-estatua.png) |
 
@@ -900,7 +900,7 @@ La prueba en vivo es `pw/run-rostro.mjs`, con 15 controles:
 - el pasaje de los aplastadores;
 - la Guarida.
 
-## 19. Santuario del Rostro: el Machacador, las Serpientes Glotonas y el Rostro de Piedra
+## 19. Santuario de las Máscaras: el Machacador, las Serpientes Glotonas y el Rostro de Piedra
 
 Los tres salen del código del original (zladx/LADX-Disassembly) y los mueve el server (`server/src/dungeonShrineBosses.ts`, con `customMotion`). En la plantilla se marcan con `machacador`, `glotona` y `rostro`. Lo que se dibuja aparte llega por el paquete `dungeonBoss` con `tipo` (`bola`, `glotona`, `rostro` y `pozo`) y lo dibuja `engine/dungeonShrineBosses.ts`.
 
@@ -983,7 +983,7 @@ La prueba en vivo es `pw/run-rostro-jefes.mjs` (17 controles). Pelea con los tre
   - los pozos que chupan;
   - la quinta bomba y la puerta del trofeo.
 
-## 20. Fauces del Bagre: las mecánicas propias
+## 20. Fosas de la Anguila: las mecánicas propias
 
 El diseño está en [mazmorras/07-FAUCES_DEL_BAGRE.md](mazmorras/07-FAUCES_DEL_BAGRE.md). Como el resto, salen del original. Las nuevas están en `server/src/dungeonMaw.ts` y lo que se ve aparte, en `engine/dungeonMaw.ts`. Los enganches con los pozos, los bloques, los cofres y el Gancho están en `dungeons.ts` y `dungeonTools.ts`.
 
@@ -1025,11 +1025,11 @@ En el mapa 591 de la mazmorra de prueba, debajo de la sala del ojo de piedra, ha
 
 La prueba en vivo es `pw/run-fauces.mjs`.
 
-## 21. Fauces del Bagre: los mapas, las criaturas y la música
+## 21. Fosas de la Anguila: los mapas, las criaturas y la música
 
-La mazmorra entera se puede recorrer, de la Entrada a la Guarida. Los jefes (el Maestro Stalfos con sus cuatro encuentros, las Gohma y la Anguila Viscosa) van en el PR que sigue; por ahora son criaturas comunes en su lugar.
+La mazmorra entera se puede recorrer, de la Entrada a la Guarida. Los jefes (el Capitán Osario con sus cuatro encuentros, las Arañas Tuertas y la Anguila Voraz) van en el PR que sigue; por ahora son criaturas comunes en su lugar.
 
-![Las Fauces del Bagre enteras (mapa 570)](mazmorras/fauces/vista-fauces.png)
+![Las Fosas de la Anguila enteras (mapa 570)](mazmorras/fauces/vista-fauces.png)
 
 ### Mapas
 | Mapa | Qué tiene |
@@ -1044,7 +1044,7 @@ La mazmorra entera se puede recorrer, de la Entrada a la Guarida. Los jefes (el 
 - **Gráficos:**
   - **Pared 34062:** arcos azules con cortinas de agua, de un templo del juego (archivo 18450) que no usa ninguna otra mazmorra.
   - **Piso 9731:** losas gris azuladas (archivo 18072). Se probó también el piso azul del mismo templo (34254), pero se confundía con el agua profunda: con las losas grises se distinguen bien el piso, el agua profunda, el agua baja y los pozos.
-- **Mochila:** la casilla "Quinta mazmorra" pasa a ser el **Colmillo de la Anguila**, y el Gancho dice que sale de las Fauces del Bagre.
+- **Mochila:** la casilla "Quinta mazmorra" pasa a ser el **Colmillo de la Anguila**, y el Gancho dice que sale de las Fosas de la Anguila.
 
 ### Lo que cambió respecto del diseño
 Lo encontró el simulador de recorrido (`scratchpad/dungeon7/simular.py`, ver más abajo):
@@ -1052,17 +1052,17 @@ Lo encontró el simulador de recorrido (`scratchpad/dungeon7/simular.py`, ver m�
 - **Columna de vasijas:** la K2 se alcanzaba caminando desde abajo, y en el original pide el Gancho. La plataforma quedó encerrada y se baja por un paso de un solo sentido.
 
 Y al armar las salas:
-- **El Cruce:** el botón abre una reja adentro de la sala (el pasillo del este), no la puerta del Maestro Stalfos 2. Así esa sala se sigue cerrando al entrar.
+- **El Cruce:** el botón abre una reja adentro de la sala (el pasillo del este), no la puerta del Capitán Osario 2. Así esa sala se sigue cerrando al entrar.
 - **Las persianas sin forma de abrirse en el original:**
   - las de las Antorchas de fuego y la Estatua de fuego son salas que se cierran y se abren al vencer a todos;
   - la de los Carriles de cuchillas queda abierta.
-- **Las Gohma:** la puerta hacia la mitad de arriba de "Antes de Gohma" se abre al vencerlas, no tirándole algo.
+- **Las Arañas Tuertas:** la puerta hacia la mitad de arriba de "Antes de Araña Tuerta" se abre al vencerlas, no tirándole algo.
 - **Las pesas de balanza del pasaje A → B:** son islas de dos baldosas de piso que se hunde. Hay que saltar a la isla y moverse entre sus dos baldosas mientras la Pluma se recarga.
-- **Diez pares de escaleras:** cuatro pasajes, la Guarida y el portal de las Gohma. Como pasan de nueve, el generador acepta símbolos de escalera extra (`escalerasExtra` en `leyenda.json`); el portal es `Ⅰ`.
+- **Diez pares de escaleras:** cuatro pasajes, la Guarida y el portal de las Arañas Tuertas. Como pasan de nueve, el generador acepta símbolos de escalera extra (`escalerasExtra` en `leyenda.json`); el portal es `Ⅰ`.
 
 ### El simulador
 `scratchpad/dungeon7/simular.py <repo> fauces [--sin-item]`, adaptado del del Santuario. Modela:
-- el Gancho (recién después del cofre del Maestro Stalfos 4), sus anclas y los puentes;
+- el Gancho (recién después del cofre del Capitán Osario 4), sus anclas y los puentes;
 - el nado siempre, porque las Patas son requisito;
 - el salto de un pozo con la Pluma;
 - el agua baja, los cristales de golpe, los bloques y el piso flojo.
@@ -1083,9 +1083,9 @@ Lo que da:
 | p | 9812 Pulga de agua | Patina por el agua (cuerpo 579) |
 | k | 9813 Calamar | Solo nada (cuerpo 580), en el pasaje C → D |
 | q, c | 9814 y 9815 | Chispa y cuchilla |
-| t | 9816 Maestro Stalfos | Provisorio: uno en cada una de sus cuatro salas (minijefe) |
-| g | 9817 Gohma | Provisorio: dos en su sala (minijefe), con el cuerpo de la Araña gigante |
-| e | 9818 Anguila Viscosa | Provisorio: el jefe |
+| t | 9816 Capitán Osario | Provisorio: uno en cada una de sus cuatro salas (minijefe) |
+| g | 9817 Araña Tuerta | Provisorio: dos en su sala (minijefe), con el cuerpo de la Araña gigante |
+| e | 9818 Anguila Voraz | Provisorio: el jefe |
 
 ### Música
 Cuatro temas de Kevin MacLeod (CC-BY 4.0) a −18 LUFS, con sus créditos en [CREDITOS_SONIDOS.md](CREDITOS_SONIDOS.md). Están en `music/mazmorras/fauces`:
@@ -1110,14 +1110,14 @@ Cuatro temas de Kevin MacLeod (CC-BY 4.0) a −18 LUFS, con sus créditos en [CR
 
 ### Para probarla
 Con un GM:
-1. `/mazmorra item patas_de_rana`, `/mazmorra item pluma` y `/mazmorra item pulsera`. El Gancho sale del cofre del Maestro Stalfos 4, o con `/mazmorra item gancho`.
+1. `/mazmorra item patas_de_rana`, `/mazmorra item pluma` y `/mazmorra item pulsera`. El Gancho sale del cofre del Capitán Osario 4, o con `/mazmorra item gancho`.
 2. `/invocarnpc 9726`.
 3. Entrar por la piedra.
 
 La prueba en vivo es `pw/run-fauces-mapas.mjs` (12 controles):
 - la piedra pide los ítems;
 - se entra y suena la música;
-- el portal de las Gohma está escondido;
+- el portal de las Arañas Tuertas está escondido;
 - la zambullida lleva al pasaje inundado;
 - el ancla del Puente arma el puente hasta la Llave del jefe;
 - la cornisa del ancla y su cofre de 50;
@@ -1125,12 +1125,12 @@ La prueba en vivo es `pw/run-fauces-mapas.mjs` (12 controles):
 - el cofre de 200;
 - la Guarida.
 
-## 22. Fauces del Bagre: el Maestro Stalfos, las Gohma y la Anguila Viscosa
+## 22. Fosas de la Anguila: el Capitán Osario, las Arañas Tuertas y la Anguila Voraz
 
-Los tres salen del código del original (zladx/LADX-Disassembly) y los mueve el server (`server/src/dungeonMawBosses.ts`, con `customMotion`). Lo que se ve aparte llega por el paquete `dungeonBoss` con `tipo` (`stalfos`, `gohma` y `anguila`) y lo dibuja `engine/dungeonMawBosses.ts`. Los saltos del Maestro usan los de los esqueletos (`salto`) y las bolas de fuego de las Gohma, las del Genio.
+Los tres salen del código del original (zladx/LADX-Disassembly) y los mueve el server (`server/src/dungeonMawBosses.ts`, con `customMotion`). Lo que se ve aparte llega por el paquete `dungeonBoss` con `tipo` (`osario`, `arana` y `anguila`) y lo dibuja `engine/dungeonMawBosses.ts`. Los saltos del Maestro usan los de los esqueletos (`salto`) y las bolas de fuego de las Arañas Tuertas, las del Genio.
 
-### El Maestro Stalfos (minijefe; Master Stalfos, `07_master_stalfos.asm`)
-Hay una plantilla por encuentro, con `maestroStalfos: 1-4` y `bombazos` (3, 2, 2 y 3). Usa el cuerpo del Caballero Muerto (482): un esqueleto grande con espada y escudo redondo, para que no se confunda con los esqueletos comunes.
+### El Capitán Osario (minijefe; Master Stalfos, `07_master_stalfos.asm`)
+Hay una plantilla por encuentro, con `capitanOsario: 1-4` y `bombazos` (3, 2, 2 y 3). Usa el cuerpo del Caballero Muerto (482): un esqueleto grande con espada y escudo redondo, para que no se confunda con los esqueletos comunes.
 
 **Los cuatro encuentros:**
 - **El orden:** cada encuentro aparece solo si huyó el anterior. Al crear la corrida, el 2, el 3 y el 4 se sacan y el que sigue aparece en su sala cuando el anterior huye.
@@ -1147,13 +1147,13 @@ Hay una plantilla por encuentro, con `maestroStalfos: 1-4` y `bombazos` (3, 2, 2
 2. **Bombas:** desarmado queda 4,5 s como un montón de huesos que tiembla al final. En ese tiempo solo le entran las **bombas**; armado, no.
 3. **Huye o muere:** al rearmarse, si ya recibió sus bombazos, dice "¡Arrgh! ¡No te puedo ganar! ¡Me voy de acá!" y se va volando. El cuarto no huye: muere al tercer bombazo.
 
-### Las Gohma (minijefe; Gohma, `05_ghoma.asm`)
+### Las Arañas Tuertas (minijefe; Araña Tuerta, `05_ghoma.asm`)
 - **Cómo se mueven:** caminan de lado a lado por su fila. Si el jugador está en su fila, tiemblan 0,8 s y arremeten hasta la pared o hasta él (10 % y empujón).
 - **El ojo:** cada 2,6 a 4,2 s, al pasar por la columna de un jugador, se frenan, lo miran y abren el ojo **1,2 s** (en el original 0,8; se alargó por la latencia). Si nadie se pone en su columna, lo abren igual a los 2,5 s. A la mitad escupen una bola de fuego (8 %; el Campo de Protección la frena).
 - **Cómo se les gana:** solo con el ojo abierto. Una **flecha** o una bomba saca un tercio y el **Gancho** un sexto. Los golpes no les hacen nada.
 - **Al vencer a las dos:** aparece el portal-atajo a la Entrada.
 
-### La Anguila Viscosa (jefe; Slime Eel, `05_slime_eel.asm`)
+### La Anguila Voraz (jefe; Slime Eel, `05_slime_eel.asm`)
 **Cómo empieza:**
 - A los 2 s de entrar dice su frase y **se rompe el piso**: se abre un pozo de 2 × 2 en el medio.
 - Se abren **cuatro agujeros** en las paredes de arriba y de abajo, a cuatro baldosas de cada esquina.
@@ -1171,9 +1171,9 @@ Hay una plantilla por encuentro, con `maestroStalfos: 1-4` y `bombazos` (3, 2, 2
 
 **Cómo se dibuja:** la criatura de AO no se ve. El cliente dibuja con formas los agujeros, el pozo, la cola, la cabeza (ojos amarillos y dientes), el cuerpo y el corazón. Metida en la pared, la criatura vuelve al medio de la sala sin ocupar baldosa. Por eso, cada vez que asoma, se la presenta entera a los que están en la sala, como hace el Santuario con sus criaturas escondidas.
 
-| El Maestro Stalfos (el caballero esqueleto) | El último bombazo al cuarto | Una Gohma con el ojo abierto |
+| El Capitán Osario (el caballero esqueleto) | El último bombazo al cuarto | Una Araña Tuerta con el ojo abierto |
 |---|---|---|
-| ![Maestro Stalfos](mazmorras/fauces/jefes-01-maestro.png) | ![Bombazo](mazmorras/fauces/jefes-02-bombazo.png) | ![Gohma](mazmorras/fauces/jefes-03-gohma.png) |
+| ![Capitán Osario](mazmorras/fauces/jefes-01-maestro.png) | ![Bombazo](mazmorras/fauces/jefes-02-bombazo.png) | ![Araña Tuerta](mazmorras/fauces/jefes-03-arana.png) |
 
 | La Anguila: el pozo y la cola | Sacada de la pared: cuerpo, corazón y cabeza | Vencida: se cierra el pozo y se abre la salida |
 |---|---|---|
@@ -1181,14 +1181,14 @@ Hay una plantilla por encuentro, con `maestroStalfos: 1-4` y `bombazos` (3, 2, 2
 
 ### Para probarlos
 La prueba en vivo es `pw/run-fauces-jefes.mjs`. Hace esto:
-- **Maestro Stalfos:**
+- **Capitán Osario:**
   - la sala del cuarto está vacía y sin el cofre antes de tiempo;
   - los cuatro encuentros: desarmarlo justo después del espadazo, las bombas, las huidas;
   - el cofre del Gancho al vencer al cuarto.
-- **Gohma:** los golpes no les entran; con flechas y el Gancho con el ojo abierto mueren las dos, y aparece el portal.
+- **Araña Tuerta:** los golpes no les entran; con flechas y el Gancho con el ojo abierto mueren las dos, y aparece el portal.
 - **Anguila:** la presentación, el enganche, los golpes al corazón y la muerte.
 
-## 23. Torre del Águila: el Campo de Protección y las mecánicas propias
+## 23. Torre de la Tormenta: el Campo de Protección y las mecánicas propias
 
 La última mazmorra de la serie ([mazmorras/08-TORRE_DEL_AGUILA.md](mazmorras/08-TORRE_DEL_AGUILA.md)), hecha entera en un PR. Lo propio está en `server/src/dungeonTower.ts` (y los jefes en `dungeonTowerBosses.ts`); lo que se ve, en `engine/dungeonTower.ts` y `engine/dungeonTowerBosses.ts`. El rebote vive en `dungeonTools.ts` y `dungeonShrine.ts`.
 
@@ -1228,9 +1228,9 @@ Es el Escudo Espejo de Zelda, que ya existía en el juego como "Escudo Espejo" s
 ### Para probarlas
 La prueba en vivo es `pw/run-torre.mjs` (con `SOLO=planta|pilares|ojos|flautista|aguila` para correr una parte). Chequea los Tragones y la K1, el Gancho a la cornisa de la K2, el cristal y el cofre del Campo, el Orbe contra los cuatro pilares y el derrumbe (la escalera 6 aparece), los ojos que se rompen con el rebote y la persiana que abren, el Flautista y la Llave del jefe, y el Águila.
 
-## 24. Torre del Águila: los mapas, las criaturas y la música
+## 24. Torre de la Tormenta: los mapas, las criaturas y la música
 
-- **Mapas:** 580 (planta baja, 16 salas), 581 (primer piso, 14), 582 (segundo piso, 12) y 583 (lo alto: 4 salas y la terraza). Celdas de 11 × 9 con salas de 10 × 8, como el Santuario y las Fauces.
+- **Mapas:** 580 (planta baja, 16 salas), 581 (primer piso, 14), 582 (segundo piso, 12) y 583 (lo alto: 4 salas y la terraza). Celdas de 11 × 9 con salas de 10 × 8, como el Santuario y las Fosas.
 - **Archivos:** los planos están en `server/mazmorras/torre/`, armados con `scratchpad/dungeon8/componer.py`. El simulador (`scratchpad/dungeon8/simular.py`) llega a todas las salas y cofres (menos la Sala del Órgano, que abre el Águila) con 0 llaves sobrantes y 0 estados sin vuelta; sin el Campo, la sala de ojos frena el segundo piso, como tiene que ser.
 - **Un mapa por piso:** así el mapa grande tiene una pestaña por piso. Los pozos del 581 tiran al 580 (a la Cruz), los del 582 al 581 (al Pilar SE) y los de la terraza, a la sala de la escalera 7 del mismo 583.
 - **Gráficos:** piso de losas de piedra (9688) y paredes de ladrillo gris (7812).
@@ -1250,8 +1250,8 @@ La prueba en vivo es `pw/run-torre.mjs` (con `SOLO=planta|pilares|ojos|flautista
 | 9831 Cíclope rojo (`ciclope`, minijefe) | Hinox | Cíclope (176) |
 | 9832 Murciélago del Flautista | Keese | Murciélago (9) |
 | 9833 Flautista (`flautista`, minijefe) | Grim Creeper | Fantasma encapuchado (251) |
-| 9834 Águila Malvada (`aguila`, jefe) | Evil Eagle | Nuevo: 584 en vuelo y 585 posada ([LPC] Birds, al triple) |
-| Reusadas: 9800 hechicero, 9805 esqueleto esquivo, 9809 moco escondido, 9810 moco, 9814 chispa, 9815 cuchilla, 9803 Máscara de Hierro, 9739 mini gusano | Wizzrobe, Stalfos, Zol, Spark, Blade trap, Iron Mask, Mini-Moldorm | Los de siempre |
+| 9834 Águila de la Tormenta (`aguila`, jefe) | Evil Eagle | Nuevo: 584 en vuelo y 585 posada ([LPC] Birds, al triple) |
+| Reusadas: 9800 hechicero, 9805 esqueleto esquivo, 9809 moco escondido, 9810 moco, 9814 chispa, 9815 cuchilla, 9803 Máscara de Hierro, 9739 mini gusano | Wizzrobe, Osario, Zol, Spark, Blade trap, Iron Mask, Mini-Moldorm | Los de siempre |
 
 Piedra de invocación: NPC 9727.
 
@@ -1267,9 +1267,9 @@ Piedra de invocación: NPC 9727.
 |---|---|---|
 | ![Tragón](mazmorras/torre/tragon.png) | ![Campo](mazmorras/torre/campo.png) | ![Orbe](mazmorras/torre/orbe.png) |
 
-## 25. Torre del Águila: el Flautista y el Águila Malvada
+## 25. Torre de la Tormenta: el Flautista y el Águila de la Tormenta
 
-Los dos salen del código del original (zladx/LADX-Disassembly) y los mueve el server (`server/src/dungeonTowerBosses.ts`, con `customMotion`). Lo que se ve aparte llega por el paquete `dungeonBoss` con `tipo` `flautista` y `aguila` y lo dibuja `engine/dungeonTowerBosses.ts`. El Cíclope rojo es el Cíclope de la Gruta de la Botella (sección 16) con otra plantilla.
+Los dos salen del código del original (zladx/LADX-Disassembly) y los mueve el server (`server/src/dungeonTowerBosses.ts`, con `customMotion`). Lo que se ve aparte llega por el paquete `dungeonBoss` con `tipo` `flautista` y `aguila` y lo dibuja `engine/dungeonTowerBosses.ts`. El Cíclope rojo es el Cíclope de la Gruta del Genio (sección 16) con otra plantilla.
 
 ### El Flautista (minijefe; Grim Creeper)
 - **No se lo lastima** nunca: los golpes y todo lo demás avisan que se escurre entre sus murciélagos.
@@ -1277,7 +1277,7 @@ Los dos salen del código del original (zladx/LADX-Disassembly) y los mueve el s
 - **Si se tarda** más de 28 s, toca otra vez y vuelven los que faltan.
 - **Vencidos los seis** dice "¡Mis murciélagos! ¡Me las vas a pagar!" y huye volando (sube y se desvanece). La sala se abre y aparece el portal-atajo. El Águila lo presenta después, montado.
 
-### El Águila Malvada (jefe; Evil Eagle)
+### El Águila de la Tormenta (jefe; Evil Eagle)
 **Cómo empieza:** al entrar a la terraza, el Flautista (montado, dibujado encima) la presenta. Ronda alto, fuera de alcance (el dibujo se levanta y deja una sombra chica en el piso).
 
 **Los ataques**, uno cada 1,4-2,6 s de ronda:
@@ -1296,3 +1296,74 @@ Los dos salen del código del original (zladx/LADX-Disassembly) y los mueve el s
 | El Flautista y sus seis murciélagos | El Campo de frente: la pluma rebotó y el Águila cayó a la terraza | Posada, los golpes le entran |
 |---|---|---|
 | ![Flautista](mazmorras/torre/flautista.png) | ![Águila y el Campo](mazmorras/torre/aguila-campo.png) | ![Golpe al Águila](mazmorras/torre/aguila-golpe.png) |
+
+## 26. La serie en el mundo: entradas, solo o en grupo, y jefes de mundo
+
+Las mazmorras forman una serie en orden. Cada una tiene su **entrada en el mundo**, con fachada propia, y se destraba al completar la anterior. Ya no se usa la piedra de invocación (9720) para las de la serie.
+
+### Orden, niveles y entradas
+El orden, la puerta y los niveles están en `server/jsons/dungeons.json` (`orden`, `puerta`, `nivelEntrada`, `sube`); las reglas, en `server/src/dungeonSerie.ts`. La primera vez que se completa sube al personaje hasta `sube`. Con toda la serie se llega a nivel 40 (`NIVEL_TOPE`: el máximo del juego menos 10).
+
+| Orden | Mazmorra | Entrada (mapa) | Desde nivel | Sube hasta |
+|---|---|---|---|---|
+| 1 | Madriguera del Ciempiés | 2 | 5 | 10 |
+| 2 | Gruta del Genio | 53 | 10 | 15 |
+| 3 | Caverna de los Cerrojos | 8 | 15 | 20 |
+| 4 | Gruta del Abisal | 61 | 20 | 25 |
+| 5 | Fosas de la Anguila | 63 | 24 | 28 |
+| 6 | Santuario de las Máscaras | 16 | 28 | 32 |
+| 7 | Torre de la Tormenta | 17 | 31 | 36 |
+| 8 | Montaña de Ceniza | 21 | 35 | 38 |
+| 9 | La Fuente Seca | 34 | 38 | 40 |
+
+La última además pide haber llegado al final de la Historia.
+
+### Dificultad
+- **Solo:** las criaturas se miden con el nivel del personaje, para arriba y para abajo, también al repetirla (`factoresSolo`).
+- **En grupo (2 a 5):** más vida y más daño que la suma (`factoresGrupo`). Además, en `server/src/dungeonGroup.ts`:
+  - **Élites:** en cada sala con dos o más criaturas, la de más vida pasa a ser de élite (cartel "Élite").
+  - **Sellos:** al 75, 50 y 25 % el jefe se cubre con un sello que solo se rompe si le pegan varios jugadores en menos de 5 s (hasta 3, nunca más que los que están de pie; afloja cada 14 s). Los minijefes tienen uno al 50 %; las peleas de la Historia, al 66 y 33 %.
+- **La misión se cumple igual** solo o en grupo.
+- **Muerte:** a los 25 s se vuelve a la entrada. El que sale se puede sumar de nuevo desde la puerta.
+
+### Premios
+Oro (una vez por día por mazmorra), experiencia al repetir (hasta nivel 40) y una pieza de equipo que la clase, la raza y el sexo pueden usar, según el nivel (`server/src/dungeonLoot.ts`). En grupo salen mejores rarezas.
+
+### Jefes de mundo
+Los dungeons de siempre siguen abiertos para todos y tienen **jefes de mundo** (`server/jsons/worldBosses.json` y `server/src/worldBosses.ts`), con "Jefe de mundo" debajo del nombre. Se llevan premio todos los que le hicieron al menos el 2 % del daño, una vez por día por jefe.
+
+### Música
+Al recorrer, al pelear en una sala y con el jefe suenan temas distintos (`musica` en `dungeons.json`, `frontend/lib/dungeonMusic.ts`). El volumen de las mazmorras se puede bajar hasta 4 %, no silenciar (`frontend/lib/soundVolumes.ts`). La música del mundo y la de combate del mundo sí se silencian.
+
+### Para probarla (GM o server de desarrollo)
+- `/mazmorra probar <id> [grupo]`: entra sin ir hasta la puerta.
+- `/mazmorra completar <id>`: da por completada la serie hasta esa.
+- `/mazmorra vencer`: da por vencido al jefe de la mazmorra en la que estás.
+- `/historia vida <0-1>`: pone la vida del jefe de la Historia.
+
+## 27. Montaña de Ceniza
+
+La octava, la más larga: 45 salas y dos cuevas (mapa 540), siete pasajes (541) y la Guarida (542). El diseño está en [mazmorras/04-ROCA_DE_LA_TORTUGA.md](mazmorras/04-ROCA_DE_LA_TORTUGA.md); los planos, en `server/mazmorras/montana/`. Pide la Pluma de Viento, el Brazalete del Titán y el Gancho; da el **Polvo de Fuego**, sin el que no se puede terminar.
+
+### Lo propio (`server/src/dungeonAsh.ts`)
+- **Roca que rueda:** un clic al lado la empuja; después se la guía con las teclas de caminar, sin moverse del lugar. Por donde pasa tapa los pozos y la lava, y no vuelve a pasar por lo que ya tapó. Si se traba, vuelve a su lugar. En dos salas hay que tapar todo para que aparezca el cofre; en las otras dos hace de puente.
+- **Lava honda:** se salta. Al que cae le saca 10 % y lo devuelve a tierra firme.
+- **Estatua-ojo:** se cierra con una flecha y suelta un cofre.
+- **Botón escondido:** en dos salas las puertas no se abren matando a las criaturas, sino con el botón que está debajo de una vasija.
+- **Bloques del este:** solo se corren hacia el este.
+- **Corazones voladores**, que curan al tocarlos, y **burbujas** que saltan de la lava en los pasajes.
+- **Escalera con cerradura:** la que está encerrada por un bloque con cerradura gasta la llave de los dos lados.
+
+### Los jefes (`server/src/dungeonAshBosses.ts`)
+| Jefe | Cómo se vence |
+|---|---|
+| Cabeza de la Tortuga | En la entrada. Muerde estirando el cuello: hay que pegarle cuando queda afuera. Al que se le pone detrás lo cornea |
+| Tortuga Espinosa | Rueda por el anillo y rebota. Se le pega cuando queda panza arriba |
+| Gigante Púgil | De frente bloquea todo. Se marea al errar la embestida. Su gancho manda al jugador a la entrada, y él conserva la vida que le quedaba |
+| Golem de la Bola | Solo lo lastima su propia bola: se levanta con el Brazalete y se le tira |
+| Serpientes Gemelas | Se tragan las bombas: tres cada una |
+| Ogro del Rodillo y Cíclope | Vuelven, con más vida |
+| Caldera Viva | El Polvo de Fuego la apaga y la vuelve carbón: ahí se le pega. Desde la mitad de la vida se le rompe la coraza y el Polvo la lastima |
+
+### Para probarla
+`/mazmorra probar montana [grupo]`. Las pruebas automáticas están en `server/src/dungeonAsh.test.ts`: que las rocas se puedan tapar de una pasada y que ningún orden de gastar las llaves deje encerrado al jugador.

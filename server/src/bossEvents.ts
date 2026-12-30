@@ -11,12 +11,14 @@ const npcs = require("./npcs");
 const login = require("./login");
 const socket = require("./socket");
 const handleProtocol = require("./handleProtocol");
+const worldBosses = require("./worldBosses") as typeof import("./worldBosses");
 
 const STATE_PATH = runtimeDataPath("bossEvents.json", "../jsons/bossEvents.json");
 const HOUR_MS = 60 * 60 * 1000;
 const MINUTE_MS = 60 * 1000;
 
-type BossEventKey = "mummyPharaoh" | "iceKnight" | "darkKnight" | "gollum";
+// Los cuatro de siempre, y los que suma jsons/worldBosses.json.
+type BossEventKey = string;
 
 type BossEventConfig = {
     key: BossEventKey;
@@ -84,6 +86,8 @@ const BOSS_EVENTS: Record<BossEventKey, BossEventConfig> = {
     },
 };
 
+for (const evento of worldBosses.eventos()) BOSS_EVENTS[evento.key] = evento;
+
 const bossAliases: Record<string, BossEventKey> = {
     momia: "mummyPharaoh",
     faraon: "mummyPharaoh",
@@ -102,12 +106,7 @@ const bossAliases: Record<string, BossEventKey> = {
 
 let initialized = false;
 let canonicalNpcTemplates: Record<string, any> | null = null;
-let state: BossEventsState = {
-    mummyPharaoh: { nextSpawnAt: 0 },
-    iceKnight: { nextSpawnAt: 0 },
-    darkKnight: { nextSpawnAt: 0 },
-    gollum: { nextSpawnAt: 0 },
-};
+let state: BossEventsState = Object.fromEntries(Object.keys(BOSS_EVENTS).map((key) => [key, { nextSpawnAt: 0 }]));
 
 function now() {
     return Date.now();
@@ -121,7 +120,7 @@ function normalizeBossKey(input: string | undefined): BossEventKey | null {
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z]/g, "");
 
-    return bossAliases[normalized] ?? null;
+    return bossAliases[normalized] ?? (Object.hasOwn(BOSS_EVENTS, normalized) ? normalized : null);
 }
 
 function normalizeName(value: unknown) {
@@ -134,6 +133,7 @@ function normalizeName(value: unknown) {
 
 function templateNameMatches(datNpc: any, config: BossEventConfig) {
     const templateName = normalizeName(datNpc?.name);
+    if (!config.expectedTemplateNames.length) return Boolean(datNpc);
 
     return config.expectedTemplateNames.some((name) => normalizeName(name) === templateName);
 }
@@ -203,16 +203,22 @@ function normalizeEventState(
 function normalizeState(raw: Partial<BossEventsState> | null | undefined): BossEventsState {
     const currentTime = now();
 
-    return {
-        mummyPharaoh: normalizeEventState(BOSS_EVENTS.mummyPharaoh, raw?.mummyPharaoh, currentTime),
-        iceKnight: normalizeEventState(BOSS_EVENTS.iceKnight, raw?.iceKnight, currentTime),
-        darkKnight: normalizeEventState(BOSS_EVENTS.darkKnight, raw?.darkKnight, currentTime),
-        gollum: normalizeEventState(BOSS_EVENTS.gollum, raw?.gollum, currentTime),
-    };
+    return Object.fromEntries(Object.values(BOSS_EVENTS).map((config) => [config.key, normalizeEventState(config, raw?.[config.key], currentTime)]));
+}
+
+// Los dungeons viejos con sus jefes, vivos o cuándo vuelven.
+function dungeonsDelMundo() {
+    return worldBosses.paraCliente((clave) => {
+        const config = BOSS_EVENTS[clave];
+        if (!config) return null;
+        const vivo = Boolean(getActiveBoss(config));
+        return { vivo, vuelve: vivo ? null : Number(state[clave]?.nextSpawnAt ?? 0) || null };
+    });
 }
 
 function getClientPayload() {
     return {
+        dungeons: dungeonsDelMundo(),
         events: Object.values(BOSS_EVENTS).map((config) => {
             const eventState = state[config.key];
             const active = Boolean(getActiveBoss(config));
@@ -226,6 +232,15 @@ function getClientPayload() {
             };
         }),
     };
+}
+
+// Para la guía de misiones: dónde aparece ese jefe y cuánto falta.
+function lugarDe(npcIndex: number, now = Date.now()) {
+    const config = Object.values(BOSS_EVENTS).find((entry) => entry.npcIndex === npcIndex);
+    if (!config) return null;
+    const minutos = Math.ceil((Number(state[config.key]?.nextSpawnAt ?? 0) - now) / MINUTE_MS);
+    const falta = minutos >= 60 ? `${Math.floor(minutos / 60)} h${minutos % 60 ? ` ${minutos % 60} min` : ""}` : `${minutos} min`;
+    return { ...config.defaultSpawn, nota: minutos > 0 ? `Aparece en ${falta}` : "Aparece cada tanto" };
 }
 
 function broadcastClientState() {
@@ -353,7 +368,7 @@ function resolveSpawnPosition(config: BossEventConfig, override?: { map?: number
     const map = Number(override?.map ?? config.defaultSpawn.map);
     const preferredPos = override?.pos ?? { x: config.defaultSpawn.x, y: config.defaultSpawn.y };
 
-    if (vars.mapData[map] && isValidSpawn(map, preferredPos, datNpc)) {
+    if (preferredPos.x > 0 && vars.mapData[map] && isValidSpawn(map, preferredPos, datNpc)) {
         return { map, pos: preferredPos };
     }
 
@@ -446,6 +461,7 @@ function spawnBoss(config: BossEventConfig, options?: { map?: number; pos?: Posi
         npc.clan = clan;
     }
 
+    worldBosses.marcar(npc);
     vars.npcs[npc.id] = npc;
     vars.areaNpc[npc.id] = [];
     vars.mapData[npc.map][npc.pos.y][npc.pos.x].id = npc.id;
@@ -555,10 +571,7 @@ function tick() {
         return;
     }
 
-    tickEvent(BOSS_EVENTS.mummyPharaoh);
-    tickEvent(BOSS_EVENTS.iceKnight);
-    tickEvent(BOSS_EVENTS.darkKnight);
-    tickEvent(BOSS_EVENTS.gollum);
+    for (const config of Object.values(BOSS_EVENTS)) tickEvent(config);
 }
 
 function onNpcDied(npc: RuntimeNpc | undefined) {
@@ -637,5 +650,8 @@ module.exports = {
     forceDespawn,
     resetTimer,
     getSnapshot,
+    lugarDe,
+    dungeonsDelMundo,
+    avisarATodos: broadcastClientState,
     sendState,
 };

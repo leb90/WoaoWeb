@@ -163,6 +163,7 @@ class LoadNpcs {
         }
 
         assignNaturalNpcRank(tmpNPC, datNpc);
+        require("./worldBosses").marcar(tmpNPC);
         vars.npcs[tmpNPC.id] = tmpNPC;
         vars.npcs[tmpNPC.id].cooldownAtaque = +Date.now() + 4000;
         vars.areaNpc[tmpNPC.id] = [];

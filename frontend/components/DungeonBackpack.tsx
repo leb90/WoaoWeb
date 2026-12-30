@@ -2,31 +2,12 @@
 
 import React from "react";
 import { createPortal } from "react-dom";
-import {
-    Anchor,
-    Backpack,
-    BicepsFlexed,
-    Bird,
-    Bomb,
-    BowArrow,
-    Compass,
-    Dumbbell,
-    Feather,
-    Flame,
-    Footprints,
-    Key,
-    KeyRound,
-    Map as MapIcon,
-    Shell,
-    Shield,
-    Sparkles,
-    Trophy,
-    Wind,
-    X,
-    type LucideIcon,
-} from "lucide-react";
-import type { DungeonStatePayload } from "../lib/aowProtocol";
+import { Backpack, X } from "lucide-react";
+import type { AggroStatePayload, DungeonStatePayload } from "../lib/aowProtocol";
+import { storyBossTrack, useFighting, useStoryBoss } from "../lib/combatMusic";
+import { MIN_SOUND_VOLUMES } from "../lib/soundVolumes";
 import { DungeonMusic } from "../lib/dungeonMusic";
+import { useVideoSound } from "../lib/videoSound";
 import { DungeonMinimapFog } from "./DungeonOverlay";
 
 // Mazmorras: la barra de arriba del inventario (las dos teclas de objeto, las llaves, el mapa y la brújula), la Mochila
@@ -37,40 +18,49 @@ type InsideState = NonNullable<DungeonStatePayload["enMazmorra"]>;
 type Slot = "uno" | "dos";
 
 // Los ítems de la serie (docs/mazmorras/00-PATRON_LINKS_AWAKENING.md), uno por mazmorra, en orden de juego. Los que
-// todavía no existen se ven como un hueco con la mazmorra que lo va a dar.
-const SERIES_ITEMS: Array<{ id: string; nombre: string; icon: LucideIcon; tone: string; uso: string; mazmorra: string }> = [
-    { id: "patas_de_rana", nombre: "Patas de rana", icon: Footprints, tone: "text-sky-300", uso: "Nadar por el agua profunda (siempre activas)", mazmorra: "Gruta del Abisal" },
-    { id: "pluma", nombre: "Pluma de Roc", icon: Feather, tone: "text-teal-200", uso: "Saltar pozos y obstáculos chicos", mazmorra: "Cueva de la Cola" },
-    { id: "pulsera", nombre: "Brazalete de Fuerza", icon: Dumbbell, tone: "text-amber-200", uso: "Levantar, llevar y tirar vasijas y piedras", mazmorra: "Gruta de la Botella" },
-    { id: "botas_de_pegaso", nombre: "Botas de Pegaso", icon: Wind, tone: "text-orange-200", uso: "La Carrera; con la Pluma, el salto largo", mazmorra: "Caverna de las Llaves" },
-    { id: "gancho", nombre: "Gancho", icon: Anchor, tone: "text-stone-200", uso: "Engancharse a cofres, bloques y estatuas para cruzar; arma puentes sobre las anclas y aturde criaturas", mazmorra: "Fauces del Bagre" },
-    { id: "pulsera_poderosa", nombre: "Brazalete de Fuerza nivel 2", icon: BicepsFlexed, tone: "text-rose-200", uso: "Como el nivel 1, y además levanta las piedras pesadas", mazmorra: "Santuario del Rostro" },
-    { id: "campo_de_proteccion", nombre: "Campo de Protección", icon: Shield, tone: "text-cyan-200", uso: "Levantarlo 3 s: frena lo que llega de frente y rebota los rayos, las bolas de fuego y las plumas", mazmorra: "Torre del Águila" },
-    { id: "polvo_de_fuego", nombre: "Polvo de Fuego", icon: Flame, tone: "text-orange-300", uso: "Tirar fuego: enciende antorchas, derrite hielo y quema criaturas", mazmorra: "Roca de la Tortuga" },
+// todavía no se tienen se ven como un hueco con la mazmorra que los da.
+const SERIES_ITEMS: Array<{ id: string; nombre: string; icon: string; uso: string; mazmorra: string }> = [
+    { id: "pluma", nombre: "Pluma de Viento", icon: "pluma", uso: "Saltar pozos y obstáculos chicos", mazmorra: "Madriguera del Ciempiés" },
+    { id: "pulsera", nombre: "Brazalete del Titán", icon: "brazalete", uso: "Levantar, llevar y tirar vasijas y piedras", mazmorra: "Gruta del Genio" },
+    { id: "botas_de_pegaso", nombre: "Botas del Vendaval", icon: "botas", uso: "La Carrera; con la Pluma, el salto largo", mazmorra: "Caverna de los Cerrojos" },
+    { id: "patas_de_rana", nombre: "Patas de rana", icon: "patas_de_rana", uso: "Nadar por el agua profunda (siempre activas)", mazmorra: "Gruta del Abisal" },
+    { id: "gancho", nombre: "Gancho", icon: "gancho", uso: "Engancharse a cofres, bloques y estatuas para cruzar; arma puentes sobre las anclas y aturde criaturas", mazmorra: "Fosas de la Anguila" },
+    { id: "pulsera_poderosa", nombre: "Brazalete del Titán nivel 2", icon: "brazalete_2", uso: "Como el nivel 1, y además levanta las piedras pesadas", mazmorra: "Santuario de las Máscaras" },
+    { id: "campo_de_proteccion", nombre: "Campo de Protección", icon: "campo", uso: "Levantarlo 3 s: frena lo que llega de frente y rebota los rayos, las bolas de fuego y las plumas", mazmorra: "Torre de la Tormenta" },
+    { id: "polvo_de_fuego", nombre: "Polvo de Fuego", icon: "polvo_de_fuego", uso: "Tirar fuego: enciende antorchas, derrite hielo y quema criaturas", mazmorra: "Montaña de Ceniza" },
 ];
 
-// Los trofeos de los jefes (los instrumentos de Zelda), en orden de juego.
-const SERIES_TROPHIES: Array<{ id: string | null; nombre: string }> = [
-    { id: "escama_del_abisal", nombre: "Escama del Abisal" },
+// Los trofeos de los jefes, en orden de juego.
+const SERIES_TROPHIES: Array<{ id: string; nombre: string; icon?: string }> = [
     { id: "aguijon_del_ciempies", nombre: "Aguijón del Ciempiés" },
     { id: "lampara_del_genio", nombre: "Lámpara del Genio" },
     { id: "iris_del_ojo", nombre: "Iris del Ojo" },
+    { id: "escama_del_abisal", nombre: "Escama del Abisal" },
     { id: "colmillo_de_la_anguila", nombre: "Colmillo de la Anguila" },
     { id: "mascara_de_piedra", nombre: "Máscara de Piedra" },
     { id: "garra_del_aguila", nombre: "Garra del Águila" },
-    { id: null, nombre: "Octava mazmorra" },
+    { id: "corazon_de_magma", nombre: "Corazón de Magma" },
+    { id: "agua_de_la_fuente", nombre: "Agua de la Fuente", icon: "trofeo_fuente" },
 ];
 
 // Los básicos: los tiene todo el mundo desde la primera mazmorra, antes del primer ítem (en Zelda se compran).
 const BASIC_ITEMS: typeof SERIES_ITEMS = [
-    { id: "bombas", nombre: "Bombas", icon: Bomb, tone: "text-stone-200", uso: "Poner una bomba: explota a los 2 s, lastima a las criaturas y abre las paredes rajadas", mazmorra: "Desde la primera mazmorra" },
-    { id: "arco", nombre: "Arco", icon: BowArrow, tone: "text-amber-100", uso: "Tirar una flecha en línea recta, sin gastar flechas", mazmorra: "Desde la primera mazmorra" },
-    { id: "polvo_magico", nombre: "Polvo mágico", icon: Sparkles, tone: "text-yellow-200", uso: "Espolvorear adelante: enciende antorchas y le saca un poco a una criatura", mazmorra: "Desde la primera mazmorra" },
+    { id: "bombas", nombre: "Bombas", icon: "bombas", uso: "Poner una bomba: explota a los 2 s, lastima a las criaturas y abre las paredes rajadas", mazmorra: "Desde la primera mazmorra" },
+    { id: "arco", nombre: "Arco", icon: "arco", uso: "Tirar una flecha en línea recta, sin gastar flechas", mazmorra: "Desde la primera mazmorra" },
+    { id: "polvo_magico", nombre: "Polvo mágico", icon: "polvo_magico", uso: "Espolvorear adelante: enciende antorchas y le saca un poco a una criatura", mazmorra: "Desde la primera mazmorra" },
 ];
+
+// Los dibujos de la Mochila (public/ui/mazmorras): en color lo que se tiene y en gris lo que falta.
+function DungeonIcon({ name, has = true, className }: { name: string; has?: boolean; className: string }) {
+    return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={`/ui/mazmorras/${name}${has ? "" : "_gris"}.png`} alt="" draggable={false} className={`pointer-events-none shrink-0 select-none object-contain ${className}`} />
+    );
+}
 
 const itemInfo = (id: string | null | undefined) => [...BASIC_ITEMS, ...SERIES_ITEMS].find((item) => item.id === id) ?? null;
 
-// Como en Zelda, el Brazalete de Fuerza nivel 2 reemplaza al 1: ocupa su lugar en la Mochila (no tiene uno propio).
+// Como en Zelda, el Brazalete del Titán nivel 2 reemplaza al 1: ocupa su lugar en la Mochila (no tiene uno propio).
 const ITEM_UPGRADES: Record<string, string> = { pulsera: "pulsera_poderosa" };
 const UPGRADE_IDS = new Set(Object.values(ITEM_UPGRADES));
 const seriesSlots = (isOwned: (id: string) => boolean) =>
@@ -93,7 +83,6 @@ function ItemSlot({
     keyLabel: string | null;
     onSelect: (id: string) => void;
 }) {
-    const Icon = item.icon;
     return (
         <button
             type="button"
@@ -110,7 +99,7 @@ function ItemSlot({
                       : "border-[#2c2018] bg-[#0d0907] opacity-40"
             }`}
         >
-            <Icon className={`h-6 w-6 ${has ? item.tone : "text-stone-600"}`} />
+            <DungeonIcon name={item.icon} has={has} className="h-10 w-10" />
             <span className={has ? "text-stone-200" : "text-stone-600"}>{has ? item.nombre : "?"}</span>
             {keyLabel ? <KeyBadge label={keyLabel} /> : null}
         </button>
@@ -150,23 +139,21 @@ export function DungeonBar({ inside, keyLabels, playerPos, onSendCommand }: BarP
         {
             id: "llaves",
             label: inside.llaves ? `Llaves chicas: ${inside.llaves}. Se gastan al abrir una puerta.` : (keysHeldBy ?? "Llaves chicas: ninguna"),
-            icon: Key,
+            icon: "llave",
             owned: inside.llaves > 0,
             heldBy: !inside.llaves ? keysHeldBy : null,
-            tone: "text-amber-200",
             count: inside.llaves,
         },
         {
             id: "jefe",
             label: inside.llaveJefe ? "Llave del jefe" : inside.llaveJefeDe ? `La llave del jefe la tiene ${inside.llaveJefeDe}` : "Llave del jefe: todavía no",
-            icon: KeyRound,
+            icon: "llave_jefe",
             owned: inside.llaveJefe,
             heldBy: inside.llaveJefeDe ? `La tiene ${inside.llaveJefeDe}` : null,
-            tone: "text-rose-300",
             count: 0,
         },
-        { id: "brujula", label: inside.brujula ? "Brújula: marca los cofres y la puerta del jefe" : "Brújula: todavía no", icon: Compass, owned: inside.brujula, heldBy: null, tone: "text-violet-200", count: 0 },
-        { id: "pico", label: inside.pico ? "Pico de piedra: los búhos hablan" : "Pico de piedra: todavía no", icon: Bird, owned: Boolean(inside.pico), heldBy: null, tone: "text-teal-200", count: 0 },
+        { id: "brujula", label: inside.brujula ? "Brújula: marca los cofres y la puerta del jefe" : "Brújula: todavía no", icon: "brujula", owned: inside.brujula, heldBy: null, count: 0 },
+        { id: "pico", label: inside.pico ? "Pico de piedra: los búhos hablan" : "Pico de piedra: todavía no", icon: "pico", owned: Boolean(inside.pico), heldBy: null, count: 0 },
     ];
     return (
         <div data-testid="dungeon-strip" className="border border-[#4a3424] bg-[#120c09] px-1.5 py-1">
@@ -185,7 +172,6 @@ export function DungeonBar({ inside, keyLabels, playerPos, onSendCommand }: BarP
             <div className="flex items-center gap-1">
                 {(["uno", "dos"] as Slot[]).map((slot, index) => {
                     const info = itemInfo(buttons[slot]);
-                    const Icon = info?.icon;
                     return (
                         <button
                             key={slot}
@@ -199,13 +185,13 @@ export function DungeonBar({ inside, keyLabels, playerPos, onSendCommand }: BarP
                                 info ? "cursor-pointer border-amber-300/45 bg-[#2a1b12] hover:border-amber-200/80 hover:bg-[#3a2516]" : "border-dashed border-[#3a2a1e] bg-[#0d0907]"
                             }`}
                         >
-                            {Icon ? <Icon className={`h-5 w-5 ${info?.tone}`} /> : null}
+                            {info ? <DungeonIcon name={info.icon} className="h-8 w-8" /> : null}
                             <KeyBadge label={keyLabels[index]} />
                         </button>
                     );
                 })}
                 <div className="mx-0.5 h-8 w-px bg-[#3a2a1e]" />
-                {indicators.map(({ id, label, icon: Icon, owned: has, heldBy, tone, count }) => (
+                {indicators.map(({ id, label, icon, owned: has, heldBy, count }) => (
                     <div
                         key={id}
                         data-testid={`dungeon-strip-${id}`}
@@ -216,7 +202,7 @@ export function DungeonBar({ inside, keyLabels, playerPos, onSendCommand }: BarP
                             has ? "border-amber-300/35 bg-[#2a1b12]" : heldBy ? "border-dashed border-amber-300/30 bg-[#170f0a] opacity-75" : "border-[#2c2018] bg-[#0d0907] opacity-45"
                         }`}
                     >
-                        <Icon className={`h-4 w-4 ${has ? tone : heldBy ? `${tone} opacity-60` : "text-stone-500"}`} />
+                        <DungeonIcon name={icon} has={has || Boolean(heldBy)} className={`h-6 w-6 ${!has && heldBy ? "opacity-60" : ""}`} />
                         {count > 1 ? <span className="absolute bottom-0 right-0.5 text-[9px] font-bold text-amber-100">{count}</span> : null}
                     </div>
                 ))}
@@ -230,7 +216,7 @@ export function DungeonBar({ inside, keyLabels, playerPos, onSendCommand }: BarP
                         inside.mapa ? "border-amber-300/35 bg-[#2a1b12] hover:border-amber-200/80" : "border-[#2c2018] bg-[#0d0907] opacity-60 hover:opacity-90"
                     }`}
                 >
-                    <MapIcon className={`h-4 w-4 ${inside.mapa ? "text-emerald-200" : "text-stone-500"}`} />
+                    <DungeonIcon name="mapa" has={inside.mapa} className="h-6 w-6" />
                 </button>
                 <button
                     type="button"
@@ -306,11 +292,10 @@ function BackpackModal({
             <div className="flex flex-wrap gap-2 border-b border-[#3a2a1e] px-4 py-3">
                 {(["uno", "dos"] as Slot[]).map((slot, index) => {
                     const info = itemInfo(buttons[slot]);
-                    const Icon = info?.icon;
                     return (
                         <div key={slot} className="flex items-center gap-2 rounded-xl border border-[#4a3424] bg-black/30 px-3 py-1.5" data-testid={`dungeon-backpack-slot-${index + 1}`}>
                             <span className="rounded border border-amber-200/60 bg-[#2a1608] px-1.5 text-xs font-bold text-amber-100">{keyLabels[index]}</span>
-                            {Icon ? <Icon className={`h-4 w-4 ${info?.tone}`} /> : null}
+                            {info ? <DungeonIcon name={info.icon} className="h-6 w-6" /> : null}
                             <span className="text-sm text-stone-200">{info?.nombre ?? "Nada"}</span>
                         </div>
                     );
@@ -369,25 +354,25 @@ function BackpackModal({
                             <div className={`rounded-lg border p-2 ${inside.llaves ? "border-amber-300/35 bg-[#2a1b12]" : "border-[#2c2018] opacity-50"}`}>
                                 <div className="flex flex-wrap justify-center gap-0.5">
                                     {Array.from({ length: Math.max(1, inside.llaves) }).map((_, i) => (
-                                        <Key key={i} className={`h-4 w-4 ${inside.llaves ? "text-amber-200" : "text-stone-600"}`} />
+                                        <DungeonIcon key={i} name="llave" has={inside.llaves > 0} className={inside.llaves > 1 ? "h-5 w-5" : "h-8 w-8"} />
                                     ))}
                                 </div>
                                 <p className="mt-1 text-stone-300">Llaves {inside.llaves}</p>
                             </div>
                             <div className={`rounded-lg border p-2 ${inside.llaveJefe ? "border-amber-300/35 bg-[#2a1b12]" : "border-[#2c2018] opacity-50"}`}>
-                                <KeyRound className={`mx-auto h-5 w-5 ${inside.llaveJefe ? "text-rose-300" : "text-stone-600"}`} />
+                                <DungeonIcon name="llave_jefe" has={inside.llaveJefe} className="mx-auto h-8 w-8" />
                                 <p className="mt-1 text-stone-300">Del jefe</p>
                             </div>
                             <div className={`rounded-lg border p-2 ${inside.mapa ? "border-amber-300/35 bg-[#2a1b12]" : "border-[#2c2018] opacity-50"}`}>
-                                <MapIcon className={`mx-auto h-5 w-5 ${inside.mapa ? "text-emerald-200" : "text-stone-600"}`} />
+                                <DungeonIcon name="mapa" has={inside.mapa} className="mx-auto h-8 w-8" />
                                 <p className="mt-1 text-stone-300">Mapa</p>
                             </div>
                             <div className={`rounded-lg border p-2 ${inside.brujula ? "border-amber-300/35 bg-[#2a1b12]" : "border-[#2c2018] opacity-50"}`}>
-                                <Compass className={`mx-auto h-5 w-5 ${inside.brujula ? "text-violet-200" : "text-stone-600"}`} />
+                                <DungeonIcon name="brujula" has={inside.brujula} className="mx-auto h-8 w-8" />
                                 <p className="mt-1 text-stone-300">Brújula</p>
                             </div>
                             <div className={`rounded-lg border p-2 ${inside.pico ? "border-amber-300/35 bg-[#2a1b12]" : "border-[#2c2018] opacity-50"}`}>
-                                <Bird className={`mx-auto h-5 w-5 ${inside.pico ? "text-teal-200" : "text-stone-600"}`} />
+                                <DungeonIcon name="pico" has={Boolean(inside.pico)} className="mx-auto h-8 w-8" />
                                 <p className="mt-1 text-stone-300">Pico</p>
                             </div>
                         </div>
@@ -395,23 +380,23 @@ function BackpackModal({
                     <div>
                         <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300/80">Colección</h3>
                         <div className="mb-2 flex items-center gap-2 rounded-lg border border-[#3a2a1e] bg-black/25 px-3 py-2 text-sm" data-testid="dungeon-backpack-shells">
-                            <Shell className={`h-5 w-5 ${caracolas.length ? "text-pink-200" : "text-stone-600"}`} />
+                            <DungeonIcon name="caracola" has={caracolas.length > 0} className="h-8 w-8" />
                             <span className="text-stone-200">Caracolas secretas: {caracolas.length}</span>
                         </div>
-                        <div className="grid grid-cols-4 gap-2">
+                        <div className="grid grid-cols-3 gap-2">
                             {SERIES_TROPHIES.map((trophy, index) => {
-                                const has = Boolean(trophy.id && trofeos.has(trophy.id));
+                                const has = trofeos.has(trophy.id);
                                 return (
                                     <div
                                         key={index}
-                                        data-testid={trophy.id ? `dungeon-backpack-trophy-${trophy.id}` : undefined}
+                                        data-testid={`dungeon-backpack-trophy-${trophy.id}`}
                                         data-owned={has ? "1" : "0"}
                                         title={has ? trophy.nombre : `${index + 1}: todavía no`}
-                                        className={`flex aspect-square flex-col items-center justify-center rounded-lg border text-[9px] ${
+                                        className={`flex h-20 flex-col items-center justify-center rounded-lg border text-[9px] ${
                                             has ? "border-amber-300/45 bg-[#2a1b12]" : "border-[#2c2018] bg-[#0d0907] opacity-40"
                                         }`}
                                     >
-                                        <Trophy className={`h-5 w-5 ${has ? "text-yellow-300" : "text-stone-600"}`} />
+                                        <DungeonIcon name={trophy.icon ?? `trofeo_${index + 1}`} has={has} className="h-9 w-9" />
                                         <span className="mt-0.5 px-0.5 text-center leading-tight text-stone-300">{has ? trophy.nombre : index + 1}</span>
                                     </div>
                                 );
@@ -491,21 +476,25 @@ function MapModal({ inside, playerPos, onClose }: { inside: InsideState; playerP
     );
 }
 
-// La música de la mazmorra: suena mientras se está adentro, con el volumen general del juego.
-export function DungeonMusicPlayer({ inside, volume }: { inside: InsideState | null | undefined; volume: number }) {
+// La música de la mazmorra: al recorrerla, en las salas con criaturas y con los jefes. No se puede silenciar.
+export function DungeonMusicPlayer({ inside, volume, aggro }: { inside: InsideState | null | undefined; volume: number; aggro?: AggroStatePayload }) {
     const playerRef = React.useRef<DungeonMusic | null>(null);
+    const silenced = useVideoSound();
     const musica = inside?.musica ?? null;
-    const combate = Boolean(inside?.combate);
+    const storyBoss = useStoryBoss();
+    const fighting = useFighting(Boolean(inside && (inside.pelea || aggro?.npcs.length)), 700, 3_500);
+    const mode = inside?.combate || storyBoss !== null ? "jefe" : fighting ? "pelea" : "recorrer";
     const key = musica ? `${musica.pistas.join("|")}#${musica.combate ?? ""}` : "";
     React.useEffect(() => {
         playerRef.current ??= new DungeonMusic();
-        playerRef.current.update(musica, combate);
+        playerRef.current.update(musica, mode, storyBoss === null ? null : storyBossTrack(storyBoss));
         // musica cambia de objeto con cada estado: alcanza con su clave.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [key, combate]);
+    }, [key, mode, storyBoss]);
     React.useEffect(() => {
-        playerRef.current?.setMasterVolume(volume);
-    }, [volume]);
+        // Solo se calla mientras corre una cinemática, que trae su propia música.
+        playerRef.current?.setVolume(silenced ? 0 : Math.max(MIN_SOUND_VOLUMES.mazmorras!, volume));
+    }, [silenced, volume]);
     React.useEffect(() => () => playerRef.current?.stop(), []);
     return null;
 }

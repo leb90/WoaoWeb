@@ -15,9 +15,9 @@ const MAP_ID = 34;
 /** Fila delante del regreso: el jugador sale en 50,52 y ve las estatuas al norte. */
 const PLACEMENTS: Array<{ npcIndex: number; x: number; y: number; label: string }> = [
   { npcIndex: 9720, x: 46, y: 50, label: "Mazmorra de prueba" },
-  { npcIndex: 9721, x: 48, y: 50, label: "Caverna de las Llaves" },
-  { npcIndex: 9722, x: 50, y: 50, label: "Cueva de la Cola" },
-  { npcIndex: 9724, x: 52, y: 50, label: "Gruta de la Botella" },
+  { npcIndex: 9721, x: 48, y: 50, label: "Caverna de los Cerrojos" },
+  { npcIndex: 9722, x: 50, y: 50, label: "Madriguera del Ciempiés" },
+  { npcIndex: 9724, x: 52, y: 50, label: "Gruta del Genio" },
 ];
 
 function main() {

@@ -1,6 +1,7 @@
 import type { PackageApi } from "./package";
 import type { SocketApi } from "./socket";
 import { getRequiredFactionForItem } from "./factions";
+import type { GuiaDeMisiones } from "./missionGuide";
 import type {
     ClanRuntimeStateDelta,
     DataObject,
@@ -487,6 +488,8 @@ export type HandleProtocolApi = {
     areaSpellFx: (payload: Record<string, unknown>, client: RuntimeClient) => void;
     dungeonState: (payload: Record<string, unknown>, client: RuntimeClient) => void;
     dungeonMotion: (payload: Record<string, unknown>, client: RuntimeClient) => void;
+    storyState: (payload: Record<string, unknown>, client: RuntimeClient) => void;
+    missionGuide: (payload: GuiaDeMisiones, client: RuntimeClient) => void;
     dungeonBoss: (payload: Record<string, unknown>, client: RuntimeClient) => void;
     castleState: (payload: unknown, client: RuntimeClient) => void;
     factionWarState: (payload: FactionWarStatePayload, client: RuntimeClient) => void;
@@ -927,7 +930,7 @@ function writeCharacterPayload(character: ProtocolCharacter, viewerId?: EntityId
     pkg.writeByte(character.privileges);
     pkg.writeByte(character.heading);
     pkg.writeString(huntersAnonymous ? "#D8C7A1" : character.color);
-    pkg.writeString(huntersAnonymous ? "" : character.clan);
+    pkg.writeString(huntersAnonymous ? "" : require("./story").clanConTitulo(character));
     pkg.writeByte(character.dead ? 1 : 0);
     pkg.writeByte(character.invisibleSpell ? 1 : 0);
     pkg.writeByte(character.hiddenSkill ? 1 : 0);
@@ -1432,7 +1435,7 @@ const handleServer: HandleProtocolApi = {
         pkg.writeByte(character.seguroActivado);
         pkg.writeByte(character.seguroClanActivado);
         pkg.writeString(huntersAnonymous ? "#D8C7A1" : character.color);
-        pkg.writeString(huntersAnonymous ? "" : character.clan);
+        pkg.writeString(huntersAnonymous ? "" : require("./story").clanConTitulo(character));
         pkg.writeByte(character.dead ? 1 : 0);
         pkg.writeByte(character.deadWorldActive ? 1 : 0);
         pkg.writeByte(character.invisibleAdmin ? 1 : 0);
@@ -1669,6 +1672,20 @@ const handleServer: HandleProtocolApi = {
         socket.send(client);
     },
 
+    // Modo Historia (story.ts): el objetivo, los diálogos, las cinemáticas y las marcas.
+    storyState(payload, client) {
+        pkg.setPackageID(pkg.clientPacketID.storyState);
+        pkg.writeString(JSON.stringify(payload));
+        socket.send(client);
+    },
+
+    // A cuántos mapas o pasos queda cada misión, y para dónde (missionGuide.ts).
+    missionGuide(payload, client) {
+        pkg.setPackageID(pkg.clientPacketID.missionGuide);
+        pkg.writeString(JSON.stringify(payload));
+        socket.send(client);
+    },
+
     // La Carrera y el salto de las mazmorras (dungeonMotion.ts): el cliente anima el movimiento entero.
     dungeonMotion(payload, client) {
         pkg.setPackageID(pkg.clientPacketID.dungeonMotion);
@@ -1676,7 +1693,7 @@ const handleServer: HandleProtocolApi = {
         socket.send(client);
     },
 
-    // El Ciempiés de la Cueva de la Cola (dungeonBoss.ts): la cabeza, el ángulo y la velocidad; el cliente arma el cuerpo.
+    // El Ciempiés de la Madriguera del Ciempiés (dungeonBoss.ts): la cabeza, el ángulo y la velocidad; el cliente arma el cuerpo.
     dungeonBoss(payload, client) {
         pkg.setPackageID(pkg.clientPacketID.dungeonBoss);
         pkg.writeString(JSON.stringify(payload));

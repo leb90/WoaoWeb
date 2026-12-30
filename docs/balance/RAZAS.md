@@ -137,3 +137,11 @@ pnpm --dir server balance-razas --lineas <archivo.json>          # líneas a pro
 - cada raza pelea contra un rival de la misma clase con todo en +0, sin pasivas raciales;
 - por clase combina el duelo físico, la vida (aguantar magia) y el maná, con pesos por rol;
 - para el mago, cuenta solo la defensa física.
+
+## Caras y cuerpos
+
+Cada raza tiene, por género, seis caras y dos cuerpos: el que se ve sin ropa y el que se ve con la ropa de principiante. Son dibujos propios (diciembre de 2026).
+
+- **Los números salen de una cuenta**, así no hay tablas que mantener: `puesto = (raza - 1) * 2 + (mujer ? 1 : 0)`, con la raza numerada como en el server. Las caras son `1000 + puesto * 10` (seis seguidas) y los cuerpos, `750 + puesto * 2` (sin ropa) y el siguiente (principiante). La cuenta está en `server/src/raceLooks.ts`, `api/src/lib/characterCreation.ts` y `frontend/lib/raceLooks.ts`; `raceLooks.test.ts` controla que todo esté dibujado.
+- **El cuerpo sale de la cara.** No se guarda en la base ni viaja aparte. La ropa de principiante (los objetos con `newbie`) se ve distinta en cada raza; el resto de las armaduras no cambia.
+- **Las caras de antes** (números menores que 1000) siguen andando con sus cuerpos. Los personajes que ya existen las conservan hasta que el jugador elige otra en la lista de personajes, con "Cambiar aspecto" (`POST /auth/characters/:id/look`, solo desconectado). Los NPC también las usan.

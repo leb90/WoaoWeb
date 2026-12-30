@@ -67,25 +67,31 @@ const OBJ = {
     cabezaParada: 1871,
     cabezaAcostada: 1872,
     pozoAbierto: 1874,
-    // La botella del Genio de la Gruta de la Botella: no está en el mapa, es lo que se ve al levantarla y tirarla.
+    // La botella del Genio de la Gruta del Genio: no está en el mapa, es lo que se ve al levantarla y tirarla.
     botellaGenio: 1869,
     // La bola de hierro del Machacador (dungeonShrineBosses.ts): tampoco está en el mapa ni en objs.json; el cliente
     // la dibuja (engine/dungeonShrineBosses.ts) cuando se lleva y se tira.
     bolaDeHierro: 1881,
-    // Fauces del Bagre (dungeonMaw.ts).
+    // Fosas de la Anguila (dungeonMaw.ts).
     ancla: 1882,
     pisoFlojo: 1883,
     cristalGolpe: 1884,
     cabezaDragon: 1885,
     puente: 1886,
     puenteHorizontal: 1890,
-    // Torre del Águila (dungeonTower.ts): los pilares que tira el Orbe, el Orbe en el piso y el ojo de piedra roto.
+    // Torre de la Tormenta (dungeonTower.ts): los pilares que tira el Orbe, el Orbe en el piso y el ojo de piedra roto.
     pilar: 1891,
     pilarRoto: 1892,
     orbe: 1893,
     ojoRoto: 1894,
+    // Montaña de Ceniza (dungeonAsh.ts): lo que deja la roca al pasar, los corazones, la estatua del ojo y la roca.
+    pozoTapado: 2235,
+    corazon: 2238,
+    estatuaOjo: 2239,
+    estatuaOjoCerrada: 2240,
+    roca: 2241,
 } as const;
-// Portal azul (escaleras que se ven como portal: el atajo de la Cueva de la Cola).
+// Portal azul (escaleras que se ven como portal: el atajo de la Madriguera del Ciempiés).
 const PORTAL_OBJ = 378;
 // Patas de rana: con ellas se nada por el agua profunda de las mazmorras.
 export const SWIM_ITEM = "patas_de_rana";
@@ -119,6 +125,10 @@ export const DUNGEON_SOUNDS = {
     aplastador: 221, // bajan los aplastadores
 } as const;
 const CHEST_RANGE = 1;
+// Cuánto tarda en volver el que cae adentro.
+const SOLO_REVIVE_MS = 3_200;
+const GROUP_REVIVE_MS = 25_000;
+const INVENTORY_SLOTS = 21;
 // Paseo de las criaturas: 1 baldosa alrededor de donde nacen (3×3).
 const WANDER_RADIUS = 1;
 const WATCHERS_TTL_MS = 500;
@@ -135,13 +145,18 @@ const CRUSHER_UP_MS = 500;
 const CRUSHER_DAMAGE = 0.15;
 // Estatuas que despiertan: a esta distancia de un jugador.
 const WAKE_RADIUS = 2;
-// Jefe que flota (Ojo Viscoso): cae aturdido este tiempo cuando alguien se estrella contra una pared rajada.
-const BOSS_STUN_MS = 6_000;
 
 export type DungeonDef = {
     id: string;
     nombre: string;
     descripcion?: string;
+    // La serie (dungeonSerie.ts): su lugar en el orden, el nivel para entrar, hasta qué nivel sube la primera vez y dónde está
+    // su entrada en el mundo ("medio": baldosas de fachada a cada lado de la puerta).
+    orden?: number;
+    nivelEntrada?: number;
+    sube?: number;
+    puerta?: { map: number; x: number; y: number; medio?: number; donde: string };
+    // El nivel para el que están hechas sus criaturas.
     nivelMinimo?: number;
     maxJugadores?: number;
     soloDesarrollo?: boolean;
@@ -159,7 +174,15 @@ export type DungeonDef = {
     oroJefe?: number;
     // Música (frontend/public/music/mazmorras): tres temas que suenan en bucle, uno detrás del otro, y el de la pelea
     // con el jefe o un minijefe.
-    musica?: { pistas: string[]; combate?: string };
+    // Al recorrerla, en las salas con criaturas y con los jefes.
+    musica?: { pistas: string[]; pelea?: string; combate?: string };
+    // Modo Historia (story.ts): un lugar de la historia. Se entra solo desde ahí, es para una persona y puede clonar
+    // mapas del mundo ("mapasMundo", una ciudad) además de los suyos. Un "pueblo" no muestra la barra de la mazmorra.
+    historia?: boolean;
+    // Ítems de mazmorra que se prestan mientras se está adentro (el final de la Historia).
+    prestamo?: string[];
+    mapasMundo?: number[];
+    pueblo?: boolean;
 };
 
 // --- Mecánicas: datos fijos de cada mapa base ---
@@ -176,10 +199,10 @@ type Barrier = {
 };
 // Escaleras y portales que aparecen al vaciar una sala (la propia o la de la otra punta).
 type HiddenExit = { x: number; y: number; revela: { map: number; sala: number } };
-// golpe: el cofre trabado del Santuario del Rostro, que se abre tirándole algo.
-// `texto`: lo que dice la nota de un cofre con nota (el del Maestro Stalfos de las Fauces del Bagre).
+// golpe: el cofre trabado del Santuario de las Máscaras, que se abre tirándole algo.
+// `texto`: lo que dice la nota de un cofre con nota (el del Capitán Osario de las Fosas de la Anguila).
 // `trasJefe`: no aparece al vaciar la sala sino cuando lo dice el módulo del jefe (el cofre del Gancho, al vencer al
-// cuarto Maestro Stalfos de las Fauces del Bagre).
+// cuarto Capitán Osario de las Fosas de la Anguila).
 type Chest = { x: number; y: number; contenido: string; oculto: boolean; sala: number; golpe?: boolean; texto?: string; trasJefe?: boolean };
 type MapMechanics = {
     rooms: Array<{ id: number; x1: number; y1: number; x2: number; y2: number; cierra: boolean }>;
@@ -195,28 +218,31 @@ type MapMechanics = {
     oro: number;
     oroGrande?: number;
     trampa: number[];
-    // Mecánicas de la Caverna de las Llaves (pueden faltar en mapas viejos).
+    // Mecánicas de la Caverna de los Cerrojos (pueden faltar en mapas viejos).
     crystals?: string[];
     fragile?: string[];
     timedPlates?: string[];
     crackedWalls?: string[];
     crushers?: string[];
-    // Cueva de la Cola: escaleras ocultas y adónde lleva caer a un pozo de este mapa (si no, a la entrada de la sala).
+    // Madriguera del Ciempiés: escaleras ocultas y adónde lleva caer a un pozo de este mapa (si no, a la entrada de la sala).
     hiddenExits?: HiddenExit[];
     caida?: { map: number; x: number; y: number } | null;
-    // Roca de la Tortuga: antorchas, hielo, lo que se levanta con el Brazalete y las estatuas del Gancho.
+    // Montaña de Ceniza: antorchas, hielo, lo que se levanta con el Brazalete y las estatuas del Gancho.
     torches?: Torch[];
+    // Las antorchas apagadas no dejan la sala a oscuras (los faroles de Xin).
+    sinOscuridad?: boolean;
+    penumbra?: number;
     ice?: string[];
     liftables?: Array<{ x: number; y: number; tipo: LiftableKind; placa: boolean }>;
     hookPosts?: string[];
-    // Mecánicas compartidas de la Roca de la Tortuga y la Gruta de la Botella.
+    // Mecánicas compartidas de la Montaña de Ceniza y la Gruta del Genio.
     owls?: Array<{ x: number; y: number; texto: string }>;
     colorBlocks?: { azul: string[]; naranja: string[] };
     switches?: string[];
     vortexes?: string[];
     // Placas que solo se aprietan si el que las pisa carga algo con el Brazalete (la plataforma de peso del original).
     weightPlates?: string[];
-    // Santuario del Rostro: cabezas de caballo, baldosas voladoras, cintas, lanzallamas y ojos (dungeonShrine.ts).
+    // Santuario de las Máscaras: cabezas de caballo, baldosas voladoras, cintas, lanzallamas y ojos (dungeonShrine.ts).
     santuario?: {
         cabezas: Array<{ x: number; y: number; sala: number }>;
         baldosas: Array<{ x: number; y: number; pozo: boolean; sala: number }>;
@@ -224,7 +250,7 @@ type MapMechanics = {
         lanzallamas: Array<{ x: number; y: number; dir: string; sala: number }>;
         ojos: Array<{ x: number; y: number; sala: number }>;
     };
-    // Fauces del Bagre: anclas del Gancho, piso que se hunde, cristales de golpe, salas de bloques que se juntan, peces
+    // Fosas de la Anguila: anclas del Gancho, piso que se hunde, cristales de golpe, salas de bloques que se juntan, peces
     // que saltan y el agua baja (dungeonMaw.ts).
     fauces?: {
         anclas: string[];
@@ -234,7 +260,7 @@ type MapMechanics = {
         peces: Array<{ x: number; y: number; sala: number }>;
         aguaBaja: string[];
     };
-    // Torre del Águila: los pilares que tira el Orbe, dónde arranca el Orbe y las salas cuyas puertas abren los ojos
+    // Torre de la Tormenta: los pilares que tira el Orbe, dónde arranca el Orbe y las salas cuyas puertas abren los ojos
     // de piedra rotos (dungeonTower.ts).
     torre?: {
         pilares: Array<{ x: number; y: number; sala: number }>;
@@ -242,13 +268,16 @@ type MapMechanics = {
         salasOjos: number[];
         salaTrofeo: number | null;
     };
+    // Montaña de Ceniza: la lava honda, las rocas que ruedan, las estatuas del ojo, los corazones, las burbujas, los
+    // bloques que solo se corren al este y las salas que se abren con su botón (dungeonAsh.ts).
+    ceniza?: import("./dungeonAsh").AshData;
     // La piel de la mazmorra (scripts/buildDungeonMaps.ts, legend.piel): el objeto que ve el cliente en lugar del de
     // siempre, en toda la mazmorra o en una baldosa (puertas, cofre del jefe, escaleras). Ver skinObject.
     piel?: { objetos: Record<string, number>; porBaldosa: Record<string, Record<string, number>> };
 };
 type Torch = { x: number; y: number; encendida: boolean; sala: number };
-// La piedra pesada y la estatua pesada solo las levanta el Brazalete de Fuerza nivel 2. La cabeza de caballo del
-// Santuario del Rostro se levanta y se tira sin romperse (dungeonShrine.ts).
+// La piedra pesada y la estatua pesada solo las levanta el Brazalete del Titán nivel 2. La cabeza de caballo del
+// Santuario de las Máscaras se levanta y se tira sin romperse (dungeonShrine.ts).
 type LiftableKind = "vasija" | "piedra" | "pesada" | "estatua" | "cabeza";
 
 type MapIndex = {
@@ -290,6 +319,8 @@ type MapIndex = {
 type RoomState = { locked: boolean; cleared: boolean };
 type MapState = {
     rooms: Map<number, RoomState>;
+    // Los bloques que solo se corren al este, donde están ahora.
+    eastBlocks: Set<string>;
     visited: Set<number>;
     openedChests: Set<string>;
     revealedChests: Set<string>;
@@ -321,9 +352,9 @@ type MapState = {
     orderDead: Map<number, Array<{ index: number; at: { x: number; y: number } }>>;
     // Cuándo se le avisó a cada jugador que a la placa de peso le falta peso.
     weightHintAt: Map<string, number>;
-    // Pozos que se abrieron en la corrida (las baldosas voladoras del Santuario del Rostro).
+    // Pozos que se abrieron en la corrida (las baldosas voladoras del Santuario de las Máscaras).
     openedPits: Set<string>;
-    // Pozos tapados por un puente del Gancho (las anclas de las Fauces del Bagre).
+    // Pozos tapados por un puente del Gancho (las anclas de las Fosas de la Anguila).
     bridged: Set<string>;
 };
 
@@ -358,8 +389,9 @@ type DungeonRun = {
     lavaActive: boolean;
     // Criaturas en pareja: por grupo, las que siguen vivas (si muere una y la otra sigue viva, la revive).
     pairs: Map<string, Set<string>>;
-    // Jefe que flota hasta que lo bajan con la Carrera.
-    floatingBoss: { npcId: string; stunnedUntil: number; split: boolean } | null;
+    // Las criaturas con una marca flotando arriba (el orden en que hay que vencerlas, el palo que comparten) y cuándo avisar.
+    marked: Map<string, string>;
+    marksAt: number;
     // Escaleras ocultas de la corrida ("mapa:x,y"), con lo que se les sacó hasta que aparezcan.
     hiddenExits: Map<string, { mapId: number; x: number; y: number; exit: unknown; objIndex: number; revela: { map: number; sala: number } }>;
     fastTimer: ReturnType<typeof setInterval> | null;
@@ -370,7 +402,16 @@ type DungeonRun = {
     nextVortexPullAt: number;
     // Dónde estaba cada jugador en su último paso (los imitadores copian el movimiento al revés).
     lastStep: Map<string, { map: number; x: number; y: number }>;
+    // Quiénes tienen criaturas cerca en su sala (para la música).
+    fighting: Set<string>;
+    // Corrida del modo Historia (story.ts): es de un solo personaje y las criaturas van medidas a su nivel.
+    historia: boolean;
+    factors: NpcFactors;
+    // Los que cayeron y esperan para volver.
+    revives: Map<string, ReturnType<typeof setTimeout>>;
 };
+
+export type NpcFactors = { vida: number; dano: number; exp?: number };
 
 type Invite = { runId: string; from: string; expiresAt: number; timer: ReturnType<typeof setTimeout> };
 
@@ -399,11 +440,16 @@ function getProgressStore() {
     return require("./woaoProgress");
 }
 
+const getGroup = () => require("./dungeonGroup");
+const dungeonSerie = require("./dungeonSerie") as typeof import("./dungeonSerie");
+const { enSerie } = dungeonSerie;
+
 // --- Definiciones ---
 
 export function loadDefinitions(): DungeonDef[] {
     if (!definitions) {
         definitions = fs.existsSync(DUNGEONS_PATH) ? (JSON.parse(fs.readFileSync(DUNGEONS_PATH, "utf8")) as DungeonDef[]) : [];
+        definitions.push(...(require("./storyContent").LUGARES as DungeonDef[]));
     }
     return definitions;
 }
@@ -415,6 +461,9 @@ export function getDefinition(id: string): DungeonDef | undefined {
 export function getDungeonBaseMaps(): number[] {
     return [...new Set(loadDefinitions().flatMap((def) => def.mapas))];
 }
+
+// Los mapas que clona una corrida: los de la mazmorra y, en la Historia, los del mundo.
+const runMapsOf = (def: Pick<DungeonDef, "mapas" | "mapasMundo">) => [...def.mapas, ...(def.mapasMundo ?? [])];
 
 function isDevelopment() {
     return process.env.NODE_ENV !== "production";
@@ -508,8 +557,15 @@ function playersInside(run: DungeonRun): RuntimeCharacter[] {
     );
 }
 
+// En Xin y en la fuente seca (Historia) se usan los ítems de todas las mazmorras del camino: al que le falte alguno, el
+// Caminante se lo presta mientras está ahí.
+function prestados(characterId: string): string[] {
+    const run = runs.get(runByCharacter.get(characterId) ?? "");
+    return (run && getDefinition(run.dungeonId)?.prestamo) || [];
+}
+
 function hasDungeonItem(characterId: string, itemId: string): boolean {
-    if (DEFAULT_DUNGEON_ITEMS.includes(itemId)) return true;
+    if (DEFAULT_DUNGEON_ITEMS.includes(itemId) || prestados(characterId).includes(itemId)) return true;
     const progress = getProgressStore().getProgress({ _id: characterId }) as { dungeonItems?: string[] };
     const upgrade = ITEM_UPGRADES[itemId];
     return Boolean(progress.dungeonItems?.includes(itemId) || (upgrade && progress.dungeonItems?.includes(upgrade)));
@@ -547,6 +603,7 @@ function buildState(user: RuntimeCharacter, panel: Record<string, unknown> | nul
     const run = runOfUser(user);
     const insideRun = run && isDungeonInstanceMap(user.map) ? run : undefined;
     const insideDef = insideRun ? getDefinition(insideRun.dungeonId) : undefined;
+    const showDungeon = Boolean(insideDef && !insideDef.pueblo);
     return {
         panelSeq: panel ? ++panelSeq : 0,
         panel,
@@ -555,12 +612,13 @@ function buildState(user: RuntimeCharacter, panel: Record<string, unknown> | nul
                 ? {
                       dungeonId: inviteRun.dungeonId,
                       nombre: getDefinition(inviteRun.dungeonId)?.nombre ?? inviteRun.dungeonId,
+                      aDonde: dungeonSerie.enFrase(getDefinition(inviteRun.dungeonId)?.nombre ?? inviteRun.dungeonId, "a"),
                       de: invite.from,
                       expiraEnMs: Math.max(0, invite.expiresAt - Date.now()),
                   }
                 : null,
         enMazmorra:
-            insideRun && insideDef && key
+            insideRun && insideDef && key && showDungeon
                 ? {
                       dungeonId: insideDef.id,
                       nombre: insideDef.nombre,
@@ -594,6 +652,8 @@ function buildState(user: RuntimeCharacter, panel: Record<string, unknown> | nul
                       })),
                       musica: insideDef.musica ?? null,
                       combate: inBossFight(user),
+                      // Hay criaturas cerca en la sala: suena la música de pelea.
+                      pelea: inRoomFight(user),
                       // El pico de piedra (los búhos hablan) y las salas a oscuras del piso donde está.
                       pico: insideRun.hasBeak,
                       oscuras: (() => {
@@ -602,6 +662,8 @@ function buildState(user: RuntimeCharacter, panel: Record<string, unknown> | nul
                       })(),
                   }
                 : null,
+        // Las entradas del mundo, cuando está afuera.
+        entradas: insideRun ? null : require("./dungeonEntrances").entradasPara(user),
         losa: losa ? { seq: ++losaSeq, texto: losa.texto, titulo: losa.titulo ?? null } : null,
     };
 }
@@ -646,6 +708,26 @@ function mapNameOf(base: number): string {
 }
 
 // Pelea con un jefe o un minijefe: la sala del jugador está cerrada y adentro queda uno vivo.
+const FIGHT_RANGE = 8;
+function inRoomFight(user: RuntimeCharacter): boolean {
+    const ctx = contextOf(Number(user.map));
+    const roomId = ctx?.index.mech.roomOf[coordKey(user.pos.x, user.pos.y)];
+    if (!ctx || roomId === undefined || (user as { dead?: unknown }).dead) return false;
+    const locked = Boolean(ctx.state.rooms.get(roomId)?.locked);
+    return roomCreatures(ctx, roomId).some((npc) => !npc.dormant && Number(npc.hp ?? 0) > 0 && (locked || Math.max(Math.abs(npc.pos.x - user.pos.x), Math.abs(npc.pos.y - user.pos.y)) <= FIGHT_RANGE));
+}
+
+function tickFights(run: DungeonRun) {
+    for (const user of playersInside(run)) {
+        const id = String(user.id);
+        const fighting = inRoomFight(user);
+        if (fighting === run.fighting.has(id)) continue;
+        if (fighting) run.fighting.add(id);
+        else run.fighting.delete(id);
+        sendState(user.id);
+    }
+}
+
 function inBossFight(user: RuntimeCharacter): boolean {
     const ctx = contextOf(Number(user.map));
     const roomId = ctx?.index.mech.roomOf[coordKey(user.pos.x, user.pos.y)];
@@ -732,16 +814,37 @@ export function developmentLockReason(
     return `${def.nombre} todavía está en desarrollo: por ahora solo entra un GM, solo o con su party.`;
 }
 
-function entryDeniedReason(user: RuntimeCharacter, def: DungeonDef): string | null {
+// Si a este personaje se le abre la puerta: el orden de la serie, el nivel y los ítems que hacen falta adentro.
+export function lockedReason(user: RuntimeCharacter, def: DungeonDef): string | null {
     const devLock = developmentLockReason(def, user);
     if (devLock) return devLock;
+    const key = characterKey(user);
+    if (enSerie(def)) {
+        const locked = dungeonSerie.motivoCerrada(def, key ? getProgressStore().getProgress({ _id: key }) : {}, Number(user.level ?? 1));
+        if (locked) return locked;
+        if (def.historia) return require("./story").motivoFinal(user);
+    } else if (Number(user.level ?? 0) < dungeonSerie.nivelDeEntrada(def)) return `Necesitás nivel ${dungeonSerie.nivelDeEntrada(def)} para entrar ${dungeonSerie.enFrase(def.nombre, "a")}.`;
+    const missing = (def.requiere ?? []).find((item) => !key || !hasDungeonItem(key, item.id));
+    return missing ? `Para ${def.nombre} hace falta ${missing.nombre}.` : null;
+}
+
+function entryDeniedReason(user: RuntimeCharacter, def: DungeonDef): string | null {
+    const locked = lockedReason(user, def);
+    if (locked) return locked;
     if ((user as { dead?: boolean }).dead) return "Los muertos no pueden entrar a una mazmorra.";
-    if (Number(user.level ?? 0) < Number(def.nivelMinimo ?? 1)) return `Necesitás nivel ${def.nivelMinimo} para entrar a ${def.nombre}.`;
     if ((user as { huntersGame?: unknown }).huntersGame || Number(user.map) >= 1000) return "No podés entrar a una mazmorra desde acá.";
     if (runOfUser(user)) return "Ya estás en una mazmorra.";
-    const key = characterKey(user);
-    const missing = (def.requiere ?? []).find((item) => !key || !hasDungeonItem(key, item.id));
-    if (missing) return `Para ${def.nombre} hace falta ${missing.nombre}.`;
+    return null;
+}
+
+// La corrida en grupo de esta mazmorra en la que ya están adentro otros de su party (para sumarse caminando).
+function runOfParty(user: RuntimeCharacter, def: DungeonDef): DungeonRun | null {
+    const own = characterKey(user);
+    for (const id of partyOf(user)?.memberIds ?? []) {
+        const member = vars.personajes?.[id] as RuntimeCharacter | undefined;
+        const run = characterKey(member) === own ? undefined : runOfUser(member);
+        if (run?.group && run.dungeonId === def.id && run.members.size < Number(def.maxJugadores ?? 5)) return run;
+    }
     return null;
 }
 
@@ -751,6 +854,57 @@ function buildPanel(user: RuntimeCharacter, def: DungeonDef) {
     const denied = entryDeniedReason(user, def);
     const max = Number(def.maxJugadores ?? 5);
     const partySize = party ? party.memberIds.length : 0;
+    const key = characterKey(user);
+    const progress = key ? getProgressStore().getProgress({ _id: key }) : {};
+    // Quién puede entrar y a quién le falta algo.
+    const members = (party?.memberIds ?? []).map((id) => {
+        const member = vars.personajes?.[id] as RuntimeCharacter | undefined;
+        // El que ya entró no cuenta como alguien que no puede.
+        const inside = member && runOfUser(member)?.dungeonId === def.id && isDungeonInstanceMap(member.map);
+        const reason = !member ? "No está conectado." : inside ? null : entryDeniedReason(member, def);
+        return { nombre: String(member?.nameCharacter ?? "Desconectado"), nivel: Number(member?.level ?? 0), vos: String(id) === String(user.id), listo: !reason, motivo: reason ?? (inside ? "Ya está adentro" : null) };
+    });
+    const joining = Boolean(runOfParty(user, def));
+    const others = members.filter((member) => !member.vos && member.listo).length;
+    const groupDenied =
+        denied ??
+        (!party
+            ? "Para entrar en grupo armá una party de 2 a 5 jugadores."
+            : joining
+              ? null
+              : !isLeader
+                ? "Solo el líder de la party puede llevar al grupo."
+                : partySize > max
+                  ? `El grupo puede ser de ${max} como máximo.`
+                  : others
+                    ? null
+                    : "Ninguno de tu grupo puede entrar todavía.");
+    if (enSerie(def)) {
+        return {
+            dungeonId: def.id,
+            nombre: def.nombre,
+            descripcion: def.descripcion ?? "",
+            nivelMinimo: dungeonSerie.nivelDeEntrada(def),
+            maxJugadores: max,
+            enParty: Boolean(party),
+            esLider: isLeader,
+            miembrosParty: partySize,
+            puedeSolo: !denied,
+            puedeGrupo: !groupDenied,
+            motivo: denied,
+            serie: {
+                orden: def.orden,
+                estado: dungeonSerie.completada(def, progress) ? "completada" : lockedReason(user, def) ? "cerrada" : "abierta",
+                sube: Math.min(Number(def.sube ?? 0), dungeonSerie.NIVEL_TOPE),
+                nivelTope: dungeonSerie.NIVEL_TOPE,
+                nivel: Number(user.level ?? 1),
+                motivoGrupo: groupDenied,
+                sumarse: joining,
+                miembros: members,
+                final: Boolean(def.historia),
+            },
+        };
+    }
     return {
         dungeonId: def.id,
         nombre: def.nombre,
@@ -768,6 +922,7 @@ function buildPanel(user: RuntimeCharacter, def: DungeonDef) {
 
 // Clic en una criatura: si es una piedra de invocación, abre su panel.
 export function handleNpcInteraction(ws: RuntimeClient, npc: any): boolean {
+    if (npc?.historia) return require("./story").onNpcClick(ws, npc);
     const dungeonId = stoneDungeonId(npc);
     if (!dungeonId) return false;
     const user = vars.personajes?.[ws.id!] as RuntimeCharacter | undefined;
@@ -781,6 +936,20 @@ export function handleNpcInteraction(ws: RuntimeClient, npc: any): boolean {
     return true;
 }
 
+// Pisó la puerta de una entrada del mundo o le hizo clic (dungeonEntrances.ts).
+export function openEntrancePanel(sessionId: EntityId, def: DungeonDef) {
+    const user = vars.personajes?.[sessionId] as RuntimeCharacter | undefined;
+    if (user) sendState(sessionId, buildPanel(user, def));
+}
+
+export function tellPlayer(sessionId: EntityId, message: string) {
+    tell(sessionId, message, "white");
+}
+
+export function sendEntrances(sessionId: EntityId) {
+    sendState(sessionId);
+}
+
 // --- Corridas ---
 
 function copyMapMeta(baseMap: number, targetMap: number) {
@@ -791,7 +960,11 @@ function copyMapMeta(baseMap: number, targetMap: number) {
     }
 }
 
-function scaleNpc(npc: any, factors: { vida: number; dano: number }) {
+function scaleNpc(npc: any, factors: NpcFactors) {
+    if (factors.exp !== undefined) {
+        npc.exp = Math.round(Number(npc.exp ?? 0) * factors.exp);
+        npc.gold = Math.round(Number(npc.gold ?? 0) * factors.exp);
+    }
     npc.maxHp = Math.round(Number(npc.maxHp ?? 0) * factors.vida);
     npc.hp = npc.maxHp;
     npc.minHit = Math.round(Number(npc.minHit ?? 0) * factors.dano);
@@ -805,11 +978,12 @@ function makeDungeonWanderer(npc: any) {
     npc.wanderHomeMap = npc.map;
 }
 
-function spawnRunNpcs(baseMap: number, instanceMap: number, factors: { vida: number; dano: number }) {
+function spawnRunNpcs(baseMap: number, instanceMap: number, factors: NpcFactors, keep: (entry: { npcIndex: number }) => boolean = () => true) {
     const { loadMapNpcPlacements } = require("./mapNpcStorage");
     const LoadNpcs = require("./loadNpcs");
     const loader = new LoadNpcs();
     for (const entry of loadMapNpcPlacements(baseMap)) {
+        if (!keep(entry)) continue;
         loader.createNpcInMap({ ...entry, mapNum: instanceMap }, true, false, true);
     }
     for (const npc of Object.values(vars.npcs ?? {}) as any[]) {
@@ -843,12 +1017,23 @@ export function isWatchedDungeonNpc(npc: { map?: number; pos?: { x: number; y: n
     );
 }
 
-function createRun(def: DungeonDef, group: boolean, playerCount: number): DungeonRun | null {
-    const slot = findFreeSlot(def.mapas, (mapId) => Boolean(vars.mapa[mapId] || vars.mapData[mapId]));
+// Las medidas de las criaturas para los que entran: en las mazmorras de la serie dependen de su nivel (dungeonSerie.ts).
+function measure(def: DungeonDef, group: boolean, users: RuntimeCharacter[], count: number): NpcFactors {
+    if (!enSerie(def)) return scaleFactors(def, count);
+    const base = Number(def.nivelMinimo ?? 1);
+    return group ? dungeonSerie.factoresGrupo(users, base, count) : dungeonSerie.factoresSolo(users[0] ?? {}, base);
+}
+
+function createRun(def: DungeonDef, group: boolean, users: RuntimeCharacter[], story?: { factors: NpcFactors }): DungeonRun | null {
+    const playerCount = Math.max(1, users.length);
+    const slot = findFreeSlot(runMapsOf(def), (mapId) => Boolean(vars.mapa[mapId] || vars.mapData[mapId]));
     if (slot === null) return null;
     const mapInstanceManager = getMapInstanceManager();
-    const factors = scaleFactors(def, playerCount);
+    const factors: NpcFactors = story?.factors ?? measure(def, group, users, playerCount);
     const run: DungeonRun = {
+        historia: Boolean(story),
+        factors,
+        revives: new Map(),
         id: `${def.id}-${Date.now().toString(36)}-${slot}`,
         dungeonId: def.id,
         slot,
@@ -869,17 +1054,19 @@ function createRun(def: DungeonDef, group: boolean, playerCount: number): Dungeo
         hasBeak: false,
         nextVortexPullAt: 0,
         lastStep: new Map(),
+        fighting: new Set(),
         mapState: {},
         playerRoom: new Map(),
         nextBurnAt: new Map(),
         hazardTimer: null,
         lavaActive: false,
         pairs: new Map(),
-        floatingBoss: null,
+        marked: new Map(),
+        marksAt: 0,
         hiddenExits: new Map(),
         fastTimer: null,
     };
-    for (const baseMap of def.mapas) {
+    for (const baseMap of runMapsOf(def)) {
         if (!vars.mapa[baseMap] || !vars.mapData[baseMap]) {
             destroyRun(run);
             return null;
@@ -889,7 +1076,9 @@ function createRun(def: DungeonDef, group: boolean, playerCount: number): Dungeo
         copyMapMeta(baseMap, mapId);
         run.maps[baseMap] = mapId;
         runByInstanceMap.set(mapId, run.id);
-        spawnRunNpcs(baseMap, mapId, factors);
+        // En la copia de una ciudad quedan los comerciantes y los que curan; lo demás lo pone la historia.
+        const fromWorld = def.mapasMundo?.includes(baseMap);
+        spawnRunNpcs(baseMap, mapId, factors, fromWorld ? (entry) => require("./story").keepsWorldNpc(Number(entry.npcIndex)) : undefined);
         const index = mechanicsOf(baseMap);
         if (index) run.mapState[baseMap] = createMapState(index);
         if (index) hideExits(run, mapId, index);
@@ -911,6 +1100,8 @@ function createRun(def: DungeonDef, group: boolean, playerCount: number): Dungeo
             if (npc?.map === mapId) registerSpecialNpc(run, npc);
         }
     }
+    if (group && enSerie(def)) harden(run);
+    if (def.historia && !story) prepareFinal(run, def);
     run.hazardTimer = setInterval(() => tickRun(run), HAZARD_TICK_MS);
     run.hazardTimer.unref?.();
     run.fastTimer = setInterval(() => fastTickRun(run), FAST_TICK_MS);
@@ -919,7 +1110,68 @@ function createRun(def: DungeonDef, group: boolean, playerCount: number): Dungeo
     return run;
 }
 
+// En grupo: una criatura de élite por sala y sellos en los jefes (dungeonGroup.ts).
+function harden(run: DungeonRun) {
+    const group = getGroup();
+    for (const [base, mapId] of Object.entries(run.maps)) {
+        const index = mechanicsOf(Number(base));
+        const byRoom = new Map<number, any[]>();
+        for (const npc of Object.values(vars.npcs ?? {}) as any[]) {
+            if (npc?.map !== mapId) continue;
+            group.sellarNpc(npc);
+            const roomId = index?.mech.roomOf[coordKey(npc.pos.x, npc.pos.y)];
+            if (roomId !== undefined && Number(npc.attackable ?? 1) !== 0) byRoom.set(roomId, [...(byRoom.get(roomId) ?? []), npc]);
+        }
+        for (const npc of group.elegirElites(byRoom)) group.hacerElite(npc);
+    }
+}
+
+// El final de la Historia jugado como una mazmorra más: el jefe espera en su sala.
+function prepareFinal(run: DungeonRun, def: DungeonDef) {
+    const final = require("./story").peleaFinal(def.id);
+    const mapId = final ? run.maps[final.arena.map] : undefined;
+    if (mapId) require("./storyBosses").preparar(mapId, final.jefe, 0, final.arena);
+}
+
+// Los invitados que no aceptaron no cuentan: las criaturas se vuelven a medir para los que entraron de verdad.
+function remeasure(run: DungeonRun) {
+    const def = getDefinition(run.dungeonId);
+    const users = playersInside(run);
+    if (!def || !run.group || !users.length || users.length === run.playerCount) return;
+    const before = run.factors;
+    run.playerCount = users.length;
+    run.factors = measure(def, true, users, users.length);
+    const vida = run.factors.vida / before.vida;
+    const dano = run.factors.dano / before.dano;
+    for (const mapId of Object.values(run.maps)) {
+        for (const npc of Object.values(vars.npcs ?? {}) as any[]) {
+            if (npc?.map !== mapId || Number(npc.attackable ?? 1) === 0) continue;
+            const part = Number(npc.hp ?? 0) / Math.max(1, Number(npc.maxHp ?? 1));
+            npc.maxHp = Math.max(1, Math.round(Number(npc.maxHp ?? 1) * vida));
+            npc.hp = Math.max(1, Math.round(npc.maxHp * part));
+            npc.minHit = Math.round(Number(npc.minHit ?? 0) * dano);
+            npc.maxHit = Math.round(Number(npc.maxHit ?? 0) * dano);
+            broadcastNpcVitals(npc);
+        }
+        require("./storyBosses").remedir(mapId);
+    }
+}
+
+// Falta que conteste algún invitado.
+export function waitingGroup(mapId: number): boolean {
+    const run = runOfMap(mapId);
+    return Boolean(run?.group && [...invites.values()].some((invite) => invite.runId === run.id));
+}
+
+// Cuántos son en la corrida en grupo de ese mapa (1: solo, o no es una corrida).
+export function groupSizeOf(mapId: number): number {
+    const run = runOfMap(mapId);
+    return run?.group ? Math.max(1, run.playerCount) : 1;
+}
+
 function destroyRun(run: DungeonRun) {
+    for (const timer of run.revives.values()) clearTimeout(timer);
+    run.revives.clear();
     if (run.hazardTimer) clearInterval(run.hazardTimer);
     run.hazardTimer = null;
     if (run.fastTimer) clearInterval(run.fastTimer);
@@ -934,6 +1186,8 @@ function destroyRun(run: DungeonRun) {
         require("./dungeonMawBosses").forgetMap(mapId);
         require("./dungeonTower").forgetMap(mapId);
         require("./dungeonTowerBosses").forgetMap(mapId);
+        require("./dungeonAsh").forgetMap(mapId);
+        require("./storyBosses").forgetMap(mapId);
         for (const npcId of Object.keys(vars.npcs ?? {})) {
             if (vars.npcs[npcId]?.map === mapId) {
                 delete vars.npcs[npcId];
@@ -970,9 +1224,28 @@ function teleportInto(sessionId: EntityId, run: DungeonRun, def: DungeonDef) {
     runByCharacter.set(key, run.id);
     game.forceDismount(sessionId);
     game.telep(client, mapId, landing.x, landing.y, "dungeon.entrada");
-    tell(sessionId, `Entraste a ${def.nombre}.`);
+    tell(sessionId, `Entraste ${dungeonSerie.enFrase(def.nombre, "a")}.`);
     for (const user of playersInside(run)) sendState(user.id);
+    // Adentro, la misión pasa a decir qué hacer ahí.
+    if (!run.historia) require("./story").enviarEstado(sessionId);
     return true;
+}
+
+// Un golpe lo mandó volando a la entrada de la mazmorra (el Gigante Púgil). Si la sala quedó sin nadie, se abre.
+export function sendToEntrance(sessionId: EntityId, message: string) {
+    const user = vars.personajes?.[sessionId] as RuntimeCharacter | undefined;
+    const client = vars.clients?.[sessionId] as RuntimeClient | undefined;
+    const run = runOfUser(user);
+    const def = run ? getDefinition(run.dungeonId) : null;
+    if (!user || !client || !run || !def) return;
+    const ctx = contextOf(Number(user.map));
+    const roomId = ctx?.index.mech.roomOf[coordKey(user.pos.x, user.pos.y)];
+    const mapId = run.maps[def.entrada.map];
+    const landing = getGame().getFreeSpace(client, mapId, def.entrada.x, def.entrada.y, "dungeon.entrada") ?? def.entrada;
+    getGame().telep(client, mapId, landing.x, landing.y, "dungeon.entrada");
+    tell(sessionId, message);
+    sendState(sessionId);
+    if (ctx && roomId !== undefined) releaseEmptyRoom(ctx, roomId);
 }
 
 // Saca al jugador de la corrida y lo deja junto a la piedra.
@@ -983,6 +1256,9 @@ export function leaveRun(sessionId: EntityId, reason: string) {
     const key = characterKey(user);
     if (!user || !run || !key) return false;
     const def = getDefinition(run.dungeonId);
+    if (run.historia) return require("./story").onRunLeft(sessionId);
+    cancelRevive(run, key);
+    if ((user as { dead?: boolean }).dead) getGame().revivirUsuario(sessionId, { full: true });
     run.members.delete(key);
     run.inside.delete(key);
     runByCharacter.delete(key);
@@ -1000,6 +1276,146 @@ export function leaveRun(sessionId: EntityId, reason: string) {
     } else {
         for (const other of playersInside(run)) sendState(other.id);
     }
+    require("./story").onDungeonLeft(sessionId, run.dungeonId);
+    return true;
+}
+
+// --- Caer adentro ---
+
+function cancelRevive(run: DungeonRun, key: string) {
+    const timer = run.revives.get(key);
+    if (timer) clearTimeout(timer);
+    run.revives.delete(key);
+}
+
+// Adentro no se pierde nada al morir. Solo, vuelve enseguida a la entrada. En grupo queda como fantasma por si alguien lo
+// resucita; si no, vuelve a la entrada al rato. Si cayeron todos, vuelven juntos y lo que quedó vivo en esa sala se cura.
+// Devuelve true si la mazmorra se ocupa.
+export function onPlayerDied(sessionId: EntityId): boolean {
+    const user = vars.personajes?.[sessionId] as RuntimeCharacter | undefined;
+    const run = runOfUser(user);
+    const key = characterKey(user);
+    if (!user || !run || !key || run.historia || !isDungeonInstanceMap(user.map)) return false;
+    const players = playersInside(run);
+    const standing = players.filter((other) => !(other as { dead?: boolean }).dead);
+    if (run.group && standing.length) {
+        if (run.revives.has(key)) return true;
+        tell(sessionId, `Caíste. Si nadie te resucita, en ${GROUP_REVIVE_MS / 1000} segundos volvés a la entrada.`, "white");
+        scheduleRevive(run, key, GROUP_REVIVE_MS);
+        return true;
+    }
+    if (run.group) {
+        tellRun(run, "Cayeron todos. Vuelven a la entrada y la pelea empieza de nuevo.", "#FF6B3D");
+        for (const other of players) healRoomOf(other);
+    } else tell(sessionId, "Caíste. Volvés a la entrada; lo que ya abriste sigue abierto.", "white");
+    for (const other of players) {
+        const otherKey = characterKey(other);
+        if (!otherKey) continue;
+        cancelRevive(run, otherKey);
+        scheduleRevive(run, otherKey, SOLO_REVIVE_MS);
+    }
+    return true;
+}
+
+function scheduleRevive(run: DungeonRun, key: string, ms: number) {
+    const timer = setTimeout(() => {
+        run.revives.delete(key);
+        const session = onlineSessionId(key);
+        const user = session ? (vars.personajes?.[session] as RuntimeCharacter | undefined) : undefined;
+        if (!session || !(user as { dead?: boolean } | undefined)?.dead || runOfUser(user) !== run) return;
+        getGame().revivirUsuario(session, { full: true });
+        respawnInRun(session, require("./storyBosses").checkpointOf(Number(user!.map)) ?? undefined);
+    }, ms);
+    timer.unref?.();
+    run.revives.set(key, timer);
+}
+
+function healRoomOf(user: RuntimeCharacter) {
+    const ctx = contextOf(Number(user.map));
+    const roomId = ctx?.index.mech.roomOf[coordKey(user.pos.x, user.pos.y)];
+    if (!ctx || roomId === undefined) return;
+    for (const npc of roomCreatures(ctx, roomId)) {
+        if (npc.customMotion && templateOf(npc as { templateNpcIndex?: number } & { historiaJefe?: string }).jefe === undefined && vars.datNpc?.[Number(npc.templateNpcIndex)]?.historiaJefe) continue;
+        npc.hp = Number(npc.maxHp ?? npc.hp);
+        broadcastNpcVitals(npc);
+    }
+}
+
+// --- Corridas del modo Historia (story.ts) ---
+
+export function runInfoOf(user: RuntimeCharacter | undefined): { id: string; dungeonId: string; historia: boolean; maps: Record<number, number> } | null {
+    const run = runOfUser(user);
+    return run ? { id: run.id, dungeonId: run.dungeonId, historia: run.historia, maps: run.maps } : null;
+}
+
+// Arma una copia privada del lugar y lleva ahí al jugador (sale antes de la que estuviera).
+export function startStoryRun(sessionId: EntityId, defId: string, factors: NpcFactors, at?: { map: number; x: number; y: number }): boolean {
+    const user = vars.personajes?.[sessionId] as RuntimeCharacter | undefined;
+    const client = vars.clients?.[sessionId] as RuntimeClient | undefined;
+    const key = characterKey(user);
+    const def = getDefinition(defId);
+    if (!user || !client || !key || !def) return false;
+    const run = createRun(def, false, [user], { factors });
+    if (!run) return false;
+    const previous = runOfUser(user);
+    require("./dungeonTools").dropCarry(user);
+    const game = getGame();
+    const entry = at && run.maps[at.map] ? at : def.entrada;
+    const landing = game.getFreeSpace(client, run.maps[entry.map], entry.x, entry.y, "historia.entrada") ?? entry;
+    run.members.add(key);
+    run.inside.add(key);
+    run.names.set(key, String(user.nameCharacter ?? "Alguien"));
+    runByCharacter.set(key, run.id);
+    game.forceDismount(sessionId);
+    game.telep(client, run.maps[entry.map], landing.x, landing.y, "historia.entrada");
+    if (previous) {
+        previous.members.delete(key);
+        previous.inside.delete(key);
+        if (previous.inside.size === 0) destroyRun(previous);
+    }
+    // El primer paso ya cuenta como dado: así se registra la sala donde aparece.
+    afterStep(client, user);
+    sendState(sessionId);
+    return true;
+}
+
+// Saca al jugador de su copia y lo deja en el mundo.
+export function endStoryRun(sessionId: EntityId, to: { map: number; x: number; y: number }): boolean {
+    const user = vars.personajes?.[sessionId] as RuntimeCharacter | undefined;
+    const client = vars.clients?.[sessionId] as RuntimeClient | undefined;
+    const run = runOfUser(user);
+    const key = characterKey(user);
+    if (!user || !client || !key || !run?.historia) return false;
+    require("./dungeonTools").dropCarry(user);
+    run.members.delete(key);
+    run.inside.delete(key);
+    runByCharacter.delete(key);
+    const game = getGame();
+    const landing = game.getFreeSpace(client, to.map, to.x, to.y, "historia.salida") ?? to;
+    game.telep(client, to.map, landing.x, landing.y, "historia.salida");
+    if (run.inside.size === 0) destroyRun(run);
+    sendState(sessionId);
+    return true;
+}
+
+// Después de morir en la Historia: vuelve a la entrada (o a donde diga la historia) y la sala que dejó se abre.
+export function respawnInRun(sessionId: EntityId, at?: { map: number; x: number; y: number }): boolean {
+    const user = vars.personajes?.[sessionId] as RuntimeCharacter | undefined;
+    const client = vars.clients?.[sessionId] as RuntimeClient | undefined;
+    const run = runOfUser(user);
+    const def = run ? getDefinition(run.dungeonId) : undefined;
+    const key = characterKey(user);
+    if (!user || !client || !run || !def || !key) return false;
+    const ctx = contextOf(Number(user.map));
+    const roomId = ctx?.index.mech.roomOf[coordKey(user.pos.x, user.pos.y)];
+    const target = at && run.maps[at.map] ? at : def.entrada;
+    const game = getGame();
+    const landing = game.getFreeSpace(client, run.maps[target.map], target.x, target.y, "historia.revive") ?? target;
+    run.playerRoom.delete(key);
+    game.telep(client, run.maps[target.map], landing.x, landing.y, "historia.revive");
+    if (ctx && roomId !== undefined) releaseEmptyRoom(ctx, roomId);
+    afterStep(client, user);
+    sendState(sessionId);
     return true;
 }
 
@@ -1045,15 +1461,17 @@ function passKeysOf(run: DungeonRun, characterId: string, reason: string, exclud
 export function enter(sessionId: EntityId, mode: "solo" | "grupo") {
     const user = vars.personajes?.[sessionId] as RuntimeCharacter | undefined;
     if (!user) return;
-    const stone = nearestStone(user);
-    if (!stone) return tell(sessionId, "Tenés que estar junto a una piedra de invocación.", "white");
-    const def = getDefinition(stone.dungeonId);
-    if (!def) return;
+    const def = require("./dungeonEntrances").entradaCerca(user) ?? getDefinition(nearestStone(user)?.dungeonId ?? "");
+    if (!def) return tell(sessionId, "Tenés que estar junto a la entrada de una mazmorra.", "white");
+    enterDungeon(sessionId, user, def, mode);
+}
+
+function enterDungeon(sessionId: EntityId, user: RuntimeCharacter, def: DungeonDef, mode: "solo" | "grupo") {
     const denied = entryDeniedReason(user, def);
     if (denied) return tell(sessionId, denied, "white");
 
     if (mode === "solo") {
-        const run = createRun(def, false, 1);
+        const run = createRun(def, false, [user]);
         if (!run) return tell(sessionId, "No hay lugar para otra corrida de esta mazmorra ahora. Probá en un rato.", "white");
         teleportInto(sessionId, run, def);
         return;
@@ -1061,11 +1479,21 @@ export function enter(sessionId: EntityId, mode: "solo" | "grupo") {
 
     const party = partyOf(user);
     if (!party) return tell(sessionId, "No estás en una party. Armala con /party o entrá solo.", "white");
+    const current = runOfParty(user, def);
+    if (current) return void teleportInto(sessionId, current, def);
     if (String(party.leaderId) !== String(user.id)) return tell(sessionId, "Solo el líder de la party puede llevar al grupo.", "white");
     const max = Number(def.maxJugadores ?? 5);
     if (party.memberIds.length > max) return tell(sessionId, `El grupo puede ser de ${max} como máximo.`, "white");
-    const others = party.memberIds.filter((id) => String(id) !== String(user.id) && vars.personajes?.[id]);
-    const run = createRun(def, true, 1 + others.length);
+    const others: EntityId[] = [];
+    for (const id of party.memberIds) {
+        const member = vars.personajes?.[id] as RuntimeCharacter | undefined;
+        if (!member || String(id) === String(user.id)) continue;
+        const reason = entryDeniedReason(member, def);
+        if (reason) tell(sessionId, `${member.nameCharacter} no puede entrar: ${reason}`, "white");
+        else others.push(id);
+    }
+    if (enSerie(def) && !others.length) return tell(sessionId, "Ninguno de tu grupo puede entrar todavía.", "white");
+    const run = createRun(def, true, [user, ...others.map((id) => vars.personajes[id] as RuntimeCharacter)]);
     if (!run) return tell(sessionId, "No hay lugar para otra corrida de esta mazmorra ahora. Probá en un rato.", "white");
     teleportInto(sessionId, run, def);
     for (const memberId of others) {
@@ -1079,12 +1507,18 @@ export function enter(sessionId: EntityId, mode: "solo" | "grupo") {
                 invites.delete(key);
                 const sessionNow = onlineSessionId(key);
                 if (sessionNow) sendState(sessionNow);
+                settleInvites(run);
             }
         }, INVITE_MS);
         invites.set(key, { runId: run.id, from: String(user.nameCharacter ?? "Tu líder"), expiresAt: Date.now() + INVITE_MS, timer });
-        tell(memberId, `${user.nameCharacter} te invoca a ${def.nombre}. Aceptá con /mazmorra aceptar.`);
+        tell(memberId, `${user.nameCharacter} te invoca ${dungeonSerie.enFrase(def.nombre, "a")}. Aceptá con /mazmorra aceptar.`);
         sendState(memberId);
     }
+}
+
+// Cuando ya no queda nadie por contestar se sabe cuántos son.
+function settleInvites(run: DungeonRun) {
+    if (runs.get(run.id) === run && ![...invites.values()].some((invite) => invite.runId === run.id)) remeasure(run);
 }
 
 export function acceptInvite(sessionId: EntityId) {
@@ -1121,6 +1555,7 @@ export function acceptInvite(sessionId: EntityId) {
         return tell(sessionId, "Esa corrida ya está completa.", "white");
     }
     teleportInto(sessionId, run, def);
+    settleInvites(run);
 }
 
 export function declineInvite(sessionId: EntityId) {
@@ -1132,6 +1567,28 @@ export function declineInvite(sessionId: EntityId) {
     invites.delete(key);
     sendState(sessionId);
     tell(sessionId, "Rechazaste la invocación.", "white");
+    const run = runs.get(invite.runId);
+    if (run) settleInvites(run);
+}
+
+// Para probar (un GM o un server de desarrollo): entrar a cualquiera sin ir hasta su entrada, o darla por completada.
+function testCommand(sessionId: EntityId, action: string, id: string, mode: string) {
+    const user = vars.personajes?.[sessionId] as (RuntimeCharacter & { privileges?: number }) | undefined;
+    const key = characterKey(user);
+    if (!user || !key || (!isDevelopment() && Number(user.privileges ?? 0) !== 1)) return tell(sessionId, "Eso es solo para un GM.", "white");
+    const def = getDefinition(id);
+    if (!def) return tell(sessionId, `Mazmorras: ${loadDefinitions().filter((entry) => !entry.historia || entry.orden).map((entry) => entry.id).join(", ")}.`, "white");
+    if (action === "probar") return enterDungeon(sessionId, user, def, mode === "grupo" ? "grupo" : "solo");
+    const progressStore = getProgressStore();
+    const progress = progressStore.getProgress({ _id: key }) as { trofeos?: string[]; dungeonItems?: string[] };
+    for (const entry of dungeonSerie.serie()) {
+        if (entry.orden! > Number(def.orden ?? 0)) continue;
+        if (entry.trofeo) progress.trofeos = [...new Set([...(progress.trofeos ?? []), entry.trofeo.id])];
+        if (entry.itemMazmorra) progress.dungeonItems = [...new Set([...(progress.dungeonItems ?? []), entry.itemMazmorra.id])];
+    }
+    progressStore.saveProgress({ _id: key });
+    tell(sessionId, `Quedó completada hasta ${def.nombre}.`, "white");
+    sendState(sessionId);
 }
 
 export function handleCommand(sessionId: EntityId, text: string) {
@@ -1148,6 +1605,17 @@ export function handleCommand(sessionId: EntityId, text: string) {
             if (!runOfUser(user)) return tell(sessionId, "No estás en una mazmorra.", "white");
             return leaveRun(sessionId, "Saliste de la mazmorra.");
         }
+        case "seguir":
+            return require("./dungeonEntrances").seguir(sessionId, arg);
+        // Para probar: da por vencido al jefe de la mazmorra en la que está.
+        case "vencer": {
+            const user = vars.personajes?.[sessionId] as (RuntimeCharacter & { privileges?: number }) | undefined;
+            if (user && (isDevelopment() || Number(user.privileges ?? 0) === 1)) completeFor(Number(user.map));
+            return;
+        }
+        case "probar":
+        case "completar":
+            return testCommand(sessionId, action, arg, text.trim().toLowerCase().split(/\s+/)[2] ?? "");
         case "carrera":
             return require("./dungeonMotion").startDash(sessionId);
         case "salto":
@@ -1238,6 +1706,7 @@ function mechanicsOf(baseMap: number): MapIndex | null {
                         ...(mech.ice ?? []),
                         ...liftables.keys(),
                         ...(mech.fauces?.cristalesGolpe ?? []),
+                        ...(mech.ceniza?.rocas ?? []).map((rock) => coordKey(rock.x, rock.y)),
                     ]),
                 };
             }
@@ -1277,6 +1746,7 @@ function groupAllTorchesByRoom(mech: MapMechanics): Map<number, string[]> {
 function createMapState(index: MapIndex): MapState {
     return {
         rooms: new Map(index.mech.rooms.map((room) => [room.id, { locked: false, cleared: false }])),
+        eastBlocks: new Set(index.mech.ceniza?.bloquesEste ?? []),
         visited: new Set(),
         openedChests: new Set(),
         revealedChests: new Set(),
@@ -1356,6 +1826,54 @@ function playSoundAt(mapId: number, pos: { x: number; y: number }, soundId: numb
     areaClients(mapId, pos, (client) => handleProtocol.playSound(0, soundId, client));
 }
 
+// Una criatura que gira sin moverse. `npcToArea` manda solo la posición: el que la ve la seguiría viendo mirar para el
+// lado del último paso.
+export function turnNpc(npc: { id?: EntityId; map?: number; heading?: number; pos: { x: number; y: number } } | undefined) {
+    if (!npc) return;
+    const handleProtocol = getHandleProtocol();
+    areaClients(Number(npc.map), npc.pos, (client) => handleProtocol.changeHeading(Number(npc.id), Number(npc.heading), client));
+}
+
+// Una criatura cambia de pose un rato (carga, aturdida, tira algo): el dibujo lo pone el cliente (engine/dungeonArt.ts).
+export function posePacket(npc: { id?: EntityId; map?: number; pos: { x: number; y: number } } | undefined, clave: string, ms: number) {
+    if (!npc) return;
+    const id = Number(npc.id);
+    const seen = new Set<string>();
+    sendPose(npc, clave, ms, seen);
+    if (clave.startsWith("marca:")) return;
+    if (ms >= LONG_POSE_MS) longPoses.set(id, { clave, until: Date.now() + ms, seen });
+    else longPoses.delete(id);
+}
+
+// Las poses largas (un jefe aturdido) también las tiene que ver el que se acerca después.
+const LONG_POSE_MS = 1_500;
+const longPoses = new Map<number, { clave: string; until: number; seen: Set<string> }>();
+
+function sendPose(npc: { id?: EntityId; map?: number; pos: { x: number; y: number } }, clave: string, ms: number, seen: Set<string>) {
+    const handleProtocol = getHandleProtocol();
+    const near = new Set<string>();
+    areaClients(Number(npc.map), npc.pos, (client) => {
+        near.add(String(client.id));
+        if (!seen.has(String(client.id))) handleProtocol.dungeonBoss({ id: Number(npc.id), tipo: "pose", estado: clave, x: npc.pos.x, y: npc.pos.y, ms }, client);
+    });
+    seen.clear();
+    for (const id of near) seen.add(id);
+}
+
+function repeatLongPoses(run: DungeonRun, now: number) {
+    for (const [id, current] of longPoses) {
+        const npc = vars.npcs?.[id];
+        if (!npc || now >= current.until) longPoses.delete(id);
+        else if (contextOf(Number(npc.map))?.run === run) sendPose(npc, current.clave, current.until - now, current.seen);
+    }
+}
+
+// Algo que pasa en una baldosa (se rompe un cristal, aparece un cofre): el dibujo lo pone el cliente (engine/dungeonArt.ts).
+export function effectPacket(mapId: number, pos: { x: number; y: number }, clave: string) {
+    const handleProtocol = getHandleProtocol();
+    areaClients(mapId, pos, (client) => handleProtocol.dungeonBoss({ id: 0, tipo: "pose", estado: clave, x: pos.x, y: pos.y }, client));
+}
+
 function roomCenter(ctx: MapContext, roomId: number) {
     const room = ctx.index.rooms.get(roomId);
     return room ? { x: Math.round((room.x1 + room.x2) / 2), y: Math.round((room.y1 + room.y2) / 2) } : null;
@@ -1407,6 +1925,11 @@ function roomCreatures(ctx: MapContext, roomId: number, excludeNpcId?: EntityId)
     );
 }
 
+// Las salas de la Montaña de Ceniza que se abren con su botón: vencer a las criaturas no alcanza.
+function waitsForButton(ctx: MapContext, roomId: number) {
+    return Boolean(ctx.index.mech.ceniza?.salasBoton.includes(roomId)) && !ctx.state.solvedPlateRooms.has(roomId);
+}
+
 function lockRoom(ctx: MapContext, roomId: number) {
     const roomState = ctx.state.rooms.get(roomId);
     if (!roomState || roomState.locked) return;
@@ -1416,14 +1939,14 @@ function lockRoom(ctx: MapContext, roomId: number) {
     }
     const center = roomCenter(ctx, roomId);
     if (center) playSoundAt(ctx.mapId, center, DUNGEON_SOUNDS.puertasCierran);
-    tellRun(ctx.run, "¡Las puertas se cerraron! Derrotá a las criaturas de la sala para abrirlas.", "#FF6B3D");
+    tellRun(ctx.run, waitsForButton(ctx, roomId) ? "¡Las puertas se cerraron! Buscá el botón escondido para abrirlas." : "¡Las puertas se cerraron! Derrotá a las criaturas de la sala para abrirlas.", "#FF6B3D");
     refreshRun(ctx.run);
 }
 
 // Sala vacía: se abren sus puertas y aparecen sus cofres ocultos.
 function clearRoom(ctx: MapContext, roomId: number) {
     const roomState = ctx.state.rooms.get(roomId);
-    if (!roomState || roomState.cleared) return;
+    if (!roomState || roomState.cleared || waitsForButton(ctx, roomId)) return;
     const wasLocked = roomState.locked;
     roomState.locked = false;
     roomState.cleared = true;
@@ -1437,7 +1960,7 @@ function clearRoom(ctx: MapContext, roomId: number) {
     const center = roomCenter(ctx, roomId);
     if (center && wasLocked) playSoundAt(ctx.mapId, center, DUNGEON_SOUNDS.puertaAbre);
     if (center && revealed) playSoundAt(ctx.mapId, center, DUNGEON_SOUNDS.secreto);
-    if (wasLocked) tellRun(ctx.run, "La sala quedó vacía: las puertas se abrieron.");
+    if (wasLocked) tellRun(ctx.run, ctx.index.mech.ceniza?.salasBoton.includes(roomId) ? "El botón abrió las puertas." : "La sala quedó vacía: las puertas se abrieron.");
     if (revealed) tellRun(ctx.run, revealed === 1 ? "¡Apareció un cofre!" : `¡Aparecieron ${revealed} cofres!`);
     if (center && exits && !revealed) playSoundAt(ctx.mapId, center, DUNGEON_SOUNDS.secreto);
     if (exits) tellRun(ctx.run, exits.portal ? "¡Se abrió un portal!" : "¡Apareció una escalera!");
@@ -1473,6 +1996,7 @@ function revealExits(run: DungeonRun, base: number, room: number): { portal: boo
         if (!tile) continue;
         tile.tileExit = hidden.exit;
         if (hidden.objIndex) setObject(hidden.mapId, hidden.x, hidden.y, hidden.objIndex);
+        effectPacket(hidden.mapId, hidden, "aparece");
         found = { portal: hidden.objIndex === PORTAL_OBJ };
     }
     return found;
@@ -1482,7 +2006,7 @@ function onRoomEnter(ctx: MapContext, roomId: number) {
     const room = ctx.index.rooms.get(roomId);
     const roomState = ctx.state.rooms.get(roomId);
     if (!room || !roomState || roomState.cleared || roomState.locked) return;
-    if (roomCreatures(ctx, roomId).length > 0) {
+    if (roomCreatures(ctx, roomId).length > 0 || waitsForButton(ctx, roomId)) {
         if (room.cierra) lockRoom(ctx, roomId);
         return;
     }
@@ -1551,13 +2075,14 @@ function solvePlates(ctx: MapContext, room: number, plates: string[]) {
         opened++;
     }
     const revealed = revealChests(ctx, room);
-    // Las escaleras ocultas de la sala (los bloques que abren la escalera A de la Gruta de la Botella).
+    // Las escaleras ocultas de la sala (los bloques que abren la escalera A de la Gruta del Genio).
     if (revealExits(ctx.run, ctx.base, room)) tellRun(ctx.run, "¡Apareció una escalera!");
     // El puzzle resuelto suena para los que están en la sala de las placas.
     playSoundAt(ctx.mapId, parseCoord(plates[0]), DUNGEON_SOUNDS.secreto);
     if (opened) tellRun(ctx.run, "Se oye un mecanismo de piedra: una puerta se abrió.");
     if (revealed) tellRun(ctx.run, revealed === 1 ? "¡Apareció un cofre!" : `¡Aparecieron ${revealed} cofres!`);
     if (revealed) refreshRun(ctx.run);
+    if (ctx.index.mech.ceniza?.salasBoton.includes(room)) clearRoom(ctx, room);
 }
 
 // Los cofres ocultos de una sala aparecen (al vaciarla o al resolver sus placas). Devuelve cuántos.
@@ -1570,6 +2095,7 @@ function revealChests(ctx: MapContext, room: number, bossChests = false): number
         ctx.state.revealedChests.add(key);
         setObject(ctx.mapId, chest.x, chest.y, OBJ.cofre);
         setBlocked(ctx.mapId, chest.x, chest.y, true);
+        effectPacket(ctx.mapId, chest, "aparece");
         revealed++;
     }
     return revealed;
@@ -1580,11 +2106,10 @@ function isChestVisible(ctx: MapContext, chest: Chest) {
 }
 
 function spawnTrap(ctx: MapContext, chest: Chest) {
-    const def = getDefinition(ctx.run.dungeonId);
     const LoadNpcs = require("./loadNpcs");
     const npcs = require("./npcs");
     const loader = new LoadNpcs();
-    const factors = def ? scaleFactors(def, ctx.run.playerCount) : { vida: 1, dano: 1 };
+    const { factors } = ctx.run;
     const spots = [[0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1], [0, 2], [2, 0], [-2, 0], [0, -2]];
     let spawned = 0;
     for (const npcIndex of ctx.index.mech.trampa) {
@@ -1816,6 +2341,11 @@ function pushBlock(sessionId: EntityId, user: RuntimeCharacter, ctx: MapContext,
         (!objIndex || objIndex === OBJ.placa || objIndex === OBJ.placaApretada);
     if (!free) return tell(sessionId, "El bloque no se mueve para ese lado.", "white");
     const fromKey = coordKey(from.x, from.y);
+    if (ctx.state.eastBlocks.has(fromKey)) {
+        if (dx !== 1) return tell(sessionId, "Este bloque solo se corre hacia el este.", "white");
+        ctx.state.eastBlocks.delete(fromKey);
+        ctx.state.eastBlocks.add(toKey);
+    }
     ctx.state.blocks.delete(fromKey);
     ctx.state.blocks.add(toKey);
     ctx.state.blockTrail.add(fromKey);
@@ -1833,7 +2363,9 @@ type ClickTarget =
     | { kind: "losa"; texto: string; x: number; y: number }
     | { kind: "buho"; texto: string; x: number; y: number }
     | { kind: "puerta"; barrier: Barrier }
-    | { kind: "bloque"; x: number; y: number };
+    | { kind: "bloque"; x: number; y: number }
+    | { kind: "roca"; x: number; y: number }
+    | { kind: "ojo"; x: number; y: number };
 
 // Lo que hay en una baldosa de mecánicas (los objetos altos se ven sobre las baldosas de arriba).
 function clickTargetAt(ctx: MapContext, x: number, y: number): ClickTarget | null {
@@ -1847,6 +2379,10 @@ function clickTargetAt(ctx: MapContext, x: number, y: number): ClickTarget | nul
     const barrier = ctx.index.barriers.get(key);
     if (barrier && !ctx.state.openBarriers.has(key)) return { kind: "puerta", barrier };
     if (ctx.state.blocks.has(key)) return { kind: "bloque", x, y };
+    if (ctx.index.mech.ceniza) {
+        if (require("./dungeonAsh").rockAt(ctx.mapId, x, y)) return { kind: "roca", x, y };
+        if (require("./dungeonAsh").eyeAt(ctx.mapId, x, y)) return { kind: "ojo", x, y };
+    }
     return null;
 }
 
@@ -1891,11 +2427,18 @@ export function handleMapClick(ws: RuntimeClient, user: RuntimeCharacter, x: num
         case "bloque":
             pushBlock(sessionId, user, ctx, target);
             return true;
+        case "roca":
+            require("./dungeonAsh").pushRock(user, target.x, target.y);
+            return true;
+        case "ojo":
+            if (chebyshev(user.pos, target) <= READ_RANGE) tell(sessionId, "El ojo de la estatua te sigue con la mirada. Parece un buen blanco.", "white");
+            return true;
     }
 }
 
 // Paso después de moverse: sala nueva, lava y placas.
 export function afterStep(ws: RuntimeClient, user: RuntimeCharacter) {
+    if (runOfUser(user)?.historia) require("./story").onStep(user);
     const ctx = contextOf(Number(user.map));
     const key = characterKey(user);
     if (!ctx || !key) return;
@@ -1911,7 +2454,8 @@ export function afterStep(ws: RuntimeClient, user: RuntimeCharacter) {
         if (firstVisit) refreshRun(ctx.run);
     }
     const now = Date.now();
-    if (ctx.index.lava.has(tileKey)) {
+    if (ctx.index.mech.ceniza) require("./dungeonAsh").onStep(user);
+    if (ctx.index.lava.has(tileKey) && !ctx.index.mech.ceniza?.lavaHonda) {
         ctx.run.nextBurnAt.set(key, now + LAVA_BURN_MS);
         hurt(user, LAVA_DAMAGE, "La lava te quema:", LAVA_FX);
     } else if (ctx.run.lavaActive && ctx.index.lavaPeriodica.has(tileKey)) {
@@ -1956,10 +2500,26 @@ function compassChime(ws: RuntimeClient, ctx: MapContext, roomId: number) {
 // Caer a un pozo: daño y vuelta a la entrada de la sala. Devuelve true si el paso terminó ahí.
 function stepIntoPit(ws: RuntimeClient, user: RuntimeCharacter, ctx: MapContext, x: number, y: number): boolean {
     const key = coordKey(x, y);
+    if (ctx.index.mech.ceniza?.lavaHonda && ctx.index.lava.has(key) && !ctx.state.bridged.has(key) && !(user as { dead?: boolean }).dead) {
+        stepIntoLava(ws, user, ctx, x, y);
+        return true;
+    }
     if ((!ctx.index.pits.has(key) && !ctx.state.collapsed.has(key) && !ctx.state.openedPits.has(key)) || (user as { dead?: boolean }).dead) return false;
     if (ctx.state.bridged.has(key)) return false;
     fallIntoPit(ws, user, ctx);
     return true;
+}
+
+// La lava honda de la Montaña de Ceniza no se camina: quema y devuelve a la última baldosa firme.
+function stepIntoLava(ws: RuntimeClient, user: RuntimeCharacter, ctx: MapContext, x: number, y: number) {
+    const walking = user.pos.x !== x || user.pos.y !== y;
+    const back = require("./dungeonAsh").fallIntoLava(user, walking, (fraction: number, message: string) => hurt(user, fraction, message, LAVA_FX));
+    if (walking) return stayInPlace(ws, user);
+    const key = characterKey(user);
+    const entry = key ? ctx.run.playerRoom.get(key) : undefined;
+    const target = back ?? (entry?.base === ctx.base ? entry.entry : user.pos);
+    const landing = getGame().getFreeSpace(ws, ctx.mapId, target.x, target.y, "dungeon.lava") ?? target;
+    getGame().telep(ws, ctx.mapId, landing.x, landing.y, "dungeon.lava");
 }
 
 // Agua profunda: solo se nada con las Patas de rana.
@@ -2016,6 +2576,7 @@ function tickRun(run: DungeonRun) {
     const active = (now - run.createdAt) % LAVA_CYCLE_MS < LAVA_ACTIVE_MS;
     const starting = active && !run.lavaActive;
     run.lavaActive = active;
+    if (Math.floor(now / HAZARD_TICK_MS) % 2) tickFights(run);
     for (const mapId of Object.values(run.maps)) {
         const ctx = contextOf(mapId);
         if (!ctx) continue;
@@ -2043,7 +2604,8 @@ function tickRun(run: DungeonRun) {
         }
     }
     updateCrushers(run, now);
-    updateFloatingBoss(run, now);
+    sendMarks(run, now);
+    repeatLongPoses(run, now);
     pullTowardVortexes(run, now);
     const tools = require("./dungeonTools");
     for (const user of playersInside(run)) {
@@ -2054,7 +2616,11 @@ function tickRun(run: DungeonRun) {
         if (require("./dungeonMotion").isAirborne(user)) continue;
         const tileKey = coordKey(user.pos.x, user.pos.y);
         if (now < (run.nextBurnAt.get(key) ?? 0)) continue;
-        if (ctx.index.lava.has(tileKey)) {
+        if (ctx.index.mech.ceniza?.lavaHonda) {
+            // Una roca que se deshizo o un empujón lo dejaron parado sobre la lava.
+            const ws = vars.clients?.[user.id] as RuntimeClient | undefined;
+            if (ws && ctx.index.lava.has(tileKey) && !require("./dungeonMotion").isMoving(user)) stepIntoPit(ws, user, ctx, user.pos.x, user.pos.y);
+        } else if (ctx.index.lava.has(tileKey)) {
             run.nextBurnAt.set(key, now + LAVA_BURN_MS);
             hurt(user, LAVA_DAMAGE, "La lava te quema:", LAVA_FX);
         } else if (active && ctx.index.lavaPeriodica.has(tileKey)) {
@@ -2080,6 +2646,8 @@ function fastTickRun(run: DungeonRun) {
         require("./dungeonMawBosses").tick(mapId, now);
         require("./dungeonTower").tick(mapId, now);
         require("./dungeonTowerBosses").tick(mapId, now);
+        require("./dungeonAsh").tick(mapId, now);
+        require("./storyBosses").tick(mapId, now);
     }
 }
 
@@ -2103,7 +2671,7 @@ export function hurtPlayer(user: RuntimeCharacter, fraction: number, message: st
     hurt(user, fraction, message);
 }
 
-// --- Ayudas para dungeonShrine.ts (Santuario del Rostro) ---
+// --- Ayudas para dungeonShrine.ts (Santuario de las Máscaras) ---
 
 // Lo del Santuario de un mapa de corrida: los datos del plano y la sala de cada baldosa.
 export function shrineDataOf(mapId: number): { santuario: NonNullable<MapMechanics["santuario"]>; roomOf: Record<string, number> } | null {
@@ -2128,7 +2696,7 @@ export function solveRoomPuzzle(mapId: number, roomId: number, message: string) 
     const exits = revealExits(ctx.run, ctx.base, roomId);
     const center = roomCenter(ctx, roomId);
     if (center) playSoundAt(ctx.mapId, center, DUNGEON_SOUNDS.secreto);
-    tellRun(ctx.run, message);
+    if (message) tellRun(ctx.run, message);
     if (opened) tellRun(ctx.run, "Se oye un mecanismo de piedra: una puerta se abrió.");
     if (revealed) tellRun(ctx.run, revealed === 1 ? "¡Apareció un cofre!" : `¡Aparecieron ${revealed} cofres!`);
     if (exits) tellRun(ctx.run, "¡Apareció una escalera!");
@@ -2162,7 +2730,7 @@ export function vasesInRoom(mapId: number, roomId: number): Array<{ x: number; y
     return vases;
 }
 
-// --- Ayudas para dungeonMaw.ts (Fauces del Bagre) ---
+// --- Ayudas para dungeonMaw.ts (Fosas de la Anguila) ---
 
 export function mawDataOf(mapId: number): { fauces: NonNullable<MapMechanics["fauces"]>; roomOf: Record<string, number> } | null {
     const ctx = contextOf(mapId);
@@ -2170,7 +2738,7 @@ export function mawDataOf(mapId: number): { fauces: NonNullable<MapMechanics["fa
     return { fauces: ctx.index.mech.fauces, roomOf: ctx.index.mech.roomOf };
 }
 
-// --- Ayudas para dungeonTower.ts (Torre del Águila) ---
+// --- Ayudas para dungeonTower.ts (Torre de la Tormenta) ---
 
 export function towerDataOf(mapId: number): { torre: NonNullable<MapMechanics["torre"]>; roomOf: Record<string, number> } | null {
     const ctx = contextOf(mapId);
@@ -2202,14 +2770,48 @@ export function bridgePit(mapId: number, x: number, y: number, horizontal = fals
     setObject(mapId, x, y, horizontal ? OBJ.puenteHorizontal : OBJ.puente);
 }
 
-// --- Ayudas para dungeonMawBosses.ts (los jefes de las Fauces del Bagre) ---
+// --- Ayudas para dungeonAsh.ts (Montaña de Ceniza) ---
 
-// Saca una criatura de la corrida sin que cuente como muerta (el Maestro Stalfos que huye o que todavía no llegó).
+export function ashDataOf(mapId: number): NonNullable<MapMechanics["ceniza"]> | null {
+    return contextOf(mapId)?.index.mech.ceniza ?? null;
+}
+
+// Un pozo o una lava que tapó la roca se pisa; si la roca se deshace, vuelve a abrirse.
+export function coverPit(mapId: number, x: number, y: number) {
+    const ctx = contextOf(mapId);
+    if (!ctx) return;
+    ctx.state.bridged.add(coordKey(x, y));
+    setObject(mapId, x, y, OBJ.pozoTapado);
+}
+
+export function uncoverPit(mapId: number, x: number, y: number) {
+    const ctx = contextOf(mapId);
+    if (!ctx) return;
+    ctx.state.bridged.delete(coordKey(x, y));
+    setObject(mapId, x, y, 0);
+}
+
+// El bloqueo de algo que va cambiando de baldosa: el que llega después también tiene que recibirlo.
+export function setRollingBlocked(mapId: number, x: number, y: number, blocked: boolean) {
+    const ctx = contextOf(mapId);
+    if (!ctx) return;
+    ctx.state.blockTrail.add(coordKey(x, y));
+    setBlocked(mapId, x, y, blocked);
+}
+
+// Una quemadura, con su efecto.
+export function burnPlayer(user: RuntimeCharacter, fraction: number, message: string) {
+    hurt(user, fraction, message, LAVA_FX);
+}
+
+// --- Ayudas para dungeonMawBosses.ts (los jefes de las Fosas de la Anguila) ---
+
+// Saca una criatura de la corrida sin que cuente como muerta (el Capitán Osario que huye o que todavía no llegó).
 export function despawnRunNpc(npc: any) {
     if (npc && vars.npcs?.[npc.id]) despawnNpc(npc);
 }
 
-// Pone una criatura en una sala de la corrida (el Maestro Stalfos que sigue). Si la sala ya se había vaciado, vuelve a
+// Pone una criatura en una sala de la corrida (el Capitán Osario que sigue). Si la sala ya se había vaciado, vuelve a
 // estar sin resolver: se cierra al entrar (o enseguida, si ya hay alguien adentro).
 export function spawnRunNpc(mapId: number, npcIndex: number, near: { x: number; y: number }, roomId: number) {
     const ctx = contextOf(mapId);
@@ -2278,8 +2880,8 @@ export function fallIfHazard(ws: RuntimeClient, user: RuntimeCharacter) {
     if (ctx) stepIntoPit(ws, user, ctx, user.pos.x, user.pos.y);
 }
 
-// --- Caverna de las Llaves: el piso para la Carrera y el salto, cristales, piso que se desmorona, placas con
-// tiempo, aplastadores, puertas de un solo sentido, estatuas que despiertan, criaturas en pareja y el jefe que flota ---
+// --- Caverna de los Cerrojos: el piso para la Carrera y el salto, cristales, piso que se desmorona, placas con
+// tiempo, aplastadores, puertas de un solo sentido, estatuas que despiertan y criaturas en pareja ---
 
 export function characterHasDungeonItem(user: RuntimeCharacter | undefined, itemId: string): boolean {
     const key = characterKey(user);
@@ -2332,25 +2934,12 @@ export function breakCrystal(mapId: number, x: number, y: number) {
     ctx.state.brokenCrystals.add(key);
     setObject(mapId, x, y, 0);
     setBlocked(mapId, x, y, false);
+    effectPacket(mapId, { x, y }, "cristalRoto");
     playSoundAt(mapId, { x, y }, DUNGEON_SOUNDS.cristal);
 }
 
-// La Carrera se estrella contra una pared rajada: tiembla, y si en el mapa flota un jefe, se cae aturdido.
-export function onDashImpact(ws: RuntimeClient, user: RuntimeCharacter, x: number, y: number) {
-    const ctx = contextOf(Number(user.map));
-    if (!ctx) return;
-    playSoundAt(ctx.mapId, { x, y }, DUNGEON_SOUNDS.golpe);
-    const boss = ctx.run.floatingBoss;
-    const npc = boss ? vars.npcs?.[boss.npcId] : undefined;
-    if (!boss || !npc || npc.map !== ctx.mapId || boss.split) return;
-    boss.stunnedUntil = Date.now() + BOSS_STUN_MS;
-    npc.paralizado = true;
-    tellRun(ctx.run, `¡${npc.nameCharacter} cayó con el temblor! Es el momento de pegarle.`, "#FFD24A");
-    void ws;
-}
-
-// El jefe que flota no recibe daño hasta que lo bajan. Una estatua dormida se despierta al primer golpe.
-// --- Lo que tocan el Polvo de Fuego, el Gancho y el Brazalete de Fuerza (dungeonTools.ts) ---
+// Una estatua dormida se despierta al primer golpe.
+// --- Lo que tocan el Polvo de Fuego, el Gancho y el Brazalete del Titán (dungeonTools.ts) ---
 
 export type ToolTarget =
     | "antorcha"
@@ -2365,7 +2954,9 @@ export type ToolTarget =
     | "bloque"
     | "cristal"
     | "puerta"
-    | "interruptor";
+    | "interruptor"
+    | "ojo"
+    | "roca";
 
 // Lo que hay en una baldosa para los ítems que se tiran: null si no hay nada de la mazmorra (piso, pared, criatura).
 export function toolTargetAt(mapId: number, x: number, y: number): ToolTarget | null {
@@ -2384,7 +2975,29 @@ export function toolTargetAt(mapId: number, x: number, y: number): ToolTarget | 
     if (ctx.state.blocks.has(key)) return "bloque";
     if (ctx.index.crystals.has(key) && !ctx.state.brokenCrystals.has(key)) return "cristal";
     if (ctx.index.barriers.has(key) && !ctx.state.openBarriers.has(key)) return "puerta";
+    if (ctx.index.mech.ceniza) {
+        if (require("./dungeonAsh").eyeAt(mapId, x, y)) return "ojo";
+        if (require("./dungeonAsh").rockAt(mapId, x, y)) return "roca";
+    }
     return null;
+}
+
+// Apaga una antorcha (tu reflejo, en el final de la Historia).
+export function apagarAntorcha(mapId: number, x: number, y: number) {
+    const ctx = contextOf(mapId);
+    const key = coordKey(x, y);
+    const torch = ctx?.index.torches.get(key);
+    if (!ctx || !torch || !ctx.state.litTorches.delete(key)) return;
+    ctx.state.solvedTorchRooms.delete(torch.sala);
+    setObject(mapId, x, y, OBJ.antorchaApagada);
+    refreshRun(ctx.run);
+}
+
+// Las antorchas de un mapa que siguen apagadas, en sus baldosas (los faroles de Xin).
+export function antorchasApagadas(mapId: number): Array<{ x: number; y: number }> {
+    const ctx = contextOf(mapId);
+    if (!ctx) return [];
+    return [...ctx.index.torches.entries()].filter(([key]) => !ctx.state.litTorches.has(key)).map(([, torch]) => ({ x: torch.x, y: torch.y }));
 }
 
 // Enciende una antorcha. Si era la última apagada de su sala, la sala se resuelve: se abren sus puertas "=" y aparecen
@@ -2396,6 +3009,8 @@ export function lightTorch(mapId: number, x: number, y: number): boolean {
     if (!ctx || !torch || ctx.state.litTorches.has(key)) return false;
     ctx.state.litTorches.add(key);
     setObject(mapId, x, y, OBJ.antorchaEncendida);
+    if (ctx.run.historia) require("./story").onTorchLit(mapId, { x, y });
+    require("./storyBosses").onTorchLit(mapId, { x, y });
     // La sala se aclara de a poco (el estado lleva la luz de cada sala oscura).
     refreshRun(ctx.run);
     const roomTorches = ctx.index.torchesByRoom.get(torch.sala) ?? [];
@@ -2522,11 +3137,12 @@ export function onAirSwing(user: RuntimeCharacter, x: number, y: number) {
 // Las salas a oscuras del mapa: las que tienen alguna antorcha apagada. "luz" va de 0 (todas apagadas) a casi 1.
 function darkRoomsOf(ctx: MapContext) {
     const rooms: Array<{ x1: number; y1: number; x2: number; y2: number; luz: number; antorchas: Array<{ x: number; y: number }> }> = [];
+    if (ctx.index.mech.sinOscuridad) return rooms;
     for (const [roomId, keys] of ctx.index.torchesInRoom) {
         const lit = keys.filter((key) => ctx.state.litTorches.has(key));
         const room = ctx.index.rooms.get(roomId);
         if (!room || lit.length === keys.length) continue;
-        rooms.push({ x1: room.x1, y1: room.y1, x2: room.x2, y2: room.y2, luz: lit.length / keys.length, antorchas: lit.map(parseCoord) });
+        rooms.push({ x1: room.x1, y1: room.y1, x2: room.x2, y2: room.y2, luz: Math.max(ctx.index.mech.penumbra ?? 0, lit.length / keys.length), antorchas: lit.map(parseCoord) });
     }
     return rooms;
 }
@@ -2611,12 +3227,13 @@ export function onNpcStruck(npc: any, attacker: RuntimeCharacter): boolean {
     if (getNpcWaterDeniedReason(npc, attacker)) return false;
     // El Genio metido en la botella: el golpe aturde la botella.
     if (require("./dungeonGrotto").onNpcStruck(npc)) return true;
-    // Los hechiceros del Santuario del Rostro: el golpe solo los empuja.
+    // Los hechiceros del Santuario de las Máscaras: el golpe solo los empuja.
     if (require("./dungeonShrine").onNpcStruck(npc, attacker)) return true;
-    // Los jefes de las Fauces del Bagre: el golpe desarma al Maestro Stalfos o le pega al corazón de la Anguila.
+    // Los jefes de las Fosas de la Anguila: el golpe desarma al Capitán Osario o le pega al corazón de la Anguila.
     if (require("./dungeonMawBosses").onNpcStruck(npc, attacker)) return true;
-    // Los jefes de la Torre del Águila: al Flautista no le entra; al Águila, solo cuando vuela bajo.
+    // Los jefes de la Torre de la Tormenta: al Flautista no le entra; al Águila, solo cuando vuela bajo.
     if (require("./dungeonTowerBosses").onNpcStruck(npc, attacker)) return true;
+    if (require("./storyBosses").onNpcStruck(npc, attacker)) return true;
     if (!templateOf(npc).retrocede) return false;
     require("./dungeonHazards").strikeBeetle(npc, attacker);
     return true;
@@ -2644,24 +3261,26 @@ export function getNpcInvulnerableReason(
     // El Machacador, las Serpientes Glotonas y el Rostro de Piedra: a cada uno le entra una sola cosa.
     const shrineBoss = require("./dungeonShrineBosses").invulnerableReason(npc, source);
     if (shrineBoss) return shrineBoss;
-    // Las Máscaras de Hierro de las Fauces del Bagre se cubren de frente.
+    // Las Máscaras de Hierro de las Fosas de la Anguila se cubren de frente.
     const masked = require("./dungeonMaw").invulnerableReason(npc, attacker, source);
     if (masked) return masked;
-    // Los jefes de las Fauces: a cada uno le entra una sola cosa.
+    // Los jefes de las Fosas: a cada uno le entra una sola cosa.
     const mawBoss = require("./dungeonMawBosses").invulnerableReason(npc, source);
     if (mawBoss) return mawBoss;
-    // Los jefes de la Torre del Águila.
+    // Los jefes de la Torre de la Tormenta.
     const towerBoss = require("./dungeonTowerBosses").invulnerableReason(npc, source);
     if (towerBoss) return towerBoss;
+    // Los jefes de la Historia: cada etapa dice cuándo se los puede lastimar.
+    const flying = require("./dungeonAsh").invulnerableReason(npc);
+    if (flying) return flying;
+    const storyBoss = require("./storyBosses").invulnerableReason(npc, source, attacker);
+    if (storyBoss) return storyBoss;
     // Los imitadores se cubren de frente: hay que pegarles por la espalda o de costado.
     const frontal = attacker ? require("./dungeonHazards").frontalBlockReason(npc, attacker) : null;
     if (frontal) return frontal;
     if (npc.dormant) npc.dormant = false;
-    const boss = runOfMap(Number(npc.map))?.floatingBoss;
-    if (boss && boss.npcId === String(npc.id) && Date.now() >= boss.stunnedUntil) {
-        return `${npc.nameCharacter ?? "El jefe"} flota fuera de tu alcance: hacelo caer.`;
-    }
-    return null;
+    // En grupo, el sello del jefe (al final: solo cuenta un golpe que hubiera entrado).
+    return getGroup().golpe(require("./storyBosses").duenoDelSello(npc), attacker);
 }
 
 // El agua no puede usarse como una barrera que solo protege al jugador.
@@ -2847,9 +3466,8 @@ function updateCrushers(run: DungeonRun, now: number) {
 
 // --- Criaturas especiales (las marca su plantilla en npcs.json) ---
 // despierta: quieta hasta que alguien se acerca. pareja: grupo; si muere una y otra sigue viva, la revive a los
-// revivirMs. flota: el jefe que flota hasta que lo bajan con la Carrera; al llegar a la mitad de la vida se divide
-// en `divide.cantidad` criaturas `divide.npc`. Una criatura con `divide` que no flota se parte al morir (el moco de la
-// Gruta de la Botella, el Zol de Zelda).
+// revivirMs. Una criatura con `divide` se parte al morir en `divide.cantidad` criaturas `divide.npc` (el moco de la Gruta
+// del Genio).
 type SpecialTemplate = {
     // Jefe o minijefe: con uno vivo en la sala cerrada suena la música de combate.
     jefe?: boolean;
@@ -2857,14 +3475,14 @@ type SpecialTemplate = {
     despierta?: number;
     pareja?: string;
     revivirMs?: number;
-    flota?: boolean;
     divide?: { npc: number; cantidad: number };
-    // Gruta de la Botella: los fantasmas (los Boo) no se dejan tocar a oscuras; a los orejudos (los Pols Voice) solo
+    // Gruta del Genio: los fantasmas (los Boo) no se dejan tocar a oscuras; a los orejudos (los Pols Voice) solo
     // les entra algo tirado; el escarabajo que retrocede no recibe daño, se empuja; y los de "orden" se matan en orden.
     fantasma?: boolean;
     orejudo?: boolean;
     retrocede?: boolean;
     orden?: number;
+    marca?: string;
 };
 
 // Lo que le entra a un orejudo: algo tirado con el Brazalete, una bomba o una flecha.
@@ -2875,24 +3493,23 @@ function templateOf(npc: { templateNpcIndex?: number } | undefined): SpecialTemp
 }
 
 function registerSpecialNpc(run: DungeonRun, npc: any) {
-    if (require("./dungeonHazards").register(npc) || require("./dungeonBoss").register(npc) || require("./dungeonGrotto").register(npc) || require("./dungeonShrine").register(npc) || require("./dungeonShrineBosses").register(npc) || require("./dungeonMaw").register(npc) || require("./dungeonMawBosses").register(npc) || require("./dungeonTower").register(npc) || require("./dungeonTowerBosses").register(npc)) return;
+    if (require("./dungeonHazards").register(npc) || require("./dungeonBoss").register(npc) || require("./dungeonGrotto").register(npc) || require("./dungeonShrine").register(npc) || require("./dungeonShrineBosses").register(npc) || require("./dungeonMaw").register(npc) || require("./dungeonMawBosses").register(npc) || require("./dungeonTower").register(npc) || require("./dungeonTowerBosses").register(npc) || require("./dungeonAsh").register(npc) || require("./storyBosses").register(npc)) return;
     const template = templateOf(npc);
     if (template.despierta) npc.dormant = true;
+    if (template.marca) run.marked.set(String(npc.id), template.marca);
     if (template.pareja) {
         const group = run.pairs.get(template.pareja) ?? new Set<string>();
         group.add(String(npc.id));
         run.pairs.set(template.pareja, group);
         npc.pairGroup = template.pareja;
     }
-    if (template.flota) run.floatingBoss = { npcId: String(npc.id), stunnedUntil: 0, split: false };
 }
 
 // Una criatura nueva cerca de (x, y), en la misma sala, con el escalado del grupo; la ven los que están cerca.
 function spawnDungeonNpc(ctx: MapContext, npcIndex: number, near: { x: number; y: number }, roomId: number | undefined): any | null {
-    const def = getDefinition(ctx.run.dungeonId);
     const LoadNpcs = require("./loadNpcs");
     const npcs = require("./npcs");
-    const factors = def ? scaleFactors(def, ctx.run.playerCount) : { vida: 1, dano: 1 };
+    const { factors } = ctx.run;
     const spots = [[0, 0], [0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1], [0, 2], [2, 0], [-2, 0], [0, -2]];
     const spot = spots.find(([dx, dy]) => {
         const x = near.x + dx;
@@ -2914,8 +3531,54 @@ function spawnDungeonNpc(ctx: MapContext, npcIndex: number, near: { x: number; y
     scaleNpc(npc, factors);
     makeDungeonWanderer(npc);
     registerSpecialNpc(ctx.run, npc);
+    if (ctx.run.group) getGroup().sellarNpc(npc);
     npcs.loopArea(npc.id, (target: { id: EntityId; dead?: boolean }) => {
         if (!target.dead && !vars.areaNpc[npc.id].includes(target.id)) vars.areaNpc[npc.id].push(target.id);
+        const client = vars.clients?.[target.id] as RuntimeClient | undefined;
+        if (!client) return;
+        getHandleProtocol().sendNpc(npc);
+        require("./socket").send(client);
+    });
+    return npc;
+}
+
+// Un personaje o una criatura de la Historia en una baldosa exacta (sirve también en la copia de una ciudad, que no tiene
+// salas). Con "mide" va medida al nivel del jugador, como las de las mazmorras.
+export function spawnStoryNpc(mapId: number, npcIndex: number, at: { x: number; y: number }, options: { mide?: boolean; extra?: Record<string, unknown> } = {}): any | null {
+    const run = runOfMap(mapId);
+    return run ? placeNpc(run, mapId, npcIndex, at, options) : null;
+}
+
+// Un personaje de la Historia en una ciudad del mundo, a la vista de todos.
+export function spawnWorldNpc(mapId: number, npcIndex: number, at: { x: number; y: number }, extra: Record<string, unknown>): any | null {
+    return placeNpc(null, mapId, npcIndex, at, { extra });
+}
+
+function placeNpc(run: DungeonRun | null, mapId: number, npcIndex: number, at: { x: number; y: number }, options: { mide?: boolean; extra?: Record<string, unknown> }): any | null {
+    const ctx = run ? contextOf(mapId) : null;
+    const spots = [[0, 0], [0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1], [0, 2], [2, 0], [-2, 0], [0, -2]];
+    const spot = spots.find(([dx, dy]) => {
+        const x = at.x + dx;
+        const y = at.y + dy;
+        return !isOccupied(mapId, x, y) && !vars.mapa[mapId]?.[y]?.[x]?.blocked && !(ctx && isHazard(mapId, x, y));
+    });
+    if (!spot) return null;
+    const x = at.x + spot[0];
+    const y = at.y + spot[1];
+    const LoadNpcs = require("./loadNpcs");
+    new LoadNpcs().createNpcInMap({ mapNum: mapId, x, y, npcIndex }, true, false, true);
+    const npcId = vars.mapData[mapId]?.[y]?.[x]?.id;
+    const npc = npcId ? vars.npcs?.[npcId] : undefined;
+    if (!npc) return null;
+    Object.assign(npc, options.extra ?? {});
+    if (run && options.mide) {
+        scaleNpc(npc, run.factors);
+        makeDungeonWanderer(npc);
+        if (ctx) registerSpecialNpc(run, npc);
+    }
+    require("./npcs").loopArea(npc.id, (target: { id: EntityId; dead?: boolean }) => {
+        const area = (vars.areaNpc[npc.id] ??= []) as EntityId[];
+        if (!target.dead && !area.includes(target.id)) area.push(target.id);
         const client = vars.clients?.[target.id] as RuntimeClient | undefined;
         if (!client) return;
         getHandleProtocol().sendNpc(npc);
@@ -2936,36 +3599,17 @@ function despawnNpc(npc: any) {
     delete vars.areaNpc[npc.id];
 }
 
-function updateFloatingBoss(run: DungeonRun, now: number) {
-    const boss = run.floatingBoss;
-    if (!boss || boss.split) return;
-    const npc = vars.npcs?.[boss.npcId];
-    if (!npc) {
-        run.floatingBoss = null;
-        return;
-    }
-    if (boss.stunnedUntil && now >= boss.stunnedUntil) {
-        boss.stunnedUntil = 0;
-        npc.paralizado = false;
-        tellRun(run, `${npc.nameCharacter} vuelve a flotar.`);
-    }
-    const template = templateOf(npc);
-    if (!template.divide || Number(npc.hp ?? 0) > Number(npc.maxHp ?? 0) / 2) return;
-    const ctx = contextOf(Number(npc.map));
-    if (!ctx) return;
-    boss.split = true;
-    despawnNpc(npc);
-    splitFloatingBoss(ctx, npc, template.divide);
-}
+// La marca se avisa cada tanto (así la ve también el que recién llega) y dura un poco más que la espera.
+const MARK_EVERY_MS = 1_000;
 
-// Se parte donde estaba. También al morir: un golpe enorme lo puede bajar de más de la mitad a cero de una.
-function splitFloatingBoss(ctx: MapContext, npc: any, divide: { npc: number; cantidad: number }) {
-    const at = { x: npc.pos.x, y: npc.pos.y };
-    const roomId = ctx.index.mech.roomOf[coordKey(at.x, at.y)];
-    for (let i = 0; i < divide.cantidad; i++) spawnDungeonNpc(ctx, divide.npc, at, roomId);
-    ctx.run.floatingBoss = null;
-    playSoundAt(ctx.mapId, at, DUNGEON_SOUNDS.secreto);
-    tellRun(ctx.run, `¡${npc.nameCharacter} se partió en ${divide.cantidad}! Bajalos juntos: el que queda revive al otro.`, "#FF6B3D");
+function sendMarks(run: DungeonRun, now: number) {
+    if (!run.marked.size || now < run.marksAt) return;
+    run.marksAt = now + MARK_EVERY_MS;
+    for (const [id, marca] of run.marked) {
+        const npc = vars.npcs?.[id];
+        if (npc) posePacket(npc, `marca:${marca}`, MARK_EVERY_MS * 2);
+        else run.marked.delete(id);
+    }
 }
 
 // Una criatura común que se parte al morir: las chicas salen donde cayó (cuentan para la sala que se cierra).
@@ -2996,11 +3640,13 @@ function onPairDied(ctx: MapContext, npc: any) {
         const alive = ctx.run.pairs.get(npc.pairGroup);
         if (!alive || alive.size === 0) return;
         const revived = spawnDungeonNpc(ctx, npcIndex, spawnAt, roomId);
-        if (revived) tellRun(ctx.run, `¡${revived.nameCharacter} volvió!`, "#FF6B3D");
+        if (!revived) return;
+        effectPacket(ctx.mapId, revived.pos, "revive");
+        tellRun(ctx.run, `¡${revived.nameCharacter} volvió!`, "#FF6B3D");
     }, delay);
 }
 
-// Matar en orden (la sala de la llave del jefe de la Gruta de la Botella): si queda viva una de número menor, vuelven
+// Matar en orden (la sala de la llave del jefe de la Gruta del Genio): si queda viva una de número menor, vuelven
 // todas las ya vencidas de la sala; si era la última, aparecen los cofres de la sala.
 const ORDER_REVIVE_MS = 1_500;
 
@@ -3016,7 +3662,10 @@ function onOrderDied(ctx: MapContext, npc: any) {
         tellRun(ctx.run, "No era el orden: los vencidos vuelven a aparecer.", "#FF6B3D");
         setTimeout(() => {
             if (!runs.has(ctx.run.id)) return;
-            for (const dead of [...killed, self]) spawnDungeonNpc(ctx, dead.index, dead.at, roomId);
+            for (const dead of [...killed, self]) {
+                const revived = spawnDungeonNpc(ctx, dead.index, dead.at, roomId);
+                if (revived) effectPacket(ctx.mapId, revived.pos, "revive");
+            }
         }, ORDER_REVIVE_MS);
         return;
     }
@@ -3044,8 +3693,96 @@ export function wakeIfPlayerNear(npc: any): boolean {
     return true;
 }
 
+// Completar una mazmorra de la serie, sola o en grupo: el trofeo (que destraba la siguiente y la misión de la Historia), el
+// nivel o la experiencia, una pieza de equipo cada vez y el oro una vez por día.
+export function completeDungeon(user: RuntimeCharacter, def: DungeonDef, group: boolean) {
+    const key = characterKey(user);
+    if (!key) return;
+    const owner = user as RuntimeCharacter & { gold?: number; exp?: number; expNextLevel?: number };
+    const game = getGame();
+    const progressStore = getProgressStore();
+    const progress = progressStore.getProgress({ _id: key }) as { dungeonRewards?: Record<string, string>; trofeos?: string[] };
+    const first = !dungeonSerie.completada(def, progress);
+    if (def.trofeo) progress.trofeos = [...new Set([...(progress.trofeos ?? []), def.trofeo.id])];
+    const today = new Date().toISOString().slice(0, 10);
+    const gold = progress.dungeonRewards?.[def.id] === today ? 0 : Math.round(Math.max(0, Number(def.oroJefe ?? 0)) * (group ? 1.5 : 1));
+    progress.dungeonRewards = { ...(progress.dungeonRewards ?? {}), [def.id]: today };
+    progressStore.saveProgress({ _id: key });
+    if (first) tell(user.id, `¡Completaste ${dungeonSerie.enFrase(def.nombre)}!${def.trofeo ? ` Ganaste ${def.trofeo.nombre}.` : ""}`, "#FFD24A");
+    else tell(user.id, `Completaste ${dungeonSerie.enFrase(def.nombre)} otra vez.`, "#FFD24A");
+    const reward = dungeonSerie.recompensaDe(def, owner, first, group);
+    if (reward.subeHasta) {
+        raiseToLevel(user.id, reward.subeHasta);
+        tell(user.id, `Llegaste al nivel ${owner.level}.`, "#FFD24A");
+    } else if (reward.exp) {
+        owner.exp = Number(owner.exp ?? 0) + reward.exp;
+        tell(user.id, `Ganaste ${reward.exp} puntos de experiencia por completarla.`, "#FFD24A");
+        game.checkUserLevel(user.id);
+    }
+    darPremio(user, gold, group);
+    if (first) {
+        const next = dungeonSerie.serie().find((entry) => entry.orden === def.orden! + 1);
+        if (next?.puerta && !next.historia) tell(user.id, `Se destrabó la entrada ${dungeonSerie.enFrase(next.nombre, "de")}, en ${next.puerta.donde} (desde nivel ${dungeonSerie.nivelDeEntrada(next)}).`, "#FFD24A");
+    }
+    void Promise.resolve(game.persistCharacterSnapshot?.(user)).catch((error: unknown) => console.error("[Mazmorras] No se pudo guardar el personaje", error));
+    sendState(user.id);
+    require("./story").onDungeonCompleted(user.id, def.id);
+}
+
+// Cayó el final (storyBosses.ts): cuenta para todos los que están en esa corrida, también los que están caídos.
+export function completeFor(mapId: number) {
+    const run = runOfMap(mapId);
+    const def = run ? getDefinition(run.dungeonId) : undefined;
+    if (run && def) for (const user of playersInside(run)) completeDungeon(user, def, run.group);
+}
+
+export function raiseToLevel(sessionId: EntityId, level: number) {
+    const user = vars.personajes?.[sessionId] as { level?: number; exp?: number; expNextLevel?: number } | undefined;
+    while (user && Number(user.level ?? 1) < level) {
+        const before = Number(user.level ?? 1);
+        user.exp = Math.max(Number(user.exp ?? 0), Number(user.expNextLevel ?? 0));
+        getGame().checkUserLevel(sessionId);
+        if (Number(user.level ?? 1) === before) break;
+    }
+}
+
+// Oro y una pieza de equipo (también lo usan los jefes de mundo).
+export function darPremio(user: RuntimeCharacter, gold: number, group: boolean) {
+    const owner = user as RuntimeCharacter & { gold?: number };
+    if (gold) {
+        const client = vars.clients?.[user.id] as RuntimeClient | undefined;
+        owner.gold = Number(owner.gold ?? 0) + gold;
+        if (client) getHandleProtocol().actGold(owner.gold, client);
+        tell(user.id, `Ganaste ${gold} monedas de oro.`, "#FFD24A");
+    }
+    giveLoot(user, group);
+}
+
+function giveLoot(user: RuntimeCharacter, group: boolean) {
+    const loot = require("./dungeonLoot").botinPara(user, group) as { idItem: number; rarity: number; nombre: string } | null;
+    if (!loot) return;
+    const game = getGame();
+    const { getItemRarity, getRarityName } = require("./itemRarity");
+    const rarity = getItemRarity(loot.idItem, loot.rarity);
+    const name = `${loot.nombre}${rarity ? ` (${getRarityName(rarity)})` : ""}`;
+    const slots = Object.values((user as { inv?: Record<string, unknown> }).inv ?? {}).filter(Boolean).length;
+    if (slots < INVENTORY_SLOTS) {
+        game.putItemToInv(user.id, loot.idItem, 1, rarity);
+        tell(user.id, `Encontraste ${name}.`, "#FFD24A");
+        return;
+    }
+    const at = game.findDropPosition(Number(user.map), user.pos);
+    if (at) game.placeDroppedFloorItem(Number(user.map), at, loot.idItem, 1, rarity);
+    tell(user.id, at ? `Encontraste ${name}, pero no te entra: quedó en el piso.` : `Encontraste ${name}, pero no tenés lugar en el inventario.`, "#FFD24A");
+}
+
 // Cofre del jefe: el trofeo de la serie y el oro, una vez por día por personaje.
 function claimBossReward(run: DungeonRun) {
+    const series = getDefinition(run.dungeonId);
+    if (series && enSerie(series)) {
+        for (const user of playersInside(run)) completeDungeon(user, series, run.group);
+        return;
+    }
     const def = getDefinition(run.dungeonId);
     const progressStore = getProgressStore();
     const today = new Date().toISOString().slice(0, 10);
@@ -3082,18 +3819,18 @@ const DUNGEON_ITEMS: Record<string, { nombre: string; accion: "carrera" | "salto
     arco: { nombre: "Arco", accion: "flecha" },
     polvo_magico: { nombre: "Polvo mágico", accion: "polvo" },
     patas_de_rana: { nombre: "Patas de rana", accion: null },
-    pluma: { nombre: "Pluma de Roc", accion: "salto" },
-    botas_de_pegaso: { nombre: "Botas de Pegaso", accion: "carrera" },
-    // Los de la Roca de la Tortuga (dungeonTools.ts). El Gancho lo va a dar otra mazmorra.
+    pluma: { nombre: "Pluma de Viento", accion: "salto" },
+    botas_de_pegaso: { nombre: "Botas del Vendaval", accion: "carrera" },
+    // Los de la Montaña de Ceniza (dungeonTools.ts). El Gancho lo va a dar otra mazmorra.
     polvo_de_fuego: { nombre: "Polvo de Fuego", accion: "fuego" },
     gancho: { nombre: "Gancho", accion: "gancho" },
-    // El Brazalete de Fuerza (la Pulsera de Zelda) lo da la Gruta de la Botella; el II y el Campo de Protección, otras.
-    pulsera: { nombre: "Brazalete de Fuerza", accion: "pulsera" },
-    pulsera_poderosa: { nombre: "Brazalete de Fuerza nivel 2", accion: "pulsera" },
+    // El Brazalete del Titán (la Pulsera de Zelda) lo da la Gruta del Genio; el II y el Campo de Protección, otras.
+    pulsera: { nombre: "Brazalete del Titán", accion: "pulsera" },
+    pulsera_poderosa: { nombre: "Brazalete del Titán nivel 2", accion: "pulsera" },
     campo_de_proteccion: { nombre: "Campo de Protección", accion: "escudo" },
 };
 
-// Ítems que mejoran a otro, como en Zelda: el Brazalete de Fuerza nivel 2 reemplaza al nivel 1 (ocupa su lugar en la
+// Ítems que mejoran a otro, como en Zelda: el Brazalete del Titán nivel 2 reemplaza al nivel 1 (ocupa su lugar en la
 // Mochila y en las teclas) y cumple lo que pedía el 1.
 const ITEM_UPGRADES: Record<string, string> = { pulsera: "pulsera_poderosa" };
 
@@ -3101,18 +3838,25 @@ export function ownedDungeonItems(characterId: string) {
     const progress = getProgressStore().getProgress({ _id: characterId }) as { dungeonItems?: string[] };
     // Los básicos van al final: las teclas por defecto son las dos primeras, y a quien ya tiene la Pluma o las Botas
     // no le cambian. Un ítem mejorado reemplaza al de nivel 1 (no se listan los dos).
-    const ids = new Set([...(progress.dungeonItems ?? []), ...DEFAULT_DUNGEON_ITEMS]);
+    const ids = new Set([...(progress.dungeonItems ?? []), ...prestados(characterId), ...DEFAULT_DUNGEON_ITEMS]);
     return [...ids]
         .filter((id) => DUNGEON_ITEMS[id] && !(ITEM_UPGRADES[id] && ids.has(ITEM_UPGRADES[id])))
         .map((id) => ({ id, nombre: DUNGEON_ITEMS[id].nombre, accion: DUNGEON_ITEMS[id].accion }));
 }
 
+// Las botas se guardan con su clave de antes (está en el progreso de los personajes); en el comando van con su nombre.
+const ITEM_ALIAS: Record<string, string> = { botas_del_vendaval: "botas_de_pegaso" };
+
 // /mazmorra item <id> [quitar]: para que un GM pruebe con los ítems de mazmorra.
-function grantItemCommand(sessionId: EntityId, itemId: string, remove: boolean) {
+function grantItemCommand(sessionId: EntityId, typedId: string, remove: boolean) {
+    const itemId = ITEM_ALIAS[typedId] ?? typedId;
     const user = vars.personajes?.[sessionId] as (RuntimeCharacter & { privileges?: number }) | undefined;
     const key = characterKey(user);
     if (!user || !key || Number(user.privileges ?? 0) !== 1) return tell(sessionId, "Solo un GM puede darse ítems de mazmorra.", "white");
-    if (!DUNGEON_ITEMS[itemId]) return tell(sessionId, `Ítems: ${Object.keys(DUNGEON_ITEMS).join(", ")}.`, "white");
+    if (!DUNGEON_ITEMS[itemId]) {
+        const names = Object.keys(DUNGEON_ITEMS).map((id) => Object.keys(ITEM_ALIAS).find((alias) => ITEM_ALIAS[alias] === id) ?? id);
+        return tell(sessionId, `Ítems: ${names.join(", ")}.`, "white");
+    }
     const progressStore = getProgressStore();
     const progress = progressStore.getProgress({ _id: key }) as { dungeonItems?: string[] };
     const items = new Set(progress.dungeonItems ?? []);
@@ -3126,6 +3870,12 @@ function grantItemCommand(sessionId: EntityId, itemId: string, remove: boolean) 
 
 // --- Enganches con el resto del server ---
 
+// El paso no se dio: el cliente, que ya lo había dibujado, vuelve a donde estaba.
+function stayInPlace(ws: RuntimeClient, user: RuntimeCharacter) {
+    const mover = user as RuntimeCharacter & { heading?: number; lastProcessedMoveId?: number; stateVersion?: number };
+    getHandleProtocol().actPositionServer(user.map, user.pos, mover.heading, Number(mover.lastProcessedMoveId ?? 0), Number(mover.stateVersion ?? 0), ws);
+}
+
 // Cada paso adentro, antes de moverse: los pozos, el portal de salida (saca de la mazmorra) y las escaleras (llevan
 // a la instancia del otro mapa). Devuelve true si el paso ya quedó resuelto.
 export function handleStep(ws: RuntimeClient, user: RuntimeCharacter, x: number, y: number): boolean {
@@ -3137,6 +3887,13 @@ export function handleStep(ws: RuntimeClient, user: RuntimeCharacter, x: number,
     const ctx = contextOf(Number(user.map));
     if (ctx && stepIntoPit(ws, user, ctx, x, y)) return true;
     if (def.salidas.some((exit) => exit.map === baseMap && exit.x === x && exit.y === y)) {
+        // El portal que está en la sala del cofre del jefe espera a que lo abran: el que lo pisaba de paso tenía que hacer la
+        // mazmorra de nuevo.
+        if (enSerie(def) && ctx && ctx.index.mech.chests.some((chest) => chest.contenido === "trofeo" && !ctx.state.openedChests.has(coordKey(chest.x, chest.y)))) {
+            require("./story").onBlockedExit(ws.id!, "Todavía no: falta abrir el cofre del jefe.");
+            stayInPlace(ws, user);
+            return true;
+        }
         leaveRun(ws.id!, "Saliste de la mazmorra.");
         return true;
     }
@@ -3144,7 +3901,23 @@ export function handleStep(ws: RuntimeClient, user: RuntimeCharacter, x: number,
     const destination = tileExit && typeof tileExit === "object" ? (tileExit.destinations?.[0] ?? tileExit) : null;
     if (!destination) return false;
     const targetMap = run.maps[Number(destination.map)];
-    if (!targetMap) return true;
+    if (!targetMap) {
+        if (run.historia) require("./story").onBlockedExit(ws.id!);
+        stayInPlace(ws, user);
+        return true;
+    }
+    // Del otro lado hay un bloque con cerradura: sin este control la escalera dejaba al que llega al lado del bloque y la
+    // llave no hacía falta. Con una llave chica se abre al pasar; sin llave no se pasa.
+    const farSide = contextOf(targetMap);
+    const farKey = coordKey(Number(destination.x), Number(destination.y));
+    const lock = farSide?.index.barriers.get(farKey);
+    if (farSide && lock?.tipo === "llave" && !farSide.state.openBarriers.has(farKey)) {
+        useBarrier(ws.id!, user, farSide, lock);
+        if (!farSide.state.openBarriers.has(farKey)) {
+            stayInPlace(ws, user);
+            return true;
+        }
+    }
     const game = getGame();
     const landing = game.getFreeSpace(ws, targetMap, Number(destination.x), Number(destination.y), "dungeon.escalera") ?? destination;
     game.telep(ws, targetMap, landing.x, landing.y, "dungeon.escalera");
@@ -3163,7 +3936,9 @@ export function onDisconnect(user: RuntimeCharacter | undefined) {
 // Al entrar al juego adentro de una corrida: el cartel, la franja de la mazmorra y el minimapa.
 export function sendLoginState(sessionId: EntityId) {
     const user = vars.personajes?.[sessionId] as RuntimeCharacter | undefined;
-    if (user && isDungeonInstanceMap(user.map)) sendState(sessionId);
+    if (!user) return;
+    sendState(sessionId);
+    if ((user as { dead?: boolean }).dead) onPlayerDied(sessionId);
 }
 
 // Salir de la party (o que te echen) te expulsa. Al desconectarse el server también te saca de la party: eso no
@@ -3181,7 +3956,8 @@ export function onLeftParty(sessionId: EntityId) {
 export function resolveLoginLocation(character: { _id?: unknown; map?: number; posX?: number; posY?: number }) {
     const mapId = Number(character.map ?? 0);
     const baseMap = isDungeonBaseMap(mapId) ? mapId : baseMapOf(mapId);
-    if (!baseMap || !isDungeonBaseMap(baseMap)) return null;
+    const isStoryClone = Boolean(baseMap && baseMap !== mapId && loadDefinitions().some((entry) => entry.mapasMundo?.includes(baseMap)));
+    if (!baseMap || (!isDungeonBaseMap(baseMap) && !isStoryClone)) return null;
     const key = character._id ? String(character._id) : null;
     const runId = key ? runByCharacter.get(key) : undefined;
     const run = runId ? runs.get(runId) : undefined;
@@ -3191,6 +3967,10 @@ export function resolveLoginLocation(character: { _id?: unknown; map?: number; p
     }
     const def = loadDefinitions().find((entry) => entry.mapas.includes(baseMap));
     if (key && runId) runByCharacter.delete(key);
+    // Se cortó en medio de la Historia: vuelve a donde estaba en el mundo (y la historia sigue desde su punto guardado).
+    const storyReturn = key ? require("./story").worldReturnOf(key) : null;
+    if (storyReturn && (isStoryClone || def?.historia || !def || runId)) return storyReturn;
+    if (isStoryClone) return { map: 1, x: 50, y: 50 };
     return def ? { map: def.regreso.map, x: def.regreso.x, y: def.regreso.y } : { map: 1, x: 50, y: 50 };
 }
 
@@ -3199,7 +3979,11 @@ export function resolveLoginLocation(character: { _id?: unknown; map?: number; p
 export function onNpcDied(npc: { id?: EntityId; map?: number; templateNpcIndex?: number }): boolean {
     if (!isDungeonInstanceMap(npc.map)) return false;
     const ctx = contextOf(Number(npc.map));
-    if (!ctx) return true;
+    if (!ctx) {
+        // La copia de una ciudad en la Historia no tiene mecánicas de mazmorra.
+        require("./story").onNpcDied(npc);
+        return true;
+    }
     onPairDied(ctx, npc);
     onOrderDied(ctx, npc);
     require("./dungeonHazards").onNpcDied(npc);
@@ -3211,14 +3995,11 @@ export function onNpcDied(npc: { id?: EntityId; map?: number; templateNpcIndex?:
     require("./dungeonMawBosses").onNpcDied(npc);
     require("./dungeonTower").onNpcDied(npc);
     require("./dungeonTowerBosses").onNpcDied(npc);
-    const boss = ctx.run.floatingBoss;
-    if (boss?.npcId === String(npc.id)) {
-        ctx.run.floatingBoss = null;
-        const divide = templateOf(npc).divide;
-        if (divide && !boss.split) splitFloatingBoss(ctx, npc, divide);
-    } else if (templateOf(npc).divide && !templateOf(npc).flota) {
-        splitOnDeath(ctx, npc, templateOf(npc).divide!);
-    }
+    require("./dungeonAsh").onNpcDied(npc);
+    require("./storyBosses").onNpcDied(npc);
+    if (ctx.run.historia) require("./story").onNpcDied(npc);
+    const { divide } = templateOf(npc);
+    if (divide) splitOnDeath(ctx, npc, divide);
     for (const [roomId, roomState] of ctx.state.rooms) {
         if (roomState.locked && roomCreatures(ctx, roomId, npc.id).length === 0) clearRoom(ctx, roomId);
     }
@@ -3257,6 +4038,28 @@ export function _resetForTests() {
 }
 
 module.exports = {
+    posePacket,
+    turnNpc,
+    effectPacket,
+    apagarAntorcha,
+    antorchasApagadas,
+    runInfoOf,
+    startStoryRun,
+    endStoryRun,
+    respawnInRun,
+    spawnStoryNpc,
+    spawnWorldNpc,
+    openEntrancePanel,
+    tellPlayer,
+    sendEntrances,
+    groupSizeOf,
+    waitingGroup,
+    completeFor,
+    lockedReason,
+    onPlayerDied,
+    completeDungeon,
+    raiseToLevel,
+    darPremio,
     loadDefinitions,
     getDefinition,
     getDungeonBaseMaps,
@@ -3277,7 +4080,6 @@ module.exports = {
     isSafeLanding,
     getDashObstacle,
     breakCrystal,
-    onDashImpact,
     getNpcInvulnerableReason,
     getNpcWaterDeniedReason,
     canPassOneWay,
@@ -3318,6 +4120,12 @@ module.exports = {
     openPitAt,
     setBossPit,
     mawDataOf,
+    ashDataOf,
+    coverPit,
+    uncoverPit,
+    setRollingBlocked,
+    burnPlayer,
+    sendToEntrance,
     towerDataOf,
     revealExitsOfRoom,
     despawnRunNpc,

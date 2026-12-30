@@ -1,5 +1,6 @@
 import { WikiSection } from "@/components/wiki/WikiUi";
 import {
+    COMBAT_MUSIC_CREDITS,
     DUNGEON_MUSIC_CREDITS,
     LICENSE_LINKS,
     MENU_MUSIC_CREDITS,
@@ -60,6 +61,9 @@ export default function WikiCreditos() {
             </WikiSection>
             <WikiSection title="Mazmorras">
                 <CreditsTable credits={DUNGEON_MUSIC_CREDITS} />
+            </WikiSection>
+            <WikiSection title="Combates">
+                <CreditsTable credits={COMBAT_MUSIC_CREDITS} />
             </WikiSection>
         </div>
     );

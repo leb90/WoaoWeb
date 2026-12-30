@@ -8,7 +8,7 @@ const portraitImageCache = new Map<string, Promise<HTMLImageElement>>();
 let headsWithFilePromise: Promise<Record<string, HeadWithFile>> | null = null;
 
 function loadHeadsWithFile() {
-    headsWithFilePromise ??= fetch("/init/headswithfile.json?v=3.0").then(
+    headsWithFilePromise ??= fetch("/init/headswithfile.json?v=3.1").then(
         (response) => response.json() as Promise<Record<string, HeadWithFile>>,
     );
     return headsWithFilePromise;

@@ -1,0 +1,283 @@
+{
+ "graficos": {
+  "piso": 44806,
+  "paredes": {
+   "arriba": {
+    "grh": 44822,
+    "ancho": 11,
+    "alto": 3
+   },
+   "abajo": {
+    "grh": 44855,
+    "ancho": 11,
+    "alto": 3
+   },
+   "izquierda": {
+    "grh": 44888,
+    "ancho": 3,
+    "alto": 10
+   },
+   "derecha": {
+    "grh": 44918,
+    "ancho": 3,
+    "alto": 10
+   },
+   "no": {
+    "grh": 44948,
+    "ancho": 6,
+    "alto": 6
+   },
+   "ne": {
+    "grh": 44984,
+    "ancho": 6,
+    "alto": 6
+   },
+   "so": {
+    "grh": 45020,
+    "ancho": 6,
+    "alto": 6
+   },
+   "se": {
+    "grh": 45056,
+    "ancho": 6,
+    "alto": 6
+   }
+  },
+  "pozo": 45092
+ },
+ "piel": {
+  "objetos": {
+   "portal": {
+    "id": 1923,
+    "name": "Portal",
+    "grh": 44415
+   },
+   "portalAtajo": {
+    "id": 1924,
+    "name": "Portal",
+    "grh": 44424
+   },
+   "cofreJefe": {
+    "id": 1925,
+    "name": "Cofre del jefe",
+    "grh": 44302
+   },
+   "cofreJefeAbierto": {
+    "id": 1926,
+    "name": "Cofre del jefe abierto",
+    "grh": 44305
+   },
+   "puerta_abierta": {
+    "id": 1935,
+    "name": "Puerta de los espejos",
+    "grh": 45140
+   },
+   "puerta_cerrada": {
+    "id": 1936,
+    "name": "Puerta de los espejos",
+    "grh": 45141
+   },
+   "lateral_abierta_izquierda": {
+    "id": 1937,
+    "name": "Puerta de los espejos",
+    "grh": 45142
+   },
+   "lateral_abierta_derecha": {
+    "id": 1938,
+    "name": "Puerta de los espejos",
+    "grh": 45143
+   },
+   "lateral_cerrada_izquierda": {
+    "id": 1939,
+    "name": "Puerta de los espejos",
+    "grh": 45144
+   },
+   "lateral_cerrada_derecha": {
+    "id": 1940,
+    "name": "Puerta de los espejos",
+    "grh": 45145
+   },
+   "escaleraBaja": {
+    "id": 1941,
+    "name": "Escalera de los espejos",
+    "grh": 45146
+   },
+   "escaleraSube": {
+    "id": 1942,
+    "name": "Escalera de los espejos",
+    "grh": 45147
+   }
+  },
+  "portal": "portal",
+  "portalAtajo": "portalAtajo",
+  "cofreJefe": {
+   "cerrado": "cofreJefe",
+   "abierto": "cofreJefeAbierto"
+  },
+  "puertas": {
+   "abierta": "puerta_abierta",
+   "sala": "puerta_cerrada",
+   "llave": "puerta_cerrada",
+   "jefe": "puerta_cerrada",
+   "placa": "puerta_cerrada",
+   "tiempo": "puerta_cerrada",
+   "golpe": "puerta_cerrada",
+   "unica": "puerta_cerrada",
+   "bomba": "puerta_cerrada"
+  },
+  "puertasLaterales": {
+   "abierta": {
+    "izquierda": "lateral_abierta_izquierda",
+    "derecha": "lateral_abierta_derecha"
+   },
+   "cerrada": {
+    "izquierda": "lateral_cerrada_izquierda",
+    "derecha": "lateral_cerrada_derecha"
+   },
+   "porTipo": {}
+  },
+  "escaleras": {
+   "baja": "escaleraBaja",
+   "sube": "escaleraSube"
+  }
+ },
+ "criaturas": {
+  "r": 9866
+ },
+ "decorados": {
+  "593": [
+   {
+    "x": 41,
+    "y": 56,
+    "grh": 45811,
+    "bloquea": true
+   },
+   {
+    "x": 41,
+    "y": 63,
+    "grh": 45811,
+    "bloquea": true
+   },
+   {
+    "x": 47,
+    "y": 56,
+    "grh": 45811,
+    "bloquea": true
+   },
+   {
+    "x": 47,
+    "y": 63,
+    "grh": 45811,
+    "bloquea": true
+   },
+   {
+    "x": 53,
+    "y": 56,
+    "grh": 45811,
+    "bloquea": true
+   },
+   {
+    "x": 53,
+    "y": 63,
+    "grh": 45811,
+    "bloquea": true
+   },
+   {
+    "x": 59,
+    "y": 56,
+    "grh": 45811,
+    "bloquea": true
+   },
+   {
+    "x": 59,
+    "y": 63,
+    "grh": 45811,
+    "bloquea": true
+   },
+   {
+    "x": 36,
+    "y": 28,
+    "grh": 45809,
+    "bloquea": true
+   },
+   {
+    "x": 64,
+    "y": 28,
+    "grh": 45809,
+    "bloquea": true
+   },
+   {
+    "x": 36,
+    "y": 50,
+    "grh": 45809,
+    "bloquea": true
+   },
+   {
+    "x": 64,
+    "y": 50,
+    "grh": 45809,
+    "bloquea": true
+   },
+   {
+    "x": 44,
+    "y": 60,
+    "grh": 45838,
+    "bloquea": true
+   },
+   {
+    "x": 56,
+    "y": 60,
+    "grh": 45838,
+    "bloquea": true
+   },
+   {
+    "x": 43,
+    "y": 69,
+    "grh": 45820,
+    "bloquea": true
+   },
+   {
+    "x": 57,
+    "y": 69,
+    "grh": 45820,
+    "bloquea": true
+   },
+   {
+    "x": 39,
+    "y": 55,
+    "grh": 45820,
+    "bloquea": true
+   },
+   {
+    "x": 61,
+    "y": 55,
+    "grh": 45820,
+    "bloquea": true
+   },
+   {
+    "x": 46,
+    "y": 28,
+    "grh": 45820,
+    "bloquea": true
+   },
+   {
+    "x": 54,
+    "y": 28,
+    "grh": 45820,
+    "bloquea": true
+   },
+   {
+    "x": 43,
+    "y": 72,
+    "grh": 45811,
+    "bloquea": true
+   },
+   {
+    "x": 57,
+    "y": 72,
+    "grh": 45811,
+    "bloquea": true
+   }
+  ]
+ }
+}

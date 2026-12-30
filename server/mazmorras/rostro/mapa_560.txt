@@ -1,4 +1,4 @@
-nombre: Santuario del Rostro
+nombre: Santuario de las Máscaras
 musica: 15
 restringir: GM
 origen: 5,3

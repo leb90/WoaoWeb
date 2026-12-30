@@ -105,11 +105,11 @@
     },
     {
         "fecha": "2026-10-28",
-        "titulo": "Mazmorras al estilo Zelda",
+        "titulo": "Mazmorras con llaves, trampas y acertijos",
         "features": [
-            "Ocho mazmorras instanciadas, de la Caverna de las Llaves a la Torre del Águila, con llaves, trampas, acertijos y música propia.",
-            "Objetos de mazmorra: Botas de Carrera, Pluma, Polvo de Fuego, Gancho, Bombas, Arco, Brazalete de Fuerza y Escudo Espejo.",
-            "Jefes como el Cíclope, el Genio de la Botella, el Rostro de Piedra, el Maestro Stalfos y el Águila."
+            "Ocho mazmorras instanciadas, de la Caverna de los Cerrojos a la Torre de la Tormenta, con llaves, trampas, acertijos y música propia.",
+            "Objetos de mazmorra: Botas de Carrera, Pluma, Polvo de Fuego, Gancho, Bombas, Arco, Brazalete del Titán y Escudo Espejo.",
+            "Jefes como el Cíclope, el Genio Cautivo, el Rostro de Piedra, el Capitán Osario y el Águila."
         ]
     },
     {
@@ -167,6 +167,24 @@
         "features": [
             "Al elegir una clase en la creación de personaje se ven sus habilidades más importantes, con un video corto de cada una grabado del juego.",
             "Los videos pasan solos, uno tras otro; con las barras de arriba se va a cualquiera."
+        ]
+    },
+    {
+        "fecha": "2026-12-29",
+        "titulo": "El Reverso: historia, mazmorras y caras nuevas",
+        "features": [
+            "Modo Historia dentro del mismo mundo: \"El Reverso\", en tres actos, con cinemáticas que se pueden saltar.",
+            "Menú de misiones (tecla L): elegís cuáles seguir en pantalla y te dice a cuántos pasos o mapas estás. Las de la historia van en violeta y las comunes en ámbar.",
+            "Ocho entradas de mazmorra en el mundo, cada una con su diseño: completar una destraba la siguiente.",
+            "Las mazmorras y la pelea final se juegan solo o en grupo de 2 a 5, más difícil y con mejor botín. Solo, las criaturas se miden con tu nivel.",
+            "Con la serie completa de mazmorras se llega hasta el nivel 40.",
+            "Gráficos nuevos en las mazmorras: pisos, paredes, criaturas, jefes, cofres y portales.",
+            "Cada jefe tiene su truco: la Tortuga Espinosa solo se lastima por atrás, al Abisal hay que nadarle hasta el farol, las Serpientes Gemelas se tragan bombas y al Ojo Vigía se lo parte al medio.",
+            "Los dungeons clásicos tienen jefes de mundo, con su cartel y una lista que dice dónde están y cuándo vuelven.",
+            "Música de combate, de jefes y de mazmorras. La de las mazmorras se puede bajar pero no silenciar.",
+            "Caras y cuerpos nuevos para las 12 razas: seis caras por género, y la ropa de principiante es distinta en cada raza.",
+            "Desde la lista de personajes podés cambiarle el aspecto a los que ya tenés, gratis y las veces que quieras.",
+            "Arreglos: la pantalla ya no se congela en la pelea con el Machacador, los jefes aturdidos no se despiertan al instante y los cofres no repiten la animación."
         ]
     }
 ]

@@ -9,6 +9,7 @@ import { DEFAULT_SOUND_VOLUMES } from "./soundVolumes";
 
 const FADE_IN_MS = 2500;
 const FADE_OUT_MS = 2000;
+const DUCK_MS = 900;
 // El silencio entre un tema y el siguiente (como en Skyrim, la música no suena todo el tiempo).
 const REST_MIN_MS = 30_000;
 const REST_MAX_MS = 75_000;
@@ -37,7 +38,7 @@ export const WORLD_MUSIC: Record<string, string[]> = {
 export const MENU_MUSIC = {
     // El inicio, la cuenta y la lista de personajes.
     inicio: "/music/menu/inicio.mp3",
-    // La creación de personaje (una tienda de Zelda).
+    // La creación de personaje.
     creacion: "/music/menu/creacion.mp3",
 };
 
@@ -55,6 +56,8 @@ export class MusicPlaylist {
     private current: Howl | null = null;
     private timer: number | null = null;
     private volume = DEFAULT_SOUND_VOLUMES.musica;
+    // Mientras suena la música de combate, esta sigue de fondo sin que se escuche.
+    private ducked = false;
     private options: Required<PlaylistOptions> = { restMs: [REST_MIN_MS, REST_MAX_MS], startDelayMs: ARRIVAL_DELAY_MS };
 
     /** Cambia de lugar. Con la misma clave no hace nada (la música sigue donde iba). */
@@ -75,7 +78,18 @@ export class MusicPlaylist {
 
     setVolume(volume: number) {
         this.volume = Math.max(0, Math.min(1, Number(volume) || 0));
-        this.current?.volume(this.volume);
+        this.current?.volume(this.level());
+    }
+
+    duck(on: boolean) {
+        if (on === this.ducked) return;
+        this.ducked = on;
+        const howl = this.current;
+        howl?.fade(howl.volume(), this.level(), on ? DUCK_MS : FADE_IN_MS);
+    }
+
+    private level() {
+        return this.ducked ? 0 : this.volume;
     }
 
     stop() {
@@ -115,7 +129,7 @@ export class MusicPlaylist {
             const [min, max] = this.options.restMs;
             this.schedule(min + Math.random() * Math.max(0, max - min));
         };
-        howl.once("play", () => howl.fade(0, this.volume, FADE_IN_MS));
+        howl.once("play", () => howl.fade(0, this.level(), FADE_IN_MS));
         howl.once("end", next);
         // Si un archivo no carga, se sigue con el próximo tema en vez de quedar en silencio.
         howl.once("loaderror", next);

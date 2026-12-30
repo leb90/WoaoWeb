@@ -17,6 +17,7 @@ import {
 } from "../lib/name-validation";
 import { useAuthRedirect } from "../hooks/useAuthRedirect";
 import WorldClosedModal from "./WorldClosedModal";
+import StoryIntro from "./story/StoryIntro";
 import type { BodiesDB, GraphicsDB, HeadsDB } from "../types/game";
 import { loadBodiesDB, loadGraphicsDB, loadHeadsDB } from "../utils/gameLoader";
 import {
@@ -124,7 +125,7 @@ export default function CreateCharacterView() {
     const [creatingCharacter, setCreatingCharacter] = useState(false);
     const [newCharacterName, setNewCharacterName] = useState("");
     const [nameAttempted, setNameAttempted] = useState(false);
-    // Sin clase hasta que el jugador elige una: mientras tanto el personaje se ve desnudo, con la cara y el cuerpo de la raza.
+    // Sin clase hasta que el jugador elige una: mientras tanto se ve como va a empezar, con la ropa de principiante de su raza.
     const [selectedClass, setSelectedClass] = useState<CharacterClassKey | null>(null);
     const [selectedRace, setSelectedRace] = useState<RaceKey>(initialRace);
     const [selectedGender, setSelectedGender] = useState<GenderKey>("male");
@@ -169,8 +170,8 @@ export default function CreateCharacterView() {
                       selectedGender,
                       selectedAppearance.bodyId,
                   )
-                : { bodyId: selectedAppearance.bodyId, weaponId: 0, shieldId: 0, helmetId: 0 },
-        [selectedAppearance.bodyId, selectedClass, selectedGender, selectedRace],
+                : { bodyId: selectedAppearance.clothedBodyId, weaponId: 0, shieldId: 0, helmetId: 0 },
+        [selectedAppearance, selectedClass, selectedGender, selectedRace],
     );
     const hasRenderableBody = useMemo(() => {
         if (!graphicsDB || !bodiesDB) {
@@ -258,6 +259,8 @@ export default function CreateCharacterView() {
         });
     };
 
+    const [createdCharacterId, setCreatedCharacterId] = useState<string | null>(null);
+
     const createCharacter = async () => {
         setNameAttempted(true);
         const trimmedName = newCharacterName.trim();
@@ -292,6 +295,12 @@ export default function CreateCharacterView() {
                     "error" in result ? result.error : "No se pudo crear el personaje",
                 );
             }
+            // La cinemática de la Historia y después, directo al mundo (components/story/StoryIntro.tsx).
+            const created = result.characters?.find((character) => character.name?.toLowerCase() === trimmedName.toLowerCase());
+            if (created) {
+                setCreatedCharacterId(String(created._id));
+                return;
+            }
             router.push("/characters");
             router.refresh();
         } catch (creationError) {
@@ -304,6 +313,8 @@ export default function CreateCharacterView() {
             setCreatingCharacter(false);
         }
     };
+
+    if (createdCharacterId) return <StoryIntro characterId={createdCharacterId} />;
 
     if (session?.worldAccess === false) {
         return (

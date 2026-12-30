@@ -1,4 +1,4 @@
-nombre: Gruta de la Botella (pasajes)
+nombre: Gruta del Genio (pasajes)
 musica: 15
 restringir: GM
 origen: 10,10

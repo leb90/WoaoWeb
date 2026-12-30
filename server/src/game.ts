@@ -83,7 +83,7 @@ const smelting = require("./smelting");
 const mapInstanceManager = require("./mapInstanceManager");
 const balance = require("./balance");
 const environment = require("./environment") as { getTemperatureForMap: (mapId: number) => number };
-const { isWaterGraphic } = require("./waterTiles");
+const { isWaterTileGraphics } = require("./waterTiles");
 const workProfessions = require("./workProfessions");
 const skills = require("./skills");
 const tierSets = require("./tierSets") as typeof import("./tierSets");
@@ -755,6 +755,7 @@ function getInventoryItem(user: GameCharacter, slot: number | string | undefined
     return user.inv[String(slot)] ?? null;
 }
 
+const raceLooks = require("./raceLooks") as typeof import("./raceLooks");
 const itemKinds = require("./itemKinds") as {
     isHelmetObject: (obj: DataObject | null | undefined) => boolean;
     getEquipObjectType: (obj: DataObject | null | undefined) => number;
@@ -1111,9 +1112,9 @@ function rebuildEquippedInventoryState(user: GameCharacter): void {
 
         if (equipType == vars.objType.armaduras) {
             if (bodyHidden) {
-                user.idLastBody = obj.anim;
+                user.idLastBody = raceLooks.clothedBody(user, obj);
             } else {
-                user.idBody = obj.anim;
+                user.idBody = raceLooks.clothedBody(user, obj);
             }
             user.idItemBody = idPos;
         } else if (equipType == vars.objType.armas) {
@@ -3023,6 +3024,7 @@ const MAP_LEVEL_FALLBACK_POS_X = 54;
 const MAP_LEVEL_FALLBACK_POS_Y = 59;
 
 // Al dejar de ser newbie (nivel 13) el personaje sale de la zona de principiantes y aparece en Nix.
+const HOME_NEWBIE_MAP_ID = 37;
 const NEWBIE_GRADUATION_MAP_ID = 34;
 const NEWBIE_GRADUATION_POS_X = 50;
 const NEWBIE_GRADUATION_POS_Y = 50;
@@ -3039,7 +3041,9 @@ function canSendNewbieGraduateToNix(user: GameCharacter): boolean {
         user.hungerGames ||
         user.bloodCastle ||
         user.rankedArena ||
-        require("./dungeons").isDungeonInstanceMap(user.map)
+        require("./dungeons").isDungeonInstanceMap(user.map) ||
+        // Si sigue la Historia, queda en la ciudad donde está (de la zona de principiantes sale igual).
+        (Number(user.map) !== HOME_NEWBIE_MAP_ID && require("./story").siguiendo(user))
     );
 }
 
@@ -3980,7 +3984,9 @@ function distribuirExpNpcEscalada(idUser: EntityId, npc: GameNpc, exp: number) {
     }
 
     const recipients = getPartyRewardRecipients(idUser, npc);
-    const eligibleRecipients = recipients.filter((recipient) => recipient.level < balance.MAX_EXP_LEVEL);
+    // Con las mazmorras se sube hasta 10 niveles menos que el máximo (dungeonSerie.ts); el resto se hace en el mundo.
+    const topLevel = require("./dungeons").isDungeonInstanceMap(npc.map) ? require("./dungeonSerie").NIVEL_TOPE : balance.MAX_EXP_LEVEL;
+    const eligibleRecipients = recipients.filter((recipient) => recipient.level < topLevel);
 
     if (!eligibleRecipients.length) {
         return;
@@ -5893,8 +5899,6 @@ function Game(this: GameApi) {
         delete getFloorItemsRegistry()[getFloorItemRegistryKey(idMap, pos)];
     };
 
-    const isPlayerWaterGraphic = (graphicLayer1: number) => isWaterGraphic(graphicLayer1);
-
     const hasLegalOccupancy = (
         x: number,
         y: number,
@@ -5911,7 +5915,7 @@ function Game(this: GameApi) {
         const tile = vars.mapa[idMapa]?.[y]?.[x];
         const graphicLayer1 = tile?.graphics?.[1] ?? 0;
         const graphicLayer2 = tile?.graphics?.[2] ?? 0;
-        const isWaterTile = isPlayerWaterGraphic(graphicLayer1) && !graphicLayer2;
+        const isWaterTile = isWaterTileGraphics(graphicLayer1, graphicLayer2);
 
         if (aguaValida) {
             return isWaterTile && !tile?.blocked && !hasOccupant;
@@ -5941,7 +5945,7 @@ function Game(this: GameApi) {
         }
         const graphicLayer1 = tile?.graphics?.[1] ?? 0;
         const graphicLayer2 = tile?.graphics?.[2] ?? 0;
-        const isWaterTile = isPlayerWaterGraphic(graphicLayer1) && !graphicLayer2;
+        const isWaterTile = isWaterTileGraphics(graphicLayer1, graphicLayer2);
 
         if (aguaValida && tierraInvalida) {
             return !hasOccupant && isWaterTile && !tile?.blocked;
@@ -5967,7 +5971,7 @@ function Game(this: GameApi) {
         }
         const graphicLayer1 = tile?.graphics?.[1] ?? 0;
         const graphicLayer2 = tile?.graphics?.[2] ?? 0;
-        const isWaterTile = isPlayerWaterGraphic(graphicLayer1) && !graphicLayer2;
+        const isWaterTile = isWaterTileGraphics(graphicLayer1, graphicLayer2);
 
         if (aguaValida && tierraInvalida) {
             return !hasOccupant && isWaterTile && !tile?.blocked;
@@ -5996,7 +6000,7 @@ function Game(this: GameApi) {
         const tile = vars.mapa[idMapa]?.[y]?.[x];
         const graphicLayer1 = tile?.graphics?.[1] ?? 0;
         const graphicLayer2 = tile?.graphics?.[2] ?? 0;
-        const isWaterTile = isPlayerWaterGraphic(graphicLayer1) && !graphicLayer2;
+        const isWaterTile = isWaterTileGraphics(graphicLayer1, graphicLayer2);
         const allowBlockedTile = movement !== 3;
 
         if (aguaValida && tierraInvalida) {
@@ -6099,7 +6103,7 @@ function Game(this: GameApi) {
         const graphicLayer1 = vars.mapa[idMap]?.[pos.y]?.[pos.x]?.graphics?.[1] ?? 0;
         const graphicLayer2 = vars.mapa[idMap]?.[pos.y]?.[pos.x]?.graphics?.[2] ?? 0;
 
-        if (isPlayerWaterGraphic(graphicLayer1) && !graphicLayer2) {
+        if (isWaterTileGraphics(graphicLayer1, graphicLayer2)) {
             return true;
         } else {
             return false;
@@ -8996,6 +9000,10 @@ function Game(this: GameApi) {
     this.bodyNaked = function (idUser: EntityId): number {
         try {
             const user = vars.personajes[idUser];
+            // Las caras nuevas llevan los cuerpos nuevos de su raza.
+            const newBody = raceLooks.nakedBodyOfHead(raceLooks.ownHead(user));
+            if (newBody !== null) return newBody;
+
             const isFemale = user.idGenero == vars.genero.mujer;
             const nakedBodiesByRace: Record<number, { male: number; female: number }> =
                 {
@@ -9067,7 +9075,8 @@ function Game(this: GameApi) {
             const arena = require("./arena");
             const useAutomaticDeathFlow =
                 require("./factionWars").shouldUseWarDeathFlow(String(idUser)) ||
-                arena.isArenaCharacter(user) || Boolean(user.rankedMatchId);
+                arena.isArenaCharacter(user) || Boolean(user.rankedMatchId) ||
+                require("./dungeons").isDungeonInstanceMap(user.map);
             require("./summonRoom").scheduleDeadUserExit(idUser);
             require("./playerTrade").onUserLeft(String(idUser));
             user.deadWorldActive = false;
@@ -9125,7 +9134,7 @@ function Game(this: GameApi) {
                 syncCharacterVisibilityForOthers(idUser);
             }
 
-            if (!wasAlreadyDead) {
+            if (!wasAlreadyDead && !require("./story").onPlayerDied(String(idUser)) && !require("./dungeons").onPlayerDied(String(idUser))) {
                 announceClanMemberDeath(user);
             }
 
@@ -9710,6 +9719,8 @@ function Game(this: GameApi) {
                 );
                 emitCharacterFxToUserArea(idUser, LEVEL_UP_FX_ID);
                 emitCharacterSoundToUserArea(idUser, vars.arSounds.SND_NIVEL);
+                // Con el nivel nuevo se puede abrir la puerta de la mazmorra que sigue.
+                require("./dungeonEntrances").avisar(idUser);
                 const graduatedFromNewbie = wasNewbie && !isNewbieCharacter(user);
                 if (
                     !graduatedFromNewbie ||
@@ -11975,6 +11986,11 @@ function Game(this: GameApi) {
                 return;
             }
 
+            // En la Historia y en las mazmorras de la serie no se pierde nada al morir.
+            if (require("./dungeons").isDungeonInstanceMap(user.map)) {
+                return;
+            }
+
             if (getFactionWars().shouldPreventItemDrop(idUser)) {
                 return;
             }
@@ -12861,6 +12877,9 @@ function Game(this: GameApi) {
             if (dmg < 0) {
                 dmg = 0;
             }
+
+            // Lo que sacó de verdad: el último golpe no cuenta de más.
+            require("./worldBosses").anotar(npc, idUser, Math.min(dmg, Math.max(0, npc.hp + dmg)));
 
             if (npc.maxHp <= 0 || npc.exp <= 0) {
                 return;

@@ -65,6 +65,28 @@ const MAP_ASSET_VERSIONS: Partial<Record<number, string>> = {
     // Mazmorra de prueba de Nix, con los arreglos de Ezequiel del 31/10.
     590: "2",
     591: "2",
+    // Las mazmorras con sus gráficos nuevos.
+    510: "2",
+    511: "2",
+    520: "2",
+    521: "2",
+    522: "3",
+    530: "2",
+    531: "2",
+    532: "2",
+    550: "2",
+    551: "2",
+    552: "2",
+    560: "2",
+    561: "2",
+    562: "2",
+    570: "2",
+    571: "2",
+    572: "2",
+    580: "2",
+    581: "2",
+    582: "2",
+    583: "2",
 };
 
 function cloneMapData(mapData: MapData): MapData {
@@ -563,8 +585,8 @@ export async function loadGraphicsDB(): Promise<GraphicsDB> {
     try {
         const optimizedGraphicsDb =
             await fetchJsonWithFallback<CompactGraphicsDB>(
-                "/init/graficos_optimized.json?v=3.48",
-                "/init/graficos_optimized.json?v=3.48",
+                "/init/graficos_optimized.json?v=3.54",
+                "/init/graficos_optimized.json?v=3.54",
                 "optimized graphics database",
                 { preferLocal: PREFER_LOCAL_GRAPHICS },
             );
@@ -598,8 +620,8 @@ export async function loadGraphicsDB(): Promise<GraphicsDB> {
 export async function loadObjectsDB(): Promise<ObjectsDB> {
     try {
         return await fetchJsonWithFallback<ObjectsDB>(
-            "/init/objs.json?v=3.20",
-            "/init/objs.json?v=3.20",
+            "/init/objs.json?v=3.23",
+            "/init/objs.json?v=3.23",
             "objects database",
         );
     } catch (error) {
@@ -862,8 +884,8 @@ export function getTileAt(
 export async function loadNPCsDB(): Promise<NPCsDB> {
     try {
         return await fetchJsonWithFallback<NPCsDB>(
-            "/init/npcs_optimized.json?v=3.11",
-            "/init/npcs_optimized.json?v=3.11",
+            "/init/npcs_optimized.json?v=3.14",
+            "/init/npcs_optimized.json?v=3.14",
             "NPCs database",
             { preferLocal: PREFER_LOCAL_NPCS },
         );
@@ -879,8 +901,8 @@ export async function loadNPCsDB(): Promise<NPCsDB> {
 export async function loadBodiesDB(): Promise<BodiesDB> {
     try {
         return await fetchJsonWithFallback<BodiesDB>(
-            "/init/bodies.json?v=3.31",
-            "/init/bodies.json?v=3.31",
+            "/init/bodies.json?v=3.35",
+            "/init/bodies.json?v=3.35",
             "Bodies database",
             { preferLocal: PREFER_LOCAL_BODIES },
         );
@@ -896,8 +918,8 @@ export async function loadBodiesDB(): Promise<BodiesDB> {
 export async function loadHeadsDB(): Promise<HeadsDB> {
     try {
         return await fetchJsonWithFallback<HeadsDB>(
-            "/init/heads.json?v=3.0",
-            "/init/heads.json?v=3.0",
+            "/init/heads.json?v=3.1",
+            "/init/heads.json?v=3.1",
             "Heads database",
         );
     } catch (error) {

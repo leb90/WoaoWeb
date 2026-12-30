@@ -1,0 +1,398 @@
+{
+ "graficos": {
+  "piso": 56056,
+  "paredes": {
+   "arriba": {
+    "grh": 56072,
+    "ancho": 11,
+    "alto": 3
+   },
+   "abajo": {
+    "grh": 56105,
+    "ancho": 11,
+    "alto": 3
+   },
+   "izquierda": {
+    "grh": 56138,
+    "ancho": 3,
+    "alto": 10
+   },
+   "derecha": {
+    "grh": 56168,
+    "ancho": 3,
+    "alto": 10
+   },
+   "no": {
+    "grh": 56198,
+    "ancho": 6,
+    "alto": 6
+   },
+   "ne": {
+    "grh": 56234,
+    "ancho": 6,
+    "alto": 6
+   },
+   "so": {
+    "grh": 56270,
+    "ancho": 6,
+    "alto": 6
+   },
+   "se": {
+    "grh": 56306,
+    "ancho": 6,
+    "alto": 6
+   }
+  },
+  "pozo": 45490,
+  "muro": 56342,
+  "agua": 43857,
+  "aguaOrilla": 43969,
+  "aguaBaja": 56454,
+  "aguaBajaOrilla": 56680,
+  "aguaHondaOrilla": 56919
+ },
+ "piel": {
+  "objetos": {
+   "portal": {
+    "id": 1923,
+    "name": "Portal",
+    "grh": 44415
+   },
+   "portalAtajo": {
+    "id": 1924,
+    "name": "Portal",
+    "grh": 44424
+   },
+   "cofreJefe": {
+    "id": 1925,
+    "name": "Cofre del jefe",
+    "grh": 44302
+   },
+   "cofreJefeAbierto": {
+    "id": 1926,
+    "name": "Cofre del jefe abierto",
+    "grh": 44305
+   },
+   "puerta_abierta": {
+    "id": 2242,
+    "name": "Puerta de la gruta",
+    "grh": 56470
+   },
+   "puerta_cerrada": {
+    "id": 2243,
+    "name": "Puerta de la gruta",
+    "grh": 56471
+   },
+   "puerta_llave": {
+    "id": 2244,
+    "name": "Puerta de la gruta",
+    "grh": 56472
+   },
+   "puerta_jefe": {
+    "id": 2245,
+    "name": "Puerta de la gruta",
+    "grh": 56473
+   },
+   "puerta_reja": {
+    "id": 2246,
+    "name": "Puerta de la gruta",
+    "grh": 56474
+   },
+   "puerta_unica": {
+    "id": 2247,
+    "name": "Puerta de la gruta",
+    "grh": 56475
+   },
+   "lateral_abierta_izquierda": {
+    "id": 2248,
+    "name": "Puerta de la gruta",
+    "grh": 56476
+   },
+   "lateral_abierta_derecha": {
+    "id": 2249,
+    "name": "Puerta de la gruta",
+    "grh": 56477
+   },
+   "lateral_cerrada_izquierda": {
+    "id": 2250,
+    "name": "Puerta de la gruta",
+    "grh": 56478
+   },
+   "lateral_cerrada_derecha": {
+    "id": 2251,
+    "name": "Puerta de la gruta",
+    "grh": 56479
+   },
+   "lateral_llave_izquierda": {
+    "id": 2252,
+    "name": "Puerta de la gruta",
+    "grh": 56480
+   },
+   "lateral_llave_derecha": {
+    "id": 2253,
+    "name": "Puerta de la gruta",
+    "grh": 56481
+   },
+   "lateral_jefe_izquierda": {
+    "id": 2254,
+    "name": "Puerta de la gruta",
+    "grh": 56482
+   },
+   "lateral_jefe_derecha": {
+    "id": 2255,
+    "name": "Puerta de la gruta",
+    "grh": 56483
+   },
+   "lateral_reja_izquierda": {
+    "id": 2256,
+    "name": "Puerta de la gruta",
+    "grh": 56484
+   },
+   "lateral_reja_derecha": {
+    "id": 2257,
+    "name": "Puerta de la gruta",
+    "grh": 56485
+   },
+   "lateral_unica_izquierda": {
+    "id": 2258,
+    "name": "Puerta de la gruta",
+    "grh": 56486
+   },
+   "lateral_unica_derecha": {
+    "id": 2259,
+    "name": "Puerta de la gruta",
+    "grh": 56487
+   },
+   "escaleraBaja": {
+    "id": 1951,
+    "name": "Escalera de la gruta",
+    "grh": 45794
+   },
+   "escaleraSube": {
+    "id": 1952,
+    "name": "Escalera de la gruta",
+    "grh": 45795
+   }
+  },
+  "portal": "portal",
+  "portalAtajo": "portalAtajo",
+  "cofreJefe": {
+   "cerrado": "cofreJefe",
+   "abierto": "cofreJefeAbierto"
+  },
+  "puertas": {
+   "abierta": "puerta_abierta",
+   "sala": "puerta_cerrada",
+   "llave": "puerta_llave",
+   "jefe": "puerta_jefe",
+   "placa": "puerta_reja",
+   "tiempo": "puerta_reja",
+   "golpe": "puerta_reja",
+   "unica": "puerta_unica",
+   "bomba": "puerta_reja"
+  },
+  "puertasLaterales": {
+   "abierta": {
+    "izquierda": "lateral_abierta_izquierda",
+    "derecha": "lateral_abierta_derecha"
+   },
+   "cerrada": {
+    "izquierda": "lateral_cerrada_izquierda",
+    "derecha": "lateral_cerrada_derecha"
+   },
+   "porTipo": {
+    "llave": {
+     "izquierda": "lateral_llave_izquierda",
+     "derecha": "lateral_llave_derecha"
+    },
+    "jefe": {
+     "izquierda": "lateral_jefe_izquierda",
+     "derecha": "lateral_jefe_derecha"
+    },
+    "placa": {
+     "izquierda": "lateral_reja_izquierda",
+     "derecha": "lateral_reja_derecha"
+    },
+    "tiempo": {
+     "izquierda": "lateral_reja_izquierda",
+     "derecha": "lateral_reja_derecha"
+    },
+    "golpe": {
+     "izquierda": "lateral_reja_izquierda",
+     "derecha": "lateral_reja_derecha"
+    },
+    "unica": {
+     "izquierda": "lateral_unica_izquierda",
+     "derecha": "lateral_unica_derecha"
+    },
+    "bomba": {
+     "izquierda": "lateral_reja_izquierda",
+     "derecha": "lateral_reja_derecha"
+    }
+   }
+  },
+  "escaleras": {
+   "baja": "escaleraBaja",
+   "sube": "escaleraSube"
+  }
+ },
+ "adornos": {
+  "grh": [
+   56966,
+   56967,
+   56968,
+   56969,
+   56970,
+   56971,
+   56972,
+   56973
+  ],
+  "cada": 24
+ },
+ "bloquesBajos": {
+  "510": [
+   [
+    45,
+    31,
+    55,
+    35
+   ]
+  ]
+ },
+ "siempreVisibles": [
+  "1"
+ ],
+ "portales": [
+  "2"
+ ],
+ "oro": 120,
+ "oroGrande": 300,
+ "losas": {
+  "510": [
+   "La que guarda el agua da vueltas y no mira para atrás. Saltá cuando venga, y pegale cuando se va.",
+   "El que mira el fondo, ve al fondo mirarlo.",
+   "Dos conchas, dos pesos: una piedra y tu pie.",
+   "Con las patas de otro se nada mejor que con las propias.",
+   "Seca tu miedo antes de abrir. Abajo no hay dónde apoyarlo."
+  ]
+ },
+ "criaturas": {
+  "e": 9880,
+  "m": 9881,
+  "p": 9882,
+  "c": 9883,
+  "t": 9884,
+  "z": 9885,
+  "q": 9879
+ },
+ "plantillas": {
+  "9880": {
+   "base": 9835,
+   "drop": [],
+   "spells": [],
+   "attackable": 1,
+   "hostile": 1,
+   "name": "Esqueleto de la gruta",
+   "idBody": 586,
+   "hp": 260,
+   "maxHp": 260,
+   "minHit": 14,
+   "maxHit": 24,
+   "exp": 320,
+   "gold": 18,
+   "def": 2,
+   "poderAtaque": 60,
+   "poderEvasion": 20
+  },
+  "9881": {
+   "base": 566,
+   "drop": [],
+   "spells": [],
+   "attackable": 1,
+   "hostile": 1,
+   "name": "Murciélago de la gruta",
+   "idBody": 590,
+   "hp": 100,
+   "maxHp": 100,
+   "minHit": 7,
+   "maxHit": 13,
+   "exp": 140,
+   "gold": 6,
+   "def": 0,
+   "poderAtaque": 50,
+   "poderEvasion": 30
+  },
+  "9882": {
+   "base": 9843,
+   "drop": [],
+   "spells": [],
+   "attackable": 1,
+   "hostile": 1,
+   "name": "Pulga de agua",
+   "idBody": 832,
+   "hp": 130,
+   "maxHp": 130,
+   "minHit": 8,
+   "maxHit": 14,
+   "exp": 190,
+   "gold": 8,
+   "pulga": true,
+   "poderAtaque": 60
+  },
+  "9883": {
+   "base": 9844,
+   "drop": [],
+   "spells": [],
+   "attackable": 1,
+   "hostile": 1,
+   "name": "Calamar",
+   "idBody": 834,
+   "hp": 150,
+   "maxHp": 150,
+   "minHit": 10,
+   "maxHit": 16,
+   "exp": 210,
+   "gold": 8,
+   "poderAtaque": 60
+  },
+  "9884": {
+   "base": 9837,
+   "drop": [],
+   "spells": [],
+   "attackable": 1,
+   "hostile": 1,
+   "name": "Tortuga Espinosa",
+   "idBody": 836,
+   "hp": 2600,
+   "maxHp": 2600,
+   "minHit": 1,
+   "maxHit": 1,
+   "exp": 5200,
+   "gold": 250,
+   "def": 0,
+   "poderEvasion": 0,
+   "movement": 1,
+   "historiaJefe": "tortuga",
+   "minijefe": true,
+   "desc": "Da vueltas a la sala sin parar. El caparazón rebota todo: por atrás es otra cosa."
+  },
+  "9885": {
+   "base": 9836,
+   "drop": [],
+   "spells": [],
+   "attackable": 1,
+   "hostile": 1,
+   "name": "Ahogado",
+   "idBody": 588,
+   "hp": 320,
+   "maxHp": 320,
+   "minHit": 18,
+   "maxHit": 30,
+   "exp": 400,
+   "gold": 20,
+   "def": 2,
+   "poderAtaque": 60,
+   "poderEvasion": 10
+  }
+ }
+}

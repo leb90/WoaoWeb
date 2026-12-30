@@ -1,4 +1,4 @@
-// Trampas con movimiento propio de la Cueva de la Cola (docs/mazmorras/03-CUEVA_DE_LA_COLA.md, sección 7). Las marca la
+// Trampas con movimiento propio de la Madriguera del Ciempiés (docs/mazmorras/03-CUEVA_DE_LA_COLA.md, sección 7). Las marca la
 // plantilla de la criatura en npcs.json y las mueve este módulo, no la IA (npc.customMotion):
 // - chispa: no se mata; da vueltas alrededor del pilar o del cofre que tiene al lado (las 8 baldosas que lo rodean)
 //   y quema al tocar, sin empujar (empujando por su anillo, te volvía a alcanzar en cadena). Si no tiene nada al lado,
@@ -8,7 +8,7 @@
 // - rodillo: el minijefe (Ogro del Rodillo) empuja una columna de púas que cruza la sala de punta a punta; al llegar,
 //   salta al otro lado y la empuja de vuelta. No lastima al que está en el aire (la Pluma);
 // - empuja: el golpe de la criatura corre al jugador unas baldosas (y lo puede tirar a un pozo);
-// - imitador (Roca de la Tortuga y Gruta de la Botella): copia cada paso del jugador de su sala, al revés (como el
+// - imitador (Montaña de Ceniza y Gruta del Genio): copia cada paso del jugador de su sala, al revés (como el
 //   Masked Mimic de Link's Awakening, 19_masked_mimic.asm), le pega si queda al lado y se cubre de frente.
 import type { EntityId, RuntimeCharacter } from "./types/runtime";
 
@@ -216,7 +216,7 @@ export function onPlayerStep(user: RuntimeCharacter, dx: number, dy: number) {
             // Contra una pared se queda, pero igual mira hacia donde quería ir (así deja la espalda o el costado).
             const dir = vars.direcciones;
             npc.heading = -dx > 0 ? dir.right : -dx < 0 ? dir.left : -dy > 0 ? dir.down : dir.up;
-            getNpcs().npcToArea(npc.id, npc.heading);
+            dungeons.turnNpc(npc);
         }
         for (const offset of DIRS) {
             const target = playerAt(mapId, npc.pos.x + offset.x, npc.pos.y + offset.y);
@@ -225,7 +225,7 @@ export function onPlayerStep(user: RuntimeCharacter, dx: number, dy: number) {
     }
 }
 
-// --- Escarabajo que retrocede (el Hardhat Beetle de la Gruta de la Botella) ---
+// --- Escarabajo que retrocede (el Hardhat Beetle de la Gruta del Genio) ---
 
 // Un golpe lo tira hasta BEETLE_KNOCKBACK_TILES baldosas lejos del que le pegó (como en Zelda) y lo deja quieto un
 // momento, para encadenar otro golpe antes de que vuelva; si pasa por un pozo o la lava, cae. No recibe daño.
@@ -247,6 +247,7 @@ export function strikeBeetle(npc: any, attacker: RuntimeCharacter) {
         }
     }
     npc.paralizado = 1;
+    npc.cooldownParalizado = Date.now();
     npc.wanderPauseUntil = Date.now() + BEETLE_STUN_MS;
     setTimeout(() => {
         if (vars.npcs?.[npc.id] === npc) npc.paralizado = 0;
@@ -414,6 +415,7 @@ function stepRoller(roller: Roller, now: number) {
         // Sale al lado del ogro, después de una pausa.
         roller.col = start - roller.dir;
         roller.nextAt = now + ROLLER_PAUSE_MS;
+        dungeons.posePacket(npc, "ogroEmpuja", ROLLER_PAUSE_MS + 600);
         dungeons.playDungeonSound(roller.mapId, npc.pos, "aplastador");
         return;
     }
@@ -422,7 +424,10 @@ function stepRoller(roller: Roller, now: number) {
         // Llegó a la otra punta: el ogro salta detrás del rodillo y lo empuja de vuelta.
         clearRoller(roller);
         const landing = { x: end, y: npc.pos.y };
-        if (!vars.mapData[roller.mapId]?.[landing.y]?.[landing.x]?.id && isOpenFloor(roller.mapId, landing.x, landing.y)) placeNpc(npc, landing);
+        if (!vars.mapData[roller.mapId]?.[landing.y]?.[landing.x]?.id && isOpenFloor(roller.mapId, landing.x, landing.y)) {
+            placeNpc(npc, landing);
+            dungeons.posePacket(npc, "ogroSalta", ROLLER_PAUSE_MS);
+        }
         roller.dir = roller.dir === 1 ? -1 : 1;
         roller.nextAt = now + ROLLER_PAUSE_MS;
         return;

@@ -31,6 +31,7 @@ import {
 } from "./equipmentStorage";
 
 const game = require("./game");
+const raceLooks = require("./raceLooks") as typeof import("./raceLooks");
 const itemKinds = require("./itemKinds") as {
     isHelmetObject: (obj: DataObject | null | undefined) => boolean;
     getEquipObjectType: (obj: DataObject | null | undefined) => number;
@@ -2023,6 +2024,7 @@ function processUserMovement(ws: RuntimeClient, heading: number, moveId: number,
 
     // Mazmorras: mientras carga, corre o salta (dungeonMotion.ts) el movimiento lo maneja el server.
     if (require("./dungeonMotion").isMoving(user)) {
+        require("./dungeonAsh").steer(user, heading);
         return;
     }
 
@@ -2224,6 +2226,8 @@ function processUserMovement(ws: RuntimeClient, heading: number, moveId: number,
     require("./tileEvents").onWalk(String(ws.id));
     if (inDungeon) {
         dungeons.afterStep(ws, user);
+    } else {
+        require("./dungeonEntrances").alPisar(ws, user);
     }
 
     syncSafeZoneState(ws, user);
@@ -2453,6 +2457,8 @@ function changeHeading(ws: RuntimeClient) {
         }
 
         user.heading = heading;
+        // Montaña de Ceniza: las flechas del que guía una roca la mueven a ella.
+        require("./dungeonAsh").steer(user, heading);
 
         game.loopArea(ws, function (this: unknown, target: RuntimeCharacter | RuntimeNpc) {
             if (!target.isNpc && target.id != clientId && canRenderCharacter(target.id, user)) {
@@ -2510,7 +2516,7 @@ function eventClick(ws: RuntimeClient) {
         }
 
         if (targetMap === user.map) {
-            if (dungeons.handleMapClick(ws, user, x, y)) {
+            if (dungeons.handleMapClick(ws, user, x, y) || require("./dungeonEntrances").alClic(ws, user, x, y)) {
                 return;
             }
 
@@ -3289,7 +3295,7 @@ async function equiparItem(ws: RuntimeClient) {
 
         switch (equipType) {
             case vars.objType.armaduras: {
-                const body = isUnequipping ? game.bodyNaked(ws.id) : equippedAnimation;
+                const body = isUnequipping ? game.bodyNaked(ws.id) : raceLooks.clothedBody(user, item);
                 // Navegando o montado se ve el barco o la montura: la ropa nueva queda guardada para cuando baje.
                 const bodyHidden = Boolean(user.navegando || user.mounted);
                 if (bodyHidden) {
@@ -3493,6 +3499,7 @@ const UI_PANEL_COMMANDS = new Set([
     "/tienda",
     "/tiendacomprar",
     "/mazmorra",
+    "/historia",
     // Panel /online de los GM (gmOnline.ts).
     "/onlinever",
     "/onlinedejar",

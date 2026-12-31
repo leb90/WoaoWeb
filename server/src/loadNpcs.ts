@@ -155,6 +155,9 @@ class LoadNpcs {
             tmpNPC.pos.x = respawnPos.posNewX;
             tmpNPC.pos.y = respawnPos.posNewY;
         }
+        tmpNPC.pos = require("./dungeonEntrances").lugarParaNacer(Number(mapNum), tmpNPC.pos, (pos: { x: number; y: number }) =>
+            game.validPosRespawnNpc(pos, mapNum, Boolean(tmpNPC.aguaValida), Boolean(tmpNPC.tierraInvalida)),
+        );
 
         const clan = vars.clanNpc[tmpNPC.npcType];
 

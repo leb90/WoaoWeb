@@ -273,7 +273,7 @@ const marcaDePuerta = (id: string): Marca | null => {
 };
 
 function objetivoDe(clave: string, estado: EstadoHistoria, paso: Paso, user: Usuario): string {
-    if (paso.tipo === "jefe" && paso.lugar === FINAL && !enHistoria(user) && getDungeons().runInfoOf(user)?.dungeonId !== FINAL) return `${paso.objetivo}: entrá por la fuente de Nix, solo o con tu grupo`;
+    if (paso.tipo === "jefe" && paso.lugar === FINAL && !enHistoria(user) && getDungeons().runInfoOf(user)?.dungeonId !== FINAL) return `${paso.objetivo}: entrá por la Fuente Seca, en ${puertaDe(FINAL)?.donde ?? "Nix"}, solo o con tu grupo`;
     if (paso.tipo !== "mazmorra") return paso.objetivo;
     const def = getDungeons().getDefinition(paso.mazmorra);
     const momento = momentoDe(clave, estado, paso);
@@ -415,7 +415,7 @@ function seguir(sesion: Sesion) {
                     sesion.avanza = false;
                     volverAlMundo(sesion, undefined, puerta ? { map: puerta.map, x: puerta.x, y: puerta.y + 2 } : undefined);
                     getDungeons().sendEntrances(sesion.sessionId);
-                    return [{ tipo: "aviso", texto: "La fuente de Nix quedó abierta para vos. Armá una party de 2 a 5 con otros que hayan llegado hasta acá y entren juntos." }];
+                    return [{ tipo: "aviso", texto: "La Fuente Seca quedó abierta para vos: es esta puerta, en el sudeste de Nix, atrás de los portales. Armá una party de 2 a 5 con otros que hayan llegado hasta acá y entren juntos." }];
                 });
             }
             case "fin":

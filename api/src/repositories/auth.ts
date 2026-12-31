@@ -20,6 +20,7 @@ import {
     type RaceKey,
 } from "../lib/characterCreation";
 import { sendPasswordResetEmail } from "../lib/email";
+import { NAKED_BODIES, STARTER_CLOTHES } from "../lib/oldLooks";
 import { hashPassword, verifyPassword } from "../lib/passwords";
 import { hasWorldAccess, WORLD_CLOSED_MESSAGE } from "../lib/worldAccess";
 import {
@@ -1053,14 +1054,6 @@ export async function getPublicSessionByToken(
 
     return toPublicSession(account, characters, session.selected_character_id);
 }
-
-// Las ropas de principiante: con ellas puestas se ve el segundo cuerpo de la raza (server/src/raceLooks.ts).
-const STARTER_CLOTHES = [45, 463, 464, 465, 466, 736, 737];
-// Los cuerpos sin ropa: los de antes y los de las caras nuevas (750 a 797).
-const NAKED_BODIES = [
-    0, 21, 32, 39, 40, 53, 60, 178, 212, 215, 217, 486, 488, 526, 527, 528, 529, 530, 531,
-    ...Array.from({ length: 48 }, (_, index) => 750 + index),
-];
 
 /** Cambia la cara de un personaje por otra de su raza y su género; el cuerpo va con la cara. */
 export async function changeCharacterLookForSession(

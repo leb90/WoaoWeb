@@ -12,8 +12,6 @@ const funct = require("./functions");
 const vars = require("./vars");
 const game = require("./game");
 
-// Cuerpos "desnudos" de elfo y gnomo heredados del AO original que en este juego son otros gráficos.
-const LEGACY_WRONG_NAKED_BODIES = new Set([210, 259, 222, 260]);
 const itemRarity = require("./itemRarity") as typeof import("./itemRarity");
 const raceLooks = require("./raceLooks") as typeof import("./raceLooks");
 const itemKinds = require("./itemKinds") as {
@@ -90,6 +88,14 @@ function resolveEquipmentStorageSlot(item: InventoryItem) {
     );
 }
 
+// Un personaje guardado con la cara de antes toma la nueva de su raza (y con ella, el cuerpo). La API ya pasó a todos al
+// publicarse (dataMigrations.ts): esto es para el que estaba jugando en ese momento y se guardó después.
+function updateOldHeads(character: StoredCharacter): void {
+    const female = Number(character.idGenero) === vars.genero.mujer;
+    character.idHead = raceLooks.updatedHead(Number(character.idHead ?? 0), Number(character.idRaza), female);
+    character.idLastHead = raceLooks.updatedHead(Number(character.idLastHead ?? 0), Number(character.idRaza), female);
+}
+
 function hydrateEquipmentState(character: StoredCharacter): void {
     character.idItemWeapon = 0;
     character.idItemBody = 0;
@@ -116,6 +122,8 @@ function hydrateEquipmentState(character: StoredCharacter): void {
         if (equipType === vars.objType.armaduras) {
             if (!character.navegando) {
                 character.idBody = raceLooks.clothedBody(character, object);
+            } else {
+                character.idLastBody = raceLooks.clothedBody(character, object);
             }
             character.idItemBody = Number(idPos);
         } else if (equipType === vars.objType.armas) {
@@ -979,6 +987,7 @@ function Login(this: LoginApi) {
                     resolveEquipmentStorageSlot,
                 );
                 personaje.inv = normalizedEquipment.inventory;
+                updateOldHeads(personaje);
                 hydrateEquipmentState(personaje);
 
                 (personaje.bankItems ?? []).map((item) => {
@@ -1056,13 +1065,16 @@ function Login(this: LoginApi) {
                 require("./skills").ensureSkills(personaje);
                 vars.personajes[ws.id] = personaje;
 
-                // Sin cuerpo, o desnudo con uno de los cuerpos viejos de elfo/gnomo que en este juego son
-                // otros gráficos (el 260 es el Murciélago Gigante): se le pone el desnudo de su raza.
+                // Sin cuerpo, o sin ropa y con un cuerpo de los de antes: se le pone el de su raza. El que está
+                // navegando lo lleva guardado para cuando baje del barco.
                 if (
                     !personaje.idBody ||
-                    (!personaje.idItemBody && !personaje.dead && !personaje.navegando && LEGACY_WRONG_NAKED_BODIES.has(Number(personaje.idBody)))
+                    (!personaje.idItemBody && !personaje.dead && !personaje.navegando && raceLooks.isOldNakedBody(Number(personaje.idBody)))
                 ) {
                     personaje.idBody = game.bodyNaked(personaje.id);
+                }
+                if (raceLooks.isOldNakedBody(Number(personaje.idLastBody))) {
+                    personaje.idLastBody = game.bodyNaked(personaje.id);
                 }
 
                 vars.clients[ws.id] = ws;

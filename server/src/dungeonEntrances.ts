@@ -40,6 +40,25 @@ export function ponerEntradas(): void {
     }
 }
 
+// Dónde nace una criatura del mundo: si su lugar quedó tapado por una fachada, en la baldosa libre más cercana.
+export function lugarParaNacer(map: number, pos: Pos, libre: (pos: Pos) => boolean): Pos {
+    const tapada = conPuerta().find(({ puerta }) => {
+        const { x1, x2, y1, y2 } = huella(puerta);
+        return puerta.map === Number(map) && pos.x >= x1 && pos.x <= x2 && pos.y >= y1 && pos.y <= y2;
+    });
+    if (!tapada) return pos;
+    const { x1, x2, y1, y2 } = huella(tapada.puerta);
+    const afuera = (x: number, y: number) => x < x1 || x > x2 || y < y1 || y > y2;
+    for (let radio = 1; radio <= 20; radio++) {
+        for (let y = pos.y - radio; y <= pos.y + radio; y++) {
+            for (let x = pos.x - radio; x <= pos.x + radio; x++) {
+                if (Math.max(Math.abs(x - pos.x), Math.abs(y - pos.y)) === radio && afuera(x, y) && libre({ x, y })) return { x, y };
+            }
+        }
+    }
+    return pos;
+}
+
 const claveDe = (user: RuntimeCharacter | undefined): string | null => {
     const id = (user as { _id?: unknown } | undefined)?._id;
     return id ? String(id) : null;
@@ -123,4 +142,4 @@ export function destinosDe(user: RuntimeCharacter): Array<{ map: number; x: numb
     return def ? [{ map: def.puerta.map, x: def.puerta.x, y: def.puerta.y, que: `Entrada: ${def.nombre}` }] : [];
 }
 
-module.exports = { huella, ponerEntradas, entradasPara, entradaCerca, alPisar, alClic, avisar, seguir, destinosDe };
+module.exports = { huella, ponerEntradas, lugarParaNacer, entradasPara, entradaCerca, alPisar, alClic, avisar, seguir, destinosDe };

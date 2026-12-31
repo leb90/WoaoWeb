@@ -1311,12 +1311,14 @@ El orden, la puerta y los niveles están en `server/jsons/dungeons.json` (`orden
 | 3 | Caverna de los Cerrojos | 8 | 15 | 20 |
 | 4 | Gruta del Abisal | 61 | 20 | 25 |
 | 5 | Fosas de la Anguila | 63 | 24 | 28 |
-| 6 | Santuario de las Máscaras | 16 | 28 | 32 |
+| 6 | Santuario de las Máscaras | 112 | 28 | 32 |
 | 7 | Torre de la Tormenta | 17 | 31 | 36 |
 | 8 | Montaña de Ceniza | 21 | 35 | 38 |
 | 9 | La Fuente Seca | 34 | 38 | 40 |
 
 La última además pide haber llegado al final de la Historia.
+
+**Dónde van las entradas:** en lugares apartados, nunca en el centro de una ciudad ni en una zona de paso. En Nix está en el rincón sudeste (75,88), atrás de los portales. `dungeonSerie.test.ts` controla que la fachada no corte ningún camino y que quede lejos de las llegadas de viaje, las salidas y los comerciantes. Si se mueve una, cambiar `puerta` y `regreso` (dos baldosas más abajo) y, si cambia de zona, lo que dicen Dorian y Zahir en `storyContent.ts`.
 
 ### Dificultad
 - **Solo:** las criaturas se miden con el nivel del personaje, para arriba y para abajo, también al repetirla (`factoresSolo`).

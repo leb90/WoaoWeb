@@ -184,7 +184,7 @@ class LoadMaps {
 
         console.log("Mapas Cargados.");
 
-        // Antes que las criaturas: que ninguna nazca adentro de una fachada.
+        // Antes que las criaturas: la que nacía donde ahora hay una fachada nace al lado (loadNpcs.ts).
         require("./dungeonEntrances").ponerEntradas();
         require("./worldBosses").nombrarMapas();
         const LoadNpcs = new loadNpcs();

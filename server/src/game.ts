@@ -9000,36 +9000,10 @@ function Game(this: GameApi) {
     this.bodyNaked = function (idUser: EntityId): number {
         try {
             const user = vars.personajes[idUser];
-            // Las caras nuevas llevan los cuerpos nuevos de su raza.
-            const newBody = raceLooks.nakedBodyOfHead(raceLooks.ownHead(user));
-            if (newBody !== null) return newBody;
-
-            const isFemale = user.idGenero == vars.genero.mujer;
-            const nakedBodiesByRace: Record<number, { male: number; female: number }> =
-                {
-                    [vars.razas.humano]: { male: 21, female: 39 },
-                    // Elfos y gnomos usan los cuerpos desnudos de humano y de enano (los mismos que dibuja el
-                    // cliente, scenePreload.ts). Los 210/259/222/260 del AO original acá son otros gráficos:
-                    // el 260, por ejemplo, es el Murciélago Gigante.
-                    [vars.razas.elfo]: { male: 21, female: 39 },
-                    [vars.razas.elfoDrow]: { male: 32, female: 40 },
-                    [vars.razas.enano]: { male: 53, female: 60 },
-                    [vars.razas.gnomo]: { male: 53, female: 60 },
-                    [vars.razas.orco]: { male: 215, female: 217 },
-                    [vars.razas.vampiro]: { male: 32, female: 40 },
-                    [vars.razas.abisario]: { male: 488, female: 486 },
-                    [vars.razas.goblin]: { male: 178, female: 212 },
-                    [vars.razas.tauros]: { male: 529, female: 528 },
-                    [vars.razas.licantropo]: { male: 531, female: 530 },
-                    [vars.razas.nomuerto]: { male: 527, female: 526 },
-                };
-            const raceBodies = nakedBodiesByRace[user.idRaza];
-
-            if (!raceBodies) {
-                return 0;
-            }
-
-            return isFemale ? raceBodies.female : raceBodies.male;
+            return (
+                raceLooks.nakedBodyOfHead(raceLooks.ownHead(user)) ??
+                raceLooks.nakedBodyOfRace(Number(user.idRaza), user.idGenero == vars.genero.mujer)
+            );
         } catch (err) {
             funct.dumpError(err);
             return 0;

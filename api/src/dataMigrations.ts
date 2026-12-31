@@ -7,6 +7,7 @@ import {
 import { getGameObjectById, upsertGameObject } from "./repositories/gameObjects";
 import { getGameNpcById, upsertGameNpc } from "./repositories/gameNpcs";
 import { loadSeedNpcsJson, loadSeedObjectsJson } from "./lib/gameData";
+import { NAKED_BODIES, oldHeads, STARTER_CLOTHES, updatedHead } from "./lib/oldLooks";
 
 // Cambios de datos que tienen que llegar una sola vez a la base de producción: el deploy no corre importGameData y
 // `game_balance` solo se siembra con la tabla vacía. Corren en `migrate` (al arrancar la api) y quedan anotados en
@@ -130,6 +131,65 @@ const DATA_MIGRATIONS: DataMigration[] = [
             }
             for (const { id, data } of loadSeedObjectsJson()) {
                 if (id >= 1832 && id <= 1894) await upsertGameObject(id, data);
+            }
+        },
+    },
+    {
+        // Los personajes de antes pasan a las caras y los cuerpos nuevos de su raza: a cada uno le toca la cara más
+        // parecida a la que tenía. La ropa que no es de principiante se ve igual que siempre.
+        id: "2026-12-30-caras-y-cuerpos-nuevos",
+        run: async () => {
+            const old = oldHeads();
+            const client = await pool.connect();
+            try {
+                await client.query("BEGIN");
+                for (let race = 1; race <= 12; race++) {
+                    for (const female of [false, true]) {
+                        const updated = old.map((head) => updatedHead(head, race, female));
+                        for (const column of ["id_head", "id_last_head"]) {
+                            await client.query(
+                                `UPDATE characters c SET ${column} = faces.updated
+                                 FROM unnest($1::int[], $2::int[]) AS faces(old, updated)
+                                 WHERE c.${column} = faces.old AND c.id_raza = $3 AND (c.id_genero = 2) = $4`,
+                                [old, updated, race, female],
+                            );
+                        }
+                    }
+                }
+                // Muerto o navegando, el cuerpo que se ve no es el suyo: el propio queda en id_last_body.
+                await client.query(
+                    `UPDATE characters c
+                     SET id_last_body = CASE
+                             WHEN looks.starter AND c.navegando THEN looks.naked + 1
+                             WHEN c.id_last_body = ANY($1::int[]) THEN looks.naked
+                             ELSE c.id_last_body
+                         END,
+                         id_body = CASE
+                             WHEN c.dead OR c.muerto OR c.navegando THEN c.id_body
+                             WHEN looks.starter THEN looks.naked + 1
+                             WHEN c.id_body = ANY($1::int[]) THEN looks.naked
+                             ELSE c.id_body
+                         END
+                     FROM (
+                         SELECT id,
+                                750 + ((id_raza - 1) * 2 + CASE WHEN id_genero = 2 THEN 1 ELSE 0 END) * 2 AS naked,
+                                EXISTS (
+                                    SELECT 1 FROM character_items
+                                    WHERE character_id = characters.id AND equipped AND id_item = ANY($2::int[])
+                                ) AS starter
+                         FROM characters
+                         WHERE id_raza BETWEEN 1 AND 12
+                           AND (id_head BETWEEN 1000 AND 1235 OR id_last_head BETWEEN 1000 AND 1235)
+                     ) looks
+                     WHERE looks.id = c.id`,
+                    [NAKED_BODIES, STARTER_CLOTHES],
+                );
+                await client.query("COMMIT");
+            } catch (error) {
+                await client.query("ROLLBACK");
+                throw error;
+            } finally {
+                client.release();
             }
         },
     },

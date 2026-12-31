@@ -12,7 +12,7 @@ export const NAKED_BODY_IDS = [
     21, 32, 39, 40, 53, 60, 178, 212, 215, 217, 486, 488, 526, 527, 528, 529, 530, 531, ...NEW_NAKED_BODY_IDS,
 ];
 
-// Las caras de antes, que siguen usando los personajes que no la cambiaron. Las nuevas salen de lib/raceLooks.ts.
+// Las caras de antes, que siguen usando algunos personajes del mundo (los de los jugadores ya pasaron a las nuevas). Las nuevas salen de lib/raceLooks.ts.
 const HEAD_ID_TO_NAKED_BODY_RANGES = [
     { startHeadId: 3, endHeadId: 53, bodyId: 21 },
     { startHeadId: 70, endHeadId: 82, bodyId: 39 },

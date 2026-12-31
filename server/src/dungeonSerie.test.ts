@@ -37,12 +37,72 @@ test("son ocho mazmorras y la Fuente Seca, en orden, cada una con su puerta en u
 });
 
 test("la puerta y la baldosa de abajo se pisan, y la fachada no tapa una salida del mapa", () => {
-    for (const { nombre, puerta } of serie.serie()) {
+    for (const { nombre, puerta, regreso } of serie.serie()) {
         const { map, x, y } = puerta!;
         assert.ok(sePisa(map, x, y) && sePisa(map, x, y + 1), `${nombre}: no se llega a la puerta`);
+        assert.deepEqual(regreso, { map, x, y: y + 2 }, `${nombre}: al salir se aparece abajo de la puerta`);
+        assert.ok(sePisa(map, x, y + 2), `${nombre}: no se puede aparecer abajo de la puerta`);
         const { x1, x2, y1, y2 } = entradas.huella(puerta!);
         const salidas = Object.keys(readJson(`server/mapas_source/mapa_${map}/specials.json`).exits ?? {}).map((clave) => clave.split(",").map(Number));
         assert.ok(!salidas.some(([sx, sy]) => sx >= x1 && sx <= x2 && sy >= y1 && sy <= y2), `${nombre}: tapa una salida`);
+    }
+});
+
+// Las baldosas a las que se llega caminando desde una, con o sin la fachada puesta.
+function alcanza(map: number, desde: [number, number], pared?: { x1: number; y1: number; x2: number; y2: number }): Set<number> {
+    const vistas = new Set([desde[1] * 101 + desde[0]]);
+    for (const clave of vistas) {
+        const x = clave % 101, y = (clave - x) / 101;
+        for (const [X, Y] of [[x, y - 1], [x + 1, y], [x, y + 1], [x - 1, y]]) {
+            if (X < 1 || Y < 1 || X > 100 || Y > 100 || !sePisa(map, X, Y)) continue;
+            if (pared && X >= pared.x1 && X <= pared.x2 && Y >= pared.y1 && Y <= pared.y2) continue;
+            vistas.add(Y * 101 + X);
+        }
+    }
+    return vistas;
+}
+
+test("ninguna entrada corta el paso ni queda donde se junta la gente: llegadas de viaje, comerciantes y salidas", () => {
+    const viajes = [...readJson("server/jsons/fastTravel.json"), ...readJson("server/jsons/dungeonTravel.json")] as Array<{ map: number; x: number; y: number }>;
+    for (const { nombre, puerta } of serie.serie()) {
+        const pared = entradas.huella(puerta!);
+        const { map, x, y } = puerta!;
+        const lejos = (px: number, py: number) => Math.max(pared.x1 - px, px - pared.x2, pared.y1 - py, py - pared.y2);
+        const antes = alcanza(map, [x, y + 1]);
+        const despues = alcanza(map, [x, y + 1], pared);
+        const tapadas = [...antes].filter((clave) => {
+            const px = clave % 101, py = (clave - px) / 101;
+            return !despues.has(clave) && lejos(px, py) > 0;
+        });
+        assert.deepEqual(tapadas, [], `${nombre}: la fachada deja lugares sin acceso`);
+        for (const viaje of viajes) if (viaje.map === map) assert.ok(lejos(viaje.x, viaje.y) >= 6, `${nombre}: está a ${lejos(viaje.x, viaje.y)} baldosas de una llegada`);
+        const especiales = readJson(`server/mapas_source/mapa_${map}/specials.json`);
+        for (const clave of Object.keys(especiales.exits ?? {})) {
+            const [px, py] = clave.split(",").map(Number);
+            assert.ok(lejos(px, py) >= 4, `${nombre}: está pegada a la salida ${clave}`);
+        }
+        for (const [clave, npc] of Object.entries(especiales.npcs ?? {}) as Array<[string, number]>) {
+            const [px, py] = clave.split(",").map(Number);
+            const quieto = Number(npcs[npc]?.movement ?? 0) <= 1;
+            if (quieto) assert.ok(lejos(px, py) >= 6, `${nombre}: está a ${lejos(px, py)} baldosas de ${npcs[npc]?.name}`);
+        }
+    }
+});
+
+test("la criatura que nacía donde está la fachada nace al lado, y las demás en su lugar", () => {
+    for (const { puerta } of serie.serie()) {
+        const { map, x, y } = puerta!;
+        const { x1, x2, y1, y2 } = entradas.huella(puerta!);
+        const libre = (pos: { x: number; y: number }) => sePisa(map, pos.x, pos.y);
+        for (let py = y1; py <= y2; py++) {
+            for (let px = x1; px <= x2; px++) {
+                const pos = entradas.lugarParaNacer(map, { x: px, y: py }, libre);
+                assert.ok(pos.x < x1 || pos.x > x2 || pos.y < y1 || pos.y > y2, `${map}: nace adentro`);
+                assert.ok(libre(pos));
+            }
+        }
+        assert.deepEqual(entradas.lugarParaNacer(map, { x, y: y + 1 }, libre), { x, y: y + 1 });
+        assert.deepEqual(entradas.lugarParaNacer(map + 1, { x, y }, libre), { x, y });
     }
 });
 

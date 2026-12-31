@@ -338,7 +338,7 @@ export const LUGARES: Lugar[] = [
         entrada: { map: 598, x: 50, y: 60 },
         prestamo: PRESTADOS,
         // Es también la última mazmorra de la serie: desde Nix se entra solo o en grupo.
-        descripcion: "Al otro lado de la fuente de Nix no hay agua. Alguien espera ahí, y cambia de forma. Te prestan las herramientas que te falten.",
+        descripcion: "Al otro lado de la fuente no hay agua. Alguien espera ahí, y cambia de forma. Te prestan las herramientas que te falten.",
         orden: 9,
         nivelEntrada: 38,
         sube: 40,
@@ -346,8 +346,8 @@ export const LUGARES: Lugar[] = [
         maxJugadores: 5,
         oroJefe: 1500,
         trofeo: { id: "agua_de_la_fuente", nombre: "el Agua de la Fuente" },
-        puerta: { map: 34, x: 25, y: 73, medio: 2, donde: "Nix" },
-        regreso: { map: 34, x: 25, y: 75 },
+        puerta: { map: 34, x: 75, y: 88, medio: 2, donde: "el rincón sudeste de Nix, atrás de los portales" },
+        regreso: { map: 34, x: 75, y: 90 },
         musica: MUSICA_DE_XIN,
     }),
 ];
@@ -747,7 +747,7 @@ export const PASOS: Paso[] = [
                 d("zahir", "Mirá la arena. Sube. Desde que alguien anda juntando Anclas, el desierto no sabe para dónde caer."),
                 d("vos", "Las estamos juntando para protegerlas."),
                 d("zahir", "Un clavo guardado en un cajón no sostiene nada."),
-                d("zahir", "Pero no soy quién para decirte. Las tres que faltan están en este desierto, y bajo la arena hay un Faraón que hace siglos que no duerme. Tu amigo de los libros ya llegó."),
+                d("zahir", "Pero no soy quién para decirte. De las tres que faltan, una está cruzando el mar, en las islas de Nueva Esperanza. Las otras dos están en este desierto, y bajo la arena hay un Faraón que hace siglos que no duerme. Tu amigo de los libros ya llegó."),
             ],
         },
     },
@@ -764,7 +764,7 @@ export const PASOS: Paso[] = [
         marca: { personaje: "dorian" },
         dialogo: {
             lineas: [
-                d("dorian", "Un santuario entero para una cara. La gente adora cualquier cosa que le devuelva la mirada."),
+                d("dorian", "Un santuario entero para una cara, en una isla de Nueva Esperanza. La gente adora cualquier cosa que le devuelva la mirada."),
                 d("dorian", "Vos seguí trayéndolas. Yo me ocupo de lo demás."),
             ],
         },
@@ -963,7 +963,7 @@ export const PASOS: Paso[] = [
                 dialogo: {
                     lineas: [
                         d("caminante", "Está ahí adentro. Podemos entrar ahora, vos y yo."),
-                        d("caminante", "O volvés y traés a los tuyos. La fuente de Nix da al mismo lugar: ahora que la viste de este lado, se te abre. Con más gente, él también va a ser más."),
+                        d("caminante", "O volvés y traés a los tuyos. En Nix, atrás de los portales, hay una puerta que da a este mismo lugar: ahora que lo viste de este lado, se te abre. Con más gente, él también va a ser más."),
                     ],
                     opciones: [
                         { id: "solo", texto: "Entrar ahora, solo" },

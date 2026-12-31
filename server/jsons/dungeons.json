@@ -122,8 +122,8 @@
         "sube": 10,
         "puerta": {
             "map": 2,
-            "x": 51,
-            "y": 41,
+            "x": 65,
+            "y": 42,
             "donde": "el bosque al sur de Ullathorpe"
         },
         "nivelMinimo": 15,
@@ -152,8 +152,8 @@
         ],
         "regreso": {
             "map": 2,
-            "x": 51,
-            "y": 43
+            "x": 65,
+            "y": 44
         },
         "itemMazmorra": {
             "id": "pluma",
@@ -183,8 +183,8 @@
         "sube": 15,
         "puerta": {
             "map": 53,
-            "x": 65,
-            "y": 30,
+            "x": 81,
+            "y": 47,
             "donde": "el bosque al norte de Ullathorpe"
         },
         "nivelMinimo": 20,
@@ -213,8 +213,8 @@
         ],
         "regreso": {
             "map": 53,
-            "x": 65,
-            "y": 32
+            "x": 81,
+            "y": 49
         },
         "requiere": [
             {
@@ -249,10 +249,10 @@
         "nivelEntrada": 28,
         "sube": 32,
         "puerta": {
-            "map": 16,
-            "x": 49,
-            "y": 52,
-            "donde": "el desierto, al sur de las Pirámides"
+            "map": 112,
+            "x": 84,
+            "y": 45,
+            "donde": "las islas de Nueva Esperanza, junto al Bosque del Terror"
         },
         "nivelMinimo": 25,
         "maxJugadores": 5,
@@ -279,9 +279,9 @@
             }
         ],
         "regreso": {
-            "map": 16,
-            "x": 49,
-            "y": 54
+            "map": 112,
+            "x": 84,
+            "y": 47
         },
         "requiere": [
             {
@@ -329,8 +329,8 @@
         "sube": 28,
         "puerta": {
             "map": 63,
-            "x": 43,
-            "y": 52,
+            "x": 75,
+            "y": 56,
             "donde": "la bahía de Lindos"
         },
         "nivelMinimo": 25,
@@ -359,8 +359,8 @@
         ],
         "regreso": {
             "map": 63,
-            "x": 43,
-            "y": 54
+            "x": 75,
+            "y": 58
         },
         "requiere": [
             {

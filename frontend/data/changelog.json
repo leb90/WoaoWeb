@@ -197,5 +197,15 @@
             "El escudo ya no le tapa la cara a las razas bajas.",
             "Arreglados el Casco Espirálico, la Armadura de cuero (Bajas) y el Manto de la Horda."
         ]
+    },
+    {
+        "fecha": "2026-12-30",
+        "titulo": "Caras nuevas para todos y mazmorras en lugares más tranquilos",
+        "features": [
+            "Los personajes que ya existían pasan a las caras y los cuerpos nuevos de su raza. A cada uno le toca la cara más parecida a la que tenía; con \"Cambiar aspecto\", en la lista de personajes, podés elegir otra.",
+            "La Fuente Seca ya no está en el centro de Nix: ahora está en el rincón sudeste, atrás de los portales.",
+            "El Santuario de las Máscaras se mudó a las islas de Nueva Esperanza (mapa 112), junto al Bosque del Terror.",
+            "La Madriguera del Ciempiés, la Gruta del Genio y las Fosas de la Anguila siguen en su mapa, pero más lejos de los caminos."
+        ]
     }
 ]
